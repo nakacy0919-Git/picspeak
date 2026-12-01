@@ -390,7 +390,7 @@
             '<div class="snapshot-review-columns">'+
               '<aside class="snapshot-review-scene" aria-label="選択した教材画像">'+
                 '<div class="snapshot-review-heading"><div class="snapshot-heading-main"><span class="snapshot-theme-pill">テーマ</span><strong id="snapshot-list-title"></strong><span id="snapshot-list-description"></span></div></div>'+
-                '<figure class="snapshot-scene-photo"><img id="snapshot-scene-image" alt="今回の写真描写に使った教材画像"><span id="snapshot-scene-unavailable" hidden>教材画像を表示できません。</span><span id="snapshot-practice-highlight" aria-hidden="true" hidden></span></figure>'+
+                '<figure class="snapshot-scene-photo"><img id="snapshot-scene-image" alt="今回の写真描写に使った教材画像"><span id="snapshot-scene-unavailable" hidden>教材画像を表示できません。</span><span id="snapshot-practice-highlight" aria-hidden="true" hidden><span id="snapshot-practice-highlight-label"></span></span></figure>'+
                 '<section class="snapshot-scene-guide"><h3>💡 この場面のポイント</h3><ul id="snapshot-scene-points"></ul></section>'+
               '</aside>'+
               '<div class="snapshot-review-expressions">'+
@@ -456,50 +456,16 @@
     if(!seen.has(key(selected)))items.unshift(selected);
     return items;
   }
-  function getPracticePin(text,pins,themeId){
-    const tokens=s=>window.picSpeakTokens(String(s||'').replace(/_/g,' '));
-    const words=tokens(text),match=(a,b)=>a===b||window.picSpeakWordEquivalent(a,b)||window.picSpeakWordEquivalent(b,a);
-    const valid=p=>p&&p.x!=null&&p.y!=null&&Number.isFinite(Number(p.x))&&Number.isFinite(Number(p.y))&&Number(p.x)>=0&&Number(p.x)<=100&&Number(p.y)>=0&&Number(p.y)<=100;
-    // Review regions for Missing Wallet, measured approximately from the actual scene.
-    // Cover the depicted action, not merely a single keyword or its old point.
-    if(String(themeId)==='theme_l2_001'){
-      const phrase=words.join(' ');
-      const regions=[
-        [/\b(friend|point(?:s|ed|ing)?|gesture(?:s|d|ing)?|floor)\b/,[49,55,32,65],'friend / pointing'],
-        [/\b(coffee|spill(?:s|ed|ing)?|beverage|drink|wipe|flustered|embarrassed)\b|\bcleaning up\b/,[87,70,25,55],'spilled coffee'],
-        [/\b(boy|run(?:s|ning)?|rush(?:es|ing)?|hurr(?:y|ies|ying))\b|\bmiss(?:ing)? (?:his |the )?train\b/,[58,45,17,43],'running boy'],
-        [/\b(departure|board|timetable)\b|\btwo travelers\b/,[77,17,43,30],'departure board'],
-        [/\b(employee|worker|elderly|old man|assist(?:s|ing)?|help(?:s|ing)?|map|luggage|suitcase)\b/,[10,48,20,80],'station worker'],
-        [/\b(worried|nervous|distressed|anxious|preoccupied|girl|student|bag|belongings|search(?:es|ing)?|look(?:s|ing)? for)\b/,[31,53,30,77],'girl / bag'],
-        [/\bwallet\b|\bpossession\b/,[65,86,14,15],'wallet'],
-        [/\b(ticket gates|gate)\b/,[53,40,25,26],'ticket gates']
-      ];
-      const region=regions.find(([re])=>re.test(phrase));
-      if(region){const [,v,label]=region;return {pin:{x:v[0],y:v[1],w:v[2],h:v[3]},label};}
-    }
-    const ranked=Object.entries(pins||{}).filter(([,p])=>valid(p)).map(([name,pin])=>{
-      const parts=tokens(name);const hit=parts.filter(t=>!window.STOP_WORDS?.has(t)&&words.some(w=>match(t,w)));
-      const score=hit.length===parts.length?hit.length*4+1:hit.length*2;
-      return {pin,label:name.replace(/_/g,' '),score};
-    }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
-    // Prefer the final named object when two single-word pins match equally.
-    if(ranked.length>1&&ranked[0].score===ranked[1].score){
-      const top=ranked.filter(x=>x.score===ranked[0].score);
-      const last=words.at(-1);const exact=top.filter(x=>tokens(x.label).some(w=>match(w,last)));
-      return exact.length===1?exact[0]:null;
-    }
-    return ranked[0]||null;
+  function getPracticePin(text,pins,themeId,explicit){
+    return window.PicSpeakSceneHighlight.resolve(text,pins,themeId,'',explicit);
   }
   function paintPracticeHighlight(){
-    const mark=document.getElementById('snapshot-practice-highlight'),img=document.getElementById('snapshot-scene-image'),frame=img?.parentElement;
-    const pin=inlinePractice&&pendingPractice?getPracticePin(pendingPractice.text,attempt?.scenePins,attempt?.themeId):null;
-    if(!mark)return;mark.hidden=true;
-    if(!pin||!img||img.hidden||!frame||!img.naturalWidth||!img.naturalHeight)return;
-    const b=img.getBoundingClientRect(),f=frame.getBoundingClientRect(),scale=Math.min(b.width/img.naturalWidth,b.height/img.naturalHeight),w=img.naturalWidth*scale,h=img.naturalHeight*scale;
-    if(!w||!h)return;
-    const bw=Math.min(w,Math.max(28,w*(Number(pin.pin.w)||20)/100)),bh=Math.min(h,Math.max(28,h*(Number(pin.pin.h)||25)/100));
-    const x=Math.max(bw/2,Math.min(w-bw/2,w*Number(pin.pin.x)/100)),y=Math.max(bh/2,Math.min(h-bh/2,h*Number(pin.pin.y)/100));
-    mark.style.left=(b.left-f.left+(b.width-w)/2+x-(frame.clientLeft||0))+'px';mark.style.top=(b.top-f.top+(b.height-h)/2+y-(frame.clientTop||0))+'px';mark.style.width=bw+'px';mark.style.height=bh+'px';mark.hidden=false;
+    const mark=document.getElementById('snapshot-practice-highlight'),img=document.getElementById('snapshot-scene-image');
+    if(!mark)return;
+    if(!inlinePractice||!pendingPractice){mark.hidden=true;return;}
+    const item=attempt?.sceneSentences?.find(x=>x.text===pendingPractice.text);
+    const region=getPracticePin(pendingPractice.text,attempt?.scenePins,attempt?.themeId,item?.region||item?.pin);
+    window.PicSpeakSceneHighlight.paint(mark,img,img?.parentElement,region,document.getElementById('snapshot-practice-highlight-label'));
   }
   function openQueuedPractice(index){
     const item=practiceQueue[index];if(!item||!inlinePractice)return;

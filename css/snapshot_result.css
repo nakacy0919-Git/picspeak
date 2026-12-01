@@ -994,3 +994,8 @@
 #practice-modal.snapshot-compact-practice.snapshot-inline-practice #btn-start-practice{width:76%!important;max-width:440px!important;align-self:center!important;margin-inline:auto!important}
 body .excellent-prompt,body .confetti-piece{pointer-events:none;z-index:10001!important}
 @media(max-width:699px){#practice-modal.snapshot-compact-practice.snapshot-inline-practice #btn-start-practice{width:86%!important}}
+
+/* Whole-scene fallback is visibly different from a localized spotlight. */
+#snapshot-practice-highlight-label{position:absolute;top:4px;left:50%;transform:translateX(-50%);max-width:95%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:800;padding:3px 7px;border-radius:7px;color:#78350f;background:#fffbeb;border:1px solid #fbbf24}
+#view-result.snapshot-result-mode #snapshot-practice-highlight[data-scope=scene],#view-play.ps-keyword-support #ps-support-highlight[data-scope=scene]{border:2px dashed #94a3b8;background:transparent;box-shadow:none}
+#snapshot-practice-highlight[data-scope=scene] #snapshot-practice-highlight-label,#ps-support-highlight[data-scope=scene] #ps-support-highlight-label{color:#475569;background:#f8fafc;border-color:#cbd5e1;top:4px;bottom:auto;transform:translateX(-50%);max-width:95%}
