@@ -797,6 +797,91 @@ window.PicSpeakSceneHighlight=(function(){
       "label": "場面全体・内容の説明"
     }
   },
+  "328": {
+    "they are in a classroom": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    },
+    "they are very happy": {
+      "label": "手前の二人の生徒",
+      "x": 50,
+      "y": 42,
+      "w": 86,
+      "h": 84
+    },
+    "they are pointing at a colorful bar chart": {
+      "label": "タブレットの棒グラフと指",
+      "x": 52,
+      "y": 79,
+      "w": 45,
+      "h": 33
+    },
+    "they are smiling and learning together": {
+      "label": "手前の二人の生徒",
+      "x": 50,
+      "y": 42,
+      "w": 86,
+      "h": 84
+    },
+    "they are analyzing data on a colorful bar chart together": {
+      "label": "タブレットの棒グラフと指",
+      "x": 52,
+      "y": 79,
+      "w": 45,
+      "h": 33
+    },
+    "they seem to be enjoying their interactive learning in the classroom": {
+      "label": "手前の二人の生徒",
+      "x": 50,
+      "y": 42,
+      "w": 86,
+      "h": 84
+    }
+  },
+  "347": {
+    "they play music": {
+      "label": "楽器を演奏する生徒たち",
+      "x": 50,
+      "y": 62,
+      "w": 100,
+      "h": 72
+    },
+    "they are very happy": {
+      "label": "楽器を演奏する生徒たち",
+      "x": 50,
+      "y": 62,
+      "w": 100,
+      "h": 72
+    },
+    "they are playing music in a room": {
+      "label": "楽器を演奏する生徒たち",
+      "x": 50,
+      "y": 62,
+      "w": 100,
+      "h": 72
+    },
+    "the girl has a guitar": {
+      "label": "左寄りの紫色の服の生徒とギター",
+      "x": 37,
+      "y": 58,
+      "w": 19,
+      "h": 54
+    },
+    "they are playing their instruments happily": {
+      "label": "楽器を演奏する生徒たち",
+      "x": 50,
+      "y": 62,
+      "w": 100,
+      "h": 72
+    },
+    "because they are collaborating well they seem to be having a lot of fun": {
+      "label": "楽器を演奏する生徒たち",
+      "x": 50,
+      "y": 62,
+      "w": 100,
+      "h": 72
+    }
+  },
   "365": {
     "i see a boy and a girl": {
       "label": "二人の生徒とロボット",
@@ -1520,6 +1605,210 @@ window.PicSpeakSceneHighlight=(function(){
     "the scene illustrates how rhythmic gymnastics requires athletes to combine flexibility elegance coordination technical precision and concentration": {
       "scope": "scene",
       "label": "場面全体・内容の説明"
+    }
+  },
+  "theme_l2_052": {
+    "there is a watering can on the right": {
+      "label": "右下のじょうろ",
+      "x": 90,
+      "y": 80,
+      "w": 18,
+      "h": 32
+    },
+    "tall purple flowers fill the left side of the garden": {
+      "label": "左側の紫色の花",
+      "x": 19,
+      "y": 65,
+      "w": 38,
+      "h": 70
+    },
+    "the bee was probably attracted by the flowers in the garden": {
+      "label": "花とハチ",
+      "x": 26,
+      "y": 40,
+      "w": 50,
+      "h": 45
+    },
+    "a small puncture surrounded by localized redness is clearly visible on the injured area": {
+      "label": "手の赤い刺し跡",
+      "x": 42,
+      "y": 44,
+      "w": 11,
+      "h": 17
+    },
+    "the visible swelling appears to represent a localized inflammatory response around the puncture site": {
+      "label": "手の赤い刺し跡",
+      "x": 42,
+      "y": 44,
+      "w": 11,
+      "h": 17
+    },
+    "she has momentarily stopped pruning the flowers in order to inspect the injured hand": {
+      "label": "手を確認する女性",
+      "x": 49,
+      "y": 46,
+      "w": 53,
+      "h": 90
+    },
+    "the abundance of flowering plants provides a plausible reason for insects to be present in the garden": {
+      "label": "花の咲いた庭",
+      "x": 50,
+      "y": 60,
+      "w": 100,
+      "h": 80
+    },
+    "overall the scene provides useful practice in describing physical reactions unexpected events gardening activity and cause and effect relationships": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    }
+  },
+  "theme_l2_058": {
+    "they are holding another man": {
+      "label": "車のそばの三人",
+      "x": 33,
+      "y": 51,
+      "w": 49,
+      "h": 75
+    },
+    "the man looks afraid": {
+      "label": "中央の男性の表情",
+      "x": 43,
+      "y": 28,
+      "w": 10,
+      "h": 16
+    },
+    "the businessman appears to be trying to resist": {
+      "label": "中央の男性",
+      "x": 37,
+      "y": 54,
+      "w": 21,
+      "h": 66
+    },
+    "the scene suggests that the businessman is in serious trouble": {
+      "label": "車のそばの三人",
+      "x": 33,
+      "y": 51,
+      "w": 49,
+      "h": 75
+    },
+    "his strained posture and alarmed expression suggest that he is resisting against his will": {
+      "label": "中央の男性",
+      "x": 37,
+      "y": 54,
+      "w": 21,
+      "h": 66
+    },
+    "one assailant grips him from the left while the other restrains him beside the sliding door": {
+      "label": "車のそばの三人",
+      "x": 33,
+      "y": 51,
+      "w": 49,
+      "h": 75
+    },
+    "reflections on the wet pavement intensify the visual tension of the confrontation": {
+      "label": "ぬれた床と反射",
+      "x": 39,
+      "y": 87,
+      "w": 78,
+      "h": 26
+    },
+    "overall the scene provides useful practice in describing coercion resistance emotional distress spatial relationships and a rapidly developing emergency": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    }
+  },
+  "theme_l2_087": {
+    "they look surprised": {
+      "label": "会議中の人々の表情",
+      "x": 50,
+      "y": 28,
+      "w": 100,
+      "h": 44
+    },
+    "something serious may have happened": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    },
+    "everyone's facial expression suggests that the situation is extremely tense": {
+      "label": "会議中の人々の表情",
+      "x": 50,
+      "y": 28,
+      "w": 100,
+      "h": 44
+    },
+    "the scene shows how serious misconduct can create conflict in a workplace": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    },
+    "egregious misconduct may involve a flagrant breach of professional ethics company rules or legal obligations": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    },
+    "if such misconduct had recently been uncovered the executive's fury could reflect a demand for immediate accountability": {
+      "label": "中央の男性と破いた書類",
+      "x": 50,
+      "y": 40,
+      "w": 40,
+      "h": 62
+    },
+    "serious ethical violations can damage trust within an organization and trigger disciplinary or legal consequences": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    },
+    "overall the scene provides useful practice in describing egregious misconduct outrage ethical breaches accountability confrontation corporate conflict and disciplinary consequences": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    }
+  },
+  "theme_l2_019": {
+    "they look happy": {
+      "label": "三人のサイクリスト",
+      "x": 50,
+      "y": 51,
+      "w": 91,
+      "h": 86
+    },
+    "she is wearing a helmet": {
+      "label": "左の少女のヘルメット",
+      "x": 18,
+      "y": 17,
+      "w": 11,
+      "h": 12
+    },
+    "another girl is taking a picture": {
+      "label": "右の少女と海",
+      "x": 83,
+      "y": 37,
+      "w": 34,
+      "h": 52
+    },
+    "she looks impressed by the coastal scenery": {
+      "label": "右の少女と海",
+      "x": 83,
+      "y": 37,
+      "w": 34,
+      "h": 52
+    },
+    "the three cyclists have paused along a scenic coastal route before continuing the next stage of their journey": {
+      "label": "三人のサイクリスト",
+      "x": 50,
+      "y": 51,
+      "w": 91,
+      "h": 86
+    },
+    "one of his companions is replenishing her fluids while readjusting the strap of her protective helmet": {
+      "label": "左の水を飲む少女",
+      "x": 22,
+      "y": 29,
+      "w": 18,
+      "h": 35
+    },
+    "the combination of hydration and safety checks indicates that she is preparing carefully before resuming the ride": {
+      "label": "左の水を飲む少女",
+      "x": 22,
+      "y": 29,
+      "w": 18,
+      "h": 35
     }
   }
 };
