@@ -26,6 +26,9 @@ assert.equal(resolve('She is also adjusting her backpack before they continue wa
 assert.equal(resolve('Her upright stance indicates that she is trying to maintain stability while performing an elegant motion.',{},'theme_l2_030').label,'左側のフープ選手');
 assert.equal(resolve('I see many people.',{},'theme_399').kind,'not-depicted');
 assert.equal(resolve('We should not ignore such bad behavior in the schoolyard.',{},'theme_323').kind,'scene-wide');
+assert.equal(resolve('They are pointing at a colorful bar chart.',{},'theme_328').label,'タブレットの棒グラフと指');
+assert.equal(resolve('There is a watering can on the right.',{},'theme_l2_052').pin.x,90);
+assert.equal(resolve('She is wearing a helmet.',{},'theme_l2_019').pin.x,18);
 const mark={style:{},dataset:{}},img={naturalWidth:1600,naturalHeight:900,getBoundingClientRect:()=>({left:10,top:10,width:800,height:600})},frame={getBoundingClientRect:()=>({left:10,top:10})},label={};
 assert(paint(mark,img,frame,null,label));assert.equal(mark.dataset.scope,'scene');assert.equal(mark.style.height,'450px');assert.equal(label.textContent,'場面全体・位置未特定');
 assert(paint(mark,img,frame,resolve('book',{book:{x:55,y:50}},'legacy'),label));assert.equal(mark.dataset.scope,'region');
