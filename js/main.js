@@ -673,7 +673,12 @@ document.addEventListener('click', function(event) {
 });
 
 window.startGameWithTheme = async function(id,options={}) {
-    const supportPractice=options?.supportPractice===true&&window.appState?.selectedMode==='snapshot'&&!window.appState.formId;
+    const requestedSupport=options?.supportPractice===true;
+    const supportPractice=requestedSupport&&window.appState?.selectedMode==='snapshot'&&!window.appState.formId;
+    if(requestedSupport&&(!supportPractice||typeof window.PicSpeakKeywordSupport?.reset!=='function')){
+        alert('サポートモードを開始できません。教材を選び直すか、画面を再読み込みしてください。');
+        return false;
+    }
     window.psSupportPractice=false;
     window.psSupportPausePending=null;
     const supportControl=document.getElementById('support-toggle');
@@ -858,7 +863,14 @@ window.startGameWithTheme = async function(id,options={}) {
         document.getElementById('ps-focus-toggle')?.classList.add('hidden');
         promptImage?.classList.remove('blur-md');
         promptImage?.classList.add('blur-none');
-        window.PicSpeakKeywordSupport?.reset(detail);
+        window.PicSpeakKeywordSupport.reset(detail);
+        // Fail closed rather than silently opening a timed challenge if support UI did not initialize.
+        const playView=document.getElementById('view-play');
+        if(!window.PicSpeakKeywordSupport.active()||!playView?.classList.contains('ps-keyword-support')||document.getElementById('ps-support-panel')?.hidden){
+            window.leaveSupportPractice();
+            alert('サポートモードの表示に失敗しました。画面を再読み込みしてください。');
+            return false;
+        }
     }else {
         document.getElementById('btn-finish-turn')?.classList.add('hidden');
         document.dispatchEvent(new CustomEvent('picspeak:challenge-ready',{detail}));

@@ -549,7 +549,7 @@ window.OralQuestGame = {
 setTimeout(() => {
     if (typeof window.startGameWithTheme === 'function') {
         const originalStart = window.startGameWithTheme;
-        window.startGameWithTheme = async function(id) {
+        window.startGameWithTheme = async function(id, ...options) {
             if (window.appState && window.appState.selectedMode === 'oralquest') {
                 try {
                     // 1. まず専用フォルダを試す
@@ -583,7 +583,8 @@ setTimeout(() => {
                 }
             } else {
                 // 他のモードはそのまま元の処理を動かす
-                await originalStart(id);
+                // Preserve the launch options for all other modes (including untimed Support Practice).
+                return originalStart.call(this,id,...options);
             }
         };
     }
