@@ -212,7 +212,8 @@ window.PicSpeakKeywordSupport=(function(){
         if(panel&&typeof ResizeObserver==='function'){observer=new ResizeObserver(paintHighlight);observer.observe(panel);}
     },{once:true});
     window.addEventListener('resize',paintHighlight);
-    return {reset,update,active,buildIndex,resolvePin,clearFlights,reward};
+    function getPracticeCards(){return (state?.cards||[]).map(c=>({key:c.key,text:c.sentence.text,ja:c.sentence.ja||''}));}
+    return {reset,update,active,buildIndex,resolvePin,clearFlights,reward,getPracticeCards};
 })();
 
 window.triggerSupportHint = function() {

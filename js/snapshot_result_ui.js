@@ -297,11 +297,33 @@
     for(const value of points){const li=document.createElement('li');li.textContent=value;host.append(li);}
     if(!points.length){const li=document.createElement('li');li.className='snapshot-scene-empty';li.textContent='画像を見て、人物・場所・動きを確認しましょう。';host.append(li);}
   }
+  function renderCategoryPreview(){
+    const host=document.getElementById('snapshot-category-preview');if(!host||!attempt)return;
+    const category=visibleCategories().find(c=>c.id===attempt.category);
+    const entries=categoryEntries(attempt.category);
+    const make=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
+    host.replaceChildren();
+    const head=make('div','snapshot-preview-head');
+    head.append(make('strong','', (category?.label||'物・人')+'の表現'));
+    const button=make('button','snapshot-preview-open','画像を見ながら復習 →');button.type='button';button.dataset.feedbackAction='open-category';head.append(button);host.append(head);
+    const columns=make('div','snapshot-preview-columns');
+    for(const [status,label] of [['cleared','○ 言えた'],['missed','× 言えなかった']]){
+      const items=entries.filter(e=>e.status===status);
+      const col=make('section','snapshot-preview-column '+status);
+      col.append(make('h4','',label+'　'+items.length+'件'));
+      const list=make('div','snapshot-preview-items');
+      for(const entry of items){const row=make('div','snapshot-preview-row');row.append(make('strong','',entry.item.text),make('small','',entry.item.ja||''));list.append(row);}
+      if(!items.length)list.append(make('p','snapshot-preview-empty','該当する表現はありません。'));
+      col.append(list);columns.append(col);
+    }
+    host.append(columns);
+  }
   function refresh() {
     if (!attempt) return;
     const workspace=document.querySelector('#view-result.snapshot-result-mode .snapshot-review-list');
     if (workspace) {workspace.dataset.status=attempt.status;workspace.dataset.mode=attempt.dialogMode;}
     renderCategoryTabs();
+    renderCategoryPreview();
     renderStatusTabs();
     renderItems();
     renderScenePoints();
@@ -365,8 +387,7 @@
       sceneImage:window.currentTheme?.imageSrcA || window.currentTheme?.imageSrc || document.getElementById('prompt-image')?.getAttribute('src') || '',
       sceneSentences
     };
-    const firstUnsaid = visibleCategories().find(c=>categoryEntries(c.id).some(e=>e.status==='missed'));
-    attempt.category = firstUnsaid?.id || 'object';
+    attempt.category = 'object';
 
     container.innerHTML =
       '<section class="snapshot-feedback" aria-label="Snapshot の学習結果">'+
@@ -397,6 +418,7 @@
         '</section>'+
         '<div class="snapshot-review-summary"><span>✅ 今回の結果を確認</span>'+
           '<span>4色のボタンで表現を確認。100％へのボタンから復習もできます。</span></div>'+
+        '<section id="snapshot-category-preview" aria-label="選択した評価要素の表現一覧"></section>'+
         '<div id="snapshot-review-dialog" class="snapshot-review-overlay hidden" role="dialog" aria-modal="true" aria-label="評価要素と音読練習" aria-hidden="true">'+
           '<section class="snapshot-review-list" data-status="all" data-mode="category" aria-label="表現の達成状況">'+
             '<div class="snapshot-review-top"><span class="snapshot-review-title"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16M3 4c4-1 7 0 9 2 2-2 5-3 9-2v15c-4-1-7 0-9 2-2-2-5-3-9-2z"/></svg>表現を確認・音読練習</span>'+
@@ -550,7 +572,9 @@
     const button = event.target.closest('[data-feedback-action]');
     if (!button || !button.closest('#ranking-container')) return;
     const action=button.dataset.feedbackAction;
-    if (action==='goal') {
+    if(action==='open-category'){
+      openReview('category',button);
+    } else if (action==='goal') {
       openReview('goal',button);
     } else if (action==='close-review') {
       closeReview();
