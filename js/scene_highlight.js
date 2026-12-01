@@ -43,15 +43,26 @@ window.PicSpeakSceneHighlight=(function(){
       const full=e.parts.every(t=>terms.some(w=>eq(t,w)||alias(t,w)));
       return {...e,exact,related,score:exact*6+related*2+(phrase?4:0)+(full?2:0)+(exact||related?focus*3:0)};
     }).filter(e=>e.exact||e.related).sort((a,b)=>b.score-a.score);
-    if(!ranked.length)return null;
+    if(!ranked.length){
+      // A singular pronoun can safely refer to a unique registered person of
+      // the corresponding gender. Never infer a location from the word alone.
+      const gender=words.some(w=>w==='she'||w==='her')?/^(woman|girl|female|lady|mother|daughter|sister)$/:
+        words.some(w=>w==='he'||w==='his')?/^(man|boy|male|gentleman|father|son|brother)$/:null;
+      const people=gender?entries.filter(e=>e.parts.some(t=>gender.test(t))):[];
+      if(people.length===1){const e=people[0];return {pin:{...e.pin,w:Number(e.pin.w)||25,h:Number(e.pin.h)||40},label:e.name.replace(/_/g,' '),kind:'pronoun'};}
+      return null;
+    }
     const top=ranked[0],ties=ranked.filter(e=>e.score===top.score);
     // Identical or nearby pin matches can be covered by one larger box.
     const nearby=ties.every(e=>Math.hypot(Number(e.pin.x)-Number(top.pin.x),Number(e.pin.y)-Number(top.pin.y))<=24);
-    if(ties.length>1&&!nearby)return null;
+    // Distinct, directly named anchors are legitimate even when separated.
+    // Repeated names referring to different people remain ambiguous.
+    const distinct=ties.every((e,i)=>ties.slice(0,i).every(other=>!e.parts.some(t=>other.parts.some(u=>eq(t,u))))&&e.exact>0);
+    if(ties.length>1&&!nearby&&!distinct)return null;
     const points=ties.map(e=>e.pin);
     if(points.length>1){
       const xs=points.map(p=>Number(p.x)),ys=points.map(p=>Number(p.y));
-      return {pin:{x:(Math.min(...xs)+Math.max(...xs))/2,y:(Math.min(...ys)+Math.max(...ys))/2,w:clamp(Math.max(...xs)-Math.min(...xs)+22,22,65),h:clamp(Math.max(...ys)-Math.min(...ys)+29,29,70)},label:ties.map(e=>e.name.replace(/_/g,' ')).join(' / '),kind:'combined'};
+      return {pin:{x:(Math.min(...xs)+Math.max(...xs))/2,y:(Math.min(...ys)+Math.max(...ys))/2,w:clamp(Math.max(...xs)-Math.min(...xs)+22,22,100),h:clamp(Math.max(...ys)-Math.min(...ys)+29,29,100)},label:ties.map(e=>e.name.replace(/_/g,' ')).join(' / '),kind:'combined'};
     }
     // Use size hints from the source, otherwise distinguish persons and objects.
     const person=/\b(woman|man|girl|boy|child|student|teacher|worker|employee|person|doctor|nurse|player|traveler|passenger)\b/.test(top.parts.join(' '));
