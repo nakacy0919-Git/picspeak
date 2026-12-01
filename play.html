@@ -118,6 +118,247 @@
       }
     </style>
     <link rel="stylesheet" href="css/practice_fit.css?v=20261111-ipad-fit-1">
+
+<style id="picspeak-v2-ui">
+/* Presentation only: preserve existing game IDs, listeners, scoring and classroom flow. */
+#view-start {--ps-bg:#0c1627;--ps-panel:#14253a;--ps-text:#f1f5f9;--ps-muted:#b9c9dd;--ps-accent:#5eead4;background:radial-gradient(ellipse at 82% 5%,#173e4c 0,transparent 42%),radial-gradient(ellipse at 12% 90%,#212d53 0,transparent 45%),var(--ps-bg);color:var(--ps-text);}
+#view-start .ps-home-shell {width:min(100%,1200px);margin:auto;min-height:100%;padding:102px clamp(16px,4vw,48px) 24px;display:flex;flex-direction:column;justify-content:center;gap:16px;}
+#view-start .ps-hero {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;padding:clamp(18px,3vw,32px);border-radius:24px;border:1px solid #365064;background:linear-gradient(112deg,#192e46,#163d45);box-shadow:0 18px 45px #030b1733;}
+#view-start .ps-brand {display:flex;align-items:center;gap:10px;margin-bottom:12px;font-weight:800;font-size:17px;letter-spacing:.03em;}
+#view-start .ps-brand img{width:38px;height:38px;border-radius:10px;object-fit:cover;}
+#view-start .ps-hero h1{font-size:clamp(27px,4vw,49px);letter-spacing:-.045em;line-height:1.13;font-weight:800;margin:0 0 9px;color:#fff;}
+#view-start .ps-hero h1 em{font-style:normal;color:var(--ps-accent);}
+#view-start .ps-hero p{font-size:clamp(12px,1.5vw,15px);color:var(--ps-muted);margin:0;}
+#view-start .ps-wave{display:flex;align-items:center;gap:5px;height:72px;opacity:.9;}
+#view-start .ps-wave i{width:7px;border-radius:8px;background:#5eead4;height:var(--h);opacity:var(--o,1);}
+#view-start .ps-home-shell .sns-card{margin:0;max-width:none;padding:0;background:transparent;border:0;box-shadow:none;backdrop-filter:none;border-radius:0;}
+#view-start #step-mode{margin:0;}
+#view-start #mode-question{color:#e5edf7;text-align:left;font-size:16px;letter-spacing:.04em;margin:0 0 12px;}
+#view-start #step-mode>.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+#view-start .mode-btn{position:relative;display:flex;align-items:flex-start;justify-content:center;text-align:left;min-width:0;min-height:128px;padding:15px 18px;border:1px solid var(--ps-border,#35526a)!important;border-radius:18px!important;background-color:var(--ps-card,#172d44)!important;background-image:linear-gradient(145deg,#ffffff06,transparent)!important;opacity:1;box-shadow:0 7px 22px #02061725;transform:none;}
+#view-start .mode-btn[data-mode=snapshot]{--ps-card:#172e49;--ps-icon:#93c5fd;--ps-border:#34516d}
+#view-start .mode-btn[data-mode=story]{--ps-card:#173b37;--ps-icon:#6ee7b7;--ps-border:#326052}
+#view-start .mode-btn[onclick*="picflash"]{--ps-card:#302747;--ps-icon:#d8b4fe;--ps-border:#534269}
+#view-start .mode-btn[data-mode=oralquest]{--ps-card:#403326;--ps-icon:#fcd34d;--ps-border:#6a5635}
+#view-start .mode-btn[data-mode=mosaic]{--ps-card:#173b43;--ps-icon:#5eead4;--ps-border:#32616a}
+#view-start .mode-btn[data-mode=detective]{--ps-card:#3d293c;--ps-icon:#fda4af;--ps-border:#654458}
+#view-start .mode-btn::after{display:none;}
+#view-start .mode-btn::before{content:"";position:absolute;top:16px;right:16px;width:8px;height:8px;border-top:2px solid var(--ps-icon);border-right:2px solid var(--ps-icon);transform:rotate(45deg);}
+#view-start .mode-btn>.ps-mode-icon{width:28px;height:28px;color:var(--ps-icon);margin-bottom:9px;flex:none;}
+#view-start .mode-btn>.ps-mode-icon svg{width:100%;height:100%;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+#view-start .mode-btn>span:not(.ps-mode-icon):first-of-type,#view-start .mode-btn>span:nth-last-of-type(2){color:var(--ps-icon);font-size:clamp(15px,2vw,21px);letter-spacing:.02em;filter:none;text-shadow:none;margin:0 0 5px;line-height:1.15;}
+#view-start .mode-btn>span:last-of-type{color:#e1eaf5;font-size:12px;line-height:1.45;font-weight:600;overflow-wrap:anywhere;}
+#view-start .mode-btn>span:last-of-type span{font-size:11px;color:#b9c9dd;font-weight:400;}
+#view-start .mode-btn>div.animate-pulse,#view-start .mode-btn>div.animate-bounce{display:none;}
+#view-start .mode-btn:hover,#view-start .mode-btn:focus-visible{border-color:var(--ps-icon)!important;box-shadow:0 0 0 2px var(--ps-icon),0 12px 24px #02061740;transform:translateY(-2px);}
+#view-start .mode-btn.selected-mode-btn,#view-start .mode-btn.ring-4{outline:2px solid var(--ps-icon);outline-offset:1px;}
+#view-start .ps-home-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#b9c9dd;font-size:12px;}
+#view-start .ps-home-footer button{min-height:40px;padding:8px 15px;border:1px solid #365064;border-radius:12px;color:#e5edf7;background:#14253a;font-weight:700;}
+#view-start .ps-home-footer button:hover{border-color:#5eead4;color:#5eead4;}
+#view-start #btn-open-trouble{animation:none;border-width:1px;border-color:#536a82;color:#dce8f4;background:#14253a;box-shadow:none;}
+#view-start #btn-open-trouble span{color:#dce8f4;}
+#view-start #rabbit-char{animation:none;font-size:42px;}
+/* Existing light dialogs stay light for readable form controls. */
+#view-start #settings-modal,#view-start #tutorial-modal,#view-start #history-modal,#view-start #trouble-modal,#view-start #rabbit-bubble{color:#172033;}
+#view-select{background:#eff4f8;}
+#view-select>div:first-child{background:#102136;color:#f8fafc;border-color:#32455b;}
+#view-select .clean-title,#view-play .clean-title{color:#fff;background:none;font-weight:800;}
+#view-select #step-level,#view-select #step-level+div{border-radius:16px;box-shadow:0 5px 18px #0f172a08;}
+#view-select .selected-level-btn{background:#0f766e!important;color:#fff!important;}
+#view-play{background:#0c1627;color:#e7eef8;min-height:0;}
+#view-play>div:first-child{background:#102136;border-color:#293c52;padding:8px clamp(12px,3vw,30px);box-shadow:none;}
+#view-play>div:first-child>div:last-child{background:#192d45;border-color:#39516a;box-shadow:none;}
+#view-play #timer-text{color:#fff;font-variant-numeric:tabular-nums;}
+#view-play #timer-bar,#view-play #live-completion-bar{background:linear-gradient(90deg,#14b8a6,#5eead4);}
+#view-play>div:nth-child(3){min-height:0;}
+#view-play #image-panel{background:#08111e;border-color:#32445c;box-shadow:none;}
+#view-play #resizer-horizontal,#view-play #resizer-vertical{background:#25374e;border-color:#41536a;box-shadow:none;}
+#view-play>div:nth-child(3)>div:last-child{background:#101e30;min-width:0;min-height:0;}
+#view-play>div:nth-child(3)>div:last-child>div:first-child{padding:clamp(8px,1.4vw,18px);min-height:0;}
+#view-play #live-completion-text{color:#5eead4;background:none;font-variant-numeric:tabular-nums;}
+#view-play>div:nth-child(3)>div:last-child>div:first-child>div:first-child,#view-play .grid.grid-cols-3>div{background:#192d45;border:1px solid #32465e;box-shadow:none;border-radius:14px;}
+#view-play .grid.grid-cols-3>div{padding:7px 5px;}
+#view-play .grid.grid-cols-3>div>span:first-child,#view-play>div:nth-child(3)>div:last-child>div:first-child>div:first-child>div:first-child>span:first-child{color:#b9c9dd;}
+#view-play #wordCountDisplay,#view-play #liveWpmDisplay,#view-play #scoreDisplay{color:#f1f5f9;font-variant-numeric:tabular-nums;}
+#view-play #liveWpmDisplay{color:#93c5fd;}
+#view-play #scoreDisplay{color:#fcd34d;}
+#view-play #transcript-box{background:#14253a;border:1px solid #32465e;box-shadow:none;color:#f1f5f9;font-size:clamp(15px,2.4vw,26px);border-radius:16px;min-height:0;}
+#view-play #transcript-text{color:#d8e5f3;overflow-wrap:anywhere;}
+#view-play #transcript-box .text-gray-400{color:#b9c9dd;}
+#view-play>div:nth-child(3)>div:last-child>div:last-child{padding:10px clamp(10px,1.5vw,18px) max(10px,env(safe-area-inset-bottom));background:#101e30;border-color:#32465e;box-shadow:none;}
+#view-play #status-text{color:#b9c9dd;}
+#view-play #btn-start-turn,#view-play #btn-finish-turn,#view-play #recording-indicator{font-size:clamp(17px,2.7vw,25px);padding:10px 14px;min-height:48px;box-shadow:none;border-radius:14px!important;animation:none;}
+#view-play #btn-start-turn{background:#0f766e;color:#fff;}
+#view-play #recording-indicator{background:#123c3b;border-color:#2dd4bf;color:#99f6e4;}
+#view-play #btn-finish-turn{background:#33465d;color:#fff;}
+#view-play #btn-start-turn:hover{background:#0d9488;}
+#view-play button:focus-visible,#view-select button:focus-visible,#view-start button:focus-visible{outline:3px solid #5eead4;outline-offset:3px;}
+@media(max-width:767px){
+ #view-start .ps-home-shell{padding:122px 12px 20px;gap:13px;justify-content:flex-start;}
+ #view-start .ps-hero{padding:17px;gap:10px;}
+ #view-start .ps-wave{gap:3px;max-width:42px;overflow:hidden;} #view-start .ps-wave i{width:4px;flex:none;}
+ #view-start #step-mode>.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}
+ #view-start .mode-btn{min-height:120px;padding:12px;}
+ #view-start .mode-btn>span:last-of-type{font-size:11px;}
+ #view-start .mode-btn>span:last-of-type span{font-size:10px;}
+ #view-play #image-panel{height:clamp(115px,30dvh,280px);max-height:46dvh;}
+ #view-play #resizer-vertical{height:12px;}
+ #view-play #resizer-vertical>div{height:2px;}
+ #view-play #btn-start-turn,#view-play #btn-finish-turn,#view-play #recording-indicator{padding:7px 12px;min-height:44px;}
+ #view-play #btn-start-turn>span,#view-play #btn-finish-turn>span,#view-play #recording-indicator>span{font-size:21px;}
+ #view-play #live-completion-text{font-size:22px;}
+ #view-play .grid.grid-cols-3{gap:5px;}
+}
+@media(min-width:768px) and (max-height:850px){
+ #view-start .ps-home-shell{padding-top:92px;gap:12px;}
+ #view-start .ps-hero{padding:18px 24px;}
+ #view-start .mode-btn{min-height:112px;padding:12px 16px;}
+ #view-play #btn-start-turn,#view-play #btn-finish-turn,#view-play #recording-indicator{padding:9px 12px;}
+}
+@media(prefers-reduced-motion:reduce){#view-start .mode-btn,#view-play button{transition:none!important;animation:none!important;}}
+</style>
+
+<style id="picspeak-v2-learning-tools">
+#view-start .ps-quick[hidden]{display:none!important}
+#view-start .ps-quick{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+#view-start #ps-quick-start{background:#5eead4;color:#093332;font-weight:800;border-radius:11px;padding:10px 15px;min-height:44px;box-shadow:0 4px 15px #062c3344}
+#view-start #ps-quick-start:disabled{opacity:.6;cursor:wait}
+#view-start #ps-quick-status{font-size:12px;color:#c7dae9;max-width:100%;line-height:1.5}
+#view-play #ps-focus-toggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 10px;border:1px solid #536a82;border-radius:10px;color:#e7eef8;background:#192d45;min-height:38px;font-size:12px;font-weight:800;white-space:nowrap}
+#view-play #ps-focus-toggle.hidden{display:none}
+#view-play #ps-focus-toggle[aria-pressed=true]{background:#0f766e;border-color:#5eead4;color:#fff}
+#view-play.ps-focused .ps-live-coverage,#view-play.ps-focused .ps-live-stats{display:none!important}
+#view-play.ps-focused #resizer-horizontal,#view-play.ps-focused #resizer-vertical{display:none!important}
+#view-play.ps-focused #image-panel{width:68%!important}
+#view-play.ps-focused #transcript-box{font-size:clamp(14px,1.9vw,22px)}
+#view-play.ps-focused #transcript-box:focus-within{outline:2px solid #5eead4}
+#view-result.snapshot-result-mode>div:first-child{background:#102136;color:#f8fafc;border-color:#32455b}
+#view-result.snapshot-result-mode>div:first-child .clean-title{color:#fff;background:none}
+#view-result.snapshot-result-mode>div:first-child h2{color:#e7eef8}
+#view-result.snapshot-result-mode #btn-play-again{background:#0f766e}
+#view-result.snapshot-result-mode .snapshot-review-summary.ps-report{flex:0 1 auto;min-height:0;justify-content:space-between;text-align:left;background:#14253a;border:1px solid #32465e;color:#e7eef8;border-radius:14px;padding:12px 16px;gap:12px}
+#view-result .ps-report-title{font-size:11px;color:#5eead4;letter-spacing:.1em;flex-shrink:0}
+#view-result .ps-report-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:2px}
+#view-result .ps-report-copy strong{font-size:16px;color:#fff}
+#view-result .ps-report-copy span{font-size:12px;color:#e7eef8}
+#view-result .ps-report-copy small{font-size:10px;color:#b9c9dd;line-height:1.4}
+#view-result .ps-report-action{background:#5eead4;color:#093332;min-height:44px;padding:8px 12px;border-radius:10px;font-weight:800;white-space:nowrap}
+#view-result .ps-report-action:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:767px){
+ #view-start .ps-quick{gap:6px;margin-top:12px}
+ #view-play #ps-focus-toggle{font-size:11px;padding:6px 8px}
+ #view-play>div:first-child>div:first-child{gap:6px;min-width:0}
+ #view-play>div:first-child .clean-title{font-size:18px}
+ #view-play.ps-focused #image-panel{width:100%!important;height:clamp(130px,48dvh,420px)!important;max-height:48dvh}
+}
+@media(max-width:699px){
+ #view-result.snapshot-result-mode .snapshot-review-summary.ps-report{flex-direction:row;align-items:center;padding:8px;gap:8px}
+ #view-result .ps-report-title{display:none}
+ #view-result .ps-report-copy strong{font-size:13px}
+ #view-result .ps-report-copy small{font-size:9px}
+ #view-result .ps-report-action{font-size:11px;min-height:40px;padding:6px 8px}
+}
+@media(max-width:699px) and (max-height:680px){
+ #view-result.snapshot-result-mode .snapshot-review-summary.ps-report{display:none}
+}
+</style>
+<style id="ps-daily-styles">
+#view-start .ps-daily[hidden],#ps-daily-play[hidden],#ps-daily-result[hidden]{display:none!important}
+#view-start .ps-daily{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px 18px;border:1px solid #655333;border-radius:18px;background:linear-gradient(115deg,#302b26,#263647);color:#f8fafc}
+#view-start .ps-daily-icon{width:48px;height:48px;display:grid;place-items:center;background:#fcd34d19;border:1px solid #fcd34d55;border-radius:13px;color:#fcd34d;font-size:25px}
+#view-start .ps-daily-copy{min-width:0;display:flex;flex-direction:column;gap:3px}
+#view-start .ps-daily-copy strong{font-size:15px;color:#fde68a;letter-spacing:.035em}
+#view-start .ps-daily-copy span{font-size:12px;color:#d4dfed}
+#view-start .ps-daily-controls{display:flex;align-items:center;gap:8px}
+#view-start .ps-daily-controls select{background:#14253a;color:#fff;border:1px solid #64748b;border-radius:9px;padding:8px;min-height:42px;font-size:12px}
+#view-start #ps-daily-start{background:#fcd34d;color:#33240b;border-radius:10px;font-weight:850;min-height:42px;padding:9px 14px;white-space:nowrap}
+#view-start #ps-daily-start:disabled{opacity:.55}
+#ps-daily-play{font-size:10px;font-weight:850;color:#fcd34d;white-space:nowrap}
+#ps-daily-result{color:#0f766e;font-size:11px;font-weight:850;line-height:1.4}
+@media(max-width:767px){#view-start .ps-daily{grid-template-columns:36px minmax(0,1fr);padding:10px;gap:8px}#view-start .ps-daily-icon{width:36px;height:36px;font-size:20px}#view-start .ps-daily-controls{grid-column:1/-1;justify-content:flex-end}#view-start .ps-daily-copy strong{font-size:13px}#ps-daily-play{display:none}}
+</style>
+<style id="ps-progress-styles">
+#ps-progress-home[hidden]{display:none!important}
+#view-start .ps-progress-home{display:flex;align-items:center;gap:10px;flex:1;min-width:220px;color:#e7eef8}
+#view-start .ps-progress-level{display:grid;place-items:center;background:#5eead41a;border:1px solid #5eead455;border-radius:11px;padding:7px 10px;color:#5eead4;font-weight:900;white-space:nowrap}
+#view-start .ps-progress-content{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1;max-width:320px}
+#view-start .ps-progress-line{display:flex;justify-content:space-between;gap:8px;font-size:11px;font-weight:800}
+#view-start .ps-xp-track{height:6px;background:#33465e;border-radius:20px;overflow:hidden}
+#view-start .ps-xp-track>span{display:block;background:linear-gradient(90deg,#14b8a6,#5eead4);height:100%;width:0;transition:width .35s ease}
+#view-start .ps-progress-content small{font-size:10px;color:#b9c9dd}
+#view-result.snapshot-result-mode .ps-progress-result{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;color:#0f766e;font-weight:850;font-size:11px;line-height:1.3;min-width:0}
+#view-result .ps-progress-result.ps-new-best{color:#92400e}
+#view-result .ps-progress-result.ps-new-best .ps-progress-best{background:#fef3c7;border:1px solid #fcd34d;border-radius:6px;padding:3px 5px;animation:ps-best-pop .35s ease both}
+@keyframes ps-best-pop{0%{transform:scale(.92);opacity:.45}100%{transform:scale(1);opacity:1}}
+@media(max-width:699px){#view-result.snapshot-result-mode .snapshot-result-identity{flex-wrap:wrap}#view-result.snapshot-result-mode .ps-progress-result{flex-basis:100%;font-size:10px}#view-start .ps-progress-home{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){#view-result .ps-progress-result.ps-new-best .ps-progress-best{animation:none}#view-start .ps-xp-track>span{transition:none}}
+</style>
+<style id="ps-passport-styles">
+#ps-passport-open[hidden]{display:none!important}
+#view-start #ps-passport-open{background:#173b43;border-color:#38736f;color:#99f6e4;display:inline-flex;align-items:center;gap:7px}
+#ps-passport{border:1px solid #38516c;border-radius:22px;background:#0c1627;color:#e7eef8;width:min(94vw,960px);max-height:92dvh;max-width:960px;padding:0;overflow:hidden;box-shadow:0 24px 90px #02061788}
+#ps-passport::backdrop{background:#020617bb;backdrop-filter:blur(5px)}
+#ps-passport .ps-pass-shell{display:flex;flex-direction:column;max-height:90dvh}
+#ps-passport .ps-pass-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 20px;border-bottom:1px solid #32465e;background:#14253a;flex-shrink:0}
+#ps-passport .ps-pass-head h2{font-size:clamp(17px,3vw,24px);font-weight:900;letter-spacing:.035em;color:#5eead4}
+#ps-passport .ps-pass-head p{font-size:11px;color:#b9c9dd}
+#ps-passport button{cursor:pointer;min-height:42px;padding:8px 13px;border:1px solid #455d76;border-radius:10px;background:#192d45;color:#f1f5f9;font-weight:750}
+#ps-passport button:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+#ps-passport button:disabled{opacity:.35;cursor:default}
+#ps-passport .ps-pass-body{overflow:auto;overscroll-behavior:contain;padding:16px 20px;min-height:0;display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#ps-passport .ps-pass-panel{background:#14253a;border:1px solid #32465e;border-radius:16px;padding:14px;min-width:0}
+#ps-passport .ps-pass-title{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+#ps-passport .ps-pass-title h3{font-size:15px;font-weight:850;color:#fff}
+#ps-passport .ps-pass-title span{font-size:11px;color:#b9c9dd}
+#ps-passport .ps-badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#ps-passport .ps-badge{min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;padding:12px 5px;border-radius:13px;background:#192d45;border:1px solid #3b5169}
+#ps-passport .ps-badge.is-earned{background:linear-gradient(150deg,#20364a,#182a3c);border-color:var(--badge-color)}
+#ps-passport .ps-badge svg{width:51px;height:51px;display:block;color:var(--badge-color)}
+#ps-passport .ps-badge:not(.is-earned) svg{color:#71859b;opacity:.72}
+#ps-passport .ps-badge strong{font-size:12px;color:#e7eef8;line-height:1.2}
+#ps-passport .ps-badge small{font-size:10px;color:#b9c9dd;line-height:1.35}
+#ps-passport .ps-badge .ps-badge-status{font-size:10px;font-weight:800;color:#b9c9dd}
+#ps-passport .ps-badge.is-earned .ps-badge-status{color:#5eead4}
+#ps-passport .ps-month-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+#ps-passport .ps-month-nav strong{font-size:15px;color:#fff}
+#ps-passport .ps-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+#ps-passport .ps-weekday{text-align:center;color:#b9c9dd;font-size:10px;font-weight:800;padding:5px 0}
+#ps-passport .ps-day{position:relative;min-width:0;aspect-ratio:1;min-height:34px;display:flex;flex-direction:column;justify-content:center;align-items:center;border-radius:8px;background:#192d45;border:1px solid #32465e;color:#d4dfed;font-size:12px;font-weight:750;line-height:1.1}
+#ps-passport .ps-day.is-practice{background:#134e4a;border-color:#2dd4bf;color:#ccfbf1}
+#ps-passport .ps-day.is-daily{background:#574423;border-color:#fcd34d;color:#fef3c7}
+#ps-passport .ps-day.is-today{outline:2px solid #e7eef8;outline-offset:1px}
+#ps-passport .ps-day.is-future{opacity:.45}
+#ps-passport .ps-day small{font-size:9px;line-height:1.2}
+#ps-passport .ps-calendar-key{display:flex;flex-wrap:wrap;gap:12px;font-size:11px;color:#b9c9dd;margin:12px 0}
+#ps-passport .ps-calendar-key b{font-weight:800;color:#5eead4}
+#ps-passport .ps-calendar-key b:last-child{color:#fcd34d}
+#ps-passport .ps-month-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#ps-passport .ps-month-stats div{background:#192d45;border-radius:10px;padding:9px;text-align:center}
+#ps-passport .ps-month-stats strong{display:block;font-size:22px;color:#fff}
+#ps-passport .ps-month-stats small{font-size:10px;color:#b9c9dd}
+#ps-passport .ps-pass-note{grid-column:1/-1;font-size:11px;color:#b9c9dd;line-height:1.5}
+#view-result .ps-pass-unlock{color:#92400e;font-size:11px;font-weight:850}
+@media(max-width:699px){#ps-passport .ps-pass-body{grid-template-columns:1fr;padding:10px;gap:10px}#ps-passport .ps-pass-head{padding:12px}#ps-passport .ps-badges{grid-template-columns:repeat(3,minmax(0,1fr))}#ps-passport .ps-badge{padding:8px 3px}#ps-passport .ps-badge svg{width:41px;height:41px}#ps-passport .ps-badge strong{font-size:11px}#ps-passport .ps-badge small{font-size:9px}}
+</style>
+<style id="ps-weekly-styles">
+#ps-weekly-card[hidden],#ps-weekly-history[hidden]{display:none!important}
+#view-start .ps-weekly{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:12px;padding:13px 18px;border:1px solid #554b80;border-radius:18px;background:linear-gradient(115deg,#2c2746,#22344b);color:#e7eef8}
+#view-start .ps-weekly-icon{display:grid;place-items:center;width:44px;height:44px;border:1px solid #c4b5fd55;background:#c4b5fd18;border-radius:12px;color:#c4b5fd;font-size:23px}
+#view-start .ps-weekly-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
+#view-start .ps-weekly-copy strong{font-size:15px;color:#ddd6fe;font-weight:850}
+#view-start .ps-weekly-copy span{font-size:12px;color:#d4dfed}
+#view-start .ps-weekly-track{height:7px;background:#49516c;border-radius:10px;overflow:hidden}
+#view-start .ps-weekly-track span{display:block;height:100%;background:linear-gradient(90deg,#8b5cf6,#c4b5fd);width:0;transition:width .25s}
+#view-start .ps-weekly-actions{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+#view-start .ps-weekly-actions button{min-height:40px;background:#c4b5fd;color:#241746;border-radius:10px;padding:8px 12px;font-weight:850;white-space:nowrap;font-size:12px}
+#view-start #ps-weekly-history-toggle{background:#192d45;color:#ddd6fe;border:1px solid #66598e}
+#view-start #ps-weekly-history{grid-column:1/-1;display:flex;flex-direction:column;gap:5px;border-top:1px solid #554b80;padding-top:9px;font-size:12px;color:#d4dfed}
+#view-start #ps-weekly-history div{display:flex;justify-content:space-between;gap:8px}
+#view-start .ps-weekly.is-complete{border-color:#5eead4}
+#view-result .ps-weekly-earned{font-size:11px;color:#0f766e;font-weight:850}
+@media(max-width:767px){#view-start .ps-weekly{grid-template-columns:36px minmax(0,1fr);padding:10px;gap:8px}#view-start .ps-weekly-icon{width:36px;height:36px}#view-start .ps-weekly-actions{grid-column:1/-1;flex-direction:row;justify-content:flex-end}#view-start .ps-weekly-copy strong{font-size:13px}}
+@media(prefers-reduced-motion:reduce){#view-start .ps-weekly-track span{transition:none}}
+</style>
 </head>
 <body class="text-gray-900 bg-white overflow-hidden">
     <!-- ★ 追加①: 事前練習か本番かを選ぶポップアップ -->
@@ -378,61 +619,64 @@
                 </div>
             </div>
             
-            <div class="flex flex-col items-center justify-center min-h-full w-full px-4 md:px-8 pt-24 pb-8">
-                <div class="mb-6 md:mb-8 text-center shrink-0 relative z-20 flex flex-col items-center">
-                    <div class="flex items-center justify-center gap-3 md:gap-5 mb-1 pt-2 pb-1">
-                        <img src="assets/picspeaklogo.png" alt="PicSpeak Logo" class="w-14 h-14 md:w-20 md:h-20 rounded-full shadow-[0_0_15px_rgba(236,72,153,0.4)] border-2 border-white/50">
-                        <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold drop-shadow-md tracking-wide" style="font-family: 'Georgia', 'Times New Roman', 'Lora', serif;">
-                            <span style="color: #ec4899;">Pic</span><span style="color: #f43f5e;">Sp</span><span style="color: #f97316;">eak</span>
-                        </h1>
+            <div class="ps-home-shell">
+                <section class="ps-hero" aria-label="PicSpeak introduction">
+                    <div>
+                      <div class="ps-brand"><img src="assets/picspeaklogo.png" alt="">PicSpeak <span style="color:#5eead4;font-size:11px;letter-spacing:.1em">2.0</span></div>
+                      <h1>See it. Say it.<br><em>Speak with confidence.</em></h1>
+                      <p>写真から始まる、新しい英語体験。6つのモードで話す力を伸ばそう。</p>
+                      <div class="ps-quick"><button type="button" id="ps-quick-start">QUICK START　→</button><span id="ps-quick-status" role="status" aria-live="polite">SNAPSHOTの写真を選ぶ</span></div>
                     </div>
-                    <p class="text-pink-500 font-bold text-[10px] md:text-xs tracking-[0.25em] uppercase opacity-90 mb-3">English Speaking Platform</p>
-                    <p class="text-gray-900 text-sm md:text-base font-extrabold tracking-widest">写真や画像を英語で説明しよう！</p>
-                    <div class="mt-2 md:mt-3 inline-block bg-white/70 px-4 py-1.5 rounded-full text-[10px] md:text-sm font-black text-gray-900 border border-gray-200 shadow-sm backdrop-blur-md">Complete Edition</div>
-                </div>
-                
-                <div class="sns-card p-5 md:p-6 lg:p-8 w-full max-w-[95%] md:max-w-2xl lg:max-w-7xl shrink-0 bg-white/95 backdrop-blur-sm shadow-xl rounded-[2rem] md:rounded-[3rem] mb-12 md:mb-16">
+                    <div class="ps-wave" aria-hidden="true"><i style="--h:16px;--o:0.45"></i><i style="--h:32px;--o:0.505"></i><i style="--h:50px;--o:0.56"></i><i style="--h:27px;--o:0.615"></i><i style="--h:62px;--o:0.67"></i><i style="--h:42px;--o:0.7250000000000001"></i><i style="--h:20px;--o:0.78"></i><i style="--h:47px;--o:0.835"></i><i style="--h:30px;--o:0.89"></i><i style="--h:13px;--o:0.9450000000000001"></i></div>
+                </section>
+                <section class="ps-daily" id="ps-daily-card" aria-label="デイリーチャレンジ" hidden>
+  <div class="ps-daily-icon" aria-hidden="true">✦</div><div class="ps-daily-copy"><strong>DAILY CHALLENGE</strong><span id="ps-daily-info" role="status" aria-live="polite">今日の写真を準備中…</span><span id="ps-daily-streak"></span></div>
+  <div class="ps-daily-controls"><select id="ps-daily-level" aria-label="デイリーチャレンジのレベル"><option value="elementary">小学生</option><option value="junior_high">中学生</option><option value="high_school">高校生</option></select><button id="ps-daily-start" type="button" disabled>挑戦する →</button></div>
+</section>
+<section id="ps-weekly-card" class="ps-weekly" aria-label="ウィークリーチャレンジ" hidden><div class="ps-weekly-icon" aria-hidden="true">✧</div><div class="ps-weekly-copy"><strong>WEEKLY CHALLENGE · <span id="ps-weekly-title">今週のミッション</span></strong><span id="ps-weekly-rule"></span><div class="ps-weekly-track" id="ps-weekly-track" role="progressbar" aria-label="今週の目標達成率" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div><span id="ps-weekly-status" role="status" aria-live="polite"></span></div><div class="ps-weekly-actions"><button type="button" id="ps-weekly-start">挑戦する →</button><button type="button" id="ps-weekly-history-toggle" aria-expanded="false" aria-controls="ps-weekly-history">過去の達成</button></div><div id="ps-weekly-history" hidden></div></section>
+<div class="sns-card p-5 md:p-6 lg:p-8 w-full max-w-[95%] md:max-w-2xl lg:max-w-7xl shrink-0 bg-white/95 backdrop-blur-sm shadow-xl rounded-[2rem] md:rounded-[3rem] mb-12 md:mb-16">
                     <div id="step-mode" class="mb-5 md:mb-8 relative transition-all duration-500">
-                        <h2 id="mode-question" class="text-base md:text-lg lg:text-xl font-black text-gray-900 mb-4 tracking-wider text-center transition-opacity duration-300">どちらのGameで遊びますか？</h2>
+                        <h2 id="mode-question" class="text-base md:text-lg lg:text-xl font-black text-gray-900 mb-4 tracking-wider text-center transition-opacity duration-300">TRAINING MODES　·　練習モードを選ぶ</h2>
                         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-5">
                             
                             <button class="mode-btn btn-stitch bg-blue-300 py-4 md:py-5 rounded-3xl flex flex-col items-center justify-center transition-all duration-300 hover:brightness-110 opacity-80 scale-100" data-mode="snapshot">
-                                <span class="text-xl md:text-2xl lg:text-3xl font-black uppercase tracking-wider leading-none mt-1 mb-2 text-white drop-shadow-md z-10">SNAPSHOT</span>
+                                <span class="ps-mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="15" rx="3"/><path d="M8 6l2-3h4l2 3"/><circle cx="12" cy="13" r="3"/></svg></span><span class="text-xl md:text-2xl lg:text-3xl font-black uppercase tracking-wider leading-none mt-1 mb-2 text-white drop-shadow-md z-10">SNAPSHOT</span>
                                 <span class="text-xs md:text-sm font-bold text-blue-800 z-10">1枚の写真をとことん説明する<br><span class="text-[11px] md:text-xs">（話す快適さを実感！）</span></span>
                             </button>
                             
                             <button class="mode-btn btn-stitch bg-emerald-300 py-4 md:py-5 rounded-3xl flex flex-col items-center justify-center transition-all duration-300 hover:brightness-110 opacity-80 scale-100" data-mode="story">
-                                <span class="text-xl md:text-2xl lg:text-3xl font-black uppercase tracking-wider leading-none mt-1 mb-2 text-white drop-shadow-md z-10">STORY</span>
+                                <span class="ps-mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6v15M3 4c4-1 7 0 9 2 2-2 5-3 9-2v15c-4-1-7 0-9 2-2-2-5-3-9-2z"/></svg></span><span class="text-xl md:text-2xl lg:text-3xl font-black uppercase tracking-wider leading-none mt-1 mb-2 text-white drop-shadow-md z-10">STORY</span>
                                 <span class="text-xs md:text-sm font-bold text-emerald-800 z-10">4枚の写真を順番に説明する<br><span class="text-[11px] md:text-xs">（音読＆リテリング練習！）</span></span>
                             </button>
 
                             <button class="mode-btn btn-stitch bg-purple-300 py-4 md:py-5 rounded-3xl flex flex-col items-center justify-center transition-all duration-300 hover:brightness-110 opacity-80 scale-100" onclick="window.location.href='picflash.html'">
-                                <span class="text-xl md:text-2xl lg:text-3xl font-black uppercase tracking-wider leading-none mt-1 mb-2 text-white drop-shadow-md z-10">PIC FLASH</span>
+                                <span class="ps-mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-13h-7z"/></svg></span><span class="text-xl md:text-2xl lg:text-3xl font-black uppercase tracking-wider leading-none mt-1 mb-2 text-white drop-shadow-md z-10">PIC FLASH</span>
                                 <span class="text-xs md:text-sm font-bold text-purple-800 z-10">声でめくる瞬間英単語<br><span class="text-[11px] md:text-xs">（英語の瞬発力を鍛える！）</span></span>
                             </button>
 
                             <!-- ORAL QUEST ボタン -->
                             <button class="mode-btn btn-stitch bg-yellow-400 py-4 md:py-5 rounded-3xl flex flex-col items-center justify-center transition-all duration-300 hover:brightness-110 opacity-80 scale-100 relative" data-mode="oralquest">
                                 <div class="absolute -top-3 -right-2 md:-top-4 md:-right-3 bg-red-500 text-white border-2 border-white text-[11px] md:text-sm font-black px-3 py-1 rounded-full shadow-lg transform rotate-12 z-20 animate-pulse">TEST!</div>
-                                <span class="text-xl md:text-2xl lg:text-3xl font-black uppercase tracking-wider leading-none mt-1 mb-2 text-white drop-shadow-md z-10">ORAL QUEST</span>
+                                <span class="ps-mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3h8v7a4 4 0 0 1-8 0zM8 5H4v3c0 3 2 4 4 4M16 5h4v3c0 3-2 4-4 4M12 14v5M7 21h10"/></svg></span><span class="text-xl md:text-2xl lg:text-3xl font-black uppercase tracking-wider leading-none mt-1 mb-2 text-white drop-shadow-md z-10">ORAL QUEST</span>
                                 <span class="text-xs md:text-sm font-bold text-yellow-900 z-10">3ステージの実践テスト<br><span class="text-[11px] md:text-xs">（総合スピーキング力を測る！）</span></span>
                             </button>
 
                             <button class="mode-btn btn-stitch bg-pink-300 py-4 md:py-5 rounded-3xl flex flex-col items-center justify-center transition-all duration-300 hover:brightness-110 opacity-80 scale-100" data-mode="mosaic">
                                <div class="absolute -top-3 -right-2 md:-top-4 md:-right-3 bg-yellow-400 text-red-600 border-2 border-white text-[11px] md:text-sm font-black px-3 py-1 rounded-full shadow-lg transform rotate-12 z-20 animate-bounce">NEW!</div>
-                               <span class="text-xl md:text-2xl lg:text-3xl font-black uppercase tracking-wider leading-none mt-1 mb-2 text-white drop-shadow-md z-10">MOSAIC</span>
+                               <span class="ps-mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span><span class="text-xl md:text-2xl lg:text-3xl font-black uppercase tracking-wider leading-none mt-1 mb-2 text-white drop-shadow-md z-10">MOSAIC</span>
                                <span class="text-xs md:text-sm font-bold text-pink-800 z-10">話した分だけモザイクが晴れる<br><span class="text-[11px] md:text-xs">（圧倒的な発話量を引き出す！）</span></span>
                             </button>
 
                             <button class="mode-btn btn-stitch bg-blue-300 py-4 md:py-5 rounded-3xl flex flex-col items-center justify-center transition-all duration-300 hover:brightness-110 opacity-80 scale-100 relative" data-mode="detective">
                                 <div class="absolute -top-3 -right-2 md:-top-4 md:-right-3 bg-yellow-400 text-red-600 border-2 border-white text-[11px] md:text-sm font-black px-3 py-1 rounded-full shadow-lg transform rotate-12 z-20 animate-bounce">NEW!</div>
-                                <span class="text-xl md:text-2xl lg:text-3xl font-black uppercase tracking-wider leading-none mt-1 mb-2 text-white drop-shadow-md z-10">DETECTIVE</span>
+                                <span class="ps-mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg></span><span class="text-xl md:text-2xl lg:text-3xl font-black uppercase tracking-wider leading-none mt-1 mb-2 text-white drop-shadow-md z-10">DETECTIVE</span>
                                 <span class="text-xs md:text-sm font-bold text-blue-800 z-10">2枚の絵の間違いを<br>英語で指摘せよ！<span class="text-[11px] md:text-xs">（主語＋動詞の特訓）</span></span>
                             </button>
                         </div>
                       </div>
                     
                 </div>
+                <div class="ps-home-footer"><button id="ps-passport-open" type="button" hidden>✦ Passport <span id="ps-passport-mini">0/9</span></button><section class="ps-progress-home" id="ps-progress-home" aria-label="学習経験値" hidden><span class="ps-progress-level" id="ps-progress-level">LV 1</span><div class="ps-progress-content"><div class="ps-progress-line"><span id="ps-progress-xp">0 XP</span><span id="ps-progress-next">次のレベルまで 100 XP</span></div><div class="ps-xp-track" role="progressbar" id="ps-progress-track" aria-label="次のレベルへの進捗" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div><small id="ps-progress-note">この端末の学習経験値・SNAPSHOT</small></div></section><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" onclick="document.getElementById('btn-open-tutorial').click()">使い方</button><button type="button" onclick="document.getElementById('btn-open-history').click()">学習履歴</button></div></div>
             </div>
         </div>
 
@@ -491,6 +735,7 @@
                         <button class="action-btn-back w-8 h-8 md:w-10 md:h-10 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-full flex items-center justify-center transition-colors shadow-sm text-lg md:text-xl" title="戻る">◀</button>
                         <button class="action-btn-home w-8 h-8 md:w-10 md:h-10 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-full flex items-center justify-center transition-colors shadow-sm text-lg md:text-xl" title="ホーム">🏠</button>
                     </div>
+                    <span id="ps-daily-play" hidden>DAILY</span><button type="button" id="ps-focus-toggle" class="hidden" aria-pressed="false" aria-label="Focus Mode：写真を拡大して発話に集中">◎ Focus</button>
                 </div>
                 <div class="flex items-center gap-2 md:gap-3 bg-gray-100 px-3 md:px-4 py-1.5 md:py-2 rounded-full border border-gray-200 shadow-inner">
                     <span class="text-xl md:text-2xl">⏱️</span>
@@ -522,7 +767,7 @@
                 </div>
                 <div class="flex-1 flex flex-col overflow-hidden bg-gray-50 relative">
                     <div class="flex-1 p-3 md:p-4 lg:p-5 flex flex-col overflow-hidden relative">
-                        <div class="mb-2 md:mb-3 shrink-0 bg-white p-3 md:p-4 rounded-2xl shadow-sm border border-gray-100 relative overflow-hidden">
+                        <div class="ps-live-coverage mb-2 md:mb-3 shrink-0 bg-white p-3 md:p-4 rounded-2xl shadow-sm border border-gray-100 relative overflow-hidden">
                             <div class="flex justify-between items-end mb-1 md:mb-2 relative z-10">
                                 <span class="text-xs md:text-sm font-black text-gray-500 uppercase tracking-widest">4要素の達成度 <span id="snapshot-coverage-preview-badge" class="hidden text-[10px] font-bold text-amber-600 ml-1">暫定</span></span>
                                 <span id="live-completion-text" class="text-2xl md:text-3xl lg:text-4xl font-black text-transparent bg-clip-text bg-sns-gradient leading-none">0%</span>
@@ -531,7 +776,7 @@
                                 <div id="live-completion-bar" class="bg-sns-gradient h-full rounded-full transition-all duration-500" style="width: 0%"></div>
                             </div>
                         </div>
-                        <div class="grid grid-cols-3 gap-2 md:gap-3 mb-2 md:mb-3 shrink-0">
+                        <div class="ps-live-stats grid grid-cols-3 gap-2 md:gap-3 mb-2 md:mb-3 shrink-0">
                             <div class="bg-white rounded-xl p-2 md:p-3 shadow-sm border border-gray-100 flex flex-col justify-center items-center">
                                 <span class="text-[10px] md:text-xs font-extrabold text-gray-400 uppercase tracking-wider mb-0.5">Words</span><span id="wordCountDisplay" class="text-xl md:text-2xl lg:text-3xl font-black text-gray-800">0</span>
                             </div>
@@ -821,15 +1066,30 @@
                 </div>
             </div>
 
+            <div class="ps-class-tools" aria-label="授業用操作">
+                <div class="ps-class-group">
+                    <button type="button" id="ps-class-picture" aria-pressed="false">写真のみ</button>
+                    <button type="button" id="ps-class-reveal">英文を全表示</button>
+                    <button type="button" id="ps-class-hide">英文を隠す</button>
+                </div>
+                <div class="ps-class-group ps-class-timer">
+                    <label for="ps-class-duration">発話タイマー</label>
+                    <select id="ps-class-duration" aria-label="発話時間"><option value="30">30秒</option><option value="45">45秒</option><option value="60" selected>60秒</option><option value="90">90秒</option><option value="120">120秒</option></select>
+                    <output id="ps-class-clock" aria-label="残り時間">1:00</output>
+                    <button type="button" id="ps-class-start">開始</button>
+                    <button type="button" id="ps-class-reset">リセット</button>
+                    <span id="ps-class-status" role="status" class="sr-only"></span>
+                </div>
+            </div>
             <!-- メインコンテンツ -->
-            <div class="flex-1 flex flex-col lg:flex-row p-4 md:p-8 gap-6 md:gap-10 overflow-hidden">
+            <div class="ps-class-layout">
                 <!-- 左：巨大画像 -->
-                <div class="w-full lg:w-[65%] h-full flex items-center justify-center shrink-0">
+                <div class="ps-class-picture-pane">
                     <img id="classroom-image" src="" class="max-w-full max-h-full object-contain rounded-2xl shadow-2xl bg-gray-800/50">
                 </div>
                 
                 <!-- 右：ネイティブ音声＆文表示リスト -->
-                <div class="w-full lg:w-[35%] flex flex-col h-full bg-gray-800/80 rounded-3xl p-6 border border-gray-700 shadow-xl overflow-hidden">
+                <div class="ps-class-model-pane">
                     <h3 class="text-white font-black text-xl mb-4 flex items-center gap-2 border-b border-gray-700 pb-3">
                         <span>🎧</span> Model Audio
                     </h3>
@@ -931,7 +1191,7 @@
     <script src="js/splash.js"></script>
     <script src="js/scoring.js?v=20261111-practice80-1"></script>
     <script src="js/audio.js"></script>   
-    <script src="js/storage.js"></script> 
+    <script src="js/storage.js?v=20261201-learning-analytics-1"></script> 
     <script src="js/ui.js"></script>   
     <script src="js/game.js?v=20261111-fast-pins-1"></script>  
     <script src="js/ngword_game.js"></script>
@@ -939,10 +1199,481 @@
     <script src="js/detective_game.js"></script>
     <script src="js/detective_result.js"></script>
     <script src="js/oralquest_game.js"></script>
-    <script src="js/main.js?v=20261111-practice80-1"></script>  
-    <script src="js/snapshot_result_ui.js?v=20261112-compact-review-goal-v1"></script>
+    <script src="js/main.js?v=20261128-v2-ready-1"></script>  
+    <script src="js/snapshot_result_ui.js?v=20261128-v2-report-1"></script>
     <script src="js/grammar_filter.js?v=20261110-grounded-v2"></script>
 <script src="js/practice_fit.js?v=20261111-ipad-fit-1"></script>
+
+<script id="picspeak-v2-learning-actions">
+(function(){
+ 'use strict';
+ const key='picspeak_v2_last_snapshot';
+ const levels={elementary:'小学生',junior_high:'中学生',high_school:'高校生'};
+ const valid=p=>p&&p.mode==='snapshot'&&typeof p.id==='string'&&/^[A-Za-z0-9_-]{1,80}$/.test(p.id)&&Object.prototype.hasOwnProperty.call(levels,p.level)&&[20,30,40,50,60].includes(p.seconds)&&typeof p.support==='boolean';
+ const assigned=()=>Boolean(window.appState?.formId || location.search || location.hash);
+ function read(){
+   try{const p=JSON.parse(localStorage.getItem(key)||'null');return valid(p)?p:null;}catch(_){return null;}
+ }
+ const quick=document.getElementById('ps-quick-start');
+ const status=document.getElementById('ps-quick-status');
+ const focus=document.getElementById('ps-focus-toggle');
+ const play=document.getElementById('view-play');
+ if(!quick||!status||!focus||!play)return;
+ let busy=false;
+ function updateQuick(){
+   quick.closest('.ps-quick').hidden=assigned();
+   const p=read();
+   quick.textContent=p?'QUICK START　→':'SNAPSHOTを始める　→';
+   status.textContent=p?levels[p.level]+'・'+p.seconds+'秒・ヒント '+(p.support?'ON':'OFF')+'｜前回の写真（端末内）':'初めての写真を選んで練習';
+ }
+ function setFocus(on){
+   play.classList.toggle('ps-focused',on);
+   focus.setAttribute('aria-pressed',String(on));
+   focus.textContent=on?'◎ Focus ON':'◎ Focus';
+ }
+ focus.addEventListener('click',()=>{
+   if(window.appState?.selectedMode==='snapshot')setFocus(!play.classList.contains('ps-focused'));
+ });
+ document.addEventListener('picspeak:challenge-ready',e=>{
+   const p=e.detail;
+   setFocus(false);
+   focus.classList.toggle('hidden',p?.mode!=='snapshot');
+   if(assigned()||!valid(p))return;
+   try{localStorage.setItem(key,JSON.stringify(p));}catch(_){}
+   updateQuick();
+ });
+ // Reset Focus whenever the existing view is left; do not alter timer or microphone.
+ new MutationObserver(()=>{
+   if(play.classList.contains('hidden'))setFocus(false);
+ }).observe(play,{attributes:true,attributeFilter:['class']});
+ quick.addEventListener('click',async()=>{
+   if(busy||assigned()||!window.appState)return;
+   const mode=document.querySelector('#view-start .mode-btn[data-mode="snapshot"]');
+   if(!mode)return;
+   const p=read();
+   if(!p){mode.click();return;}
+   busy=true;quick.disabled=true;status.textContent='前回の写真を読み込み中…';
+   let failed=false;
+   try{
+     // Reuse existing mode, level and time controls, then existing challenge entry.
+     mode.click();
+     document.querySelector('#step-level .level-btn[data-level="'+p.level+'"]')?.click();
+     document.querySelector('.time-btn[data-time="'+p.seconds+'"]')?.click();
+     const support=document.getElementById('support-toggle');
+     if(support&&support.checked!==p.support){support.checked=p.support;support.dispatchEvent(new Event('change',{bubbles:true}));}
+     window.tempSelectedThemeId=p.id;
+     if(typeof window.startGameWithTheme!=='function')throw Error('Challenge unavailable');
+     await window.startGameWithTheme(p.id);
+     // The normal START button remains required; never auto-activate the microphone.
+     if(play.classList.contains('hidden'))failed=true;
+   }catch(_){
+     failed=true;
+     if(typeof window.showView==='function')window.showView(document.getElementById('view-select'));
+   }finally{
+     busy=false;quick.disabled=false;updateQuick();
+     if(failed)status.textContent='前回の写真を開けませんでした。教材一覧から選び直してください。';
+   }
+ });
+ updateQuick();
+})();
+</script>
+
+<script id="ps-daily-actions">
+(function(){
+'use strict';
+const KEY='picspeak_daily_v1',LEVEL='picspeak_daily_level_v1';
+const levels=['elementary','junior_high','high_school'];
+const $=id=>document.getElementById(id);
+const card=$('ps-daily-card'),button=$('ps-daily-start'),select=$('ps-daily-level'),info=$('ps-daily-info'),streak=$('ps-daily-streak'),badge=$('ps-daily-play');
+if(!card||!button||!select||!info||!streak||!badge)return;
+const assigned=()=>Boolean(location.search||location.hash||window.appState?.formId);
+if(assigned())return;
+const day=()=>Math.floor(Date.now()/86400000+9/24);
+const label=d=>new Date(d*86400000).toISOString().slice(0,10).replace(/-/g,'/');
+const validRecord=r=>r&&Number.isInteger(r.day)&&levels.includes(r.level)&&typeof r.id==='string'&&Number.isFinite(r.best)&&r.best>=0&&r.best<=100;
+function read(){try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a.filter(validRecord):[];}catch(_){return [];}}
+let records=read(),pool=[],pending=null,active=null,busy=false,persistent=true;
+function store(){try{localStorage.setItem(KEY,JSON.stringify(records));}catch(_){persistent=false;}}
+function consecutive(d){const done=new Set(records.filter(r=>r.best>=80).map(r=>r.day));let n=0;let t=done.has(d)?d:d-1;while(done.has(t)){n++;t--;}return n;}
+function todayTheme(d){return pool.length?pool[((d%pool.length)+pool.length)%pool.length]:null;}
+function update(){
+ const d=day(),theme=todayTheme(d),rec=records.find(r=>r.day===d&&r.level===select.value&&r.id===theme?.id);
+ const completed=rec&&rec.best>=80;
+ info.textContent=label(d)+' JST｜30秒・ヒントなし・目標80%'+(rec?'｜最高 '+rec.best+'%':'');
+ streak.textContent=(completed?'✓ 今日の目標達成　':'')+'連続達成 '+consecutive(d)+'日'+(!persistent?'｜このページ内のみ保存':'');
+ button.textContent=completed?'もう一度 →':rec?'再挑戦 →':'挑戦する →';
+ button.disabled=busy||!theme;
+}
+try{const level=localStorage.getItem(LEVEL);if(levels.includes(level))select.value=level;}catch(_){}
+select.addEventListener('change',()=>{try{localStorage.setItem(LEVEL,select.value);}catch(_){}update();});
+card.hidden=false;
+async function load(){
+ try{
+   const data=await window.fetchJsonCached('data/theme_catalog.json','theme_catalog');
+   // Stable ordering, fixed pool of the current 100 modern themes; no image is revealed before START.
+   pool=[...new Map(data.filter(x=>x&&/^theme_l2_[0-9]{3}$/.test(x.id)&&typeof x.imageSrc==='string').map(x=>[x.id,x])).values()].sort((a,b)=>a.id.localeCompare(b.id));
+   update();
+   if(!pool.length)info.textContent='教材が見つかりません。通常のSNAPSHOTをご利用ください。';
+ }catch(_){info.textContent='教材を読み込めません。ページを再読み込みしてください。';button.disabled=true;}
+}
+document.addEventListener('picspeak:challenge-ready',e=>{
+ const p=e.detail;
+ active=null;badge.hidden=true;
+ if(pending&&p?.mode==='snapshot'&&p.id===pending.id&&p.level===pending.level&&p.seconds===30&&!p.support&&!assigned()){
+   active=pending;badge.hidden=false;
+ }
+ pending=null;
+});
+document.addEventListener('picspeak:snapshot-result',e=>{
+ const p=e.detail,a=active;
+ if(!a||assigned()||p?.mode!=='snapshot'||p.id!==a.id||p.level!==a.level)return;
+ active=null;badge.hidden=true;
+ if(!Number.isFinite(p.completion)||!Number.isFinite(p.words)||p.words<=0)return;
+ const best=Math.min(100,Math.max(0,Math.round(p.completion*10)/10));
+ // Merge records across open tabs, preserve best score and count only genuine completed attempts.
+ const merged=new Map();
+ for(const r of [...read(),...records]){const k=r.day+'|'+r.level+'|'+r.id;const old=merged.get(k);if(!old||r.best>old.best)merged.set(k,{...r});}
+ records=[...merged.values()];
+ let rec=records.find(r=>r.day===a.day&&r.level===a.level&&r.id===a.id);
+ if(rec){rec.best=Math.max(rec.best,best);}else{rec={day:a.day,level:a.level,id:a.id,best};records.push(rec);}
+ records=records.filter(r=>r.day>=day()-730&&r.day<=day()).sort((a,b)=>b.day-a.day);
+ store();update();
+ const host=document.querySelector('#ranking-container .snapshot-result-identity');
+ if(host){let node=$('ps-daily-result');if(!node){node=document.createElement('span');node.id='ps-daily-result';host.append(node);}node.textContent=best>=80?'DAILY ✓ 目標達成！':('DAILY '+best+'%｜目標80%');}
+});
+button.addEventListener('click',async()=>{
+ if(busy||assigned())return;
+ const d=day(),theme=todayTheme(d),level=select.value;
+ if(!theme||!levels.includes(level))return;
+ busy=true;button.disabled=true;
+ let failed=false;
+ const mode=document.querySelector('#view-start .mode-btn[data-mode="snapshot"]');
+ try{
+   if(!mode||typeof window.startGameWithTheme!=='function')throw Error('unavailable');
+   mode.click();
+   document.querySelector('#step-level .level-btn[data-level="'+level+'"]')?.click();
+   document.querySelector('.time-btn[data-time="30"]')?.click();
+   const support=$('support-toggle');if(support?.checked){support.checked=false;support.dispatchEvent(new Event('change',{bubbles:true}));}
+   pending={day:d,id:theme.id,level};
+   window.tempSelectedThemeId=theme.id;
+   await window.startGameWithTheme(theme.id);
+   if(!active){pending=null;failed=true;}
+ }catch(_){pending=null;active=null;badge.hidden=true;failed=true;}
+ finally{busy=false;update();if(failed)info.textContent='教材を開けませんでした。ホームから再挑戦してください。';}
+});
+// Leaving a live challenge via navigation must not credit the next ordinary attempt.
+document.addEventListener('click',e=>{if(e.target.closest('.action-btn-home,.action-btn-back,#btn-play-again')){active=null;pending=null;badge.hidden=true;}},true);
+window.addEventListener('focus',()=>{if(persistent)records=read();update();});document.addEventListener('visibilitychange',()=>{if(!document.hidden)update();});
+window.addEventListener('storage',e=>{if(e.key===KEY&&persistent){records=read();update();}});
+setInterval(()=>{if(!document.hidden&&!busy)update();},60000);
+load();
+})();
+</script>
+
+<dialog id="ps-passport" aria-labelledby="ps-passport-title"><div class="ps-pass-shell"><header class="ps-pass-head"><div><h2 id="ps-passport-title">SPEAKING PASSPORT</h2><p>学習の軌跡を集めよう</p></div><button type="button" id="ps-passport-close" aria-label="パスポートを閉じる">✕ 閉じる</button></header><div class="ps-pass-body"><section class="ps-pass-panel"><div class="ps-pass-title"><h3>Achievement Badges</h3><span id="ps-pass-count">0 / 9</span></div><div class="ps-badges" id="ps-pass-badges"></div></section><section class="ps-pass-panel"><div class="ps-pass-title"><h3>Learning Calendar</h3><span>JST</span></div><div class="ps-month-nav"><button id="ps-month-prev" type="button" aria-label="前月">‹</button><strong id="ps-month-label"></strong><button id="ps-month-next" type="button" aria-label="翌月">›</button></div><div id="ps-calendar-grid" class="ps-calendar-grid" aria-label="月間学習記録"></div><div class="ps-calendar-key"><b>● 学習あり</b><b>★ Daily達成</b></div><div class="ps-month-stats"><div><strong id="ps-month-days">0</strong><small>学習日数</small></div><div><strong id="ps-month-daily">0</strong><small>Daily達成日数</small></div></div></section><p class="ps-pass-note" id="ps-pass-note">この端末のSNAPSHOT・Daily Challenge記録を表示します。Classroomの成績とは別です。</p></div></div></dialog>
+<script id="ps-progress-actions">
+(function(){
+'use strict';
+const KEY='picspeak_progress_v1';
+const $=id=>document.getElementById(id);
+const home=$('ps-progress-home'),track=$('ps-progress-track');
+if(!home||!track)return;
+const assigned=()=>Boolean(location.search||location.hash||window.appState?.formId);
+if(assigned())return;
+const levels=['elementary','junior_high','high_school'];
+const validReady=p=>p&&p.mode==='snapshot'&&typeof p.id==='string'&&/^[A-Za-z0-9_-]{1,80}$/.test(p.id)&&levels.includes(p.level)&&[20,30,40,50,60].includes(p.seconds)&&typeof p.support==='boolean';
+const day=()=>Math.floor(Date.now()/86400000+9/24);
+const bestKey=p=>[p.id,p.level,p.seconds,p.support?'hint':'solo'].join('|');
+const xpKey=(p,d)=>[d,p.id,p.level].join('|');
+const award=score=>10+(score>=80?10:0)+(score>=100?5:0);
+const empty=()=>({best:Object.create(null),xp:Object.create(null)});
+function clean(raw){
+ const out=empty();
+ if(!raw||typeof raw!=='object')return out;
+ for(const [k,v] of Object.entries(raw.best||{}))if(/^[A-Za-z0-9_-]{1,80}\|(elementary|junior_high|high_school)\|(20|30|40|50|60)\|(hint|solo)$/.test(k)&&typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=100)out.best[k]=v;
+ for(const [k,v] of Object.entries(raw.xp||{}))if(/^\d+\|[A-Za-z0-9_-]{1,80}\|(elementary|junior_high|high_school)$/.test(k)&&[10,20,25].includes(v))out.xp[k]=v;
+ return out;
+}
+function read(){try{return clean(JSON.parse(localStorage.getItem(KEY)||'null'));}catch(_){return empty();}}
+function merge(a,b){const out=empty();for(const src of [a,b])for(const field of ['best','xp'])for(const [k,v] of Object.entries(src[field]))out[field][k]=Math.max(out[field][k]??0,v);return out;}
+const total=s=>Object.values(s.xp).reduce((a,b)=>a+b,0);
+const levelOf=xp=>Math.floor(xp/100)+1;
+function record(state,p,d,score){
+ const b=bestKey(p),k=xpKey(p,d),prior=state.best[b];
+ const prevAward=state.xp[k]||0,earned=Math.max(0,award(score)-prevAward);
+ const before=total(state);
+ state.best[b]=Math.max(prior??0,score);state.xp[k]=Math.max(prevAward,award(score));
+ return {prior,best:state.best[b],pb:prior!==undefined&&score>prior,earned,before,after:before+earned};
+}
+let state=read(),active=null,persistent=true;
+function paint(){
+ const xp=total(state),lv=levelOf(xp),part=xp%100;
+ $('ps-progress-level').textContent='LV '+lv;
+ $('ps-progress-xp').textContent=xp+' XP';
+ $('ps-progress-next').textContent='次のレベルまで '+(100-part)+' XP';
+ track.setAttribute('aria-valuenow',String(part));track.firstElementChild.style.width=part+'%';
+ $('ps-progress-note').textContent=persistent?'この端末の学習経験値・SNAPSHOT':'保存できません：このページ内の記録';
+ home.hidden=assigned();
+}
+document.addEventListener('picspeak:challenge-ready',e=>{
+ active=!assigned()&&validReady(e.detail)?{...e.detail,day:day()}:null;
+});
+document.addEventListener('click',e=>{if(e.target.closest('.action-btn-home,.action-btn-back,#btn-play-again'))active=null;},true);
+document.addEventListener('picspeak:snapshot-result',e=>{
+ const p=e.detail,a=active;
+ if(!a||assigned()||p?.mode!=='snapshot'||p.id!==a.id||p.level!==a.level)return;
+ active=null;
+ if(!Number.isFinite(p.completion)||!Number.isFinite(p.words)||p.words<=0)return;
+ const score=Math.round(Math.min(100,Math.max(0,p.completion))*10)/10;
+ state=merge(read(),state);
+ const change=record(state,a,a.day,score);
+ try{localStorage.setItem(KEY,JSON.stringify(state));}catch(_){persistent=false;}
+ paint();
+ const host=document.querySelector('#ranking-container .snapshot-result-identity');if(!host)return;
+ let node=$('ps-progress-result');if(!node){node=document.createElement('div');node.id='ps-progress-result';node.className='ps-progress-result';node.setAttribute('role','status');host.append(node);}
+ node.classList.toggle('ps-new-best',change.pb);
+ node.replaceChildren();
+ const best=document.createElement('span');best.className='ps-progress-best';
+ best.textContent=change.pb?'★ NEW BEST '+change.best+'%':change.prior===undefined?'初記録 '+change.best+'%':'BEST '+change.best+'%';
+ const xp=document.createElement('span');xp.textContent=change.earned?'+'+change.earned+' XP':'本日のXP獲得済み';
+ const lv=document.createElement('span');lv.textContent=levelOf(change.after)>levelOf(change.before)?'LEVEL UP! LV '+levelOf(change.after):'LV '+levelOf(change.after);
+ node.append(best,xp,lv);
+});
+window.addEventListener('storage',e=>{if(e.key===KEY){state=merge(read(),state);paint();}});
+window.addEventListener('focus',()=>{state=merge(read(),state);paint();});
+paint();
+})();
+</script>
+<script id="ps-weekly-actions">
+(function(){
+'use strict';
+const PROGRESS='picspeak_progress_v1',DAILY='picspeak_daily_v1',KEY='picspeak_weekly_v1';
+const $=id=>document.getElementById(id),card=$('ps-weekly-card'),track=$('ps-weekly-track'),start=$('ps-weekly-start'),history=$('ps-weekly-history'),toggle=$('ps-weekly-history-toggle');
+const assigned=()=>Boolean(location.search||location.hash||window.appState?.formId);
+if(!card||!track||!start||!history||!toggle||assigned())return;
+const missions=[
+ {id:'marathon',name:'Speaking Marathon',rule:'10件の教材・難易度に挑戦',target:10,unit:'件',metric:'sessions'},
+ {id:'perfect',name:'Perfect Week',rule:'100%達成を3件記録（同日・同教材・同難易度は1件）',target:3,unit:'件',metric:'perfect'},
+ {id:'daily',name:'Daily Master',rule:'月曜から日曜まで7日すべてDaily達成',target:7,unit:'日',metric:'daily'},
+ {id:'explorer',name:'Picture Explorer',rule:'異なる写真15枚に挑戦',target:15,unit:'枚',metric:'photos'},
+ {id:'xp',name:'XP Hunter',rule:'今週200 XP獲得',target:200,unit:'XP',metric:'xp'}
+];
+const day=()=>Math.floor(Date.now()/86400000+9/24);
+const monday=d=>d-((d+3)%7+7)%7;
+const missionFor=w=>missions[((Math.floor((w-4)/7)%missions.length)+missions.length)%missions.length];
+function facts(p,d,w,now){
+ const photos=new Set(),sessions=new Set(),daily=new Set();let xp=0,perfect=0;
+ for(const [k,v] of Object.entries(p?.xp||{})){
+  const m=/^(\d+)\|([A-Za-z0-9_-]{1,80})\|(elementary|junior_high|high_school)$/.exec(k);
+  if(!m||![10,20,25].includes(v))continue;
+  const n=Number(m[1]);if(n<w||n>w+6||n>now)continue;
+  photos.add(m[2]);sessions.add(m[2]+'|'+m[3]);xp+=v;if(v===25)perfect++;
+ }
+ if(Array.isArray(d))for(const r of d)if(r&&Number.isInteger(r.day)&&r.day>=w&&r.day<=w+6&&r.day<=now&&Number.isFinite(r.best)&&r.best>=80&&r.best<=100)daily.add(r.day);
+ return {photos:photos.size,sessions:sessions.size,daily:daily.size,xp,perfect};
+}
+function evaluate(p,d,w,now){
+ const m=missionFor(w),value=facts(p,d,w,now)[m.metric];
+ return {week:w,id:m.id,value,complete:value>=m.target};
+}
+function safeRead(key,fallback){try{return JSON.parse(localStorage.getItem(key)||'null')??fallback;}catch(_){return fallback;}}
+function readArchive(){
+ const raw=safeRead(KEY,[]),out=new Map();
+ if(Array.isArray(raw))for(const a of raw)if(a&&Number.isInteger(a.week)&&a.week===monday(a.week)&&a.id===missionFor(a.week).id&&a.complete===true)out.set(a.week,a);
+ return out;
+}
+let archive=readArchive(),persistent=true;
+function reconcile(save){
+ const now=day(),w=monday(now),p=safeRead(PROGRESS,{}),d=safeRead(DAILY,[]);
+ const old=readArchive();for(const [k,v] of old)archive.set(k,v);
+ // Rebuild earned weeks from existing XP and Daily records; no extra XP is issued.
+ const weeks=new Set([w]);
+ for(const k of Object.keys(p?.xp||{})){const n=Number(k.split('|')[0]);if(Number.isSafeInteger(n)&&n>=0&&n<=now)weeks.add(monday(n));}
+ if(Array.isArray(d))for(const r of d)if(r&&Number.isInteger(r.day)&&r.day>=0&&r.day<=now)weeks.add(monday(r.day));
+ const before=archive.has(w);
+ for(const week of weeks){const a=evaluate(p,d,week,now);if(a.complete)archive.set(week,a);}
+ if(save){
+  try{const next=JSON.stringify([...archive.values()].sort((a,b)=>a.week-b.week));if(localStorage.getItem(KEY)!==next)localStorage.setItem(KEY,next);}catch(_){persistent=false;}
+ }
+ return {now,w,current:evaluate(p,d,w,now),fresh:!before&&archive.has(w)};
+}
+const label=n=>new Date(n*86400000).toISOString().slice(5,10).replace('-','/');
+function paint(save=true){
+ const a=reconcile(save),m=missionFor(a.w),v=a.current.value,done=archive.has(a.w)||a.current.complete;
+ const pct=done?100:Math.min(100,Math.floor(v/m.target*100));
+ $('ps-weekly-title').textContent=m.name;
+ $('ps-weekly-rule').textContent=m.rule+'｜'+label(a.w)+'〜'+label(a.w+6)+' JST';
+ $('ps-weekly-status').textContent=(done?'✓ 今週の目標達成！　':('あと '+Math.max(0,m.target-v)+' '+m.unit+'　'))+v+' / '+m.target+' '+m.unit+'｜残り '+(a.w+6-a.now)+'日（今日を除く）'+(!persistent?'｜保存不可':'');
+ track.setAttribute('aria-valuenow',String(pct));track.firstElementChild.style.width=pct+'%';card.classList.toggle('is-complete',done);
+ start.textContent=m.id==='daily'?'Daily Challengeへ →':'SNAPSHOTへ →';
+ history.replaceChildren();
+ const entries=[...archive.values()].filter(x=>x.week<=a.w).sort((x,y)=>y.week-x.week).slice(0,12);
+ if(!entries.length){const el=document.createElement('span');el.textContent='まだ達成記録がありません。';history.append(el);}
+ for(const x of entries){const row=document.createElement('div'),left=document.createElement('span'),right=document.createElement('strong');left.textContent=label(x.week)+'〜'+label(x.week+6)+' '+missionFor(x.week).name;right.textContent='✓ 達成';row.append(left,right);history.append(row);}
+ return a;
+}
+toggle.addEventListener('click',()=>{history.hidden=!history.hidden;toggle.setAttribute('aria-expanded',String(!history.hidden));});
+start.addEventListener('click',()=>{if(assigned())return;const m=missionFor(monday(day()));if(m.id==='daily'){const c=$('ps-daily-card');c?.scrollIntoView({block:'center'});$('ps-daily-start')?.focus();}else document.querySelector('#view-start .mode-btn[data-mode="snapshot"]')?.click();});
+document.addEventListener('picspeak:snapshot-result',e=>{
+ if(assigned()||e.detail?.mode!=='snapshot'||!Number.isFinite(e.detail.words)||e.detail.words<=0)return;
+ const a=paint();
+ if(a.fresh){const host=document.querySelector('#ranking-container .snapshot-result-identity');if(host){const el=document.createElement('span');el.className='ps-weekly-earned';el.setAttribute('role','status');el.textContent='✧ WEEKLY MISSION COMPLETE!';host.append(el);}}
+});
+window.addEventListener('storage',e=>{if([PROGRESS,DAILY,KEY].includes(e.key))paint(false);});
+window.addEventListener('focus',()=>paint());document.addEventListener('visibilitychange',()=>{if(!document.hidden)paint();});
+setInterval(()=>{if(!document.hidden)paint();},60000);
+paint();card.hidden=false;
+})();
+</script>
+<script id="ps-passport-actions">
+(function(){
+'use strict';
+const KEY='picspeak_passport_v1',PROGRESS='picspeak_progress_v1',DAILY='picspeak_daily_v1';
+const $=id=>document.getElementById(id);
+const dialog=$('ps-passport'),open=$('ps-passport-open'),grid=$('ps-calendar-grid'),badges=$('ps-pass-badges');
+if(!dialog||!open||!grid||!badges||location.search||location.hash||window.appState?.formId)return;
+const definitions=[
+ {id:'first',name:'First Speaker',desc:'初めての発話',icon:'mic',color:'#5eead4'},
+ {id:'perfect',name:'Perfect Speaker',desc:'達成度100%',icon:'star',color:'#fcd34d'},
+ {id:'daily',name:'Daily Hero',desc:'Daily Challenge初達成',icon:'sun',color:'#fbbf24'},
+ {id:'streak',name:'7 Day Streak',desc:'Daily 7日連続達成',icon:'flame',color:'#fb923c'},
+ {id:'explorer',name:'Picture Explorer',desc:'異なる写真10枚に挑戦',icon:'image',color:'#93c5fd'},
+ {id:'speed',name:'Speed Speaker',desc:'20語以上・100 WPM以上',icon:'bolt',color:'#c4b5fd'},
+ {id:'master',name:'Level Master',desc:'レベル10到達',icon:'medal',color:'#60a5fa'},
+ {id:'legend',name:'Speaking Legend',desc:'30日間学習（累計）',icon:'crown',color:'#f9a8d4'},
+ {id:'weekly',name:'Weekly Champion',desc:'Weekly Challenge初達成',icon:'star',color:'#c4b5fd'}
+];
+const paths={mic:'<rect x="28" y="15" width="16" height="31" rx="8"/><path d="M21 34v5a15 15 0 0030 0v-5M36 54v8m-9 0h18"/>',star:'<path d="m36 15 6.5 14 15 2-11 11 2.5 15L36 49l-13 8 2.5-15-11-11 15-2z"/>',sun:'<circle cx="36" cy="36" r="11"/><path d="M36 15v5m0 32v5M15 36h5m32 0h5M21 21l4 4m22 22 4 4m0-30-4 4M25 47l-4 4"/>',flame:'<path d="M35 14c5 13-4 15-2 23 4-2 7-7 9-12 11 11 13 20 5 29-7 8-22 7-27-3-6-12 5-25 15-37Z"/>',image:'<rect x="15" y="20" width="42" height="33" rx="5"/><circle cx="43" cy="30" r="4"/><path d="m18 48 13-14 10 10 6-6 7 10"/>',bolt:'<path d="m40 14-22 27h15l-2 17 23-29H39z"/>',medal:'<path d="m25 16 7 14m15-14-7 14"/><circle cx="36" cy="43" r="14"/><path d="m36 36 2 4 5 .5-3.5 3.5 1 5-4.5-2-4.5 2 1-5L29 40.5l5-.5z"/>',crown:'<path d="m16 25 9 11 11-16 11 16 9-11-5 25H21zM22 56h28"/>'};
+const today=()=>Math.floor(Date.now()/86400000+9/24);
+function safeRead(key,fallback){try{return JSON.parse(localStorage.getItem(key)||'null')??fallback;}catch(_){return fallback;}}
+function facts(p,d){
+ const days=new Set(),photos=new Set(),daily=new Set();let xp=0,perfect=false;
+ for(const [k,v] of Object.entries(p?.xp||{})){
+   const m=/^(\d+)\|([A-Za-z0-9_-]{1,80})\|(elementary|junior_high|high_school)$/.exec(k);
+   if(!m||![10,20,25].includes(v))continue;
+   const n=Number(m[1]);if(!Number.isSafeInteger(n)||n<0)continue;
+   days.add(n);photos.add(m[2]);xp+=v;if(v===25)perfect=true;
+ }
+ for(const v of Object.values(p?.best||{}))if(v===100)perfect=true;
+ if(Array.isArray(d))for(const r of d)if(r&&Number.isInteger(r.day)&&r.day>=0&&Number.isFinite(r.best)&&r.best>=80&&r.best<=100){daily.add(r.day);days.add(r.day);}
+ let maxStreak=0,run=0,last=null;
+ for(const n of [...daily].sort((a,b)=>a-b)){run=last!==null&&n===last+1?run+1:1;maxStreak=Math.max(maxStreak,run);last=n;}
+ return {days,photos,daily,xp,perfect,maxStreak};
+}
+function qualified(f,speed){const weekly=safeRead('picspeak_weekly_v1',[]);return [f.days.size>0,f.perfect,f.daily.size>0,f.maxStreak>=7,f.photos.size>=10,speed,f.xp>=900,f.days.size>=30,Array.isArray(weekly)&&weekly.some(x=>x?.complete===true&&Number.isInteger(x.week))];}
+function monthData(year,month,f){
+ const first=Date.UTC(year,month,1)/86400000;
+ const count=new Date(Date.UTC(year,month+1,0)).getUTCDate();
+ const offset=(new Date(first*86400000).getUTCDay()+6)%7;
+ const cells=Array.from({length:count},(_,i)=>({n:i+1,d:first+i,practice:f.days.has(first+i),daily:f.daily.has(first+i)}));
+ return {offset,cells,practice:cells.filter(x=>x.practice).length,daily:cells.filter(x=>x.daily).length};
+}
+const validIds=new Set(definitions.map(x=>x.id));
+function readPassport(){const p=safeRead(KEY,{});return {unlocked:new Set(Array.isArray(p?.unlocked)?p.unlocked.filter(x=>validIds.has(x)):[]),speed:p?.speed===true};}
+let state=readPassport(),f=facts({},[]),persistent=true,active=null;
+const nowDate=new Date(today()*86400000);let year=nowDate.getUTCFullYear(),month=nowDate.getUTCMonth();
+function sync(){
+ const old=readPassport();for(const id of old.unlocked)state.unlocked.add(id);state.speed=state.speed||old.speed;
+ f=facts(safeRead(PROGRESS,{}),safeRead(DAILY,[]));
+ const q=qualified(f,state.speed),fresh=[];
+ definitions.forEach((b,i)=>{if(q[i]&&!state.unlocked.has(b.id)){state.unlocked.add(b.id);fresh.push(b);}});
+ try{localStorage.setItem(KEY,JSON.stringify({unlocked:[...state.unlocked],speed:state.speed}));}catch(_){persistent=false;}
+ $('ps-passport-mini').textContent=state.unlocked.size+'/'+definitions.length;
+ $('ps-pass-count').textContent=state.unlocked.size+' / '+definitions.length+' 獲得';
+ $('ps-pass-note').textContent='この端末のSNAPSHOT・Daily Challenge記録です。Classroomの成績とは別です。'+(!persistent?' 保存できない環境です。':'');
+ return fresh;
+}
+function render(){
+ badges.replaceChildren();
+ for(const b of definitions){
+   const earned=state.unlocked.has(b.id),el=document.createElement('div');el.className='ps-badge'+(earned?' is-earned':'');el.style.setProperty('--badge-color',b.color);
+   // SVG consists solely of fixed developer-authored paths.
+   el.innerHTML='<svg viewBox="0 0 72 76" fill="none" aria-hidden="true"><path d="M36 3 66 20v34L36 72 6 54V20Z" fill="currentColor" fill-opacity=".10" stroke="currentColor" stroke-width="2"/><g stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">'+paths[b.icon]+'</g></svg>';
+   const name=document.createElement('strong');name.textContent=b.name;const desc=document.createElement('small');desc.textContent=b.desc;const status=document.createElement('span');status.className='ps-badge-status';status.textContent=earned?'✓ 獲得済み':'未獲得';el.append(name,desc,status);badges.append(el);
+ }
+ const data=monthData(year,month,f),current=new Date(today()*86400000);
+ $('ps-month-label').textContent=year+'年 '+(month+1)+'月';
+ $('ps-month-next').disabled=year*12+month>=current.getUTCFullYear()*12+current.getUTCMonth();
+ $('ps-month-prev').disabled=year<=1970&&month===0;
+ $('ps-month-days').textContent=data.practice;$('ps-month-daily').textContent=data.daily;
+ grid.replaceChildren();
+ for(const day of ['月','火','水','木','金','土','日']){const el=document.createElement('span');el.className='ps-weekday';el.textContent=day;grid.append(el);}
+ for(let i=0;i<data.offset;i++){const blank=document.createElement('span');blank.setAttribute('aria-hidden','true');grid.append(blank);}
+ for(const c of data.cells){
+   const el=document.createElement('div');el.className='ps-day'+(c.daily?' is-daily':c.practice?' is-practice':'')+(c.d===today()?' is-today':'')+(c.d>today()?' is-future':'');
+   el.setAttribute('aria-label',c.n+'日 '+(c.daily?'Daily達成':c.practice?'学習あり':c.d>today()?'未来の日':'記録なし'));
+   const n=document.createElement('span');n.textContent=c.n;el.append(n);
+   if(c.daily||c.practice){const mark=document.createElement('small');mark.textContent=c.daily?'★':'●';mark.setAttribute('aria-hidden','true');el.append(mark);}
+   grid.append(el);
+ }
+}
+function shift(n){const dt=new Date(Date.UTC(year,month+n,1));year=dt.getUTCFullYear();month=dt.getUTCMonth();sync();render();}
+$('ps-month-prev').addEventListener('click',()=>shift(-1));$('ps-month-next').addEventListener('click',()=>shift(1));
+open.addEventListener('click',()=>{const dt=new Date(today()*86400000);year=dt.getUTCFullYear();month=dt.getUTCMonth();sync();render();if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');});
+$('ps-passport-close').addEventListener('click',()=>{if(typeof dialog.close==='function')dialog.close();else dialog.removeAttribute('open');open.focus();});
+dialog.addEventListener('click',e=>{if(e.target===dialog&&typeof dialog.close==='function')dialog.close();});
+document.addEventListener('picspeak:challenge-ready',e=>{const p=e.detail;active=p?.mode==='snapshot'&&!window.appState?.formId?{id:p.id,level:p.level}:null;});
+document.addEventListener('click',e=>{if(e.target.closest('.action-btn-home,.action-btn-back,#btn-play-again'))active=null;},true);
+document.addEventListener('picspeak:snapshot-result',e=>{
+ const p=e.detail,a=active;active=null;
+ if(!a||p?.mode!=='snapshot'||p.id!==a.id||p.level!==a.level||window.appState?.formId||!Number.isFinite(p.words)||p.words<=0)return;
+ if(p.words>=20&&Number.isFinite(p.wpm)&&p.wpm>=100)state.speed=true;
+ const fresh=sync();
+ if(fresh.length){
+   const host=document.querySelector('#ranking-container .snapshot-result-identity');
+   if(host){const el=document.createElement('div');el.className='ps-pass-unlock';el.setAttribute('role','status');el.textContent='✦ BADGE UNLOCKED: '+fresh.map(b=>b.name).join(' / ');host.append(el);}
+ }
+});
+window.addEventListener('storage',e=>{if([KEY,PROGRESS,DAILY,'picspeak_weekly_v1'].includes(e.key)){// Do not write back on every storage event.
+ const old=readPassport();for(const id of old.unlocked)state.unlocked.add(id);state.speed=state.speed||old.speed;
+ f=facts(safeRead(PROGRESS,{}),safeRead(DAILY,[]));qualified(f,state.speed).forEach((q,i)=>{if(q)state.unlocked.add(definitions[i].id);});
+ $('ps-passport-mini').textContent=state.unlocked.size+'/'+definitions.length;$('ps-pass-count').textContent=state.unlocked.size+' / '+definitions.length+' 獲得';if(dialog.open)render();
+}});
+sync();open.hidden=false;
+})();
+</script>
+<style id="ps-classroom-tools-style">
+#view-classroom .ps-class-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px clamp(12px,2vw,24px);background:#111827;border-bottom:1px solid #334155;flex-shrink:0}
+#view-classroom .ps-class-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#view-classroom .ps-class-tools button,#view-classroom .ps-class-tools select{min-height:40px;border:1px solid #64748b;border-radius:10px;background:#243247;color:#f8fafc;font:700 13px/1.3 system-ui;padding:8px 12px}
+#view-classroom .ps-class-tools button[aria-pressed="true"],#view-classroom #ps-class-start{background:#0f766e;border-color:#5eead4}
+#view-classroom .ps-class-tools button:disabled{opacity:.4;cursor:not-allowed}
+#view-classroom .ps-class-tools button:focus-visible,#view-classroom .ps-class-tools select:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+#view-classroom .ps-class-timer label{font-size:12px;color:#cbd5e1;font-weight:700}
+#view-classroom #ps-class-clock{font:800 25px/1.1 system-ui;color:#f8fafc;font-variant-numeric:tabular-nums;min-width:66px;text-align:center}
+#view-classroom #ps-class-clock.is-ending{color:#fbbf24}
+#view-classroom .ps-class-layout{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(12px,2vw,28px);padding:clamp(12px,2vw,28px);flex:1;min-height:0;overflow:hidden}
+#view-classroom .ps-class-picture-pane{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}
+#view-classroom .ps-class-picture-pane img{width:100%;height:100%;object-fit:contain}
+#view-classroom .ps-class-model-pane{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;background:#1e293b;border:1px solid #475569;border-radius:20px;padding:clamp(12px,2vw,24px)}
+#view-classroom.ps-picture-only .ps-class-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+#view-classroom.ps-picture-only .ps-class-model-pane{display:none}
+@media(max-width:780px) and (orientation:portrait){#view-classroom .ps-class-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr)}#view-classroom>div:first-child{padding:10px 12px;gap:8px;flex-wrap:wrap}#view-classroom .ps-class-tools{gap:6px;padding:8px 12px}#view-classroom .ps-class-tools button,#view-classroom .ps-class-tools select{padding:6px 9px;min-height:36px;font-size:12px}}
+@media(max-height:480px){#view-classroom>div:first-child{padding:6px 12px}#view-classroom .ps-class-tools{padding:5px 12px}#view-classroom .ps-class-layout{padding:8px}}
+</style>
+<script id="ps-classroom-tools-actions">
+(function(){
+'use strict';
+const $=id=>document.getElementById(id),view=$('view-classroom'),picture=$('ps-class-picture'),reveal=$('ps-class-reveal'),hide=$('ps-class-hide'),duration=$('ps-class-duration'),clock=$('ps-class-clock'),start=$('ps-class-start'),reset=$('ps-class-reset'),status=$('ps-class-status');
+if(!view||!picture||!reveal||!hide||!duration||!clock||!start||!reset||!status)return;
+const active=()=>!view.classList.contains('hidden');
+let remaining=Number(duration.value)*1000,deadline=0,interval=null;
+const announce=s=>{status.textContent=s;};
+function render(){const seconds=Math.max(0,Math.ceil(remaining/1000));clock.textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');clock.classList.toggle('is-ending',seconds<=10);start.textContent=deadline?'一時停止':remaining===0?'再開する':remaining===Number(duration.value)*1000?'開始':'再開';}
+function stop(){if(interval!==null)clearInterval(interval);interval=null;deadline=0;}
+function tick(){if(!deadline)return;remaining=Math.max(0,deadline-Date.now());if(!remaining){stop();announce('発話時間終了');}render();}
+function resetTimer(){stop();remaining=Number(duration.value)*1000;announce('タイマーをリセットしました');render();}
+function setPicture(on){view.classList.toggle('ps-picture-only',on);picture.setAttribute('aria-pressed',String(on));picture.textContent=on?'写真と英文':'写真のみ';reveal.disabled=on;hide.disabled=on;}
+function setRevealed(on){if(!active()||view.classList.contains('ps-picture-only'))return;view.querySelectorAll('.classroom-text-reveal').forEach(n=>n.classList.toggle('revealed',on));}
+picture.addEventListener('click',()=>{if(active())setPicture(!view.classList.contains('ps-picture-only'));});
+reveal.addEventListener('click',()=>setRevealed(true));hide.addEventListener('click',()=>setRevealed(false));
+start.addEventListener('click',()=>{if(!active())return;if(deadline){tick();stop();announce('一時停止');render();return;}if(!remaining)remaining=Number(duration.value)*1000;deadline=Date.now()+remaining;interval=setInterval(tick,200);announce('発話タイマー開始');render();});
+reset.addEventListener('click',resetTimer);duration.addEventListener('change',resetTimer);
+new MutationObserver(()=>{if(!active()){resetTimer();setPicture(false);}}).observe(view,{attributes:true,attributeFilter:['class']});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&deadline)tick();});
+render();setPicture(false);
+})();
+</script>
 <script defer src="bridge/copeak-lms-bridge.js"></script>
     <script src="share-qr.js?v=20261110-play-qr" defer></script>
 </body>
