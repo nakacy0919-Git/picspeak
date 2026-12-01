@@ -447,7 +447,7 @@
     const sceneImage=container.querySelector('#snapshot-scene-image');
     const unavailable=container.querySelector('#snapshot-scene-unavailable');
     if(sceneImage&&unavailable){
-      const fail=()=>{sceneImage.hidden=true;unavailable.hidden=false;};
+      const fail=()=>{sceneImage.hidden=true;unavailable.hidden=false;paintPracticeHighlight();};
       sceneImage.addEventListener('error',fail,{once:true});
       sceneImage.addEventListener('load',paintPracticeHighlight);
       try{const src=new URL(attempt.sceneImage,document.baseURI);if(!attempt.sceneImage||!['https:','http:'].includes(src.protocol))fail();else sceneImage.src=src.href;}catch(_){fail();}
@@ -648,7 +648,7 @@
         pendingPractice={text:item.text};
         preparePracticeModal(button);
         if (typeof window.openPractice === 'function') {
-          if(inlinePractice){practiceQueue=buildPracticeQueue(item);openQueuedPractice(practiceQueue.indexOf(item)>=0?practiceQueue.indexOf(item):practiceQueue.findIndex(x=>x.text===item.text));document.getElementById('btn-start-practice')?.focus({preventScroll:true});}
+          if(inlinePractice){practiceQueue=buildPracticeQueue(item);openQueuedPractice(Math.max(0,practiceQueue.findIndex(x=>String(x.text).trim().toLowerCase()===String(item.text).trim().toLowerCase())));document.getElementById('btn-start-practice')?.focus({preventScroll:true});}
           else window.openPractice(item.text,item.ja || '');
         }
       }
