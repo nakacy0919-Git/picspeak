@@ -2294,6 +2294,246 @@ window.PicSpeakSceneHighlight=(function(){
       "w": 17,
       "h": 55
     }
+  },
+  "theme_l2_032": {
+    "there are clean towels on the table": {
+      "label": "テーブル上の白いタオル",
+      "x": 40,
+      "y": 70,
+      "w": 13,
+      "h": 15
+    },
+    "they are working together": {
+      "label": "洗濯物を扱う二人",
+      "x": 52,
+      "y": 40,
+      "w": 68,
+      "h": 69
+    },
+    "another load of laundry appears to be drying in the machine behind them": {
+      "label": "背後中央の乾燥機",
+      "x": 56,
+      "y": 32,
+      "w": 18,
+      "h": 43
+    },
+    "the pair seem to be sharing the household tasks efficiently": {
+      "label": "洗濯物を扱う二人",
+      "x": 52,
+      "y": 40,
+      "w": 68,
+      "h": 69
+    },
+    "the two individuals are carrying out different stages of a routine household chore at a self service laundromat": {
+      "label": "洗濯物を扱う二人",
+      "x": 52,
+      "y": 40,
+      "w": 68,
+      "h": 69
+    },
+    "the scene illustrates how even an ordinary household chore can involve planning organization cooperation and attention to detail": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    }
+  },
+  "theme_l2_044": {
+    "two people are eating at a restaurant": {
+      "label": "食事中の二人とテーブル",
+      "x": 46,
+      "y": 69,
+      "w": 68,
+      "h": 61
+    },
+    "there is some food in front of him": {
+      "label": "男性の手前の皿",
+      "x": 42,
+      "y": 79,
+      "w": 14,
+      "h": 11
+    },
+    "the woman is sitting on the right": {
+      "label": "右側の女性",
+      "x": 70,
+      "y": 70,
+      "w": 20,
+      "h": 60
+    },
+    "the restaurant is bright and clean": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    },
+    "the warm lighting and wooden furniture make the restaurant look comfortable": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    },
+    "the absence of additional diners keeps the visual structure simple enough for students to focus on furniture objects and positional language": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    }
+  },
+  "theme_l2_064": {
+    "the people look serious": {
+      "label": "会議参加者の表情",
+      "x": 51,
+      "y": 28,
+      "w": 98,
+      "h": 42
+    },
+    "they are making an emergency plan": {
+      "label": "参加者と地図",
+      "x": 50,
+      "y": 57,
+      "w": 100,
+      "h": 86
+    },
+    "red and orange areas show where the danger may be greatest": {
+      "label": "地図上の赤とオレンジの危険区域",
+      "x": 50,
+      "y": 79,
+      "w": 34,
+      "h": 36
+    },
+    "the team may be deciding which areas should be evacuated first": {
+      "label": "地図上の赤とオレンジの危険区域",
+      "x": 50,
+      "y": 79,
+      "w": 34,
+      "h": 36
+    },
+    "their serious expressions suggest that the situation is very dangerous": {
+      "label": "会議参加者の表情",
+      "x": 51,
+      "y": 28,
+      "w": 98,
+      "h": 42
+    },
+    "military and emergency personnel are participating in the briefing so that evacuation procedures can be coordinated efficiently": {
+      "label": "右側の制服を着た隊員たち",
+      "x": 81,
+      "y": 48,
+      "w": 37,
+      "h": 48
+    }
+  },
+  "theme_l2_072": {
+    "the machine may have a problem": {
+      "label": "赤く過熱するモーター",
+      "x": 30,
+      "y": 45,
+      "w": 54,
+      "h": 68
+    },
+    "the technician may be trying to find the cause of the overheating": {
+      "label": "過熱部をカメラで調べる作業員",
+      "x": 62,
+      "y": 48,
+      "w": 75,
+      "h": 90
+    },
+    "finding the problem early could help prevent a serious breakdown": {
+      "label": "赤く過熱するモーター",
+      "x": 30,
+      "y": 45,
+      "w": 54,
+      "h": 68
+    },
+    "if the anomaly were ignored continued overheating could cause components to deteriorate and eventually result in equipment failure": {
+      "label": "赤く過熱するモーター",
+      "x": 30,
+      "y": 45,
+      "w": 54,
+      "h": 68
+    },
+    "detecting the problem at an early stage allows preventive maintenance to be carried out before the machinery suffers critical damage": {
+      "label": "作業員と熱画像カメラ",
+      "x": 78,
+      "y": 48,
+      "w": 44,
+      "h": 96
+    },
+    "overall the scene provides useful practice in describing thermography thermal anomalies preventive maintenance equipment malfunction industrial safety and fault detection": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    }
+  },
+  "theme_l2_073": {
+    "the lights are shining on the water": {
+      "label": "川面に映る花火の光",
+      "x": 70,
+      "y": 66,
+      "w": 59,
+      "h": 34
+    },
+    "the city looks bright and beautiful": {
+      "label": "対岸の照明された建物",
+      "x": 76,
+      "y": 48,
+      "w": 47,
+      "h": 23
+    },
+    "the large number of spectators suggests that this may be an important public celebration": {
+      "label": "手前と橋上の観客",
+      "x": 47,
+      "y": 73,
+      "w": 94,
+      "h": 54
+    },
+    "the riverfront has been transformed into a dazzling pyrotechnic spectacle attended by an enormous concourse of spectators": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    },
+    "the illuminated towers and domed buildings on the opposite bank contribute to the resplendent atmosphere of the celebration": {
+      "label": "対岸の照明された建物",
+      "x": 76,
+      "y": 48,
+      "w": 47,
+      "h": 23
+    },
+    "although the specific occasion cannot be identified from the image alone the scale of the festivities suggests that a significant event is being commemorated": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    }
+  },
+  "theme_l2_080": {
+    "the people look worried": {
+      "label": "調査員の心配そうな表情",
+      "x": 27,
+      "y": 25,
+      "w": 54,
+      "h": 50
+    },
+    "poor sanitation can create serious health risks for animals": {
+      "label": "汚れたケージと中の動物",
+      "x": 82,
+      "y": 50,
+      "w": 36,
+      "h": 100
+    },
+    "the visibly inadequate sanitation may expose the animals to disease stress and prolonged physical discomfort": {
+      "label": "汚れたケージと中の動物",
+      "x": 82,
+      "y": 50,
+      "w": 36,
+      "h": 100
+    },
+    "the investigators' grave expressions suggest that they regard the situation as a serious animal welfare concern": {
+      "label": "調査員の心配そうな表情",
+      "x": 27,
+      "y": 25,
+      "w": 54,
+      "h": 50
+    },
+    "if neglect were substantiated substantial intervention might be required to remediate the facility and improve the animals' welfare": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    },
+    "prolonged confinement in such deplorable surroundings could constitute a serious failure to provide adequate care": {
+      "label": "汚れたケージと中の動物",
+      "x": 82,
+      "y": 50,
+      "w": 36,
+      "h": 100
+    }
   }
 };
   function visualOverride(text,themeId){
