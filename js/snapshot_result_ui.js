@@ -460,8 +460,23 @@
     const tokens=s=>window.picSpeakTokens(String(s||'').replace(/_/g,' '));
     const words=tokens(text),match=(a,b)=>a===b||window.picSpeakWordEquivalent(a,b)||window.picSpeakWordEquivalent(b,a);
     const valid=p=>p&&p.x!=null&&p.y!=null&&Number.isFinite(Number(p.x))&&Number.isFinite(Number(p.y))&&Number(p.x)>=0&&Number(p.x)<=100&&Number(p.y)>=0&&Number(p.y)<=100;
-    // Verified scene-specific reference: this model describes the worried girl.
-    if(String(themeId)==='theme_l2_001'&&words.join(' ')==='she looks very worried'&&valid(pins?.girl))return {pin:pins.girl,label:'girl'};
+    // Review regions for Missing Wallet, measured approximately from the actual scene.
+    // Cover the depicted action, not merely a single keyword or its old point.
+    if(String(themeId)==='theme_l2_001'){
+      const phrase=words.join(' ');
+      const regions=[
+        [/\b(friend|point(?:s|ed|ing)?|gesture(?:s|d|ing)?|floor)\b/,[49,55,32,65],'friend / pointing'],
+        [/\b(coffee|spill(?:s|ed|ing)?|beverage|drink|wipe|flustered|embarrassed)\b|\bcleaning up\b/,[87,70,25,55],'spilled coffee'],
+        [/\b(boy|run(?:s|ning)?|rush(?:es|ing)?|hurr(?:y|ies|ying))\b|\bmiss(?:ing)? (?:his |the )?train\b/,[58,45,17,43],'running boy'],
+        [/\b(departure|board|timetable)\b|\btwo travelers\b/,[77,17,43,30],'departure board'],
+        [/\b(employee|worker|elderly|old man|assist(?:s|ing)?|help(?:s|ing)?|map|luggage|suitcase)\b/,[10,48,20,80],'station worker'],
+        [/\b(worried|nervous|distressed|anxious|preoccupied|girl|student|bag|belongings|search(?:es|ing)?|look(?:s|ing)? for)\b/,[31,53,30,77],'girl / bag'],
+        [/\bwallet\b|\bpossession\b/,[65,86,14,15],'wallet'],
+        [/\b(ticket gates|gate)\b/,[53,40,25,26],'ticket gates']
+      ];
+      const region=regions.find(([re])=>re.test(phrase));
+      if(region){const [,v,label]=region;return {pin:{x:v[0],y:v[1],w:v[2],h:v[3]},label};}
+    }
     const ranked=Object.entries(pins||{}).filter(([,p])=>valid(p)).map(([name,pin])=>{
       const parts=tokens(name);const hit=parts.filter(t=>!window.STOP_WORDS?.has(t)&&words.some(w=>match(t,w)));
       const score=hit.length===parts.length?hit.length*4+1:hit.length*2;
@@ -482,9 +497,9 @@
     if(!pin||!img||img.hidden||!frame||!img.naturalWidth||!img.naturalHeight)return;
     const b=img.getBoundingClientRect(),f=frame.getBoundingClientRect(),scale=Math.min(b.width/img.naturalWidth,b.height/img.naturalHeight),w=img.naturalWidth*scale,h=img.naturalHeight*scale;
     if(!w||!h)return;
-    const bw=Math.min(w,Math.max(28,w*.20)),bh=Math.min(h,Math.max(28,h*.25));
+    const bw=Math.min(w,Math.max(28,w*(Number(pin.pin.w)||20)/100)),bh=Math.min(h,Math.max(28,h*(Number(pin.pin.h)||25)/100));
     const x=Math.max(bw/2,Math.min(w-bw/2,w*Number(pin.pin.x)/100)),y=Math.max(bh/2,Math.min(h-bh/2,h*Number(pin.pin.y)/100));
-    mark.style.left=(b.left-f.left+(b.width-w)/2+x)+'px';mark.style.top=(b.top-f.top+(b.height-h)/2+y)+'px';mark.style.width=bw+'px';mark.style.height=bh+'px';mark.hidden=false;
+    mark.style.left=(b.left-f.left+(b.width-w)/2+x-(frame.clientLeft||0))+'px';mark.style.top=(b.top-f.top+(b.height-h)/2+y-(frame.clientTop||0))+'px';mark.style.width=bw+'px';mark.style.height=bh+'px';mark.hidden=false;
   }
   function openQueuedPractice(index){
     const item=practiceQueue[index];if(!item||!inlinePractice)return;
@@ -494,6 +509,7 @@
     const count=document.getElementById('ps-practice-position');if(count)count.textContent=(index+1)+' / '+practiceQueue.length;
     const prev=document.getElementById('ps-practice-prev'),next=document.getElementById('ps-practice-next');if(prev)prev.disabled=index===0;if(next)next.disabled=index===practiceQueue.length-1;
     paintPracticeHighlight();
+    window.requestAnimationFrame?.(()=>paintPracticeHighlight());
   }
   // Move the one existing practice panel, never duplicate its IDs or microphone.
   function restoreInlinePractice() {
@@ -523,7 +539,7 @@
     pane.append(modal);
     workspace.classList.add('snapshot-practicing');
     modal.classList.add('snapshot-inline-practice');
-    const photo=document.querySelector('.snapshot-scene-photo');if(photo&&typeof ResizeObserver==='function'){practiceResize=new ResizeObserver(paintPracticeHighlight);practiceResize.observe(photo);}
+    const photo=document.querySelector('.snapshot-scene-photo');if(photo&&typeof ResizeObserver==='function'){practiceResize=new ResizeObserver(paintPracticeHighlight);practiceResize.observe(photo);const img=document.getElementById('snapshot-scene-image');if(img)practiceResize.observe(img);}
   }
   function handleClick(event) {
     if (!attempt || window.appState?.selectedMode !== 'snapshot') return;
@@ -617,7 +633,7 @@
     const previousExcellent=window.showExcellentPrompt;
     if (typeof previousExcellent==='function') {
       window.showExcellentPrompt=function() {
-        const result=inlinePractice?undefined:previousExcellent.apply(this,arguments);
+        const result=previousExcellent.apply(this,arguments);
         if (attempt && pendingPractice && window.practiceSuccess) {
           attempt.practiced.add(pendingPractice.text);
           renderItems();
