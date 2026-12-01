@@ -93,11 +93,11 @@
       '<div><h3 class="font-black text-base md:text-lg text-slate-800">🔎 文法別・写真検索 <span class="text-pink-500 text-xs">Grammar Search</span></h3>' +
       '<p class="text-xs text-slate-500 mt-1">実際のモデルアンサーに登録された文法・英文だけから検索します。</p></div>' +
       '<button type="button" id="grammar-clear" class="rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 px-3 py-2">クリア</button></div>' +
-      '<div id="grammar-pills" class="flex flex-wrap gap-2 mb-3">' +
+      '<label class="block"><span class="sr-only">文法・英文・写真名で検索</span><input id="grammar-search-input" type="search" autocomplete="off" placeholder="写真名・文法・英文で検索" class="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-2.5 text-sm md:text-base text-slate-800 focus:outline-none focus:ring-2 focus:ring-pink-300"></label>' +
+      '<details id="grammar-advanced"><summary><span>詳細設定・文法一覧</span><span id="grammar-selected-label"></span></summary><div id="grammar-pills" class="flex flex-wrap gap-2 mb-3">' +
         '<button type="button" class="grammar-pill rounded-full px-3 py-2 text-xs md:text-sm font-bold" data-grammar="">すべて</button>' +
         GRAMMARS.map(g => '<button type="button" class="grammar-pill rounded-full px-3 py-2 text-xs md:text-sm font-bold" data-grammar="'+escapeHTML(g.id)+'">'+escapeHTML(g.ja)+'</button>').join('') +
-      '</div>' +
-      '<label class="block"><span class="sr-only">文法・英文・写真名で検索</span><input id="grammar-search-input" type="search" autocomplete="off" placeholder="文法・写真名・英文を検索（例：関係代名詞 / cooking）" class="w-full rounded-xl bg-slate-50 border border-slate-200 px-4 py-2.5 text-sm md:text-base text-slate-800 focus:outline-none focus:ring-2 focus:ring-pink-300"></label>' +
+      '</div></details>' +
       '<p id="grammar-result-count" role="status" aria-live="polite" class="text-xs font-bold text-slate-600 mt-3">モデルアンサーを読み込み中...</p>' +
       '<p class="text-[11px] text-slate-400 mt-1">文法で検索した写真を選ぶと、そのモデルアンサーの登録レベルに自動で合わせます。採点内容は既存のままです。</p>';
     categories.parentNode.insertBefore(panel,categories);
@@ -125,6 +125,7 @@
   }
 
   function paintPills() {
+    const label=document.getElementById('grammar-selected-label');if(label)label.textContent=state.grammar?(grammarById(state.grammar)?.ja||''):'すべて';
     document.querySelectorAll('.grammar-pill').forEach(button => {
       const active = (button.dataset.grammar || '') === state.grammar;
       button.setAttribute('aria-pressed',String(active));
@@ -208,6 +209,7 @@
       empty.textContent = '登録済みモデルアンサーに該当する写真がありません。文法・レベル・カテゴリーを変えてお試しください。';
       document.getElementById('theme-grid')?.appendChild(empty);
     }
+    window.PicSpeakGallery?.refresh(true);
     if (status) {
       status.textContent = count+'枚の写真が見つかりました'+
         (selected ? '｜'+grammarById(selected).ja+'｜登録済みモデルアンサーのみ' : '');
@@ -230,6 +232,7 @@
       if (window.appState?.selectedMode === 'snapshot') {
         await ensureIndex();
         applyFilters();
+        if(!loaded)window.PicSpeakGallery?.refresh(true);
       }
       return result;
     };
