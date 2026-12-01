@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
-    <link rel="stylesheet" href="css/snapshot_result.css?v=20261112-compact-review-goal-v1">
+    <link rel="stylesheet" href="css/snapshot_result.css?v=20261201-scene-review-1">
     <link rel="manifest" href="manifest.json">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -350,7 +350,7 @@
         <!-- ヘッダー -->
         <div class="bg-white/90 backdrop-blur-md px-4 py-3 md:px-8 md:py-4 shadow-sm shrink-0 border-b border-gray-200 flex items-center justify-between sticky top-0 z-30">
             <div class="flex items-center gap-3">
-                <button onclick="document.getElementById('view-pre-practice').classList.add('hidden'); document.getElementById('view-select').classList.remove('hidden');" class="action-btn-back w-8 h-8 md:w-10 md:h-10 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-full flex items-center justify-center transition-colors shadow-sm text-lg md:text-xl" title="戻る">◀</button>
+                <button onclick="document.getElementById('view-pre-practice').classList.add('hidden'); document.getElementById('view-select').classList.remove('hidden');" class="action-btn-back ps-nav-button" title="戻る" type="button" aria-label="戻る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7M5 12h14"/></svg><span>戻る</span></button>
                 <h2 class="text-lg md:text-2xl font-black text-blue-600 tracking-tighter flex items-center gap-2">
                     📖 PRE-PRACTICE
                 </h2>
@@ -620,8 +620,8 @@
                 <div class="flex items-center gap-3 md:gap-4">
                     <div class="clean-title text-2xl md:text-3xl tracking-tighter text-transparent bg-clip-text bg-sns-gradient leading-none mt-1">PicSpeak</div>
                     <div class="flex items-center gap-1.5 md:gap-2">
-                        <button class="action-btn-back w-8 h-8 md:w-10 md:h-10 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-full flex items-center justify-center transition-colors shadow-sm text-lg md:text-xl" title="戻る">◀</button>
-                        <button class="action-btn-home w-8 h-8 md:w-10 md:h-10 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-full flex items-center justify-center transition-colors shadow-sm text-lg md:text-xl" title="ホーム">🏠</button>
+                        <button class="action-btn-back ps-nav-button" title="戻る" type="button" aria-label="戻る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7M5 12h14"/></svg><span>戻る</span></button>
+                        <button class="action-btn-home ps-nav-button" title="ホーム" type="button" aria-label="ホーム"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>ホーム</span></button>
                     </div>
                 </div>
                 <div class="text-sm md:text-base font-bold text-gray-400">Select Image</div>
@@ -667,8 +667,8 @@
                 <div class="flex items-center gap-3 md:gap-4">
                     <div class="clean-title text-2xl md:text-3xl tracking-tighter text-transparent bg-clip-text bg-sns-gradient leading-none mt-1">PicSpeak</div>
                     <div class="flex items-center gap-1.5 md:gap-2">
-                        <button class="action-btn-back w-8 h-8 md:w-10 md:h-10 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-full flex items-center justify-center transition-colors shadow-sm text-lg md:text-xl" title="戻る">◀</button>
-                        <button class="action-btn-home w-8 h-8 md:w-10 md:h-10 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-full flex items-center justify-center transition-colors shadow-sm text-lg md:text-xl" title="ホーム">🏠</button>
+                        <button class="action-btn-back ps-nav-button" title="戻る" type="button" aria-label="戻る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7M5 12h14"/></svg><span>戻る</span></button>
+                        <button class="action-btn-home ps-nav-button" title="ホーム" type="button" aria-label="ホーム"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>ホーム</span></button>
                     </div>
                     <span id="ps-daily-play" hidden>DAILY</span><button type="button" id="ps-focus-toggle" class="hidden" aria-pressed="false" aria-label="Focus Mode：写真を拡大して発話に集中">◎ Focus</button>
                 </div>
@@ -956,8 +956,8 @@
                 <div class="flex items-center gap-3 md:gap-4">
                     <div class="clean-title hidden sm:block text-2xl md:text-3xl tracking-tighter text-transparent bg-clip-text bg-sns-gradient leading-none mt-1">PicSpeak</div>
                     <div class="flex items-center gap-1.5 md:gap-2">
-                        <button class="action-btn-back w-8 h-8 md:w-10 md:h-10 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-full flex items-center justify-center transition-colors shadow-sm text-lg md:text-xl" title="戻る">◀</button>
-                        <button class="action-btn-home w-8 h-8 md:w-10 md:h-10 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-full flex items-center justify-center transition-colors shadow-sm text-lg md:text-xl" title="ホーム">🏠</button>
+                        <button class="action-btn-back ps-nav-button" title="戻る" type="button" aria-label="戻る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7M5 12h14"/></svg><span>戻る</span></button>
+                        <button class="action-btn-home ps-nav-button" title="ホーム" type="button" aria-label="ホーム"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>ホーム</span></button>
                     </div>
                     <div class="ml-2 border-l-2 border-gray-200 pl-4 hidden md:block">
                         <h2 class="text-xl md:text-2xl font-black mb-0 text-gray-800 tracking-tighter leading-none">RESULTS</h2>
@@ -1135,7 +1135,7 @@
     <script src="js/detective_result.js"></script>
     <script src="js/oralquest_game.js"></script>
     <script src="js/main.js?v=20261128-v2-ready-1"></script>  
-    <script src="js/snapshot_result_ui.js?v=20261128-v2-report-1"></script>
+    <script src="js/snapshot_result_ui.js?v=20261201-scene-review-1"></script>
     <script src="js/grammar_filter.js?v=20261110-grounded-v2"></script>
 <script src="js/practice_fit.js?v=20261111-ipad-fit-1"></script>
 
