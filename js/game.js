@@ -109,7 +109,7 @@ window.PicSpeakKeywordSupport=(function(){
         state=null;hideHighlight();if(host)host.replaceChildren();
         const enabled=detail?.mode==='snapshot'&&detail?.support===true;
         view?.classList.toggle('ps-keyword-support',enabled);
-        const compact=detail?.mode==='snapshot';view?.classList.toggle('ps-compact-snapshot',compact);
+        const compact=enabled;view?.classList.toggle('ps-compact-snapshot',compact);
         const timer=$('ps-play-timer'),slot=compact?$('ps-live-stats'):$('ps-play-timer-home');
         if(timer&&slot){if(compact)slot.prepend(timer);else slot.append(timer);}
         if(pane)pane.hidden=!enabled;
