@@ -4,9 +4,10 @@ window.PicSpeakSceneHighlight=(function(){
   const tokens=s=>window.picSpeakTokens(String(s||'').replace(/_/g,' '));
   const stop=new Set([...window.STOP_WORDS,'her','his','their','our','my','your','this','that','these','those','who','which','what','has','have','had','been','being','can','could','may','might','will','would','very','many','much','several','some','another','other','two','three','four','one','more','also','seem','seems','look','looks','see','show','shows','people','person','scene','picture','image','something','someone']);
   const groups=[
-    'woman female lady','man male gentleman','boy son','girl daughter','child kid youngster','student pupil learner','teacher instructor educator','worker employee staff','doctor physician medic','nurse caregiver','police officer policeman policewoman','driver motorist','traveler traveller passenger','customer shopper buyer','shop store','car automobile vehicle','bike bicycle','train railway','bag backpack rucksack','suitcase luggage baggage','wallet purse','cup mug','coffee beverage drink','book volume','glasses spectacles eyeglasses','screen monitor display','phone smartphone cellphone','table desk','chair seat','window glass','door entrance doorway','board blackboard whiteboard','picture painting artwork','brush paintbrush','tree foliage leaves','sun sunlight sunshine','street road sidewalk pavement','river stream','sea ocean','dog puppy','cat kitten','meal food dish','clothes clothing outfit uniform','sweater jumper','hair hairstyle','face expression','hand finger','smile smiling','run running rush hurry','read reading','write writing','cook cooking','sleep sleeping','talk speaking conversation','point pointing gesture','worry worried anxious nervous distressed','happy glad cheerful pleased','sad unhappy upset','angry mad furious','afraid frightened scared','tired exhausted weary','relaxed calm peaceful'
+    'woman female lady mother','man male gentleman father','boy son','girl daughter','child kid youngster','student pupil learner','teacher instructor educator','worker employee staff','doctor physician medic','nurse caregiver','police officer policeman policewoman','driver motorist','traveler traveller passenger','customer shopper buyer','shop store','car automobile vehicle','bike bicycle','train railway','bag backpack rucksack','suitcase luggage baggage','wallet purse','cup mug','coffee beverage drink','book volume','glasses spectacles eyeglasses','screen monitor display','phone smartphone cellphone','table desk','chair seat','window glass','door entrance doorway','board blackboard whiteboard','picture painting artwork','brush paintbrush','tree foliage leaves leaf','sun sunlight sunshine sunny','street road sidewalk pavement','river stream','sea ocean','dog puppy','cat kitten','meal food dish','clothes clothing outfit uniform','sweater jumper','hair hairstyle','face expression','hand finger','smile smiling','run running rush hurry','read reading','write writing','cook cooking','sleep sleeping','talk speaking conversation','point pointing gesture','worry worried anxious nervous distressed','happy glad cheerful pleased','sad unhappy upset','angry mad furious','afraid frightened scared','tired exhausted weary','relaxed calm peaceful','computer laptop pc notebookcomputer','tv television','sofa couch','sketch sketchbook','erase erasing eraser','sweep sweeping broom','soccer football','tennis racket racquet','pencil pen','hat cap','coat jacket','truck lorry','bike bicycle cycle','picture photograph photo','speak speaking talk talking','sit sitting seated','stand standing upright','shop shopping','swim swimming','paint painting','cook cooking','clean cleaning','sleep asleep','smile smiling laughter laugh laughing'
   ].map(s=>s.split(' '));
-  const eq=(a,b)=>a===b||window.picSpeakWordEquivalent(a,b)||window.picSpeakWordEquivalent(b,a);
+  const irregular={men:'man',women:'woman',children:'child',people:'person',feet:'foot',teeth:'tooth',mice:'mouse',leaves:'leaf',geese:'goose',knives:'knife',shelves:'shelf'};
+  const eq=(a,b)=>{a=irregular[a]||a;b=irregular[b]||b;return a===b||window.picSpeakWordEquivalent(a,b)||window.picSpeakWordEquivalent(b,a);};
   const alias=(a,b)=>groups.some(g=>g.some(t=>eq(a,t))&&g.some(t=>eq(b,t)));
   const valid=p=>p&&p.x!=null&&p.y!=null&&Number.isFinite(Number(p.x))&&Number.isFinite(Number(p.y))&&Number(p.x)>=0&&Number(p.x)<=100&&Number(p.y)>=0&&Number(p.y)<=100;
   const clamp=(v,l,h)=>Math.max(l,Math.min(h,v));
@@ -35,6 +36,26 @@ window.PicSpeakSceneHighlight=(function(){
 
     const terms=informative(text),hint=informative(key);
     const entries=Object.entries(pins||{}).filter(([,p])=>valid(p)).map(([name,pin])=>({name,pin,parts:informative(name)})).filter(x=>x.parts.length);
+    function mergeAnchors(anchors,label,kind){
+      const xs=anchors.map(e=>Number(e.pin.x)),ys=anchors.map(e=>Number(e.pin.y));
+      return {pin:{x:(Math.min(...xs)+Math.max(...xs))/2,y:(Math.min(...ys)+Math.max(...ys))/2,w:clamp(Math.max(...xs)-Math.min(...xs)+25,25,100),h:clamp(Math.max(...ys)-Math.min(...ys)+40,40,100)},label,kind};
+    }
+    // Match grouped people to the registered members of that group.
+    // Generic statements about the entire scene keep the full-scene fallback.
+    const groupRules=[
+      [/\b(family|parents)\b/,'family',/^(father|mother|parent|son|daughter|boy|girl|child|man|woman)$/],
+      [/\b(children|kids)\b/,'children',/^(boy|girl|child|kid)$/],
+      [/\b(boys)\b/,'boys',/^boy$/],
+      [/\b(girls)\b/,'girls',/^girl$/],
+      [/\b(students|pupils)\b/,'students',/^(student|pupil|boy|girl)$/]
+    ];
+    if(terms.length<=4||!entries.some(e=>e.parts.some(t=>terms.some(w=>eq(t,w))))){
+      for(const [re,label,member] of groupRules)if(re.test(words.join(' '))){
+        const anchors=entries.filter(e=>e.parts.some(t=>member.test(t)));
+        if(anchors.length>=2)return mergeAnchors(anchors,label,'combined');
+        if(anchors.length===1&&label!=='family')return {pin:{...anchors[0].pin,w:32,h:46},label,kind:'related'};
+      }
+    }
     const ranked=entries.map(e=>{
       const exact=e.parts.filter(t=>terms.some(w=>eq(t,w))).length;
       const related=e.parts.filter(t=>!terms.some(w=>eq(t,w))&&terms.some(w=>alias(t,w))).length;
@@ -50,6 +71,11 @@ window.PicSpeakSceneHighlight=(function(){
         words.some(w=>w==='he'||w==='his')?/^(man|boy|male|gentleman|father|son|brother)$/:null;
       const people=gender?entries.filter(e=>e.parts.some(t=>gender.test(t))):[];
       if(people.length===1){const e=people[0];return {pin:{...e.pin,w:Number(e.pin.w)||25,h:Number(e.pin.h)||40},label:e.name.replace(/_/g,' '),kind:'pronoun'};}
+      // An action with a scene-specific registered tool can be grounded there.
+      const phrase=words.join(' ');
+      const activity= /\b(soccer|football)\b/.test(phrase)?/^(goal|ball|football|soccer)$/:/\btennis\b/.test(phrase)?/^(racket|racquet|court)$/:null;
+      const anchors=activity?entries.filter(e=>e.parts.some(t=>activity.test(t))):[];
+      if(anchors.length)return mergeAnchors(anchors,anchors.map(e=>e.name).join(' / '),'related');
       return null;
     }
     const top=ranked[0],ties=ranked.filter(e=>e.score===top.score);
