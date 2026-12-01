@@ -750,8 +750,783 @@ window.PicSpeakSceneHighlight=(function(){
     "There are several groups forming poses."
   ]
 };
+  // Exact sentence assignments: individually compared with the source illustration and surrounding model sentences.
+  const inspectedSentenceRegions={
+  "323": {
+    "i see a sad boy": {
+      "label": "右側の赤い服の少年",
+      "x": 80,
+      "y": 53,
+      "w": 28,
+      "h": 90
+    },
+    "they are happy": {
+      "label": "左側の笑う生徒たちと絵",
+      "x": 37,
+      "y": 53,
+      "w": 69,
+      "h": 86
+    },
+    "they are making fun of him": {
+      "label": "左側の笑う生徒たちと絵",
+      "x": 37,
+      "y": 53,
+      "w": 69,
+      "h": 86
+    },
+    "the group is laughing because one of them drew a funny picture of him": {
+      "label": "左側の笑う生徒たちと絵",
+      "x": 37,
+      "y": 53,
+      "w": 69,
+      "h": 86
+    },
+    "the boy who is walking away looks very upset and lonely": {
+      "label": "右側の赤い服の少年",
+      "x": 80,
+      "y": 53,
+      "w": 28,
+      "h": 90
+    },
+    "it is cruel to make fun of someone like this": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    },
+    "we should not ignore such bad behavior in the schoolyard": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    }
+  },
+  "365": {
+    "i see a boy and a girl": {
+      "label": "二人の生徒とロボット",
+      "x": 50,
+      "y": 48,
+      "w": 77,
+      "h": 84
+    },
+    "they are happy": {
+      "label": "二人の生徒とロボット",
+      "x": 50,
+      "y": 48,
+      "w": 77,
+      "h": 84
+    },
+    "the tool is red": {
+      "label": "少年の手元の赤いドライバー",
+      "x": 35,
+      "y": 62,
+      "w": 18,
+      "h": 23
+    },
+    "they are working together in a room": {
+      "label": "二人の生徒とロボット",
+      "x": 50,
+      "y": 48,
+      "w": 77,
+      "h": 84
+    },
+    "the boy is using a red screwdriver": {
+      "label": "少年の手元の赤いドライバー",
+      "x": 35,
+      "y": 62,
+      "w": 18,
+      "h": 23
+    },
+    "they are working together happily": {
+      "label": "二人の生徒とロボット",
+      "x": 50,
+      "y": 48,
+      "w": 77,
+      "h": 84
+    },
+    "because they are working as a team they seem to be enjoying the activity": {
+      "label": "二人の生徒とロボット",
+      "x": 50,
+      "y": 48,
+      "w": 77,
+      "h": 84
+    }
+  },
+  "373": {
+    "the man is talking": {
+      "label": "中央で話す男性",
+      "x": 53,
+      "y": 39,
+      "w": 35,
+      "h": 66
+    },
+    "they have smiles": {
+      "label": "たき火を囲む人々",
+      "x": 50,
+      "y": 54,
+      "w": 100,
+      "h": 90
+    },
+    "it is night": {
+      "label": "暗い空",
+      "x": 48,
+      "y": 13,
+      "w": 88,
+      "h": 24
+    },
+    "they are sitting around a campfire together": {
+      "label": "たき火を囲む人々",
+      "x": 50,
+      "y": 54,
+      "w": 100,
+      "h": 90
+    },
+    "everyone looks very excited and happy": {
+      "label": "たき火を囲む人々",
+      "x": 50,
+      "y": 54,
+      "w": 100,
+      "h": 90
+    },
+    "their faces are brightly illuminated by the glowing orange flames": {
+      "label": "たき火を囲む人々",
+      "x": 50,
+      "y": 54,
+      "w": 100,
+      "h": 90
+    },
+    "the peaceful surroundings make the camping experience even more special": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    }
+  },
+  "399": {
+    "i see many people": {
+      "scope": "unshown",
+      "label": "画像内に明確な描写なし"
+    },
+    "the people stand in a room": {
+      "scope": "unshown",
+      "label": "画像内に明確な描写なし"
+    },
+    "they are looking at something": {
+      "label": "弓を引く生徒と見守る生徒",
+      "x": 35,
+      "y": 50,
+      "w": 64,
+      "h": 98
+    },
+    "others are observing the draw carefully": {
+      "label": "左側で見守る生徒",
+      "x": 13,
+      "y": 69,
+      "w": 23,
+      "h": 56
+    },
+    "they look focused and serious": {
+      "label": "弓を引く生徒と見守る生徒",
+      "x": 35,
+      "y": 50,
+      "w": 64,
+      "h": 98
+    },
+    "the lead practitioner is drawing a yumi demonstrating intense concentration": {
+      "label": "弓を引く中央の生徒",
+      "x": 48,
+      "y": 49,
+      "w": 39,
+      "h": 98
+    },
+    "the entire group seems deeply engaged in the procedure of kudo": {
+      "label": "弓を引く生徒と見守る生徒",
+      "x": 35,
+      "y": 50,
+      "w": 64,
+      "h": 98
+    }
+  },
+  "theme_l2_075": {
+    "one student is bowing his head": {
+      "label": "頭を下げて謝る生徒",
+      "x": 28,
+      "y": 56,
+      "w": 52,
+      "h": 88
+    },
+    "the other student is sitting at a desk": {
+      "label": "右側の生徒",
+      "x": 78,
+      "y": 50,
+      "w": 36,
+      "h": 70
+    },
+    "the seated student looks sad": {
+      "label": "悲しそうな表情",
+      "x": 79,
+      "y": 33,
+      "w": 20,
+      "h": 37
+    },
+    "the standing student looks sorry": {
+      "label": "頭を下げて謝る生徒",
+      "x": 28,
+      "y": 56,
+      "w": 52,
+      "h": 88
+    },
+    "he may be saying sorry": {
+      "label": "頭を下げて謝る生徒",
+      "x": 28,
+      "y": 56,
+      "w": 52,
+      "h": 88
+    },
+    "one student appears to be apologizing to his classmate": {
+      "label": "二人の生徒と壊れた作品",
+      "x": 49,
+      "y": 57,
+      "w": 96,
+      "h": 86
+    },
+    "the seated student looks disappointed as he examines the damage": {
+      "label": "右側の生徒",
+      "x": 78,
+      "y": 50,
+      "w": 36,
+      "h": 70
+    },
+    "the standing student may feel responsible for what happened": {
+      "label": "頭を下げて謝る生徒",
+      "x": 28,
+      "y": 56,
+      "w": 52,
+      "h": 88
+    },
+    "he may be trying to admit his mistake and apologize sincerely": {
+      "label": "頭を下げて謝る生徒",
+      "x": 28,
+      "y": 56,
+      "w": 52,
+      "h": 88
+    },
+    "the standing student adopts a distinctly penitent posture suggesting genuine contrition over what has occurred": {
+      "label": "頭を下げて謝る生徒",
+      "x": 28,
+      "y": 56,
+      "w": 52,
+      "h": 88
+    },
+    "the seated student's crestfallen expression indicates disappointment rather than outright anger": {
+      "label": "悲しそうな表情",
+      "x": 79,
+      "y": 33,
+      "w": 20,
+      "h": 37
+    },
+    "if the standing student is responsible for the damage acknowledging his culpability would be an important first step toward reconciliation": {
+      "label": "二人の生徒と壊れた作品",
+      "x": 49,
+      "y": 57,
+      "w": 96,
+      "h": 86
+    },
+    "sincere contrition generally involves not only apologizing but also attempting to rectify the consequences of one's actions": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    },
+    "the situation illustrates how taking responsibility for a mistake can help restore trust after an interpersonal conflict": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    },
+    "overall the scene provides useful practice in describing penitent contrition remorse culpability restitution damaged relationships and reconciliation": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    }
+  },
+  "theme_l2_028": {
+    "the boy is throwing a baseball": {
+      "label": "投球する生徒とネット",
+      "x": 56,
+      "y": 34,
+      "w": 38,
+      "h": 48
+    },
+    "he is throwing the ball at a net": {
+      "label": "投球する生徒とネット",
+      "x": 56,
+      "y": 34,
+      "w": 38,
+      "h": 48
+    },
+    "he is wearing a helmet": {
+      "label": "打者のヘルメット",
+      "x": 23,
+      "y": 23,
+      "w": 10,
+      "h": 15
+    },
+    "another boy is hitting a ball": {
+      "label": "打者とバット",
+      "x": 15,
+      "y": 47,
+      "w": 30,
+      "h": 65
+    },
+    "the girl is holding a glove": {
+      "label": "捕球する生徒とボール",
+      "x": 84,
+      "y": 64,
+      "w": 30,
+      "h": 45
+    },
+    "she is trying to catch the ball": {
+      "label": "捕球する生徒とボール",
+      "x": 84,
+      "y": 64,
+      "w": 30,
+      "h": 45
+    },
+    "he appears to be aiming at the strike zone": {
+      "label": "投球ネットの的",
+      "x": 65,
+      "y": 30,
+      "w": 12,
+      "h": 16
+    },
+    "she looks focused as the ball rolls toward her": {
+      "label": "捕球する生徒とボール",
+      "x": 84,
+      "y": 64,
+      "w": 30,
+      "h": 45
+    },
+    "he is following through after making contact with the ball": {
+      "label": "打者とバット",
+      "x": 15,
+      "y": 47,
+      "w": 30,
+      "h": 65
+    },
+    "her positioning suggests that she is developing quick reflexes and hand eye coordination through repeated fielding drills": {
+      "label": "捕球する生徒とボール",
+      "x": 84,
+      "y": 64,
+      "w": 30,
+      "h": 45
+    },
+    "the ball traveling toward the protective net indicates that he has just made contact with it": {
+      "label": "打者とバット",
+      "x": 15,
+      "y": 47,
+      "w": 30,
+      "h": 65
+    },
+    "the scene illustrates how repetitive sports training can develop precision coordination concentration and physical technique": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    }
+  },
+  "theme_l2_062": {
+    "a woman is showing them around the campus": {
+      "label": "案内役の女性と伸ばした腕",
+      "x": 82,
+      "y": 63,
+      "w": 36,
+      "h": 74
+    },
+    "she is pointing to something on the right": {
+      "label": "案内役の女性と伸ばした腕",
+      "x": 82,
+      "y": 63,
+      "w": 36,
+      "h": 74
+    },
+    "the weather is sunny and bright": {
+      "label": "晴れた空",
+      "x": 54,
+      "y": 12,
+      "w": 38,
+      "h": 24
+    },
+    "one student is holding a phone": {
+      "label": "スマートフォンを持つ生徒",
+      "x": 54,
+      "y": 64,
+      "w": 14,
+      "h": 68
+    },
+    "she is extending her arm to introduce a building or facility": {
+      "label": "案内役の女性と伸ばした腕",
+      "x": 82,
+      "y": 63,
+      "w": 36,
+      "h": 74
+    },
+    "one student is using his smartphone to record part of the tour": {
+      "label": "スマートフォンを持つ生徒",
+      "x": 54,
+      "y": 64,
+      "w": 14,
+      "h": 68
+    },
+    "they may be visiting the campus before deciding where to apply": {
+      "label": "見学中の学生と案内役",
+      "x": 50,
+      "y": 63,
+      "w": 100,
+      "h": 74
+    },
+    "an aspirant cohort is touring the university in order to familiarize itself with the campus before making enrollment decisions": {
+      "label": "見学中の学生と案内役",
+      "x": 50,
+      "y": 63,
+      "w": 100,
+      "h": 74
+    },
+    "one student is documenting the tour on his smartphone perhaps to review the campus later": {
+      "label": "スマートフォンを持つ生徒",
+      "x": 54,
+      "y": 64,
+      "w": 14,
+      "h": 68
+    },
+    "the participants' attentive expressions suggest that they are seriously considering the institution as a possible destination for matriculation": {
+      "label": "左側の見学者",
+      "x": 30,
+      "y": 63,
+      "w": 60,
+      "h": 74
+    },
+    "the multicultural composition of the group suggests that the institution may attract applicants from a wide range of backgrounds": {
+      "label": "左側の見学者",
+      "x": 30,
+      "y": 63,
+      "w": 60,
+      "h": 74
+    },
+    "overall the scene provides useful practice in describing an aspirant cohort university orientation academic decision making campus facilities and multicultural interaction": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    }
+  },
+  "theme_l2_013": {
+    "they look happy": {
+      "label": "三人のハイカー",
+      "x": 41,
+      "y": 54,
+      "w": 67,
+      "h": 88
+    },
+    "she has a large backpack": {
+      "label": "左側の水筒を持つ少女とかばん",
+      "x": 15,
+      "y": 48,
+      "w": 20,
+      "h": 49
+    },
+    "she looks impressed by the beautiful scenery": {
+      "label": "写真を撮る少女と滝",
+      "x": 76,
+      "y": 54,
+      "w": 44,
+      "h": 88
+    },
+    "she is also adjusting her backpack before they continue walking": {
+      "label": "左側の水筒を持つ少女とかばん",
+      "x": 15,
+      "y": 48,
+      "w": 20,
+      "h": 49
+    },
+    "the group seems to be enjoying the peaceful mountain environment": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    },
+    "the male student is consulting a detailed map while comparing it with the directions displayed on the wooden sign": {
+      "label": "地図を持つ少年と案内板",
+      "x": 36,
+      "y": 50,
+      "w": 33,
+      "h": 94
+    },
+    "she appears genuinely captivated by the scenery stretching into the distance": {
+      "label": "写真を撮る少女と滝",
+      "x": 76,
+      "y": 54,
+      "w": 44,
+      "h": 88
+    },
+    "meanwhile the third hiker is replenishing her water supply at a fountain beside a wooden bench": {
+      "label": "左側の水筒を持つ少女とかばん",
+      "x": 15,
+      "y": 48,
+      "w": 20,
+      "h": 49
+    },
+    "she is also readjusting her backpack presumably in preparation for the next stage of their hike": {
+      "label": "左側の水筒を持つ少女とかばん",
+      "x": 15,
+      "y": 48,
+      "w": 20,
+      "h": 49
+    },
+    "the scene illustrates how outdoor activities can combine physical exercise navigation photography and an appreciation of nature": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    }
+  },
+  "theme_l2_029": {
+    "three students are practicing track and field": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    },
+    "he is running very fast": {
+      "label": "中央の短距離走者",
+      "x": 48,
+      "y": 50,
+      "w": 22,
+      "h": 57
+    },
+    "he is landing on both feet": {
+      "label": "右側の走幅跳の選手と砂場",
+      "x": 79,
+      "y": 60,
+      "w": 27,
+      "h": 50
+    },
+    "they are practicing after school": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    },
+    "the three students are practicing different track and field events after school": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    },
+    "he is leaning forward to build speed quickly": {
+      "label": "中央の短距離走者",
+      "x": 48,
+      "y": 50,
+      "w": 22,
+      "h": 57
+    },
+    "her body position looks balanced and controlled": {
+      "label": "左側のハードル選手",
+      "x": 18,
+      "y": 30,
+      "w": 27,
+      "h": 40
+    },
+    "he is extending both legs forward to make a good landing": {
+      "label": "右側の走幅跳の選手と砂場",
+      "x": 79,
+      "y": 60,
+      "w": 27,
+      "h": 50
+    },
+    "his pronounced forward lean suggests that he is attempting to generate rapid acceleration during the opening phase of the sprint": {
+      "label": "中央の短距離走者",
+      "x": 48,
+      "y": 50,
+      "w": 22,
+      "h": 57
+    },
+    "her streamlined posture indicates that she is trying to minimize the amount of time spent in the air": {
+      "label": "左側のハードル選手",
+      "x": 18,
+      "y": 30,
+      "w": 27,
+      "h": 40
+    }
+  },
+  "theme_l2_051": {
+    "they are wearing colorful rescue clothes": {
+      "label": "救助隊員と地図",
+      "x": 50,
+      "y": 60,
+      "w": 100,
+      "h": 80
+    },
+    "the land is covered with water": {
+      "label": "背後の洪水被害",
+      "x": 50,
+      "y": 22,
+      "w": 100,
+      "h": 35
+    },
+    "the team is making a plan": {
+      "label": "救助隊員と地図",
+      "x": 50,
+      "y": 60,
+      "w": 100,
+      "h": 80
+    },
+    "the worker in orange is pointing to a possible route": {
+      "label": "中央の隊員と地図上の指",
+      "x": 47,
+      "y": 53,
+      "w": 26,
+      "h": 66
+    },
+    "muddy water has covered a large part of the valley": {
+      "label": "背後の洪水被害",
+      "x": 50,
+      "y": 22,
+      "w": 100,
+      "h": 35
+    },
+    "the team is probably trying to find the safest way to reach the affected area": {
+      "label": "救助隊員と地図",
+      "x": 50,
+      "y": 60,
+      "w": 100,
+      "h": 80
+    },
+    "their concentrated expressions suggest that they are weighing several options before committing to a particular course of action": {
+      "label": "救助隊員と地図",
+      "x": 50,
+      "y": 60,
+      "w": 100,
+      "h": 80
+    },
+    "the damaged landscape in the background emphasizes the scale of the emergency confronting the team": {
+      "label": "背後の洪水被害",
+      "x": 50,
+      "y": 22,
+      "w": 100,
+      "h": 35
+    },
+    "effective disaster response often requires responders to adapt their plans as conditions change unexpectedly": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    },
+    "overall the scene provides useful practice in describing strategic planning collaboration natural disaster damage and decision making under pressure": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    }
+  },
+  "theme_l2_063": {
+    "a soccer player is lying on the ground": {
+      "label": "倒れた水色の選手",
+      "x": 51,
+      "y": 75,
+      "w": 27,
+      "h": 22
+    },
+    "a player in red is standing near the injured player": {
+      "label": "赤い選手と倒れた選手",
+      "x": 50,
+      "y": 58,
+      "w": 28,
+      "h": 56
+    },
+    "there are many fans in the stadium": {
+      "label": "観客席",
+      "x": 50,
+      "y": 23,
+      "w": 100,
+      "h": 46
+    },
+    "a light blue player is lying on the field and holding his leg": {
+      "label": "倒れた水色の選手",
+      "x": 51,
+      "y": 75,
+      "w": 27,
+      "h": 22
+    },
+    "a red player is standing close to the injured player": {
+      "label": "赤い選手と倒れた選手",
+      "x": 50,
+      "y": 58,
+      "w": 28,
+      "h": 56
+    },
+    "the injured player's position on the ground appears to have intensified his teammates' dissatisfaction with the ruling": {
+      "label": "赤い選手と倒れた選手",
+      "x": 50,
+      "y": 58,
+      "w": 28,
+      "h": 56
+    },
+    "their expansive gestures suggest that they perceive the decision as questionable or potentially biased": {
+      "label": "左側の抗議する選手",
+      "x": 21,
+      "y": 57,
+      "w": 42,
+      "h": 70
+    },
+    "an official must maintain strict impartiality when adjudicating contentious situations under intense pressure": {
+      "label": "右側の審判",
+      "x": 76,
+      "y": 52,
+      "w": 17,
+      "h": 83
+    },
+    "the contrasting reactions of the two teams illustrate how a single ruling can produce dramatically different interpretations": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    },
+    "overall the scene provides useful practice in describing a partisan propensity perceived bias disputed decisions emotional protest and the importance of impartial officiating": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    }
+  },
+  "theme_l2_030": {
+    "she is standing on one foot": {
+      "label": "中央のリボン選手とリボン",
+      "x": 53,
+      "y": 39,
+      "w": 34,
+      "h": 76
+    },
+    "they are practicing after school": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    },
+    "she appears to be practicing a graceful movement": {
+      "label": "中央のリボン選手とリボン",
+      "x": 53,
+      "y": 39,
+      "w": 34,
+      "h": 76
+    },
+    "her body posture looks careful and controlled": {
+      "label": "右側のボール選手",
+      "x": 79,
+      "y": 45,
+      "w": 21,
+      "h": 62
+    },
+    "the three rhythmic gymnastics club members are engaged in apparatus specific training designed to refine elegance coordination and body control": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    },
+    "her posture suggests that she is concentrating on both precision and graceful extension": {
+      "label": "中央のリボン選手とリボン",
+      "x": 53,
+      "y": 39,
+      "w": 34,
+      "h": 76
+    },
+    "her upright stance indicates that she is trying to maintain stability while performing an elegant motion": {
+      "label": "左側のフープ選手",
+      "x": 17,
+      "y": 49,
+      "w": 20,
+      "h": 57
+    },
+    "her raised posture and controlled expression suggest that balance concentration and fine control are essential to the exercise": {
+      "label": "右側のボール選手",
+      "x": 79,
+      "y": 45,
+      "w": 21,
+      "h": 62
+    },
+    "the scene illustrates how rhythmic gymnastics requires athletes to combine flexibility elegance coordination technical precision and concentration": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    }
+  }
+};
   function visualOverride(text,themeId){
     const id=String(themeId).replace(/^theme_(?=\d+$)/,'');
+    const exact=inspectedSentenceRegions[id]?.[tokens(text).join(' ')];
+    if(exact){if(exact.scope==='unshown')return {conflict:true};if(exact.scope==='scene')return {pin:{x:50,y:50,w:100,h:100},label:exact.label,kind:'scene-wide'};return {pin:exact,label:exact.label,kind:'visual-region'};}
     if((visualConflicts[id]||[]).some(t=>tokens(t).join(' ')===tokens(text).join(' ')))return {conflict:true};
     if(id==='390'&&/\b(hat|hats|lunch box|lunch boxes)\b/i.test(text))return {conflict:true};
     const phrase=tokens(text).join(' ');
