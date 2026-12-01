@@ -8,6 +8,9 @@ assert.equal(resolve('She looks very worried.',{woman:{x:55,y:45}},'legacy').kin
 assert.equal(resolve('Unrelated statement',{},'legacy'),null);
 assert.equal(resolve('book',{book:{x:999,y:50}},'legacy'),null);
 assert.equal(resolve('book',{book:{x:55,y:50}},'legacy').kind,'registered');
+assert.equal(resolve('Two men are standing.',{man:{x:55,y:50}},'legacy').kind,'registered');
+assert.equal(resolve('They are playing soccer.',{ball:{x:50,y:85}},'legacy').kind,'related');
+assert.equal(resolve('I see many children.',{boy:{x:30,y:50},girl:{x:70,y:50}},'legacy').kind,'combined');
 assert.equal(resolve('A woman is reading a book.',{woman:{x:20,y:40},book:{x:80,y:60}},'legacy').kind,'combined');
 const mark={style:{},dataset:{}},img={naturalWidth:1600,naturalHeight:900,getBoundingClientRect:()=>({left:10,top:10,width:800,height:600})},frame={getBoundingClientRect:()=>({left:10,top:10})},label={};
 assert(paint(mark,img,frame,null,label));assert.equal(mark.dataset.scope,'scene');assert.equal(mark.style.height,'450px');assert.equal(label.textContent,'場面全体・位置未特定');
