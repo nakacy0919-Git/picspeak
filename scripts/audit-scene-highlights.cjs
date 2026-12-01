@@ -43,6 +43,10 @@ assert.equal(resolve("It is eight o'clock in the morning.",{},'theme_316').pin.x
 assert.equal(resolve('The score on the board is 40 to 38.',{},'theme_334').label,'40対38の得点板');
 assert.equal(resolve('The girl is pointing at her painting on the table.',{},'theme_354').kind,'not-depicted');
 assert.equal(resolve('The boy is wearing safety glasses to protect his eyes.',{},'theme_357').pin.x,27);
+assert.equal(resolve('She has a star map.',{},'theme_371').pin.x,79);
+assert.equal(resolve('A man is holding his computer.',{},'theme_l2_006').pin.x,81);
+assert.equal(resolve('She is adding fresh soil around the plant.',{},'theme_l2_015').label,'母親の手元と土の入った鉢');
+assert.equal(resolve('She appears to be preparing an outline for their presentation.',{},'theme_l2_020').pin.x,75);
 const mark={style:{},dataset:{}},img={naturalWidth:1600,naturalHeight:900,getBoundingClientRect:()=>({left:10,top:10,width:800,height:600})},frame={getBoundingClientRect:()=>({left:10,top:10})},label={};
 assert(paint(mark,img,frame,null,label));assert.equal(mark.dataset.scope,'scene');assert.equal(mark.style.height,'450px');assert.equal(label.textContent,'場面全体・位置未特定');
 assert(paint(mark,img,frame,resolve('book',{book:{x:55,y:50}},'legacy'),label));assert.equal(mark.dataset.scope,'region');
