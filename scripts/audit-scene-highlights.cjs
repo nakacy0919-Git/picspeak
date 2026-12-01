@@ -21,6 +21,11 @@ assert.equal(resolve('They sit on a colorful mat.',{},'theme_390').label,'ピク
 assert.equal(resolve('The boxer on the right is wearing blue gloves.',{},'theme_l2_071').label,'青いグローブ');
 assert.equal(resolve('There is a white helmet on the table.',{},'theme_l2_074').label,'白いヘルメット');
 assert.equal(resolve('The elderly couple is holding a framed black-and-white photograph.',{},'theme_l2_069').label,'家族写真');
+assert.equal(resolve('He is wearing a helmet.',{},'theme_l2_028').label,'打者のヘルメット');
+assert.equal(resolve('She is also adjusting her backpack before they continue walking.',{},'theme_l2_013').pin.x,15);
+assert.equal(resolve('Her upright stance indicates that she is trying to maintain stability while performing an elegant motion.',{},'theme_l2_030').label,'左側のフープ選手');
+assert.equal(resolve('I see many people.',{},'theme_399').kind,'not-depicted');
+assert.equal(resolve('We should not ignore such bad behavior in the schoolyard.',{},'theme_323').kind,'scene-wide');
 const mark={style:{},dataset:{}},img={naturalWidth:1600,naturalHeight:900,getBoundingClientRect:()=>({left:10,top:10,width:800,height:600})},frame={getBoundingClientRect:()=>({left:10,top:10})},label={};
 assert(paint(mark,img,frame,null,label));assert.equal(mark.dataset.scope,'scene');assert.equal(mark.style.height,'450px');assert.equal(label.textContent,'場面全体・位置未特定');
 assert(paint(mark,img,frame,resolve('book',{book:{x:55,y:50}},'legacy'),label));assert.equal(mark.dataset.scope,'region');
