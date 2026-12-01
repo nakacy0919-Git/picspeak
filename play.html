@@ -359,6 +359,29 @@
 @media(min-width:768px){#view-play.ps-keyword-support #image-panel{max-width:65%}}
 @media(max-width:767px){.ps-pre-support-entry{padding:8px 10px;gap:6px}.ps-pre-support-entry span{font-size:11px}#btn-pre-support{font-size:12px;padding:8px}#view-play.ps-compact-snapshot #ps-play-right>div:first-child{padding:6px}#view-play.ps-compact-snapshot .ps-live-stats>div>span:first-child{font-size:10px}#view-play.ps-keyword-support #image-panel{max-height:30dvh}#view-play.ps-keyword-support #transcript-box{flex-basis:28px;min-height:24px;max-height:30px}}
 </style>
+
+<style id="ps-support-flight-style">
+#view-play.ps-keyword-support #ps-play-timer,#view-play.ps-keyword-support #ps-play-timer-home,#view-play.ps-keyword-support #timer-bar{display:none!important}
+#view-play.ps-keyword-support #timer-bar{height:0!important}
+#view-play.ps-keyword-support #timer-bar-parent{display:none!important}
+#view-play.ps-keyword-support .ps-live-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+#view-play.ps-keyword-support #ps-play-right>div:last-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.48fr);gap:6px;align-items:center}
+#view-play.ps-keyword-support #ps-play-right>div:last-child>div:first-child{grid-column:1/-1;margin:0}
+#view-play.ps-keyword-support #btn-finish-turn:not(.hidden){grid-column:2;grid-row:2}
+#view-play.ps-keyword-support #btn-start-turn:not(.hidden),#view-play.ps-keyword-support #recording-indicator:not(.hidden){grid-column:1;grid-row:2}
+#view-play.ps-keyword-support #btn-finish-turn{font-size:13px}
+#view-play.ps-keyword-support #btn-finish-turn .ps-normal-finish{display:none}
+#view-play:not(.ps-keyword-support) #btn-finish-turn .ps-support-finish{display:none}
+#view-play.ps-keyword-support #btn-finish-turn .ps-support-finish{font-size:13px}
+#view-play.ps-keyword-support #recording-indicator{font-size:14px}
+.ps-support-flight{position:fixed;z-index:9999;left:50%;top:46%;transform:translate(-50%,-50%);width:min(86vw,700px);box-sizing:border-box;padding:clamp(15px,3vw,30px);border-radius:22px;border:2px solid #f6c453;background:linear-gradient(135deg,#fffef9,#fff8e5);box-shadow:0 14px 48px #0f172a35,0 0 0 6px #fef3c777;pointer-events:none;text-align:center;color:#172033;overflow-wrap:anywhere}
+.ps-support-flight-key{display:inline-block;background:#fef3c7;color:#92400e;border-radius:999px;font-size:clamp(14px,2vw,20px);font-weight:900;padding:5px 13px;margin-bottom:7px}
+.ps-support-flight-en{font-size:clamp(23px,3.7vw,46px);font-weight:900;line-height:1.2;margin:0}
+.ps-support-flight-ja{font-size:clamp(12px,1.7vw,20px);font-weight:650;color:#64748b;margin:8px 0 0}
+.ps-support-card.ps-support-arrived{animation:psSupportArrival .45s ease-out}
+@keyframes psSupportArrival{0%{transform:scale(.97);box-shadow:0 0 0 3px #fbbf2477}100%{transform:scale(1);box-shadow:0 0 0 0 #fbbf2400}}
+@media(prefers-reduced-motion:reduce){.ps-support-card.ps-support-arrived{animation:none}.ps-support-flight{display:none}}
+</style>
 </head>
 <body class="text-gray-900 bg-white overflow-hidden">
     <!-- ★ 追加①: 事前練習か本番かを選ぶポップアップ -->
@@ -812,7 +835,7 @@
                             <span class="text-3xl md:text-4xl">🎤</span> LISTENING...
                         </div>
                         <button id="btn-finish-turn" class="w-full sns-btn bg-gray-800 text-white font-black text-2xl md:text-3xl py-4 md:py-5 transition-all hidden flex items-center justify-center gap-3 uppercase shadow-xl hover:scale-[1.02]">
-                            <span class="text-3xl md:text-4xl">🏁</span> FINISH
+                            <span class="text-3xl md:text-4xl">🏁</span><span class="ps-normal-finish">FINISH</span><span class="ps-support-finish">練習終了</span>
                         </button>
                     </div>
                 </div>
@@ -1201,13 +1224,13 @@
     <script src="js/audio.js"></script>   
     <script src="js/storage.js?v=20261201-learning-analytics-1"></script> 
     <script src="js/ui.js"></script>   
-    <script src="js/game.js?v=20261201-pre-support-2"></script>  
+    <script src="js/game.js?v=20261201-support-flight-1"></script>  
     <script src="js/ngword_game.js"></script>
     <script src="js/mosaic_game.js"></script>
     <script src="js/detective_game.js"></script>
     <script src="js/detective_result.js"></script>
     <script src="js/oralquest_game.js"></script>
-    <script src="js/main.js?v=20261201-pre-support-2"></script>  
+    <script src="js/main.js?v=20261201-support-flight-1"></script>  
     <script src="js/snapshot_result_ui.js?v=20261201-inline-practice-1"></script>
     <script src="js/grammar_filter.js?v=20261110-grounded-v2"></script>
 <script src="js/practice_fit.js?v=20261111-ipad-fit-1"></script>
