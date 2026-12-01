@@ -764,6 +764,7 @@ window.PicSpeakSceneHighlight=(function(){
     if(!words.length)return null;
     if(explicit?.scope==='scene'||explicit?.scope==='unshown')return {pin:{x:50,y:50,w:100,h:100},label:explicit.label||(explicit.scope==='unshown'?'画像内に明確な描写なし':'場面全体'),kind:explicit.scope==='unshown'?'not-depicted':'scene-wide'};
     if(valid(explicit))return {pin:explicit,label:explicit.label||'登録範囲',kind:'registered'};
+    const visual=visualOverride(text,themeId);if(visual?.conflict)return null;if(visual)return visual;
     // Review regions for Missing Wallet, measured approximately from the actual scene.
     // Cover the depicted action, not merely a single keyword or its old point.
     if(String(themeId)==='theme_l2_001'){
