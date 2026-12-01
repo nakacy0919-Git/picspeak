@@ -107,7 +107,7 @@
       const rate=Number.isFinite(getCategory(c.id).matchRate)
         ? Math.min(100,Math.max(0,getCategory(c.id).matchRate)):0;
       return '<button type="button" role="tab" class="snapshot-category-tab" '+
-        'data-category="'+c.id+'" aria-selected="'+(c.id===attempt.category)+'" '+
+        'data-category="'+c.id+'" aria-selected="'+(c.id===attempt.category&&attempt.dialogMode!=='goal')+'" '+
         'aria-label="'+safe(c.label)+'の表現一覧を開く。言えた'+said+'件、言えなかった'+missed+'件" '+
         'style="--snapshot-accent:'+c.color+';--snapshot-tint:'+c.tint+'">'+
           renderCategoryIcon(c)+
@@ -257,32 +257,19 @@
     attempt.goalPlan={entries:fallback,achievable:false};
     return attempt.goalPlan;
   }
+  // A single embedded review workspace remains visible beneath the category tabs.
   function openReview(mode,invoker) {
-    if (!attempt) return;
-    const dialog=document.getElementById('snapshot-review-dialog');
-    if (!dialog)return;
-    reviewReturnFocus=invoker||null;
+    if(!attempt)return;
+    if(inlinePractice)window.closePracticeModal?.();
     attempt.dialogMode=mode==='goal'?'goal':'category';
-    if (attempt.dialogMode==='category') attempt.status='all';
-    attempt.resetListScroll=true;
-    dialog.classList.remove('hidden');
-    dialog.setAttribute('aria-hidden','false');
+    attempt.status='all';attempt.resetListScroll=true;
     refresh();
-    dialog.querySelector('.snapshot-review-close')?.focus();
+    if(invoker?.dataset?.category)document.querySelector('#snapshot-category-tabs [data-category="'+invoker.dataset.category+'"]')?.focus({preventScroll:true});
   }
   function closeReview() {
-    const dialog=document.getElementById('snapshot-review-dialog');
-    if (!dialog)return;
-    if(inlinePractice) window.closePracticeModal?.();
-    dialog.classList.add('hidden');
-    dialog.setAttribute('aria-hidden','true');
-    // Category tabs are re-rendered on selection, so focus the new live
-    // button rather than the detached pre-render DOM element.
-    const category=reviewReturnFocus?.dataset?.category;
-    const liveButton=category?document.querySelector(
-      '#snapshot-category-tabs [data-category="'+category+'"]'):null;
-    (liveButton||reviewReturnFocus)?.focus?.();
-    reviewReturnFocus=null;
+    if(!attempt)return;
+    if(inlinePractice)window.closePracticeModal?.();
+    if(attempt.dialogMode==='goal')openReview('category');
   }
 
   function renderScenePoints() {
@@ -298,33 +285,12 @@
     for(const value of points){const li=document.createElement('li');li.textContent=value;host.append(li);}
     if(!points.length){const li=document.createElement('li');li.className='snapshot-scene-empty';li.textContent='画像を見て、人物・場所・動きを確認しましょう。';host.append(li);}
   }
-  function renderCategoryPreview(){
-    const host=document.getElementById('snapshot-category-preview');if(!host||!attempt)return;
-    const category=visibleCategories().find(c=>c.id===attempt.category);
-    const entries=categoryEntries(attempt.category);
-    const make=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
-    host.replaceChildren();
-    const head=make('div','snapshot-preview-head');
-    head.append(make('strong','', (category?.label||'物・人')+'の表現'));
-    const button=make('button','snapshot-preview-open','画像を見ながら復習 →');button.type='button';button.dataset.feedbackAction='open-category';head.append(button);host.append(head);
-    const columns=make('div','snapshot-preview-columns');
-    for(const [status,label] of [['cleared','○ 言えた'],['missed','× 言えなかった']]){
-      const items=entries.filter(e=>e.status===status);
-      const col=make('section','snapshot-preview-column '+status);
-      col.append(make('h4','',label+'　'+items.length+'件'));
-      const list=make('div','snapshot-preview-items');
-      for(const entry of items){const row=make('div','snapshot-preview-row');row.append(make('strong','',entry.item.text),make('small','',entry.item.ja||''));list.append(row);}
-      if(!items.length)list.append(make('p','snapshot-preview-empty','該当する表現はありません。'));
-      col.append(list);columns.append(col);
-    }
-    host.append(columns);
-  }
   function refresh() {
     if (!attempt) return;
     const workspace=document.querySelector('#view-result.snapshot-result-mode .snapshot-review-list');
     if (workspace) {workspace.dataset.status=attempt.status;workspace.dataset.mode=attempt.dialogMode;}
     renderCategoryTabs();
-    renderCategoryPreview();
+    const back=document.getElementById('snapshot-goal-back');if(back)back.hidden=attempt.dialogMode!=='goal';
     renderStatusTabs();
     renderItems();
     renderScenePoints();
@@ -414,16 +380,13 @@
           '</div>'+
         '</div>'+
         '<section class="snapshot-category-panel" aria-label="4つの評価要素">'+
-          '<div class="snapshot-category-guide"><strong>4つの評価要素</strong><span>各ボタンから○・×付き表現一覧を開く</span></div>'+
+          '<div class="snapshot-category-guide"><strong>4つの評価要素</strong><span>評価要素を選んで表現を切り替える</span></div>'+
           '<div id="snapshot-category-tabs" class="snapshot-categories" role="group" aria-label="評価要素の詳細を開く"></div>'+
         '</section>'+
-        '<div class="snapshot-review-summary"><span>✅ 今回の結果を確認</span>'+
-          '<span>4色のボタンで表現を確認。100％へのボタンから復習もできます。</span></div>'+
-        '<section id="snapshot-category-preview" aria-label="選択した評価要素の表現一覧"></section>'+
-        '<div id="snapshot-review-dialog" class="snapshot-review-overlay hidden" role="dialog" aria-modal="true" aria-label="評価要素と音読練習" aria-hidden="true">'+
+        '<div id="snapshot-review-dialog" class="snapshot-review-overlay snapshot-review-embedded" role="region" aria-label="評価要素と音読練習">'+
           '<section class="snapshot-review-list" data-status="all" data-mode="category" aria-label="表現の達成状況">'+
             '<div class="snapshot-review-top"><span class="snapshot-review-title"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16M3 4c4-1 7 0 9 2 2-2 5-3 9-2v15c-4-1-7 0-9 2-2-2-5-3-9-2z"/></svg>表現を確認・音読練習</span>'+
-              '<button type="button" class="snapshot-review-close" data-feedback-action="close-review" aria-label="一覧を閉じる">✕ 閉じる</button></div>'+
+              '<button type="button" id="snapshot-goal-back" class="snapshot-review-close" data-feedback-action="close-review" hidden>← 評価要素に戻る</button></div>'+
             '<div class="snapshot-review-columns">'+
               '<aside class="snapshot-review-scene" aria-label="選択した教材画像">'+
                 '<div class="snapshot-review-heading"><div class="snapshot-heading-main"><span class="snapshot-theme-pill">テーマ</span><strong id="snapshot-list-title"></strong><span id="snapshot-list-description"></span></div></div>'+
@@ -453,54 +416,6 @@
       try{const src=new URL(attempt.sceneImage,document.baseURI);if(!attempt.sceneImage||!['https:','http:'].includes(src.protocol))fail();else sceneImage.src=src.href;}catch(_){fail();}
     }
     refresh();
-
-    // Speaking Report: use existing verified results, never adjust scores or logs.
-    const reviewSummary=container.querySelector('.snapshot-review-summary');
-    const guide=container.querySelector('.snapshot-category-guide');
-    const imageId=String(window.currentTheme?.id || window.tempSelectedThemeId || 'unknown');
-    const assigned=Boolean(window.appState.formId || location.search || location.hash);
-    let previous=null;
-    if (!assigned && imageId !== 'unknown') {
-      try {
-        const logs=JSON.parse(localStorage.getItem('picspeak_logs') || '[]');
-        if (Array.isArray(logs)) {
-          const comparable=logs.filter(x=>x && x.mode==='snapshot' &&
-            String(x.imageId)===imageId && x.level===window.appState.selectedLevel &&
-            x.completion!==null && x.completion!=='' && Number.isFinite(Number(x.completion)) &&
-            Number(x.completion)>=0 && Number(x.completion)<=100);
-          previous=comparable[window.__picSpeakHistorySaved ? 1 : 0] || null;
-        }
-      } catch (_) { /* local storage unavailable: display current attempt only */ }
-    }
-    const delta=previous ? Math.round((completion-Number(previous.completion))*10)/10 : null;
-    const trend=assigned ? '課題の今回の達成度' : delta===null ? '同じ写真・レベルの比較記録なし' :
-      '前回比 '+(delta>0?'+':'')+delta+'ポイント';
-    const weak=visibleCategories().filter(c=>c.id!=='other')
-      .map(c=>({c,rate:Number(getCategory(c.id).matchRate),missed:categoryEntries(c.id).filter(e=>e.status==='missed').length}))
-      .filter(x=>x.missed>0 && Number.isFinite(x.rate))
-      .sort((a,b)=>a.rate-b.rate || b.missed-a.missed)[0];
-    if (guide) {
-      const guideText=guide.querySelector('span');
-      if(guideText){guideText.textContent=trend;guideText.title='同一端末・同一ブラウザの履歴。個人別・時間別ではありません。';}
-    }
-    if(reviewSummary) {
-      reviewSummary.classList.add('ps-report');
-      reviewSummary.innerHTML='';
-      const title=document.createElement('strong');title.className='ps-report-title';title.textContent='SPEAKING REPORT';
-      const copy=document.createElement('div');copy.className='ps-report-copy';
-      const heading=document.createElement('strong');heading.textContent=weak?'次の練習：'+weak.c.label:completion>=100?'今回の目標を達成！':'今回の表現を確認しよう';
-      const detail=document.createElement('span');detail.textContent=weak?'未達成の表現 '+weak.missed+'件を復習しましょう。':'4つの評価要素から表現を振り返れます。';
-      const note=document.createElement('small');note.textContent=assigned?'課題の評価は変更していません。':'比較は同一端末・同一写真・同一レベルの記録（時間設定は区別しません）。';
-      copy.append(heading,detail,note);
-      reviewSummary.append(title,copy);
-      if(weak){
-        const button=document.createElement('button');button.type='button';button.className='ps-report-action';
-        button.textContent='復習する →';button.addEventListener('click',()=>{
-          container.querySelector('.snapshot-category-tab[data-category="'+weak.c.id+'"]')?.click();
-        });
-        reviewSummary.append(button);
-      }
-    }
 
     // Daily Challenge consumes confirmed results only; the existing score is unchanged.
     document.dispatchEvent(new CustomEvent('picspeak:snapshot-result', {
@@ -611,7 +526,6 @@
   }
   function handleClick(event) {
     if (!attempt || window.appState?.selectedMode !== 'snapshot') return;
-    if (event.target?.id==='snapshot-review-dialog') {closeReview();return;}
     const direction=event.target.closest('[data-practice-direction]');if(direction&&inlinePractice){if(!direction.disabled)openQueuedPractice(practiceIndex+Number(direction.dataset.practiceDirection));return;}
     const statusTab = event.target.closest('#snapshot-status-tabs [data-status]');
     if (statusTab) {
@@ -674,8 +588,8 @@
     if(resultView)new MutationObserver(()=>{if(inlinePractice&&resultView.classList.contains('hidden'))window.closePracticeModal?.();}).observe(resultView,{attributes:true,attributeFilter:['class']});
     // CSS handles responsive layout without resetting the scroll position on rotation.
     document.addEventListener('keydown',e => {
-      if (e.key==='Escape') {if(inlinePractice){window.closePracticeModal?.();return;}closeReview();closeTranscript();return;}
-      const dialog=document.getElementById('snapshot-review-dialog');
+      if (e.key==='Escape') {const transcript=document.getElementById('snapshot-transcript-dialog');if(transcript&&!transcript.classList.contains('hidden')){closeTranscript();return;}if(inlinePractice){window.closePracticeModal?.();return;}closeReview();return;}
+      const dialog=document.getElementById('snapshot-transcript-dialog');
       if (e.key==='Tab' && dialog && !dialog.classList.contains('hidden')) {
         const controls=Array.from(dialog.querySelectorAll('button:not([disabled])')).filter(b=>b.getClientRects().length>0);
         if (!controls.length)return;
