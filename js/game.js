@@ -35,7 +35,7 @@ window.processPracticeDiff = function(spoken, target) {
 window.PicSpeakKeywordSupport=(function(){
     'use strict';
     const $=id=>document.getElementById(id);
-    let state=null,observer=null;
+    let state=null,observer=null,flightQueue=[],flight=null,flightEpoch=0,rewardTimer=null;
     const normalize=s=>window.picSpeakTokens(s).join(' ');
     const matches=(key,text)=>window.picSpeakMatchPhrase(key,text,true);
     const active=()=>Boolean(state&&window.appState?.selectedMode==='snapshot'&&$('support-toggle')?.checked);
@@ -83,6 +83,50 @@ window.PicSpeakKeywordSupport=(function(){
         mark.hidden=false;
     }
     function make(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
+    function clearFlights(){
+        clearTimeout(rewardTimer);rewardTimer=null;const reward=$('ps-support-reward');if(reward){reward.hidden=true;reward.textContent='';}
+        flightEpoch++;flightQueue=[];
+        if(flight){const old=flight;flight=null;old.animation?.cancel();old.node.remove();}
+    }
+    function playNextFlight(){
+        if(flight||!active()||!window.psSupportPractice||!flightQueue.length)return;
+        const card=flightQueue.shift(),host=$('ps-support-cards'),view=$('view-play');
+        if(!card.node?.isConnected||!host||!view||view.classList.contains('hidden'))return;
+        if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches||!card.node.animate){flightQueue=[];return;}
+        const overlay=make('div','ps-support-flight');
+        overlay.setAttribute('aria-hidden','true');
+        overlay.append(make('span','ps-support-flight-key',card.key),make('p','ps-support-flight-en',card.sentence.text),make('p','ps-support-flight-ja',card.sentence.ja||''));
+        document.body.append(overlay);
+        const epoch=flightEpoch,slot={node:overlay,animation:null};flight=slot;
+        const settle=()=>{
+            if(flight!==slot||epoch!==flightEpoch)return;
+            overlay.remove();flight=null;card.node.classList.add('ps-support-arrived');
+            if(flightQueue.length)playNextFlight();else if(host.isConnected)host.scrollTop=0;
+        };
+        const start=overlay.getBoundingClientRect(),target=card.node.getBoundingClientRect(),list=host.getBoundingClientRect();
+        const tx=target.left+target.width/2-(start.left+start.width/2);
+        const ty=Math.max(list.top+Math.min(target.height,list.height)/2,Math.min(list.bottom-Math.min(target.height,list.height)/2,target.top+target.height/2))-(start.top+start.height/2);
+        const scale=Math.max(.12,Math.min(.85,target.width/Math.max(1,start.width),target.height/Math.max(1,start.height)));
+        try{
+            slot.animation=overlay.animate([
+                {transform:'translate(-50%,-50%) scale(.68)',opacity:0,offset:0},
+                {transform:'translate(-50%,-50%) scale(1.035)',opacity:1,offset:.16},
+                {transform:'translate(-50%,-50%) scale(1)',opacity:1,offset:.64},
+                {transform:'translate(calc(-50% + '+tx+'px),calc(-50% + '+ty+'px)) scale('+scale+')',opacity:.25,offset:1}
+            ],{duration:1250,easing:'cubic-bezier(.2,.7,.25,1)',fill:'forwards'});
+            slot.animation.finished.then(settle,settle);
+        }catch(_){settle();}
+    }
+    function queueFlights(cards){
+        if(!window.psSupportPractice||!cards.length)return;
+        flightQueue.push(...cards);playNextFlight();
+    }
+    function reward(text){
+        const badge=$('ps-support-reward');if(!badge||!active())return;
+        clearTimeout(rewardTimer);badge.textContent=text;badge.hidden=false;
+        if(badge.animate&&!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){try{badge.animate([{transform:'scale(.8)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:280});}catch(_){}}
+        rewardTimer=setTimeout(()=>{badge.hidden=true;},1600);
+    }
     function draw(){
         const host=$('ps-support-cards'),empty=$('ps-support-empty'),count=$('ps-support-count');
         if(!host||!state)return;
@@ -99,6 +143,8 @@ window.PicSpeakKeywordSupport=(function(){
                 const ja=make('p','ps-support-ja',String(card.sentence.ja||''));
                 row.append(top,en,ja);card.node=row;host.prepend(row);
             }
+            if(card.done&&!card.wasDone&&card.node.animate&&!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){try{card.node.animate([{boxShadow:'0 0 0 0 #22c55e66'},{boxShadow:'0 0 0 7px #22c55e00'}],{duration:600});}catch(_){}}
+            card.wasDone=card.done;
             card.node.classList.toggle('is-done',card.done);
             card.node.classList.toggle('is-active',!card.done&&card.key===state.latestKey);
             card.status.textContent=card.done?'✓ 合格':'読む';
@@ -106,7 +152,7 @@ window.PicSpeakKeywordSupport=(function(){
     }
     function reset(detail){
         const view=$('view-play'),pane=$('ps-support-panel'),host=$('ps-support-cards');
-        state=null;hideHighlight();if(host)host.replaceChildren();
+        clearFlights();state=null;hideHighlight();if(host)host.replaceChildren();
         const enabled=detail?.mode==='snapshot'&&detail?.support===true;
         view?.classList.toggle('ps-keyword-support',enabled);
         const compact=enabled;view?.classList.toggle('ps-compact-snapshot',compact);
@@ -149,6 +195,7 @@ window.PicSpeakKeywordSupport=(function(){
         draw();
         if(state.cards.length>previousCount){const host=$('ps-support-cards');if(host)host.scrollTop=0;}
         paintHighlight();
+        queueFlights(state.cards.slice(previousCount));
     }
     function update(finalText,interimText){
         if(!active()||!window.isRecording)return;
@@ -165,7 +212,7 @@ window.PicSpeakKeywordSupport=(function(){
         if(panel&&typeof ResizeObserver==='function'){observer=new ResizeObserver(paintHighlight);observer.observe(panel);}
     },{once:true});
     window.addEventListener('resize',paintHighlight);
-    return {reset,update,active,buildIndex,resolvePin};
+    return {reset,update,active,buildIndex,resolvePin,clearFlights,reward};
 })();
 
 window.triggerSupportHint = function() {
@@ -190,6 +237,17 @@ window.triggerSupportHint = function() {
 };
 
 window.startTimer = function() {
+    if(window.psSupportPractice){
+        clearInterval(window.gameTimer);
+        window.gameTimer=setInterval(()=>{
+            if(!window.psSupportPractice||!window.isRecording)return;
+            window.timeElapsed++;
+            const words=Number(document.getElementById('wordCountDisplay')?.textContent)||0;
+            const wpm=document.getElementById('liveWpmDisplay');
+            if(wpm)wpm.textContent=String(Math.round(words*60/Math.max(1,window.timeElapsed)));
+        },1000);
+        return;
+    }
     if (window.appState && window.appState.selectedMode === 'mosaic') {
         window.MosaicGame.start();
     }
@@ -437,6 +495,11 @@ window.handleSpeechEnd = function() {
         return;
     }
     if(recordingIndicator) recordingIndicator.classList.add('hidden');
+    if(window.psSupportPractice){
+        clearInterval(window.gameTimer);window.gameTimer=null;
+        btnStartTurn?.classList.remove('hidden');btnFinishTurn?.classList.remove('hidden');
+        if(statusText)statusText.textContent='一時停止中';return;
+    }
     if (window.timeLeft > 0) {
         if(btnStartTurn) { btnStartTurn.classList.remove('hidden'); btnStartTurn.classList.add('animate-attention'); }
         if(btnFinishTurn) btnFinishTurn.classList.add('hidden'); 
@@ -477,6 +540,7 @@ window.stopRecording = function() {
 };
 
 window.showComboAnimation = function(multiplier, points) {
+    if(window.psSupportPractice){window.PicSpeakKeywordSupport?.reward('×'+multiplier+' COMBO!');return;}
     const comboOverlay = document.getElementById('combo-overlay');
     const comboContent = document.getElementById('combo-content');
     if(!comboOverlay || !comboContent) return;
@@ -486,6 +550,7 @@ window.showComboAnimation = function(multiplier, points) {
 };
 
 window.showPerfectAnimation = function(points) {
+    if(window.psSupportPractice){window.PicSpeakKeywordSupport?.reward('Great! ✓');return;}
     const perfectOverlay = document.getElementById('perfect-overlay');
     const perfectContent = document.getElementById('perfect-content');
     if(!perfectOverlay || !perfectContent) return;
