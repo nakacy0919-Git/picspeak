@@ -1,0 +1,20 @@
+name: Snapshot scene highlight audit
+on:
+  pull_request:
+    paths:
+      - 'js/scene_highlight.js'
+      - 'js/scoring.js'
+      - 'scripts/audit-scene-highlights.cjs'
+      - 'data/themes/**'
+      - 'data/theme_catalog.json'
+      - '.github/workflows/scene-highlight-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node scripts/audit-scene-highlights.cjs
