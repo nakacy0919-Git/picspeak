@@ -432,6 +432,8 @@ window.startPrePracticeWithTheme = async function(id) {
     }
 
     window.prePracticeCurrentType = 'words';
+    const entry=document.getElementById('ps-pre-support-entry');
+    if(entry)entry.hidden=window.appState.selectedMode!=='snapshot'||Boolean(window.appState.formId);
     if(typeof window.renderPrePracticeList === 'function') {
         window.renderPrePracticeList();
     }
@@ -616,7 +618,11 @@ document.addEventListener('click', function(event) {
     }
 });
 
-window.startGameWithTheme = async function(id) {
+window.startGameWithTheme = async function(id,options={}) {
+    const supportPractice=options?.supportPractice===true&&window.appState?.selectedMode==='snapshot'&&!window.appState.formId;
+    window.psSupportPractice=false;
+    const supportControl=document.getElementById('support-toggle');
+    if(supportControl)supportControl.checked=false;
     // End the previous attempt before resetting game state.
     if (window.myRecognition) {
         window.myRecognition.onend = null;
@@ -782,8 +788,19 @@ window.startGameWithTheme = async function(id) {
     } else {
         if (typeof showView === 'function') showView(document.getElementById('view-play'));
     }
-    // Presentation hook: fired only after the theme has loaded and the challenge is ready.
-    document.dispatchEvent(new CustomEvent('picspeak:challenge-ready', {detail: {id: String(id), mode: window.appState.selectedMode, level: window.appState.selectedLevel, seconds: window.appState.customTimeLimit, support: Boolean(document.getElementById('support-toggle')?.checked)}}));
+    // Pre-practice is a separate session; it must not feed the formal challenge,
+    // Daily/Weekly Challenge, XP or Classroom submission.
+    window.psSupportPractice=supportPractice;
+    if(supportControl)supportControl.checked=supportPractice;
+    const detail={id:String(id),mode:window.appState.selectedMode,level:window.appState.selectedLevel,seconds:window.appState.customTimeLimit,support:supportPractice};
+    if(supportPractice){
+        document.getElementById('view-pre-practice')?.classList.add('hidden');
+        document.getElementById('view-play')?.classList.remove('ps-focused');
+        document.getElementById('ps-focus-toggle')?.classList.add('hidden');
+        promptImage?.classList.remove('blur-md');
+        promptImage?.classList.add('blur-none');
+        window.PicSpeakKeywordSupport?.reset(detail);
+    }else document.dispatchEvent(new CustomEvent('picspeak:challenge-ready',{detail}));
 };
 
 window.playResultTTS = function(text) {
@@ -808,7 +825,21 @@ window.changeTranscriptSize = function(delta) {
     }
 };
 
+window.leaveSupportPractice=function(){
+    if(!window.psSupportPractice)return false;
+    window.psSupportPractice=false;
+    clearInterval(window.gameTimer);window.gameTimer=null;
+    clearInterval(window.supportInterval);window.supportInterval=null;
+    window.stopSpeech?.();window.isRecording=false;
+    const toggle=document.getElementById('support-toggle');if(toggle)toggle.checked=false;
+    window.PicSpeakKeywordSupport?.reset({mode:'snapshot',support:false,level:window.appState.selectedLevel});
+    document.getElementById('view-play')?.classList.add('hidden');
+    document.getElementById('view-pre-practice')?.classList.remove('hidden');
+    window.renderPrePracticeList?.();
+    return true;
+};
 window.finishGameAndShowResult = async function() {
+    if(window.leaveSupportPractice())return;
     if (window.__snapshotFinishingResult) return;
     window.__snapshotFinishingResult = true;
     clearInterval(window.gameTimer);
@@ -1434,6 +1465,7 @@ document.addEventListener('click', (e) => {
 
     const btnHome = e.target.closest('.action-btn-home');
     if (btnHome) {
+        if(window.leaveSupportPractice()){document.getElementById('view-pre-practice')?.classList.add('hidden');}
         if(window.isRecording && typeof window.stopSpeech === 'function') window.stopSpeech();
         window.isRecording = false;
         clearInterval(window.gameTimer);
@@ -1449,6 +1481,7 @@ document.addEventListener('click', (e) => {
 
     const btnBack = e.target.closest('.action-btn-back');
     if (btnBack) {
+        if(window.leaveSupportPractice())return;
         if(window.isRecording && typeof window.stopSpeech === 'function') window.stopSpeech();
         window.isRecording = false;
         clearInterval(window.gameTimer);
@@ -1504,6 +1537,13 @@ document.addEventListener('click', (e) => {
         return;
     }
 
+    const supportPracticeBtn=e.target.closest('#btn-pre-support');
+    if(supportPracticeBtn){
+        if(supportPracticeBtn.disabled||!window.tempSelectedThemeId||window.appState.selectedMode!=='snapshot'||window.appState.formId)return;
+        supportPracticeBtn.disabled=true;
+        Promise.resolve(window.startGameWithTheme(window.tempSelectedThemeId,{supportPractice:true})).finally(()=>{supportPracticeBtn.disabled=false;});
+        return;
+    }
     const btnStartFromPractice = e.target.closest('#btn-start-from-practice');
     if (btnStartFromPractice) {
         const preView = document.getElementById('view-pre-practice');
