@@ -2083,6 +2083,217 @@ window.PicSpeakSceneHighlight=(function(){
       "w": 48,
       "h": 51
     }
+  },
+  "theme_l2_016": {
+    "they look happy": {
+      "label": "三人の生徒とカヤック",
+      "x": 52,
+      "y": 55,
+      "w": 88,
+      "h": 83
+    },
+    "another girl is taking a picture": {
+      "label": "右側の写真を撮る少女",
+      "x": 84,
+      "y": 51,
+      "w": 17,
+      "h": 72
+    },
+    "they are wearing life jackets": {
+      "label": "三人の救命胴衣",
+      "x": 53,
+      "y": 42,
+      "w": 78,
+      "h": 34
+    },
+    "the other girl is standing on the dock and taking photographs": {
+      "label": "右側の写真を撮る少女",
+      "x": 84,
+      "y": 51,
+      "w": 17,
+      "h": 72
+    },
+    "one of his companions is carefully launching another kayak from the shallow water near the shore": {
+      "label": "左側の少女と黄色いカヤック",
+      "x": 34,
+      "y": 65,
+      "w": 45,
+      "h": 69
+    },
+    "the scene illustrates how outdoor recreation can combine physical exercise exploration photography and an appreciation of the natural environment": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    }
+  },
+  "theme_l2_021": {
+    "a girl is taking a picture": {
+      "label": "左側の写真を撮る少女",
+      "x": 17,
+      "y": 61,
+      "w": 20,
+      "h": 78
+    },
+    "another girl is using a screen": {
+      "label": "右側の少女と操作画面",
+      "x": 81,
+      "y": 70,
+      "w": 38,
+      "h": 60
+    },
+    "a big ray is swimming in the tank": {
+      "label": "水槽上部のエイ",
+      "x": 45,
+      "y": 18,
+      "w": 28,
+      "h": 32
+    },
+    "she looks impressed by the size of the animal": {
+      "label": "エイを撮る少女と水槽",
+      "x": 34,
+      "y": 28,
+      "w": 53,
+      "h": 48
+    },
+    "her expression suggests that she is captivated by the scale and graceful movement of the animal": {
+      "label": "エイを撮る少女と水槽",
+      "x": 34,
+      "y": 28,
+      "w": 53,
+      "h": 48
+    },
+    "the scene illustrates how a recreational visit can also provide opportunities to learn about biodiversity habitats and marine conservation": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    }
+  },
+  "theme_l2_024": {
+    "two friends are sitting in a cafe": {
+      "label": "カフェで話す二人",
+      "x": 45,
+      "y": 46,
+      "w": 51,
+      "h": 66
+    },
+    "they look very happy": {
+      "label": "カフェで話す二人",
+      "x": 45,
+      "y": 46,
+      "w": 51,
+      "h": 66
+    },
+    "they are talking together": {
+      "label": "カフェで話す二人",
+      "x": 45,
+      "y": 46,
+      "w": 51,
+      "h": 66
+    },
+    "the two friends are catching up in a cozy cafe": {
+      "label": "カフェで話す二人",
+      "x": 45,
+      "y": 46,
+      "w": 51,
+      "h": 66
+    },
+    "they both look relaxed and pleased to be spending time together": {
+      "label": "カフェで話す二人",
+      "x": 45,
+      "y": 46,
+      "w": 51,
+      "h": 66
+    },
+    "their relaxed posture and warm smiles indicate a comfortable sense of companionship": {
+      "label": "カフェで話す二人",
+      "x": 45,
+      "y": 46,
+      "w": 51,
+      "h": 66
+    }
+  },
+  "theme_l2_025": {
+    "two people are resting in a park": {
+      "label": "木陰で休む二人",
+      "x": 51,
+      "y": 64,
+      "w": 50,
+      "h": 66
+    },
+    "he is sitting under a big tree": {
+      "label": "男性と頭上の木",
+      "x": 48,
+      "y": 46,
+      "w": 60,
+      "h": 92
+    },
+    "they look relaxed": {
+      "label": "木陰で休む二人",
+      "x": 51,
+      "y": 64,
+      "w": 50,
+      "h": 66
+    },
+    "the two friends seem relaxed after walking through the park": {
+      "label": "木陰で休む二人",
+      "x": 51,
+      "y": 64,
+      "w": 50,
+      "h": 66
+    },
+    "the enormous branches overhead create a shaded and secluded resting area surrounded by lush vegetation": {
+      "label": "頭上の枝と緑の木陰",
+      "x": 52,
+      "y": 24,
+      "w": 96,
+      "h": 48
+    },
+    "the scene illustrates how an outdoor excursion can provide opportunities for physical activity relaxation navigation and appreciation of nature": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    }
+  },
+  "theme_l2_027": {
+    "the boy is shooting the ball": {
+      "label": "中央の選手と空中のボール",
+      "x": 49,
+      "y": 38,
+      "w": 18,
+      "h": 72
+    },
+    "he is jumping in the air": {
+      "label": "中央の選手と空中のボール",
+      "x": 49,
+      "y": 38,
+      "w": 18,
+      "h": 72
+    },
+    "another boy is standing under the basket": {
+      "label": "右側のリバウンドを待つ選手",
+      "x": 74,
+      "y": 58,
+      "w": 17,
+      "h": 55
+    },
+    "he is waiting for the ball": {
+      "label": "右側のリバウンドを待つ選手",
+      "x": 74,
+      "y": 58,
+      "w": 17,
+      "h": 55
+    },
+    "the female player is maneuvering through a series of cones in order to develop greater agility and ball handling control": {
+      "label": "左側の選手とカラーコーン",
+      "x": 20,
+      "y": 68,
+      "w": 35,
+      "h": 58
+    },
+    "his raised hands and bent knees suggest that he is prepared to retrieve the ball immediately after the shot": {
+      "label": "右側のリバウンドを待つ選手",
+      "x": 74,
+      "y": 58,
+      "w": 17,
+      "h": 55
+    }
   }
 };
   function visualOverride(text,themeId){
