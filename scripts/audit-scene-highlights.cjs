@@ -15,8 +15,8 @@ assert.equal(resolve('A girl is wearing a hat.',{girl1:{x:30,y:50,word:'girl'},h
 assert.equal(resolve('Many passengers are standing.',{passenger1:{x:10,y:30,word:'passenger'},passenger2:{x:90,y:30,word:'passenger'}},'legacy').kind,'combined');
 assert.equal(resolve('A woman is reading a book.',{woman:{x:20,y:40},book:{x:80,y:60}},'legacy').kind,'combined');
 assert.equal(resolve('The teacher is demonstrating a pose.',{},'theme_396').label,'先生と説明図');
-assert.equal(resolve('They are forming a structure together.',{},'theme_396'),null);
-assert.equal(resolve('A girl is wearing a white hat.',{hat1:{x:58,y:48}},'theme_390'),null);
+assert.equal(resolve('They are forming a structure together.',{},'theme_396').kind,'not-depicted');
+assert.equal(resolve('A girl is wearing a white hat.',{hat1:{x:58,y:48}},'theme_390').kind,'not-depicted');
 assert.equal(resolve('They sit on a colorful mat.',{},'theme_390').label,'ピクニックシート');
 assert.equal(resolve('The boxer on the right is wearing blue gloves.',{},'theme_l2_071').label,'青いグローブ');
 assert.equal(resolve('There is a white helmet on the table.',{},'theme_l2_074').label,'白いヘルメット');
@@ -31,17 +31,19 @@ for(const entry of catalog){
   const theme=Array.isArray(raw)?raw[0]:raw;
   assert(theme&&theme.scoringData,entry.id+': missing scoringData');
   const targets=[...new Map(Object.values(theme.scoringData).flatMap(level=>['words','chunks','sentences'].flatMap(kind=>(level[kind]||[]).map(a=>[kind+':'+a.text,{...a,kind}])))).values()];
-  const row={id:entry.id,title:entry.titleJa,legacy:!String(entry.id).startsWith('theme_l2_'),pins:Object.keys(theme.pins||{}).length,total:targets.length,counts:{},sentences:0,unresolvedSentences:0,unresolved:[]};
+  const row={id:entry.id,title:entry.titleJa,legacy:!String(entry.id).startsWith('theme_l2_'),pins:Object.keys(theme.pins||{}).length,total:targets.length,counts:{},sentences:0,unresolvedSentences:0,unresolved:[],sceneWide:[],notDepicted:[]};
   for(const item of targets){
     const found=resolve(item.text,theme.pins,theme.id,'',item.region||item.pin);
     const kind=found?.kind||'unresolved';row.counts[kind]=(row.counts[kind]||0)+1;
     if(item.kind==='sentences')row.sentences++;
+    if(kind==='scene-wide')row.sceneWide.push({text:item.text,ja:item.ja,kind:item.kind});
+    if(kind==='not-depicted')row.notDepicted.push({text:item.text,ja:item.ja,kind:item.kind});
     if(!found){row.unresolved.push({text:item.text,ja:item.ja,kind:item.kind});if(item.kind==='sentences')row.unresolvedSentences++;}
     else {assert(Number.isFinite(Number(found.pin.x))&&Number.isFinite(Number(found.pin.y)),entry.id+': invalid region');assert(Number(found.pin.x)>=0&&Number(found.pin.x)<=100&&Number(found.pin.y)>=0&&Number(found.pin.y)<=100,entry.id+': out of bounds');}
   }
   rows.push(row);
 }
-function summarize(rows){return {themes:rows.length,pins:rows.reduce((n,r)=>n+r.pins,0),expressions:rows.reduce((n,r)=>n+r.total,0),unresolved:rows.reduce((n,r)=>n+r.unresolved.length,0),sentences:rows.reduce((n,r)=>n+r.sentences,0),unresolvedSentences:rows.reduce((n,r)=>n+r.unresolvedSentences,0),zeroPins:rows.filter(r=>r.pins===0).map(r=>r.id)};}
+function summarize(rows){return {themes:rows.length,pins:rows.reduce((n,r)=>n+r.pins,0),expressions:rows.reduce((n,r)=>n+r.total,0),unresolved:rows.reduce((n,r)=>n+r.unresolved.length,0),sentences:rows.reduce((n,r)=>n+r.sentences,0),unresolvedSentences:rows.reduce((n,r)=>n+r.unresolvedSentences,0),sceneWide:rows.reduce((n,r)=>n+r.sceneWide.length,0),notDepicted:rows.reduce((n,r)=>n+r.notDepicted.length,0),visualRegion:rows.reduce((n,r)=>n+(r.counts['visual-region']||0),0),zeroPins:rows.filter(r=>r.pins===0).map(r=>r.id)};}
 const summary={all:summarize(rows),legacy:summarize(rows.filter(r=>r.legacy)),newSeries:summarize(rows.filter(r=>!r.legacy))};
 fs.writeFileSync('highlight-audit.json',JSON.stringify({method:'Data-only audit, not visual verification; unresolved entries use labeled whole-scene fallback.',summary,rows},null,2));
 console.log('HIGHLIGHT_AUDIT '+JSON.stringify(summary));
