@@ -415,6 +415,7 @@
       sceneImage.addEventListener('load',paintPracticeHighlight);
       try{const src=new URL(attempt.sceneImage,document.baseURI);if(!attempt.sceneImage||!['https:','http:'].includes(src.protocol))fail();else sceneImage.src=src.href;}catch(_){fail();}
     }
+    applyCompactResultLayout();
     refresh();
 
     // Daily Challenge consumes confirmed results only; the existing score is unchanged.
@@ -569,6 +570,19 @@
     }
   }
 
+  // Move the existing category controls, not copies: touch and scoring state survive rotation.
+  function applyCompactResultLayout(){
+    const view=document.getElementById('view-result');
+    const feedback=view?.querySelector('.snapshot-feedback');
+    const panel=feedback?.querySelector('.snapshot-category-panel');
+    const review=feedback?.querySelector('.snapshot-review-embedded');
+    const top=review?.querySelector('.snapshot-review-top');
+    if(!view||!feedback||!panel||!review||!top)return;
+    const compact=window.matchMedia('(min-width:700px) and (max-width:1600px) and (any-pointer:coarse), (min-width:700px) and (max-width:1180px) and (max-height:760px)').matches;
+    feedback.classList.toggle('snapshot-tablet-compact',compact);
+    if(compact&&panel.parentElement!==top)top.insertBefore(panel,top.querySelector('#snapshot-goal-back'));
+    else if(!compact&&panel.parentElement!==feedback)feedback.insertBefore(panel,review);
+  }
   function init() {
     if (typeof originalRender !== 'function') return;
     window.renderSnapshotResult=function() {
@@ -582,7 +596,7 @@
       return renderNewResult();
     };
     document.addEventListener('click',handleClick);
-    window.addEventListener('resize',paintPracticeHighlight);
+    window.addEventListener('resize',()=>{applyCompactResultLayout();paintPracticeHighlight();});
     document.addEventListener('click',e=>{if(inlinePractice&&e.target.closest('.action-btn-home,.action-btn-back,#btn-play-again'))window.closePracticeModal?.();},true);
     const resultView=document.getElementById('view-result');
     if(resultView)new MutationObserver(()=>{if(inlinePractice&&resultView.classList.contains('hidden'))window.closePracticeModal?.();}).observe(resultView,{attributes:true,attributeFilter:['class']});
