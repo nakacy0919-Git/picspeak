@@ -1382,24 +1382,38 @@ window.showExcellentPrompt = function() {
     prompt.addEventListener('animationend', () => { prompt.remove(); });
 };
 
-window.closePracticeModal = function() {
-    window.appState.isPracticeMode = false;
+window.cancelPracticeRecognition = function() {
     // Discard stale callbacks when navigating away, including while STOP is finalizing.
     const rec=window.practiceRec;
     window.practiceRec=null;
     window.practiceStopping=false;
     window.isPracticeRecording=false;
     if(rec){rec.onresult=rec.onend=rec.onerror=null;try{rec.abort();}catch(e){}}
+};
+window.closePracticeModal = function() {
+    window.appState.isPracticeMode=false;
+    window.cancelPracticeRecognition();
     const modal = document.getElementById('practice-modal');
     if (modal) modal.classList.add('hidden');
 };
 
+window.updatePracticeAccuracy=function(rate,phase='ready'){
+    const gauge=document.getElementById('ps-practice-accuracy');if(!gauge)return;
+    const valid=rate!==null&&rate!==undefined&&Number.isFinite(Number(rate));
+    const value=valid?Math.max(0,Math.min(100,Math.round(Number(rate)))):0;
+    gauge.dataset.phase=phase;gauge.dataset.band=!valid?'none':value>=80?'good':value>=50?'mid':'low';
+    gauge.style.setProperty('--accuracy',String(value));
+    const meter=document.getElementById('ps-practice-accuracy-meter');if(meter){if(valid)meter.setAttribute('aria-valuenow',String(value));else meter.removeAttribute('aria-valuenow');}
+    const number=document.getElementById('ps-practice-accuracy-number');if(number)number.textContent=valid?value+'%':'—';
+    const status=document.getElementById('ps-practice-accuracy-status');if(status)status.textContent=phase==='final'?(value>=80?'Excellent! 合格':value>=50?'Good! もう少し':'もう一度挑戦しよう'):phase==='live'?'認識中・暫定値':phase==='error'?'再試行してください':'音読すると一致率を表示';
+};
 // Remedial practice is independent of the original Snapshot score.
 window.finishPracticeSuccess = function(rate) {
     if (window.practiceSuccess || rate < 80 || !window.appState?.isPracticeMode) return;
     window.practiceSuccess = true;
     window.isPracticeRecording = false;
     window.practiceBestRate = rate;
+    window.updatePracticeAccuracy(rate,'final');
     const completedRec=window.practiceRec;
     window.practiceRec=null;window.practiceStopping=false;
     if(completedRec){completedRec.onresult=completedRec.onend=completedRec.onerror=null;try{completedRec.stop();}catch(e){}}
@@ -1419,6 +1433,7 @@ window.finishPracticeSuccess = function(rate) {
             ? '🌟 Excellent! Accuracy ' + rate + '% 一致！'
             : '✨ Excellent! Accuracy ' + rate + '% 一致！';
         feedbackEl.style.color = '#16a34a';
+        if(document.getElementById('practice-modal')?.classList.contains('snapshot-inline-practice'))feedbackEl.textContent='';
     }
     if (btn) {btn.disabled=false;btn.innerHTML = '<span style="font-size:1.5em">🔄</span> RETRY';}
 };
@@ -1461,6 +1476,7 @@ window.togglePracticeRecording = function() {
             const finalRate = window.picSpeakPracticeMatchRate(target, finalText);
             window.appState.practiceRawTranscript = text;
             window.practiceBestRate = Math.max(window.practiceBestRate || 0, rate);
+            window.updatePracticeAccuracy(text?rate:null,'live');
             if (transcriptEl) {
                 transcriptEl.innerText = text || 'Listening...';
                 transcriptEl.style.color = '#ef4444';
@@ -1469,7 +1485,7 @@ window.togglePracticeRecording = function() {
                 window.finishPracticeSuccess(finalRate);
             } else if (feedbackEl && text) {
                 feedbackEl.classList.remove('hidden');
-                feedbackEl.textContent = rate + '% 一致' + (rate >= 80 ? '｜音声を確認中…' : '｜もう少し！');
+                feedbackEl.textContent = inline()?'':rate + '% 一致' + (rate >= 80 ? '｜音声を確認中…' : '｜もう少し！');
                 feedbackEl.style.color = rate >= 80 ? '#16a34a' : '#ca8a04';
             }
         };
@@ -1477,6 +1493,7 @@ window.togglePracticeRecording = function() {
         rec.onerror = event => {
             if(rec!==window.practiceRec)return;
             window.practiceRec=null;window.practiceStopping=false;
+            window.updatePracticeAccuracy(null,'error');
             rec.onresult=rec.onend=rec.onerror=null;try{rec.abort();}catch(e){}
             window.isPracticeRecording=false;
             if(btn){btn.disabled=false;btn.textContent='RETRY';}
@@ -1493,6 +1510,7 @@ window.togglePracticeRecording = function() {
                 const rate = window.picSpeakPracticeMatchRate(
                     window.appState.practiceTargetText, window.appState.practiceRawTranscript);
                 window.practiceRec=null;
+                window.updatePracticeAccuracy(rate,'final');
                 if (rate >= 80) {
                     window.finishPracticeSuccess(rate);
                     return;
@@ -1507,6 +1525,7 @@ window.togglePracticeRecording = function() {
                         feedbackEl.textContent = '💪 Keep Trying! Accuracy ' + rate + '% 一致。';
                         feedbackEl.style.color = '#db2777';
                     }
+                    if(inline())feedbackEl.textContent='';
                 }
             } else {
                 try { rec.start(); } catch(e) {window.isPracticeRecording=false;window.practiceRec=null;if(btn){btn.disabled=false;btn.textContent='RETRY';}if(feedbackEl){feedbackEl.classList.remove('hidden');feedbackEl.textContent='音声認識を再開できませんでした。再試行してください。';}}
@@ -1525,6 +1544,7 @@ window.togglePracticeRecording = function() {
         setTimeout(()=>{if(window.practiceRec===stoppingRec&&window.practiceStopping){stoppingRec.onend?.();try{stoppingRec.abort();}catch(e){}}},2500);
     } else {
         window.appState.practiceRawTranscript = ""; window.practiceSuccess = false; window.practiceBestRate = 0;
+        window.updatePracticeAccuracy(null,'live');
         if(transcriptEl) { transcriptEl.innerHTML = "Listening..."; transcriptEl.style.color = "#ef4444"; }
         if(feedbackEl) { feedbackEl.classList.add('hidden'); feedbackEl.innerHTML = ""; }
         if(btn) btn.innerHTML = '<span style="font-size: 1.5em; vertical-align: middle;">🛑</span> STOP';
@@ -1534,6 +1554,8 @@ window.togglePracticeRecording = function() {
 };
 
 window.openPractice = function(text, ja) {
+    window.cancelPracticeRecognition();
+    window.updatePracticeAccuracy(null,'ready');
     window.appState.isPracticeMode = true; window.appState.practiceTargetText = text; window.appState.practiceRawTranscript = ""; window.practiceSuccess = false; 
     const modal = document.getElementById('practice-modal'); if (!modal) return;
     const targetEl = document.getElementById('practice-target'); const jaEl = document.getElementById('practice-ja');
