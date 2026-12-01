@@ -361,6 +361,8 @@
 </style>
 
 <style id="ps-support-flight-style">
+#ps-support-reward[hidden]{display:none!important}
+#ps-support-reward{font-size:12px;font-weight:900;color:#b45309;background:#fff7d6;border-radius:999px;padding:3px 8px;margin-left:auto;white-space:nowrap}
 #view-play.ps-keyword-support #ps-play-timer,#view-play.ps-keyword-support #ps-play-timer-home,#view-play.ps-keyword-support #timer-bar{display:none!important}
 #view-play.ps-keyword-support #timer-bar{height:0!important}
 #view-play.ps-keyword-support #timer-bar-parent{display:none!important}
@@ -767,7 +769,7 @@
                     <span id="timer-text" class="text-2xl md:text-3xl font-black text-gray-900 w-12 md:w-16 text-right">30s</span>
                 </div></div>
             </div>
-            <div class="w-full bg-gray-200 h-1.5 md:h-2 shrink-0"><div id="timer-bar" class="h-full bg-sns-gradient w-full timer-transition"></div></div>
+            <div id="timer-bar-parent" class="w-full bg-gray-200 h-1.5 md:h-2 shrink-0"><div id="timer-bar" class="h-full bg-sns-gradient w-full timer-transition"></div></div>
             <div class="flex-1 flex flex-col md:flex-row overflow-hidden relative w-full h-full">
                 <div id="image-panel" class="relative w-full md:w-1/2 h-48 md:h-full bg-white shrink-0 overflow-hidden flex flex-row items-center justify-center border-b md:border-b-0 md:border-r border-gray-200 shadow-inner md:shadow-none">
                     <img id="prompt-image" src="" alt="Prompt" class="absolute inset-0 w-full h-full object-contain filter transition-all duration-300">
@@ -814,7 +816,7 @@
                             </div>
                         </div>
                         <section id="ps-support-panel" aria-label="サポート例文" hidden>
-                            <div class="ps-support-header"><strong>Support Mode</strong><span id="ps-support-count">0 / 0</span></div>
+                            <div class="ps-support-header"><strong>Support Mode</strong><span id="ps-support-reward" hidden aria-live="polite"></span><span id="ps-support-count">0 / 0</span></div>
                             <div id="ps-support-empty">画像を見て、英単語を話そう。</div>
                             <div id="ps-support-cards"></div>
                         </section>
