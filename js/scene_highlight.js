@@ -15,7 +15,8 @@ window.PicSpeakSceneHighlight=(function(){
   function resolve(text,pins,themeId,key='',explicit=null){
     const words=tokens(text);
     if(!words.length)return null;
-    if(valid(explicit))return {pin:explicit,label:'登録範囲',kind:'registered'};
+    if(explicit?.scope==='scene'||explicit?.scope==='unshown')return {pin:{x:50,y:50,w:100,h:100},label:explicit.label||(explicit.scope==='unshown'?'画像内に明確な描写なし':'場面全体'),kind:explicit.scope==='unshown'?'not-depicted':'scene-wide'};
+    if(valid(explicit))return {pin:explicit,label:explicit.label||'登録範囲',kind:'registered'};
     // Review regions for Missing Wallet, measured approximately from the actual scene.
     // Cover the depicted action, not merely a single keyword or its old point.
     if(String(themeId)==='theme_l2_001'){
@@ -117,7 +118,7 @@ window.PicSpeakSceneHighlight=(function(){
     mark.style.left=(b.left-f.left+(b.width-w)/2+x-(frame.clientLeft||0))+'px';
     mark.style.top=(b.top-f.top+(b.height-h)/2+y-(frame.clientTop||0))+'px';
     mark.style.width=bw+'px';mark.style.height=bh+'px';
-    mark.dataset.scope=res?'region':'scene';
+    mark.dataset.scope=res&&!['scene-wide','not-depicted'].includes(res.kind)?'region':'scene';
     if(labelEl)labelEl.textContent=res?res.label:'場面全体・位置未特定';
     mark.hidden=false;return true;
   }
