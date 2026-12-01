@@ -1810,6 +1810,279 @@ window.PicSpeakSceneHighlight=(function(){
       "w": 18,
       "h": 35
     }
+  },
+  "theme_l2_023": {
+    "they look happy": {
+      "label": "三人の演奏者",
+      "x": 48,
+      "y": 55,
+      "w": 91,
+      "h": 90
+    },
+    "another girl is singing": {
+      "label": "右側の歌い手",
+      "x": 81,
+      "y": 50,
+      "w": 20,
+      "h": 86
+    },
+    "she appears to be listening to the guitarist so that they can stay together": {
+      "label": "左側のキーボード奏者",
+      "x": 18,
+      "y": 57,
+      "w": 34,
+      "h": 81
+    },
+    "she is keeping the rhythm with one hand while singing": {
+      "label": "右側の歌い手",
+      "x": 81,
+      "y": 50,
+      "w": 20,
+      "h": 86
+    },
+    "she appears highly engaged as she responds to the musical cues provided by the other performers": {
+      "label": "左側のキーボード奏者",
+      "x": 18,
+      "y": 57,
+      "w": 34,
+      "h": 81
+    },
+    "her role appears to involve supporting both the melody and the overall harmony of the ensemble": {
+      "label": "左側のキーボード奏者",
+      "x": 18,
+      "y": 57,
+      "w": 34,
+      "h": 81
+    },
+    "the scene illustrates how a successful musical performance depends on individual skill attentive listening and close coordination among performers": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    }
+  },
+  "theme_l2_036": {
+    "the student is scanning a code": {
+      "label": "左の生徒のスマートフォンと自転車のコード",
+      "x": 34,
+      "y": 63,
+      "w": 18,
+      "h": 36
+    },
+    "the other student is wearing a helmet": {
+      "label": "右の生徒のヘルメット",
+      "x": 79,
+      "y": 20,
+      "w": 11,
+      "h": 13
+    },
+    "the student is pointing at the road": {
+      "label": "右の生徒の指す方向と自転車レーン",
+      "x": 69,
+      "y": 46,
+      "w": 40,
+      "h": 35
+    },
+    "there is a helmet in the basket": {
+      "label": "左の自転車のかごの青いヘルメット",
+      "x": 43,
+      "y": 56,
+      "w": 12,
+      "h": 14
+    },
+    "they are learning together": {
+      "label": "二人の生徒と自転車",
+      "x": 50,
+      "y": 55,
+      "w": 85,
+      "h": 90
+    },
+    "the student is wearing a helmet before starting the ride": {
+      "label": "右の生徒のヘルメット",
+      "x": 79,
+      "y": 20,
+      "w": 11,
+      "h": 13
+    },
+    "the scene illustrates how learning to use an ordinary transportation service can also involve adapting to local technology infrastructure and social conventions": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    }
+  },
+  "theme_l2_037": {
+    "there is a large cafe near the water": {
+      "label": "黒いカフェの建物",
+      "x": 58,
+      "y": 47,
+      "w": 72,
+      "h": 76
+    },
+    "the building is dark and very tall": {
+      "label": "黒いカフェの建物",
+      "x": 58,
+      "y": 47,
+      "w": 72,
+      "h": 76
+    },
+    "there is a green lawn in front of the cafe": {
+      "label": "手前の芝生",
+      "x": 50,
+      "y": 88,
+      "w": 100,
+      "h": 24
+    },
+    "a distinctive modern cafe stands beside a broad waterfront lawn": {
+      "label": "黒いカフェの建物",
+      "x": 58,
+      "y": 47,
+      "w": 72,
+      "h": 76
+    },
+    "its dramatic angular architecture contrasts sharply with the broad relatively simple lawn surrounding the building": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    },
+    "one visitor is approaching the entrance whereas the other is directing attention toward the open waterfront area": {
+      "label": "左と中央の見学者",
+      "x": 24,
+      "y": 79,
+      "w": 39,
+      "h": 35
+    },
+    "the expansive sky scattered clouds grass trees and waterfront structures give the scene an open and atmospheric quality": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    }
+  },
+  "theme_l2_038": {
+    "this is a city street": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    },
+    "there is a wide crosswalk in front": {
+      "label": "手前の横断歩道",
+      "x": 34,
+      "y": 83,
+      "w": 68,
+      "h": 22
+    },
+    "this scene shows a modern intersection in a japanese city": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    },
+    "the scene is easy to describe because the main objects are clearly arranged": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    },
+    "the image presents an orderly urban streetscape centered on a city intersection in contemporary japan": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    },
+    "the wide pedestrian crossing in the foreground forms a clear focal point and leads the viewer's eye toward the waiting vehicles": {
+      "label": "手前の横断歩道",
+      "x": 34,
+      "y": 83,
+      "w": 68,
+      "h": 22
+    },
+    "on the right the repeated striped awnings and columns help frame the sidewalk and create a recognizable architectural rhythm": {
+      "label": "右側の縞模様の日よけと柱",
+      "x": 89,
+      "y": 36,
+      "w": 22,
+      "h": 72
+    }
+  },
+  "theme_l2_067": {
+    "the classroom looks quiet": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    },
+    "they are thinking about success": {
+      "label": "考えながら座っている三人の生徒",
+      "x": 44,
+      "y": 77,
+      "w": 82,
+      "h": 46
+    },
+    "they may have different ideas about what it means to be successful": {
+      "label": "考えながら座っている三人の生徒",
+      "x": 44,
+      "y": 77,
+      "w": 82,
+      "h": 46
+    },
+    "the lesson appears to focus on discussion rather than memorizing facts": {
+      "label": "ホワイトボードに書かれた問い",
+      "x": 60,
+      "y": 35,
+      "w": 53,
+      "h": 22
+    },
+    "the lesson may prompt them to consider whether personal fulfillment should carry as much weight as external achievement": {
+      "label": "ホワイトボードに書かれた問い",
+      "x": 60,
+      "y": 35,
+      "w": 53,
+      "h": 22
+    },
+    "the classroom setting illustrates how education can extend beyond factual knowledge to include reflection on values and life goals": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    },
+    "overall the image provides useful practice in describing introspection subjective criteria philosophical reflection personal values and contrasting notions of success": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    }
+  },
+  "theme_l2_097": {
+    "the line becomes almost flat at the end": {
+      "label": "グラフ右下の横ばい部分",
+      "x": 48,
+      "y": 48,
+      "w": 12,
+      "h": 9
+    },
+    "the numbers are much lower than before": {
+      "label": "下降するグラフ",
+      "x": 32,
+      "y": 30,
+      "w": 48,
+      "h": 51
+    },
+    "the value has fallen from about 250 to around 90": {
+      "label": "下降するグラフ",
+      "x": 32,
+      "y": 30,
+      "w": 48,
+      "h": 51
+    },
+    "the final section appears to be becoming more stable": {
+      "label": "グラフ右下の横ばい部分",
+      "x": 48,
+      "y": 48,
+      "w": 12,
+      "h": 9
+    },
+    "the company may have experienced poor performance for a long time": {
+      "label": "下降するグラフ",
+      "x": 32,
+      "y": 30,
+      "w": 48,
+      "h": 51
+    },
+    "the recent stability may indicate that conditions are no longer getting worse": {
+      "label": "グラフ右下の横ばい部分",
+      "x": 48,
+      "y": 48,
+      "w": 12,
+      "h": 9
+    },
+    "the prolonged downward trajectory indicates that the organization has endured a sustained period of weak performance": {
+      "label": "下降するグラフ",
+      "x": 32,
+      "y": 30,
+      "w": 48,
+      "h": 51
+    }
   }
 };
   function visualOverride(text,themeId){
