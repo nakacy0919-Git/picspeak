@@ -1603,7 +1603,7 @@ document.addEventListener('click', (e) => {
         }
 
         const supportToggle = document.getElementById('support-toggle');
-        if (window.timeElapsed === 0 && supportToggle && supportToggle.checked) {
+        if (window.timeElapsed === 0 && supportToggle && supportToggle.checked && !window.PicSpeakKeywordSupport?.active()) {
             if (typeof getAggregatedData === 'function') {
                 const targetData = getAggregatedData(window.currentTheme, window.appState.selectedLevel);
                 if (typeof window.dropPin === 'function') {
