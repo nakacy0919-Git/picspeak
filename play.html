@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
-    <link rel="stylesheet" href="css/snapshot_result.css?v=20261202-result-preview-1">
+    <link rel="stylesheet" href="css/snapshot_result.css?v=20261202-embedded-review-1">
     <link rel="manifest" href="manifest.json">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -608,11 +608,13 @@
         <button id="btn-close-practice" class="absolute top-6 left-6 text-gray-400 hover:text-gray-900 transition-colors p-2 bg-gray-100 rounded-full w-12 h-12 flex items-center justify-center font-bold text-2xl shadow-sm z-10">&times;</button>
         <div class="flex-1 flex flex-col items-center justify-center p-6 w-full max-w-7xl mx-auto">
             <h3 class="text-sm md:text-xl font-extrabold text-pink-500 uppercase tracking-widest mb-2 border-b-2 border-pink-200 pb-1">Pronunciation Practice</h3>
+            <nav id="ps-practice-navigation" hidden aria-label="未達成例文の移動"><button type="button" id="ps-practice-prev" data-practice-direction="-1" aria-label="前の例文">←</button><span id="ps-practice-position"></span><button type="button" id="ps-practice-next" data-practice-direction="1" aria-label="次の例文">次の例文 →</button></nav>
             <div id="practice-target" class="text-3xl md:text-6xl lg:text-7xl font-black text-gray-900 mb-4 text-center leading-tight"></div>
             <div id="practice-ja" class="text-lg md:text-3xl font-bold text-gray-500 mb-10 text-center"></div>
             <div class="w-full bg-gray-50 rounded-3xl p-6 md:p-12 border border-gray-200 shadow-inner mb-8 min-h-[160px] md:min-h-[250px] flex items-center justify-center relative">
                 <p id="practice-transcript" class="text-2xl md:text-5xl font-medium text-gray-400 italic text-center leading-relaxed">Tap START and speak...</p>
             </div>
+            <div id="ps-practice-accuracy" data-band="none" data-phase="ready"><div id="ps-practice-accuracy-meter" role="meter" aria-label="音声認識の英文一致率" aria-valuemin="0" aria-valuemax="100"><div><strong id="ps-practice-accuracy-number">—</strong></div></div><div class="ps-practice-accuracy-copy"><strong>ACCURACY</strong><span id="ps-practice-accuracy-status">音読すると一致率を表示</span><small>音声認識による英文一致率</small></div></div>
             <div id="practice-feedback" class="h-20 flex items-center justify-center mb-8"></div>
             <button id="btn-start-practice" class="w-full md:w-auto min-w-[320px] sns-btn bg-sns-gradient text-white font-black text-3xl md:text-5xl py-6 px-16 rounded-full shadow-xl hover:scale-[1.02] flex items-center justify-center gap-4 tracking-widest uppercase">
                 <span class="text-4xl md:text-6xl">🎙️</span> START
@@ -1341,8 +1343,8 @@
     <script src="js/detective_game.js"></script>
     <script src="js/detective_result.js"></script>
     <script src="js/oralquest_game.js?v=20261201-support-launch-fix-1"></script>
-    <script src="js/main.js?v=20261202-support-results-1"></script>  
-    <script src="js/snapshot_result_ui.js?v=20261202-result-preview-1"></script>
+    <script src="js/main.js?v=20261202-embedded-review-1"></script>  
+    <script src="js/snapshot_result_ui.js?v=20261202-embedded-review-1"></script>
     <script src="js/grammar_filter.js?v=20261201-gallery-practice-1"></script>
 <script src="js/practice_fit.js?v=20261111-ipad-fit-1"></script>
 
