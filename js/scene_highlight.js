@@ -1134,6 +1134,74 @@ window.PicSpeakSceneHighlight=(function(){
       "h": 84
     }
   },
+  "369": {
+    "they are in a pool": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    },
+    "they swim fast": {
+      "label": "水泳選手とプールのコース",
+      "x": 49,
+      "y": 59,
+      "w": 95,
+      "h": 77
+    },
+    "they are trying hard in a race": {
+      "label": "水泳選手とプールのコース",
+      "x": 49,
+      "y": 59,
+      "w": 95,
+      "h": 77
+    },
+    "they are doing the front crawl which is a very fast swimming style": {
+      "label": "手前のクロールの選手",
+      "x": 37,
+      "y": 81,
+      "w": 69,
+      "h": 26
+    },
+    "they are swimming vigorously because they want to win the race": {
+      "label": "水泳選手とプールのコース",
+      "x": 49,
+      "y": 59,
+      "w": 95,
+      "h": 77
+    }
+  },
+  "371": {
+    "the boy points to a star": {
+      "label": "星空を指さす左側の少年",
+      "x": 20,
+      "y": 61,
+      "w": 37,
+      "h": 76
+    },
+    "she has a star map": {
+      "label": "右側の少女と星座早見表",
+      "x": 79,
+      "y": 65,
+      "w": 41,
+      "h": 70
+    },
+    "the boy is pointing at a star that he found": {
+      "label": "星空を指さす左側の少年",
+      "x": 20,
+      "y": 61,
+      "w": 37,
+      "h": 76
+    },
+    "the boy is pointing toward a specific star while looking through the telescope": {
+      "label": "左側の少年・指さす手・望遠鏡",
+      "x": 32,
+      "y": 59,
+      "w": 60,
+      "h": 82
+    },
+    "because they are so enthusiastic about astronomy they stayed up late tonight": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    }
+  },
   "373": {
     "the man is talking": {
       "label": "中央で話す男性",
@@ -2734,6 +2802,139 @@ window.PicSpeakSceneHighlight=(function(){
       "y": 50,
       "w": 36,
       "h": 100
+    }
+  },
+  "theme_l2_006": {
+    "a man dropped his tray": {
+      "label": "中央のトレーを落とす男性",
+      "x": 51,
+      "y": 47,
+      "w": 24,
+      "h": 73
+    },
+    "he looks very surprised": {
+      "label": "中央の男性の驚いた表情",
+      "x": 49,
+      "y": 23,
+      "w": 11,
+      "h": 20
+    },
+    "a woman is moving her chair": {
+      "scope": "unshown",
+      "label": "画像内に明確な描写なし"
+    },
+    "a man is holding his computer": {
+      "label": "右奥のノートパソコンを持つ男性",
+      "x": 81,
+      "y": 40,
+      "w": 15,
+      "h": 48
+    },
+    "the scene illustrates how several minor mishaps can occur simultaneously in a congested public space and require cooperation from the people nearby": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    }
+  },
+  "theme_l2_015": {
+    "three people are working in the garden": {
+      "label": "ベランダで園芸をする三人",
+      "x": 60,
+      "y": 47,
+      "w": 78,
+      "h": 94
+    },
+    "they look happy": {
+      "label": "ベランダで園芸をする三人",
+      "x": 60,
+      "y": 47,
+      "w": 78,
+      "h": 94
+    },
+    "she is looking at the leaves": {
+      "label": "少女と確認しているトマトの葉",
+      "x": 61,
+      "y": 24,
+      "w": 30,
+      "h": 45
+    },
+    "she is adding fresh soil around the plant": {
+      "label": "母親の手元と土の入った鉢",
+      "x": 41,
+      "y": 65,
+      "w": 28,
+      "h": 57
+    },
+    "the scene illustrates how urban residents can practice sustainable gardening even when they have only a limited amount of outdoor space": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    }
+  },
+  "theme_l2_018": {
+    "the room is being cleaned": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    },
+    "they are working together": {
+      "label": "片付けをする三人と室内",
+      "x": 50,
+      "y": 50,
+      "w": 96,
+      "h": 92
+    },
+    "the room is becoming more organized as they work together": {
+      "label": "片付けをする三人と室内",
+      "x": 50,
+      "y": 50,
+      "w": 96,
+      "h": 92
+    },
+    "her posture suggests that she is considering both the appearance of the room and the amount of natural light available": {
+      "label": "窓辺の母親と鉢植え",
+      "x": 37,
+      "y": 41,
+      "w": 23,
+      "h": 62
+    },
+    "the scene illustrates how an ordinary household task can involve planning cooperation and careful attention to both practicality and appearance": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    }
+  },
+  "theme_l2_020": {
+    "they are working together": {
+      "label": "調べ学習をする三人",
+      "x": 50,
+      "y": 42,
+      "w": 83,
+      "h": 70
+    },
+    "she is checking the table of contents to find the information she needs": {
+      "label": "左側の少女と開いた本",
+      "x": 19,
+      "y": 23,
+      "w": 21,
+      "h": 34
+    },
+    "she appears to be preparing an outline for their presentation": {
+      "label": "右側の少女と付箋・発表構成案",
+      "x": 75,
+      "y": 55,
+      "w": 37,
+      "h": 64
+    },
+    "her use of both printed and digital materials suggests that the group is drawing on multiple sources": {
+      "label": "机上の書籍とデジタル端末",
+      "x": 62,
+      "y": 74,
+      "w": 76,
+      "h": 50
+    },
+    "she seems to be synthesizing information from several sources in order to create a clear and logical structure": {
+      "label": "右側の少女と付箋・発表構成案",
+      "x": 75,
+      "y": 55,
+      "w": 37,
+      "h": 64
     }
   }
 };
