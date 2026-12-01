@@ -1454,6 +1454,7 @@ window.togglePracticeRecording = function() {
     if (!window.practiceRec) {
         const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
         if (!SpeechRec) {
+            window.updatePracticeAccuracy(null,'error');
             if (feedbackEl) { feedbackEl.classList.remove('hidden'); feedbackEl.textContent='このブラウザは音声認識に対応していません。SafariまたはChromeでお試しください。'; }
             return;
         }
@@ -1528,7 +1529,7 @@ window.togglePracticeRecording = function() {
                     if(inline())feedbackEl.textContent='';
                 }
             } else {
-                try { rec.start(); } catch(e) {window.isPracticeRecording=false;window.practiceRec=null;if(btn){btn.disabled=false;btn.textContent='RETRY';}if(feedbackEl){feedbackEl.classList.remove('hidden');feedbackEl.textContent='音声認識を再開できませんでした。再試行してください。';}}
+                try { rec.start(); } catch(e) {window.isPracticeRecording=false;window.practiceRec=null;window.updatePracticeAccuracy(null,'error');if(btn){btn.disabled=false;btn.textContent='RETRY';}if(feedbackEl){feedbackEl.classList.remove('hidden');feedbackEl.textContent='音声認識を再開できませんでした。再試行してください。';}}
             }
         };
 
@@ -1549,7 +1550,7 @@ window.togglePracticeRecording = function() {
         if(feedbackEl) { feedbackEl.classList.add('hidden'); feedbackEl.innerHTML = ""; }
         if(btn) btn.innerHTML = '<span style="font-size: 1.5em; vertical-align: middle;">🛑</span> STOP';
         window.isPracticeRecording = true;
-        try { window.practiceRec.start(); } catch(e){window.isPracticeRecording=false;window.practiceRec=null;if(btn){btn.disabled=false;btn.textContent='RETRY';}if(feedbackEl){feedbackEl.classList.remove('hidden');feedbackEl.textContent='マイクを開始できませんでした。再試行してください。';}}
+        try { window.practiceRec.start(); } catch(e){window.isPracticeRecording=false;window.practiceRec=null;window.updatePracticeAccuracy(null,'error');if(btn){btn.disabled=false;btn.textContent='RETRY';}if(feedbackEl){feedbackEl.classList.remove('hidden');feedbackEl.textContent='マイクを開始できませんでした。再試行してください。';}}
     }
 };
 
