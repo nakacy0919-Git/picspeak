@@ -179,7 +179,7 @@ window.handleSpeechFailure = function(errorCode) {
 
     const btnFinishTurn = document.getElementById('btn-finish-turn');
     if (btnFinishTurn) {
-        btnFinishTurn.classList.add('hidden');
+        btnFinishTurn.classList.toggle('hidden',!window.psSupportPractice);
     }
 
     const statusText = document.getElementById('status-text');
@@ -188,7 +188,7 @@ window.handleSpeechFailure = function(errorCode) {
     }
 
     const promptImage = document.getElementById('prompt-image');
-    if (promptImage && window.appState.selectedMode !== 'mosaic') {
+    if (promptImage && window.appState.selectedMode !== 'mosaic' && !window.psSupportPractice) {
         promptImage.classList.remove('blur-none');
         promptImage.classList.add('blur-md');
     }
