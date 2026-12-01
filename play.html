@@ -1066,15 +1066,30 @@
                 </div>
             </div>
 
+            <div class="ps-class-tools" aria-label="授業用操作">
+                <div class="ps-class-group">
+                    <button type="button" id="ps-class-picture" aria-pressed="false">写真のみ</button>
+                    <button type="button" id="ps-class-reveal">英文を全表示</button>
+                    <button type="button" id="ps-class-hide">英文を隠す</button>
+                </div>
+                <div class="ps-class-group ps-class-timer">
+                    <label for="ps-class-duration">発話タイマー</label>
+                    <select id="ps-class-duration" aria-label="発話時間"><option value="30">30秒</option><option value="45">45秒</option><option value="60" selected>60秒</option><option value="90">90秒</option><option value="120">120秒</option></select>
+                    <output id="ps-class-clock" aria-label="残り時間">1:00</output>
+                    <button type="button" id="ps-class-start">開始</button>
+                    <button type="button" id="ps-class-reset">リセット</button>
+                    <span id="ps-class-status" role="status" class="sr-only"></span>
+                </div>
+            </div>
             <!-- メインコンテンツ -->
-            <div class="flex-1 flex flex-col lg:flex-row p-4 md:p-8 gap-6 md:gap-10 overflow-hidden">
+            <div class="ps-class-layout">
                 <!-- 左：巨大画像 -->
-                <div class="w-full lg:w-[65%] h-full flex items-center justify-center shrink-0">
+                <div class="ps-class-picture-pane">
                     <img id="classroom-image" src="" class="max-w-full max-h-full object-contain rounded-2xl shadow-2xl bg-gray-800/50">
                 </div>
                 
                 <!-- 右：ネイティブ音声＆文表示リスト -->
-                <div class="w-full lg:w-[35%] flex flex-col h-full bg-gray-800/80 rounded-3xl p-6 border border-gray-700 shadow-xl overflow-hidden">
+                <div class="ps-class-model-pane">
                     <h3 class="text-white font-black text-xl mb-4 flex items-center gap-2 border-b border-gray-700 pb-3">
                         <span>🎧</span> Model Audio
                     </h3>
@@ -1615,6 +1630,48 @@ window.addEventListener('storage',e=>{if([KEY,PROGRESS,DAILY,'picspeak_weekly_v1
  $('ps-passport-mini').textContent=state.unlocked.size+'/'+definitions.length;$('ps-pass-count').textContent=state.unlocked.size+' / '+definitions.length+' 獲得';if(dialog.open)render();
 }});
 sync();open.hidden=false;
+})();
+</script>
+<style id="ps-classroom-tools-style">
+#view-classroom .ps-class-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px clamp(12px,2vw,24px);background:#111827;border-bottom:1px solid #334155;flex-shrink:0}
+#view-classroom .ps-class-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#view-classroom .ps-class-tools button,#view-classroom .ps-class-tools select{min-height:40px;border:1px solid #64748b;border-radius:10px;background:#243247;color:#f8fafc;font:700 13px/1.3 system-ui;padding:8px 12px}
+#view-classroom .ps-class-tools button[aria-pressed="true"],#view-classroom #ps-class-start{background:#0f766e;border-color:#5eead4}
+#view-classroom .ps-class-tools button:disabled{opacity:.4;cursor:not-allowed}
+#view-classroom .ps-class-tools button:focus-visible,#view-classroom .ps-class-tools select:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+#view-classroom .ps-class-timer label{font-size:12px;color:#cbd5e1;font-weight:700}
+#view-classroom #ps-class-clock{font:800 25px/1.1 system-ui;color:#f8fafc;font-variant-numeric:tabular-nums;min-width:66px;text-align:center}
+#view-classroom #ps-class-clock.is-ending{color:#fbbf24}
+#view-classroom .ps-class-layout{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(12px,2vw,28px);padding:clamp(12px,2vw,28px);flex:1;min-height:0;overflow:hidden}
+#view-classroom .ps-class-picture-pane{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}
+#view-classroom .ps-class-picture-pane img{width:100%;height:100%;object-fit:contain}
+#view-classroom .ps-class-model-pane{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;background:#1e293b;border:1px solid #475569;border-radius:20px;padding:clamp(12px,2vw,24px)}
+#view-classroom.ps-picture-only .ps-class-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+#view-classroom.ps-picture-only .ps-class-model-pane{display:none}
+@media(max-width:780px) and (orientation:portrait){#view-classroom .ps-class-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr)}#view-classroom>div:first-child{padding:10px 12px;gap:8px;flex-wrap:wrap}#view-classroom .ps-class-tools{gap:6px;padding:8px 12px}#view-classroom .ps-class-tools button,#view-classroom .ps-class-tools select{padding:6px 9px;min-height:36px;font-size:12px}}
+@media(max-height:480px){#view-classroom>div:first-child{padding:6px 12px}#view-classroom .ps-class-tools{padding:5px 12px}#view-classroom .ps-class-layout{padding:8px}}
+</style>
+<script id="ps-classroom-tools-actions">
+(function(){
+'use strict';
+const $=id=>document.getElementById(id),view=$('view-classroom'),picture=$('ps-class-picture'),reveal=$('ps-class-reveal'),hide=$('ps-class-hide'),duration=$('ps-class-duration'),clock=$('ps-class-clock'),start=$('ps-class-start'),reset=$('ps-class-reset'),status=$('ps-class-status');
+if(!view||!picture||!reveal||!hide||!duration||!clock||!start||!reset||!status)return;
+const active=()=>!view.classList.contains('hidden');
+let remaining=Number(duration.value)*1000,deadline=0,interval=null;
+const announce=s=>{status.textContent=s;};
+function render(){const seconds=Math.max(0,Math.ceil(remaining/1000));clock.textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');clock.classList.toggle('is-ending',seconds<=10);start.textContent=deadline?'一時停止':remaining===0?'再開する':remaining===Number(duration.value)*1000?'開始':'再開';}
+function stop(){if(interval!==null)clearInterval(interval);interval=null;deadline=0;}
+function tick(){if(!deadline)return;remaining=Math.max(0,deadline-Date.now());if(!remaining){stop();announce('発話時間終了');}render();}
+function resetTimer(){stop();remaining=Number(duration.value)*1000;announce('タイマーをリセットしました');render();}
+function setPicture(on){view.classList.toggle('ps-picture-only',on);picture.setAttribute('aria-pressed',String(on));picture.textContent=on?'写真と英文':'写真のみ';reveal.disabled=on;hide.disabled=on;}
+function setRevealed(on){if(!active()||view.classList.contains('ps-picture-only'))return;view.querySelectorAll('.classroom-text-reveal').forEach(n=>n.classList.toggle('revealed',on));}
+picture.addEventListener('click',()=>{if(active())setPicture(!view.classList.contains('ps-picture-only'));});
+reveal.addEventListener('click',()=>setRevealed(true));hide.addEventListener('click',()=>setRevealed(false));
+start.addEventListener('click',()=>{if(!active())return;if(deadline){tick();stop();announce('一時停止');render();return;}if(!remaining)remaining=Number(duration.value)*1000;deadline=Date.now()+remaining;interval=setInterval(tick,200);announce('発話タイマー開始');render();});
+reset.addEventListener('click',resetTimer);duration.addEventListener('change',resetTimer);
+new MutationObserver(()=>{if(!active()){resetTimer();setPicture(false);}}).observe(view,{attributes:true,attributeFilter:['class']});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&deadline)tick();});
+render();setPicture(false);
 })();
 </script>
 <script defer src="bridge/copeak-lms-bridge.js"></script>
