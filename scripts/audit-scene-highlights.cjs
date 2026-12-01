@@ -14,6 +14,13 @@ assert.equal(resolve('I see many children.',{boy:{x:30,y:50},girl:{x:70,y:50}},'
 assert.equal(resolve('A girl is wearing a hat.',{girl1:{x:30,y:50,word:'girl'},hat1:{x:31,y:32,word:'hat'}},'legacy').kind,'combined');
 assert.equal(resolve('Many passengers are standing.',{passenger1:{x:10,y:30,word:'passenger'},passenger2:{x:90,y:30,word:'passenger'}},'legacy').kind,'combined');
 assert.equal(resolve('A woman is reading a book.',{woman:{x:20,y:40},book:{x:80,y:60}},'legacy').kind,'combined');
+assert.equal(resolve('The teacher is demonstrating a pose.',{},'theme_396').label,'先生と説明図');
+assert.equal(resolve('They are forming a structure together.',{},'theme_396'),null);
+assert.equal(resolve('A girl is wearing a white hat.',{hat1:{x:58,y:48}},'theme_390'),null);
+assert.equal(resolve('They sit on a colorful mat.',{},'theme_390').label,'ピクニックシート');
+assert.equal(resolve('The boxer on the right is wearing blue gloves.',{},'theme_l2_071').label,'青いグローブ');
+assert.equal(resolve('There is a white helmet on the table.',{},'theme_l2_074').label,'白いヘルメット');
+assert.equal(resolve('The elderly couple is holding a framed black-and-white photograph.',{},'theme_l2_069').label,'家族写真');
 const mark={style:{},dataset:{}},img={naturalWidth:1600,naturalHeight:900,getBoundingClientRect:()=>({left:10,top:10,width:800,height:600})},frame={getBoundingClientRect:()=>({left:10,top:10})},label={};
 assert(paint(mark,img,frame,null,label));assert.equal(mark.dataset.scope,'scene');assert.equal(mark.style.height,'450px');assert.equal(label.textContent,'場面全体・位置未特定');
 assert(paint(mark,img,frame,resolve('book',{book:{x:55,y:50}},'legacy'),label));assert.equal(mark.dataset.scope,'region');
