@@ -102,6 +102,7 @@ window.PicSpeakKeywordSupport=(function(){
         // Reading a displayed sentence should not spawn a chain of extra prompts
         // from its own words. A different standalone keyword still opens a card.
         const normalized=tokens.join(' ');
+        const previousCount=state.cards.length;
         const reading=state.cards.some(c=>{
             const expected=normalize(c.sentence.text);
             return expected===normalized||(tokens.length>1&&expected.startsWith(normalized+' '));
@@ -120,7 +121,9 @@ window.PicSpeakKeywordSupport=(function(){
             }
         }
         for(const card of state.cards)card.done=found.has(card.sentence.text);
-        draw();paintHighlight();
+        draw();
+        if(state.cards.length>previousCount){const host=$('ps-support-cards');if(host)host.scrollTop=0;}
+        paintHighlight();
     }
     function update(finalText,interimText){
         if(!active()||!window.isRecording)return;
