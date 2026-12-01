@@ -287,6 +287,40 @@
 #view-start .ps-progress-content small{color:#64748b}
 #view-start #ps-passport-open{background:#f0fdfa;border-color:#99f6e4;color:#0f766e}
 </style>
+
+<style id="ps-keyword-support-style">
+#ps-support-panel[hidden],#ps-support-empty[hidden],#ps-support-highlight[hidden]{display:none!important}
+#view-play.ps-keyword-support #ps-support-panel{flex:1 1 0;min-height:0;min-width:0;display:flex;flex-direction:column;gap:7px;padding:10px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;margin-bottom:6px}
+#view-play.ps-keyword-support .ps-support-header{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#be185d;font-size:13px;font-weight:900;flex-shrink:0}
+#ps-support-count{color:#64748b;font-size:12px;font-variant-numeric:tabular-nums}
+#ps-support-empty{font-weight:700;color:#64748b;font-size:14px;padding:14px 5px;text-align:center;margin:auto}
+#ps-support-cards{display:flex;flex-direction:column;gap:7px;overflow:auto;min-height:0;overscroll-behavior:contain;scrollbar-width:thin}
+.ps-support-card{flex-shrink:0;border:1px solid #dbeafe;background:#f8fafc;border-radius:12px;padding:9px 12px;color:#0f172a}
+.ps-support-card.is-active{background:#fffaf0;border-color:#f5cd71;box-shadow:0 0 0 2px #fef3c7}
+.ps-support-card.is-done{background:#f0fdf4;border-color:#86efac}
+.ps-support-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.ps-support-key{color:#475569;font-weight:850;font-size:12px;background:#e2e8f0;padding:2px 8px;border-radius:999px;overflow-wrap:anywhere}
+.ps-support-status{font-size:11px;color:#92400e;font-weight:850;white-space:nowrap}
+.ps-support-card.is-done .ps-support-status{color:#047857}
+.ps-support-en{font-weight:900;font-size:clamp(17px,2vw,24px);line-height:1.3;overflow-wrap:anywhere;margin:0}
+.ps-support-ja{font-size:clamp(11px,1.2vw,14px);color:#64748b;line-height:1.4;margin:3px 0 0}
+#view-play.ps-keyword-support #transcript-box{flex:0 1 62px;min-height:32px;max-height:70px;padding:6px 9px;font-size:12px;line-height:1.35;border-radius:10px}
+#view-play.ps-keyword-support .ps-support-transcript-heading{margin-bottom:2px}
+#view-play.ps-keyword-support #pin-container,#view-play.ps-keyword-support #support-text-container{visibility:hidden}
+#ps-support-highlight{position:absolute;z-index:26;pointer-events:none;transform:translate(-50%,-50%);border:2px solid #fde68a;border-radius:24%;background:#fef3c733;box-shadow:0 0 0 4px #fef3c744,0 0 18px #fde68a88}
+@media(max-width:767px){
+#view-play.ps-keyword-support #image-panel{height:clamp(100px,27dvh,220px);max-height:39dvh}
+#view-play.ps-keyword-support #ps-support-panel{padding:7px;gap:5px;border-radius:12px}
+#view-play.ps-keyword-support .ps-live-coverage{padding:5px 8px;margin-bottom:4px}
+#view-play.ps-keyword-support .ps-live-stats{margin-bottom:4px;gap:4px}
+#view-play.ps-keyword-support .ps-live-stats>div{padding:3px}
+#view-play.ps-keyword-support .ps-support-transcript-heading{display:none}
+#view-play.ps-keyword-support #transcript-box{flex-basis:36px;max-height:42px;min-height:24px}
+.ps-support-card{padding:6px 9px}
+.ps-support-en{font-size:17px}
+.ps-support-ja{font-size:11px}
+}
+</style>
 </head>
 <body class="text-gray-900 bg-white overflow-hidden">
     <!-- ★ 追加①: 事前練習か本番かを選ぶポップアップ -->
@@ -638,7 +672,7 @@
                 <div class="w-full max-w-7xl bg-white rounded-2xl md:rounded-3xl p-4 md:p-6 mb-6 md:mb-8 shadow-sm border border-gray-200 flex items-center justify-between">
                     <div>
                         <h3 class="text-lg md:text-2xl font-black text-gray-800 flex items-center gap-2">🛟 Support Mode</h3>
-                        <p class="text-xs md:text-sm font-medium text-gray-500 mt-1">オンにすると、言葉のヒントが画像上に浮かび上がります。</p>
+                        <p class="text-xs md:text-sm font-medium text-gray-500 mt-1">オンにすると、話した単語に関連する登録例文が表示されます。</p>
                     </div>
                     <label class="relative inline-flex items-center cursor-pointer transform scale-100 md:scale-125 origin-right">
                       <input type="checkbox" id="support-toggle" class="sr-only peer">
@@ -691,6 +725,7 @@
                     </div>
                     <div id="pin-container" class="absolute inset-0 pointer-events-none z-20 overflow-hidden"></div>
                     <div id="support-text-container" class="absolute inset-0 pointer-events-none z-[25] overflow-hidden"></div>
+                    <div id="ps-support-highlight" aria-hidden="true" hidden></div>
                     <div id="combo-overlay" class="absolute inset-0 flex items-center justify-center pointer-events-none hidden bg-black/50 backdrop-blur-sm z-30"><div class="text-center" id="combo-content"></div></div>
                     <div id="perfect-overlay" class="absolute inset-0 flex items-center justify-center pointer-events-none hidden bg-white/70 backdrop-blur-md z-40"><div class="text-center" id="perfect-content"></div></div>
                 </div>
@@ -722,7 +757,12 @@
                                 <span class="text-[10px] md:text-xs font-extrabold text-orange-400 uppercase tracking-wider mb-0.5">Score <span id="snapshot-score-preview-badge" class="hidden text-[9px] font-black text-amber-600">暫定</span></span><span id="scoreDisplay" class="text-xl md:text-2xl lg:text-3xl font-black text-orange-600">0</span>
                             </div>
                         </div>
-                        <div class="flex justify-between items-end mb-1 md:mb-2 shrink-0 px-2">
+                        <section id="ps-support-panel" aria-label="サポート例文" hidden>
+                            <div class="ps-support-header"><strong>Support Mode</strong><span id="ps-support-count">0 / 0</span></div>
+                            <div id="ps-support-empty">画像を見て、英単語を話そう。</div>
+                            <div id="ps-support-cards"></div>
+                        </section>
+                        <div class="ps-support-transcript-heading flex justify-between items-end mb-1 md:mb-2 shrink-0 px-2">
                             <div class="text-xs md:text-sm font-extrabold text-gray-400 uppercase tracking-widest">Transcript:</div>
                             <div id="current-level-badge" class="text-[10px] md:text-xs font-extrabold text-white bg-gray-400 px-3 py-1 rounded-full shadow-sm">小学生レベル</div>
                         </div>
@@ -1128,13 +1168,13 @@
     <script src="js/audio.js"></script>   
     <script src="js/storage.js?v=20261201-learning-analytics-1"></script> 
     <script src="js/ui.js"></script>   
-    <script src="js/game.js?v=20261111-fast-pins-1"></script>  
+    <script src="js/game.js?v=20261201-keyword-support-1"></script>  
     <script src="js/ngword_game.js"></script>
     <script src="js/mosaic_game.js"></script>
     <script src="js/detective_game.js"></script>
     <script src="js/detective_result.js"></script>
     <script src="js/oralquest_game.js"></script>
-    <script src="js/main.js?v=20261201-inline-practice-1"></script>  
+    <script src="js/main.js?v=20261201-keyword-support-1"></script>  
     <script src="js/snapshot_result_ui.js?v=20261201-inline-practice-1"></script>
     <script src="js/grammar_filter.js?v=20261110-grounded-v2"></script>
 <script src="js/practice_fit.js?v=20261111-ipad-fit-1"></script>
