@@ -1407,7 +1407,7 @@ window.updatePracticeAccuracy=function(rate,phase='ready'){
     gauge.style.setProperty('--accuracy',String(value));
     const meter=document.getElementById('ps-practice-accuracy-meter');if(meter){if(valid)meter.setAttribute('aria-valuenow',String(value));else meter.removeAttribute('aria-valuenow');}
     const number=document.getElementById('ps-practice-accuracy-number');if(number)number.textContent=valid?value+'%':'—';
-    const status=document.getElementById('ps-practice-accuracy-status');if(status)status.textContent=phase==='final'?(value>=80?'Excellent! 合格':value>=50?'Good! もう少し':'もう一度挑戦しよう'):phase==='live'?'認識中・暫定値':phase==='error'?'再試行してください':'音読すると一致率を表示';
+    const status=document.getElementById('ps-practice-accuracy-status');if(status)status.textContent=phase==='final'?(value>=80?'Excellent! 合格':value>=50?'Good! もう少し':'もう一度挑戦しよう'):phase==='retry'?'あと少し！もう一度':phase==='live'?'認識中・暫定値':phase==='error'?'再試行してください':'音読すると一致率を表示';
 };
 // Remedial practice is independent of the original Snapshot score.
 window.finishPracticeSuccess = function(rate) {
@@ -1423,7 +1423,7 @@ window.finishPracticeSuccess = function(rate) {
         if (rate >= 90 && typeof playSound === 'function') playSound('perfect');
         else window.playSuccessChime();
     } catch(e) { window.playSuccessChime(); }
-    if(!document.getElementById('practice-modal')?.classList.contains('snapshot-inline-practice'))window.createConfetti(rate >= 90 ? 60 : 35);
+    if(!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)window.createConfetti(rate >= 90 ? 60 : 35);
     window.showExcellentPrompt();
     const transcriptEl = document.getElementById('practice-transcript');
     const feedbackEl = document.getElementById('practice-feedback');
@@ -1464,6 +1464,15 @@ window.togglePracticeRecording = function() {
         window.practiceRec.lang = 'en-US'; window.practiceRec.interimResults = true; window.practiceRec.continuous = !window.isIOS; 
         
         const rec=window.practiceRec;
+        let autoConfirm=false,confirmedText='';
+        const exact=(a,b)=>{const x=window.picSpeakTokens(a),y=window.picSpeakTokens(b);return x.length>0&&x.length===y.length&&x.every((w,i)=>w===y[i]);};
+        const confirmExact=()=>{
+            if(autoConfirm||window.practiceStopping)return;
+            autoConfirm=true;window.isPracticeRecording=false;window.practiceStopping=true;
+            if(btn){btn.disabled=true;btn.textContent='確認中…';}
+            try{rec.stop();}catch(_){rec.onend?.();}
+            setTimeout(()=>{if(window.practiceRec===rec&&window.practiceStopping){rec.onend?.();try{rec.abort();}catch(_){}}},2500);
+        };
         rec.onresult = (e) => {
             if(rec!==window.practiceRec||!window.appState?.isPracticeMode||(!window.isPracticeRecording&&!window.practiceStopping))return;
             const pieces = Array.from(e.results || []).map(r => ({
@@ -1477,6 +1486,7 @@ window.togglePracticeRecording = function() {
             const target = window.appState.practiceTargetText || '';
             const rate = window.picSpeakPracticeMatchRate(target, text);
             const finalRate = window.picSpeakPracticeMatchRate(target, finalText);
+            confirmedText=finalText;
             window.appState.practiceRawTranscript = text;
             window.practiceBestRate = Math.max(window.practiceBestRate || 0, rate);
             window.updatePracticeAccuracy(text?rate:null,'live');
@@ -1484,7 +1494,13 @@ window.togglePracticeRecording = function() {
                 transcriptEl.innerText = text || 'Listening...';
                 transcriptEl.style.color = '#ef4444';
             }
-            if (finalRate >= 80 && !inline() && !window.practiceStopping) {
+            if(inline()&&finalRate===100&&exact(target,finalText)){
+                window.appState.practiceRawTranscript=finalText;
+                if(transcriptEl)transcriptEl.innerText=finalText;
+                window.finishPracticeSuccess(100);
+            } else if(inline()&&rate===100&&exact(target,text)&&!window.practiceStopping){
+                confirmExact();
+            } else if (finalRate >= 80 && !inline() && !window.practiceStopping) {
                 window.finishPracticeSuccess(finalRate);
             } else if (feedbackEl && text) {
                 feedbackEl.classList.remove('hidden');
@@ -1511,10 +1527,17 @@ window.togglePracticeRecording = function() {
                 // Manual STOP: accept the latest complete recognition text even
                 // if Safari did not supply a final callback before closing.
                 const rate = window.picSpeakPracticeMatchRate(
-                    window.appState.practiceTargetText, window.appState.practiceRawTranscript);
+                    window.appState.practiceTargetText, autoConfirm?confirmedText:window.appState.practiceRawTranscript);
                 window.practiceRec=null;
-                window.updatePracticeAccuracy(rate,'final');
-                if (rate >= 80) {
+                if(autoConfirm&&!confirmedText){
+                    window.updatePracticeAccuracy(null,'error');
+                    if(btn){btn.disabled=false;btn.textContent='RETRY';}
+                    if(feedbackEl){feedbackEl.classList.remove('hidden');feedbackEl.style.color='#64748b';feedbackEl.textContent='音声の確定結果が取得できませんでした。もう一度お試しください。';}
+                    return;
+                }
+                if(autoConfirm&&transcriptEl)transcriptEl.innerText=confirmedText;
+                window.updatePracticeAccuracy(rate,autoConfirm&&rate<100?'retry':'final');
+                if (rate >= 80 && (!autoConfirm||exact(window.appState.practiceTargetText,confirmedText))) {
                     window.finishPracticeSuccess(rate);
                     return;
                 }

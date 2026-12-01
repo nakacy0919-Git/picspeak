@@ -988,3 +988,9 @@
 #view-result.snapshot-result-mode .snapshot-tablet-compact #ps-practice-accuracy-meter>div{width:50px;height:50px}
 #view-result.snapshot-result-mode .snapshot-tablet-compact #ps-practice-accuracy-number{font-size:18px}
 }
+
+/* Full-match success and image spotlight in the embedded review. */
+#view-result.snapshot-result-mode #snapshot-practice-highlight{z-index:8;border:3px solid #fbbf24;box-shadow:0 0 0 999px #0f172a36,inset 0 0 0 2px #fff9,0 0 12px #fbbf24b0;background:#fef3c71a}
+#practice-modal.snapshot-compact-practice.snapshot-inline-practice #btn-start-practice{width:76%!important;max-width:440px!important;align-self:center!important;margin-inline:auto!important}
+body .excellent-prompt,body .confetti-piece{pointer-events:none;z-index:10001!important}
+@media(max-width:699px){#practice-modal.snapshot-compact-practice.snapshot-inline-practice #btn-start-practice{width:86%!important}}
