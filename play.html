@@ -384,6 +384,58 @@
 @keyframes psSupportArrival{0%{transform:scale(.97);box-shadow:0 0 0 3px #fbbf2477}100%{transform:scale(1);box-shadow:0 0 0 0 #fbbf2400}}
 @media(prefers-reduced-motion:reduce){.ps-support-card.ps-support-arrived{animation:none}.ps-support-flight{display:none}}
 </style>
+
+<style id="ps-selection-gallery-style">
+#ps-selection-layout{display:flex;flex-direction:column;overflow-y:auto;gap:16px;padding:clamp(12px,2vw,26px);width:100%;max-width:1680px;margin:0 auto}
+#ps-selection-controls{display:flex;flex-direction:column;gap:12px;min-width:0}
+#ps-selection-gallery{min-width:0;display:flex;flex-direction:column;align-items:center;gap:12px}
+#ps-selection-layout:not(.ps-paged-gallery) #ps-selection-controls{align-items:center}
+#ps-selection-layout:not(.ps-paged-gallery) #ps-gallery-top,#ps-selection-layout:not(.ps-paged-gallery) #ps-gallery-bottom{display:none}
+#ps-selection-layout.ps-paged-gallery{display:grid;grid-template-columns:minmax(235px, min(29%,340px)) minmax(0,1fr);align-items:start;overflow:hidden;gap:clamp(12px,2vw,24px)}
+.ps-paged-gallery #ps-selection-controls{height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 3px 6px 0}
+.ps-paged-gallery #step-level,.ps-paged-gallery #snapshot-grammar-filters{margin:0;padding:16px;border-radius:18px;box-shadow:0 2px 8px #0f172a06}
+.ps-paged-gallery #step-level h2{text-align:left;font-size:13px;letter-spacing:.08em;color:#475569;margin-bottom:12px}
+.ps-paged-gallery #step-level .grid{gap:6px}
+.ps-paged-gallery #step-level .level-btn{font-size:12px;padding:10px 3px;min-width:0;white-space:nowrap}
+.ps-paged-gallery #snapshot-grammar-filters h3{font-size:15px}
+.ps-paged-gallery #grammar-search-input{font-size:14px;padding:10px}
+.ps-paged-gallery #grammar-result-count{font-size:11px;margin-top:9px}
+.ps-paged-gallery #grammar-advanced{margin-top:10px;border-top:1px solid #e2e8f0;padding-top:10px}
+#grammar-advanced summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;color:#475569;font-size:13px;font-weight:800;list-style:none;padding:8px 0}
+#grammar-advanced summary::-webkit-details-marker{display:none}
+#grammar-advanced summary:after{content:"＋";color:#db2777}
+#grammar-advanced[open] summary:after{content:"−"}
+#grammar-advanced #grammar-pills{margin:8px 0 0;gap:5px}
+#grammar-advanced .grammar-pill{font-size:12px;padding:6px 10px}
+.ps-paged-gallery #theme-filters:not(.hidden){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0;background:white;border:1px solid #e2e8f0;border-radius:18px;padding:14px}
+.ps-paged-gallery #theme-filters:before{content:"カテゴリー";grid-column:1/-1;font-size:13px;font-weight:850;color:#475569;margin-bottom:3px}
+.ps-paged-gallery .theme-filter-btn{font-size:12px;padding:9px 5px;white-space:normal;margin:0}
+.ps-paged-gallery #theme-filters [data-filter="all"]{grid-column:1/-1}
+.ps-paged-gallery #ps-selection-gallery{height:100%;min-height:0;align-items:stretch}
+.ps-gallery-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;flex-shrink:0}
+.ps-gallery-toolbar h2{font-size:clamp(17px,2vw,25px);font-weight:900;letter-spacing:-.02em;color:#172033;margin:0}
+#ps-gallery-count{font-size:12px;color:#64748b;font-weight:700}
+.ps-gallery-toolbar nav,.ps-gallery-pagination{display:flex;align-items:center;justify-content:center;gap:8px;flex-shrink:0;font-size:13px;font-weight:800;color:#475569;font-variant-numeric:tabular-nums}
+[data-gallery-page]{background:#fff;border:1px solid #dbe2ea;border-radius:10px;padding:8px 12px;min-height:36px;color:#334155}
+[data-gallery-page]:hover:not(:disabled){border-color:#f9a8d4;color:#be185d}
+[data-gallery-page]:disabled{opacity:.4;cursor:not-allowed}
+[data-gallery-label]{min-width:50px;text-align:center;white-space:nowrap}
+.ps-paged-gallery #theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);align-content:start;flex:1;min-height:0;max-width:none;gap:clamp(10px,1.3vw,18px);overflow-y:auto;padding:2px 3px 4px}
+.ps-paged-gallery #theme-grid .theme-card{min-width:0;min-height:0;border-radius:20px;box-shadow:0 3px 14px #0f172a08}
+.ps-paged-gallery #theme-grid .theme-card>div.aspect-video{flex:1 1 0;min-height:70px;aspect-ratio:auto}
+.ps-paged-gallery #theme-grid .theme-card>div.aspect-video img{object-fit:contain;background:#f1f5f9}
+.ps-paged-gallery #theme-grid .theme-card>div:nth-of-type(2){flex:0 0 auto;padding:10px 12px}
+.ps-paged-gallery #theme-grid .theme-card .grammar-example{flex:0 0 auto;padding:6px 10px;max-height:86px;overflow:auto}
+#theme-grid .ps-gallery-offpage{display:none!important}
+#ps-support-play-tools[hidden]{display:none!important}
+#ps-support-play-tools{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}
+#ps-support-play-tools button{min-height:36px;border-radius:11px;padding:7px 11px;border:1px solid #dbe2ea;font-size:12px;font-weight:850;background:white;color:#334155;white-space:nowrap}
+#ps-support-play-tools #btn-support-challenge{background:linear-gradient(120deg,#db2777,#f97316);color:#fff;border-color:transparent}
+.ps-practice-label{font-size:12px;color:#be185d;font-weight:900;white-space:nowrap}
+@media(max-width:850px) and (orientation:portrait){#ps-selection-layout.ps-paged-gallery{display:flex;overflow-y:auto;gap:14px} .ps-paged-gallery #ps-selection-controls,.ps-paged-gallery #ps-selection-gallery{height:auto;overflow:visible;flex:none;width:100%}.ps-paged-gallery #theme-grid{grid-auto-rows:auto;overflow:visible;flex:none}.ps-paged-gallery #theme-grid .theme-card>div.aspect-video{flex:none;aspect-ratio:16/9;min-height:0}.ps-paged-gallery #theme-grid .theme-card>div:nth-of-type(2){padding:8px}.ps-paged-gallery #step-level,.ps-paged-gallery #snapshot-grammar-filters{padding:12px}.ps-paged-gallery #theme-filters:not(.hidden){grid-template-columns:repeat(3,minmax(0,1fr));padding:10px}.ps-paged-gallery #theme-filters [data-filter="all"]{grid-column:auto}.ps-gallery-toolbar nav{gap:3px}[data-gallery-page]{padding:6px 8px}}
+@media(max-width:767px){#view-play.ps-keyword-support>div:first-child{flex-wrap:wrap;gap:6px;padding:6px 9px}#ps-support-play-tools{flex:1 1 100%;justify-content:flex-end;gap:5px}#ps-support-play-tools button{font-size:11px;padding:5px 8px;min-height:32px}.ps-practice-label{margin-right:auto}}
+@media(min-width:851px) and (max-height:620px){.ps-paged-gallery #theme-grid{grid-auto-rows:minmax(180px,1fr)}}
+</style>
 </head>
 <body class="text-gray-900 bg-white overflow-hidden">
     <!-- ★ 追加①: 事前練習か本番かを選ぶポップアップ -->
@@ -397,7 +449,7 @@
                     <span class="text-3xl">📖</span>
                     <div class="flex flex-col text-left">
                         <span>事前練習モード</span>
-                        <span class="text-xs font-bold text-blue-500">模範解答を見ながら発音練習する</span>
+                        <span id="ps-practice-choice-copy" class="text-xs font-bold text-blue-500">単語から例文へ・時間制限なし</span>
                     </div>
                 </button>
                 <button id="btn-choose-challenge" class="w-full sns-btn bg-sns-gradient text-white font-black text-lg md:text-xl py-4 rounded-2xl shadow-lg hover:scale-[1.02] transition-all flex items-center justify-center gap-3">
@@ -447,9 +499,9 @@
         <!-- ヘッダー -->
         <div class="bg-white/90 backdrop-blur-md px-4 py-3 md:px-8 md:py-4 shadow-sm shrink-0 border-b border-gray-200 flex items-center justify-between sticky top-0 z-30">
             <div class="flex items-center gap-3">
-                <button onclick="document.getElementById('view-pre-practice').classList.add('hidden'); document.getElementById('view-select').classList.remove('hidden');" class="action-btn-back ps-nav-button" title="戻る" type="button" aria-label="戻る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7M5 12h14"/></svg><span>戻る</span></button>
+                <button id="btn-pre-list-back" class="ps-nav-button" title="戻る" type="button" aria-label="戻る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7M5 12h14"/></svg><span>戻る</span></button>
                 <h2 class="text-lg md:text-2xl font-black text-blue-600 tracking-tighter flex items-center gap-2">
-                    📖 PRE-PRACTICE
+                    📖 表現一覧
                 </h2>
             </div>
             <div class="flex items-center gap-2 md:gap-4">
@@ -464,7 +516,7 @@
         
         <div id="ps-pre-support-entry" hidden class="ps-pre-support-entry">
             <div><strong>Support Mode</strong><span>単語を話して、例文につなげる事前練習</span></div>
-            <button type="button" id="btn-pre-support">🎙 サポートモードで練習</button>
+            <button type="button" id="btn-pre-support">🎙 練習へ戻る</button>
         </div>
         <!-- コンテンツエリア（左：画像、右：模範解答リスト） -->
         <div class="flex-1 flex flex-col lg:flex-row overflow-hidden w-full max-w-[1500px] mx-auto p-4 gap-4 md:p-6 md:gap-6">
@@ -725,9 +777,10 @@
                         <button class="action-btn-home ps-nav-button" title="ホーム" type="button" aria-label="ホーム"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>ホーム</span></button>
                     </div>
                 </div>
-                <div class="text-sm md:text-base font-bold text-gray-400">Select Image</div>
+
             </div>
-            <div class="flex-1 overflow-y-auto p-4 md:p-8 flex flex-col items-center">
+            <div id="ps-selection-layout" class="flex-1 min-h-0">
+              <aside id="ps-selection-controls" aria-label="教材の絞り込み">
                 <div id="step-level" class="w-full max-w-7xl bg-white rounded-2xl md:rounded-3xl p-4 md:p-6 mb-4 shadow-sm border border-gray-200 text-center">
                     <h2 class="text-sm md:text-base lg:text-lg font-black text-gray-900 mb-4 uppercase tracking-wider">Target Level</h2>
                     <div class="grid grid-cols-3 gap-2 md:gap-4 lg:gap-6">
@@ -750,7 +803,12 @@
                     <button class="theme-filter-btn px-4 py-2 rounded-full font-bold text-sm md:text-base transition-colors bg-white text-gray-500 border border-gray-200 hover:bg-pink-50 ml-auto" data-filter="level1">📚 過去の教材</button>
                 </div>
 
+              </aside>
+              <section id="ps-selection-gallery" aria-label="教材一覧">
+                <div id="ps-gallery-top" class="ps-gallery-toolbar"><div><h2>教材を選ぶ</h2><span id="ps-gallery-count" aria-live="polite">読み込み中…</span></div><nav aria-label="教材のページ"><button type="button" data-gallery-page="-1" aria-label="前のページ">← 前へ</button><span data-gallery-label>1 / 1</span><button type="button" data-gallery-page="1" aria-label="次のページ">次へ →</button></nav></div>
                 <div id="theme-grid" class="w-full max-w-7xl grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6"></div>
+                <nav id="ps-gallery-bottom" class="ps-gallery-pagination" aria-label="教材一覧のページ送り"><button type="button" data-gallery-page="-1">← 前へ</button><span data-gallery-label>1 / 1</span><button type="button" data-gallery-page="1">次へ →</button></nav>
+              </section>
             </div>
         </div>
 
@@ -764,6 +822,7 @@
                     </div>
                     <span id="ps-daily-play" hidden>DAILY</span><button type="button" id="ps-focus-toggle" class="hidden" aria-pressed="false" aria-label="Focus Mode：写真を拡大して発話に集中">◎ Focus</button>
                 </div>
+                <div id="ps-support-play-tools" hidden><span class="ps-practice-label">事前練習</span><button type="button" id="btn-support-expression-list">表現一覧</button><button type="button" id="btn-support-challenge">本番へ進む →</button></div>
                 <div id="ps-play-timer-home" class="flex items-center"><div id="ps-play-timer" class="flex items-center gap-2 md:gap-3 bg-gray-100 px-3 md:px-4 py-1.5 md:py-2 rounded-full border border-gray-200 shadow-inner">
                     <span class="text-xl md:text-2xl">⏱️</span>
                     <span id="timer-text" class="text-2xl md:text-3xl font-black text-gray-900 w-12 md:w-16 text-right">30s</span>
@@ -1232,9 +1291,9 @@
     <script src="js/detective_game.js"></script>
     <script src="js/detective_result.js"></script>
     <script src="js/oralquest_game.js"></script>
-    <script src="js/main.js?v=20261201-support-flight-1"></script>  
+    <script src="js/main.js?v=20261201-gallery-practice-1"></script>  
     <script src="js/snapshot_result_ui.js?v=20261201-inline-practice-1"></script>
-    <script src="js/grammar_filter.js?v=20261110-grounded-v2"></script>
+    <script src="js/grammar_filter.js?v=20261201-gallery-practice-1"></script>
 <script src="js/practice_fit.js?v=20261111-ipad-fit-1"></script>
 
 <script id="picspeak-v2-learning-actions">
