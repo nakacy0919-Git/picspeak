@@ -321,6 +321,44 @@
 .ps-support-ja{font-size:11px}
 }
 </style>
+
+<style id="ps-pre-support-compact-style">
+#ps-pre-support-entry[hidden]{display:none!important}
+.ps-pre-support-entry{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:1460px;width:calc(100% - 32px);margin:10px auto 0;padding:10px 14px;background:#fff5f8;border:1px solid #fbcfe8;border-radius:15px;flex-shrink:0}
+.ps-pre-support-entry>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ps-pre-support-entry strong{color:#be185d;font-size:15px;font-weight:900}
+.ps-pre-support-entry span{color:#64748b;font-size:12px;font-weight:650}
+#btn-pre-support{background:linear-gradient(120deg,#db2777,#f97316);color:white;padding:10px 15px;border-radius:12px;font-size:13px;font-weight:850;white-space:normal;flex-shrink:0;max-width:55%}
+#btn-pre-support:disabled{opacity:.55;cursor:wait}
+#view-play.ps-compact-snapshot #ps-play-right{min-width:0}
+#view-play.ps-compact-snapshot #ps-play-right>div:first-child{padding:10px;min-height:0}
+#view-play.ps-compact-snapshot #ps-play-right>div:first-child>.ps-live-stats{order:-2}
+#view-play.ps-compact-snapshot .ps-live-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:6px}
+#view-play.ps-compact-snapshot #ps-live-score-card{display:none!important}
+#view-play.ps-compact-snapshot .ps-live-stats>div{min-width:0;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:5px;padding:6px 5px;border-radius:10px;box-shadow:none}
+#view-play.ps-compact-snapshot .ps-live-stats>div>span:first-child{font-size:11px;line-height:1.15;margin:0}
+#view-play.ps-compact-snapshot #timer-text,#view-play.ps-compact-snapshot #wordCountDisplay,#view-play.ps-compact-snapshot #liveWpmDisplay{font-size:clamp(15px,1.6vw,23px);line-height:1.1;width:auto;margin:0;text-align:center;white-space:nowrap}
+#view-play.ps-compact-snapshot #ps-play-timer{background:#f1f5f9;border:1px solid #e2e8f0}
+#view-play.ps-compact-snapshot #ps-play-timer>span:first-child{font-size:12px}
+#view-play.ps-compact-snapshot .ps-live-coverage{order:-1;padding:6px 9px;margin-bottom:7px;border-radius:11px;box-shadow:none}
+#view-play.ps-compact-snapshot .ps-live-coverage>div:first-child{align-items:center;margin-bottom:4px}
+#view-play.ps-compact-snapshot .ps-live-coverage>div:last-child{height:5px}
+#view-play.ps-compact-snapshot #ps-coverage-label{font-size:12px;letter-spacing:0}
+#view-play.ps-compact-snapshot #live-completion-text{font-size:clamp(17px,1.8vw,25px)}
+#view-play.ps-keyword-support #ps-play-timer-home:empty{display:none}
+#view-play.ps-keyword-support #ps-focus-toggle{display:none!important}
+#view-play.ps-keyword-support #ps-support-panel{flex:1 1 0;min-height:0;margin-bottom:4px}
+#view-play.ps-keyword-support #ps-support-cards{flex:1 1 0;min-height:0}
+#view-play.ps-keyword-support #transcript-box{flex:0 0 38px;min-height:30px;max-height:42px}
+#view-play.ps-keyword-support .ps-support-transcript-heading{margin-bottom:2px}
+#view-play.ps-keyword-support #ps-play-right>div:last-child{padding:7px 10px}
+#view-play.ps-keyword-support #btn-start-turn,#view-play.ps-keyword-support #recording-indicator,#view-play.ps-keyword-support #btn-finish-turn{padding:8px 12px;font-size:17px;min-height:44px}
+#view-play.ps-keyword-support #btn-start-turn span,#view-play.ps-keyword-support #recording-indicator span,#view-play.ps-keyword-support #btn-finish-turn span{font-size:20px}
+#view-play.ps-keyword-support #ps-support-highlight{z-index:26;border:3px solid #fbbf24;border-radius:9px;background:#fef3c718;box-shadow:0 0 0 9999px #0f172a30,0 0 0 2px #fff9,0 0 18px #fbbf2477;transition:left .15s,top .15s,width .15s,height .15s}
+#ps-support-highlight-label{position:absolute;bottom:100%;left:50%;transform:translate(-50%,-4px);font-size:12px;font-weight:850;color:#78350f;background:#fffbeb;border:1px solid #fbbf24;border-radius:7px;padding:3px 7px;white-space:nowrap;max-width:140px;overflow:hidden;text-overflow:ellipsis}
+@media(min-width:768px){#view-play.ps-keyword-support #image-panel{max-width:65%}}
+@media(max-width:767px){.ps-pre-support-entry{padding:8px 10px;gap:6px}.ps-pre-support-entry span{font-size:11px}#btn-pre-support{font-size:12px;padding:8px}#view-play.ps-compact-snapshot #ps-play-right>div:first-child{padding:6px}#view-play.ps-compact-snapshot .ps-live-stats>div>span:first-child{font-size:10px}#view-play.ps-keyword-support #image-panel{max-height:30dvh}#view-play.ps-keyword-support #transcript-box{flex-basis:28px;min-height:24px;max-height:30px}}
+</style>
 </head>
 <body class="text-gray-900 bg-white overflow-hidden">
     <!-- ★ 追加①: 事前練習か本番かを選ぶポップアップ -->
@@ -399,6 +437,10 @@
             </div>
         </div>
         
+        <div id="ps-pre-support-entry" hidden class="ps-pre-support-entry">
+            <div><strong>Support Mode</strong><span>単語を話して、例文につなげる事前練習</span></div>
+            <button type="button" id="btn-pre-support">🎙 サポートモードで練習</button>
+        </div>
         <!-- コンテンツエリア（左：画像、右：模範解答リスト） -->
         <div class="flex-1 flex flex-col lg:flex-row overflow-hidden w-full max-w-[1500px] mx-auto p-4 gap-4 md:p-6 md:gap-6">
             <!-- 左：画像 -->
@@ -669,16 +711,7 @@
                         <button class="level-btn sns-btn bg-gray-50 border border-gray-200 text-gray-700 py-2.5 md:py-3 lg:text-lg transition-all" data-level="high_school">高校生</button>
                     </div>
                 </div>
-                <div class="w-full max-w-7xl bg-white rounded-2xl md:rounded-3xl p-4 md:p-6 mb-6 md:mb-8 shadow-sm border border-gray-200 flex items-center justify-between">
-                    <div>
-                        <h3 class="text-lg md:text-2xl font-black text-gray-800 flex items-center gap-2">🛟 Support Mode</h3>
-                        <p class="text-xs md:text-sm font-medium text-gray-500 mt-1">オンにすると、話した単語に関連する登録例文が表示されます。</p>
-                    </div>
-                    <label class="relative inline-flex items-center cursor-pointer transform scale-100 md:scale-125 origin-right">
-                      <input type="checkbox" id="support-toggle" class="sr-only peer">
-                      <div class="w-14 h-7 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-pink-500 shadow-inner"></div>
-                    </label>
-                </div>
+                <input type="checkbox" id="support-toggle" hidden aria-hidden="true" tabindex="-1">
 
                 <!-- ★ここに追加：テーマ（カテゴリー）フィルターのボタン -->
                 <div id="theme-filters" class="w-full max-w-7xl flex flex-wrap gap-2 mb-6 hidden">
@@ -706,10 +739,10 @@
                     </div>
                     <span id="ps-daily-play" hidden>DAILY</span><button type="button" id="ps-focus-toggle" class="hidden" aria-pressed="false" aria-label="Focus Mode：写真を拡大して発話に集中">◎ Focus</button>
                 </div>
-                <div class="flex items-center gap-2 md:gap-3 bg-gray-100 px-3 md:px-4 py-1.5 md:py-2 rounded-full border border-gray-200 shadow-inner">
+                <div id="ps-play-timer-home" class="flex items-center"><div id="ps-play-timer" class="flex items-center gap-2 md:gap-3 bg-gray-100 px-3 md:px-4 py-1.5 md:py-2 rounded-full border border-gray-200 shadow-inner">
                     <span class="text-xl md:text-2xl">⏱️</span>
                     <span id="timer-text" class="text-2xl md:text-3xl font-black text-gray-900 w-12 md:w-16 text-right">30s</span>
-                </div>
+                </div></div>
             </div>
             <div class="w-full bg-gray-200 h-1.5 md:h-2 shrink-0"><div id="timer-bar" class="h-full bg-sns-gradient w-full timer-transition"></div></div>
             <div class="flex-1 flex flex-col md:flex-row overflow-hidden relative w-full h-full">
@@ -725,7 +758,7 @@
                     </div>
                     <div id="pin-container" class="absolute inset-0 pointer-events-none z-20 overflow-hidden"></div>
                     <div id="support-text-container" class="absolute inset-0 pointer-events-none z-[25] overflow-hidden"></div>
-                    <div id="ps-support-highlight" aria-hidden="true" hidden></div>
+                    <div id="ps-support-highlight" aria-hidden="true" hidden><span id="ps-support-highlight-label"></span></div>
                     <div id="combo-overlay" class="absolute inset-0 flex items-center justify-center pointer-events-none hidden bg-black/50 backdrop-blur-sm z-30"><div class="text-center" id="combo-content"></div></div>
                     <div id="perfect-overlay" class="absolute inset-0 flex items-center justify-center pointer-events-none hidden bg-white/70 backdrop-blur-md z-40"><div class="text-center" id="perfect-content"></div></div>
                 </div>
@@ -735,25 +768,25 @@
                 <div id="resizer-horizontal" class="hidden md:flex w-3 lg:w-4 bg-gray-200 flex-col items-center justify-center cursor-ew-resize shrink-0 touch-none shadow-inner z-20 border-x border-gray-300 hover:bg-gray-300 transition-colors">
                     <div class="w-1 h-6 bg-gray-400 rounded-full mb-1"></div><div class="w-1 h-6 bg-gray-400 rounded-full"></div>
                 </div>
-                <div class="flex-1 flex flex-col overflow-hidden bg-gray-50 relative">
-                    <div class="flex-1 p-3 md:p-4 lg:p-5 flex flex-col overflow-hidden relative">
+                <div id="ps-play-right" class="flex-1 min-w-0 flex flex-col overflow-hidden bg-gray-50 relative">
+                    <div class="flex-1 min-h-0 p-3 md:p-4 lg:p-5 flex flex-col overflow-hidden relative">
                         <div class="ps-live-coverage mb-2 md:mb-3 shrink-0 bg-white p-3 md:p-4 rounded-2xl shadow-sm border border-gray-100 relative overflow-hidden">
                             <div class="flex justify-between items-end mb-1 md:mb-2 relative z-10">
-                                <span class="text-xs md:text-sm font-black text-gray-500 uppercase tracking-widest">4要素の達成度 <span id="snapshot-coverage-preview-badge" class="hidden text-[10px] font-bold text-amber-600 ml-1">暫定</span></span>
+                                <span class="text-xs md:text-sm font-black text-gray-500 uppercase tracking-widest"><span id="ps-coverage-label">表現カバー率</span> <span id="snapshot-coverage-preview-badge" class="hidden text-[10px] font-bold text-amber-600 ml-1">暫定</span></span>
                                 <span id="live-completion-text" class="text-2xl md:text-3xl lg:text-4xl font-black text-transparent bg-clip-text bg-sns-gradient leading-none">0%</span>
                             </div>
                             <div class="w-full bg-gray-100 rounded-full h-2.5 md:h-3 overflow-hidden shadow-inner relative z-10">
                                 <div id="live-completion-bar" class="bg-sns-gradient h-full rounded-full transition-all duration-500" style="width: 0%"></div>
                             </div>
                         </div>
-                        <div class="ps-live-stats grid grid-cols-3 gap-2 md:gap-3 mb-2 md:mb-3 shrink-0">
+                        <div id="ps-live-stats" class="ps-live-stats grid grid-cols-3 gap-2 md:gap-3 mb-2 md:mb-3 shrink-0">
                             <div class="bg-white rounded-xl p-2 md:p-3 shadow-sm border border-gray-100 flex flex-col justify-center items-center">
                                 <span class="text-[10px] md:text-xs font-extrabold text-gray-400 uppercase tracking-wider mb-0.5">Words</span><span id="wordCountDisplay" class="text-xl md:text-2xl lg:text-3xl font-black text-gray-800">0</span>
                             </div>
                             <div class="bg-blue-50 rounded-xl p-2 md:p-3 shadow-sm border border-blue-100 flex flex-col justify-center items-center">
                                 <span class="text-[10px] md:text-xs font-extrabold text-blue-400 uppercase tracking-wider mb-0.5">WPM</span><span id="liveWpmDisplay" class="text-xl md:text-2xl lg:text-3xl font-black text-blue-600">0</span>
                             </div>
-                            <div class="bg-orange-50 rounded-xl p-2 md:p-3 shadow-sm border border-orange-100 flex flex-col justify-center items-center">
+                            <div id="ps-live-score-card" class="bg-orange-50 rounded-xl p-2 md:p-3 shadow-sm border border-orange-100 flex flex-col justify-center items-center">
                                 <span class="text-[10px] md:text-xs font-extrabold text-orange-400 uppercase tracking-wider mb-0.5">Score <span id="snapshot-score-preview-badge" class="hidden text-[9px] font-black text-amber-600">暫定</span></span><span id="scoreDisplay" class="text-xl md:text-2xl lg:text-3xl font-black text-orange-600">0</span>
                             </div>
                         </div>
@@ -1168,13 +1201,13 @@
     <script src="js/audio.js"></script>   
     <script src="js/storage.js?v=20261201-learning-analytics-1"></script> 
     <script src="js/ui.js"></script>   
-    <script src="js/game.js?v=20261201-keyword-support-1"></script>  
+    <script src="js/game.js?v=20261201-pre-support-2"></script>  
     <script src="js/ngword_game.js"></script>
     <script src="js/mosaic_game.js"></script>
     <script src="js/detective_game.js"></script>
     <script src="js/detective_result.js"></script>
     <script src="js/oralquest_game.js"></script>
-    <script src="js/main.js?v=20261201-keyword-support-1"></script>  
+    <script src="js/main.js?v=20261201-pre-support-2"></script>  
     <script src="js/snapshot_result_ui.js?v=20261201-inline-practice-1"></script>
     <script src="js/grammar_filter.js?v=20261110-grounded-v2"></script>
 <script src="js/practice_fit.js?v=20261111-ipad-fit-1"></script>
@@ -1199,7 +1232,7 @@
    quick.closest('.ps-quick').hidden=assigned();
    const p=read();
    quick.textContent=p?'QUICK START　→':'SNAPSHOTを始める　→';
-   status.textContent=p?levels[p.level]+'・'+p.seconds+'秒・ヒント '+(p.support?'ON':'OFF')+'｜前回の写真（端末内）':'初めての写真を選んで練習';
+   status.textContent=p?levels[p.level]+'・'+p.seconds+'秒｜前回の写真（端末内）':'初めての写真を選んで練習';
  }
  function setFocus(on){
    play.classList.toggle('ps-focused',on);
@@ -1235,7 +1268,7 @@
      document.querySelector('#step-level .level-btn[data-level="'+p.level+'"]')?.click();
      document.querySelector('.time-btn[data-time="'+p.seconds+'"]')?.click();
      const support=document.getElementById('support-toggle');
-     if(support&&support.checked!==p.support){support.checked=p.support;support.dispatchEvent(new Event('change',{bubbles:true}));}
+     if(support&&support.checked){support.checked=false;support.dispatchEvent(new Event('change',{bubbles:true}));}
      window.tempSelectedThemeId=p.id;
      if(typeof window.startGameWithTheme!=='function')throw Error('Challenge unavailable');
      await window.startGameWithTheme(p.id);
