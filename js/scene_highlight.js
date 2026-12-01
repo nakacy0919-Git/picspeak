@@ -91,7 +91,7 @@ window.PicSpeakSceneHighlight=(function(){
     // Distinct, directly named anchors are legitimate even when separated.
     // Repeated names referring to different people remain ambiguous.
     const distinct=ties.every((e,i)=>ties.slice(0,i).every(other=>!e.parts.some(t=>other.parts.some(u=>eq(t,u))))&&e.exact>0);
-    const plural=words.some(w=>w==='they'||w==='their'||w==='both'||w==='several'||w==='many'||w==='all'||Object.hasOwn(irregular,w)||(/s$/.test(w)&&!['is','was','has','looks','seems','this','his'].includes(w)));
+    const plural=words.some(w=>['they','their','both','several','many','all','two','three','four'].includes(w)||Object.hasOwn(irregular,w)||(/s$/.test(w)&&ties.some(e=>e.parts.some(t=>t!==w&&eq(t,w)))));
     const groupMatch=plural&&ties.every(e=>e.exact>0||e.related>0);
     if(ties.length>1&&!nearby&&!distinct&&!groupMatch)return null;
     const points=ties.map(e=>e.pin);
