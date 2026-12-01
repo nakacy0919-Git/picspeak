@@ -85,8 +85,8 @@
     };
     host.innerHTML = [
       {id:'all',label:'すべて',mark:'☰'},
-      {id:'missed',label:'言えなかった',mark:'×'},
-      {id:'cleared',label:'言えた',mark:'○'}
+      {id:'cleared',label:'言えた',mark:'✓'},
+      {id:'missed',label:'言えなかった',mark:'×'}
     ].map(tab=>'<button type="button" class="snapshot-status-tab" role="tab" '+
        'aria-selected="'+(attempt.status===tab.id)+'" data-status="'+tab.id+'">'+
        '<span class="snapshot-status-mark" aria-hidden="true">'+tab.mark+'</span>'+
@@ -142,7 +142,7 @@
           ? '現在の採点条件で試算した目標表現です。次回の写真描写でこれらを言い、音声認識されれば100％を目指せます。音読練習だけでは今回の点数は変わりません。'
           : (attempt.completion>=100?'今回の達成度は100％です！':
              '100％になる組み合わせを特定できませんでした。未確認の表現をお手本と音読で練習しましょう。'))
-      : '○＝今回の発話で確認できた表現　×＝音声認識でまだ確認できなかった表現';
+      : '✓＝今回の発話で確認できた表現　×＝音声認識でまだ確認できなかった表現';
     if (!grid) return;
     // Touching a category or a status filter resets only this list's scroll.
     if (attempt.resetListScroll) {
@@ -167,7 +167,7 @@
       const statusLabel=isSaid?'言えた':'まだ言えなかった';
       return '<article class="snapshot-item-row" data-status="'+entry.status+'">'+
         '<span class="snapshot-item-mark" role="img" aria-label="'+statusLabel+'">'+
-          (isSaid?'○':'×')+'</span>'+
+          (isSaid?'✓':'×')+'</span>'+
         '<div class="snapshot-item-copy">'+
           '<div class="snapshot-item-meta"><span class="snapshot-item-kind">'+safe(kind)+'</span>'+
             (practiced&&!isSaid?'<span class="snapshot-practiced-tag">✓ 復習で言えた</span>':'')+
@@ -282,6 +282,19 @@
     reviewReturnFocus=null;
   }
 
+  function renderScenePoints() {
+    const host=document.getElementById('snapshot-scene-points');
+    if(!host||!attempt)return;
+    const entries=categoryEntries(attempt.category);
+    const candidates=attempt.dialogMode==='goal'?getGoalPlan().entries.map(e=>e.item):entries.map(e=>e.item);
+    const models=new Set(attempt.sceneSentences.map(x=>String(x?.text||'')));
+    const ordered=[...candidates.filter(x=>models.has(String(x?.text||''))),...attempt.sceneSentences];
+    const points=[],seen=new Set();
+    for(const item of ordered){const value=String(item?.ja||item?.text||'').trim();if(!value||seen.has(value))continue;seen.add(value);points.push(value);if(points.length===3)break;}
+    host.replaceChildren();
+    for(const value of points){const li=document.createElement('li');li.textContent=value;host.append(li);}
+    if(!points.length){const li=document.createElement('li');li.className='snapshot-scene-empty';li.textContent='画像を見て、人物・場所・動きを確認しましょう。';host.append(li);}
+  }
   function refresh() {
     if (!attempt) return;
     const workspace=document.querySelector('#view-result.snapshot-result-mode .snapshot-review-list');
@@ -289,6 +302,7 @@
     renderCategoryTabs();
     renderStatusTabs();
     renderItems();
+    renderScenePoints();
   }
   function openTranscript() {
     const overlay = document.getElementById('snapshot-transcript-dialog');
@@ -331,8 +345,10 @@
     // Tell learners whether each target is a word, phrase, or model sentence.
     // Never alter score or select a different level for the labels.
     const kinds = new Map();
+    let sceneSentences=[];
     if (typeof window.getAggregatedData === 'function') {
       const targets = window.getAggregatedData(window.currentTheme,window.appState.selectedLevel);
+      sceneSentences=Array.isArray(targets?.sentences)?targets.sentences:[];
       for (const [key,label] of [['words','単語'],['chunks','チャンク'],['sentences','基本例文']]) {
         for (const entry of targets[key] || []) kinds.set(String(entry.text || ''),label);
       }
@@ -343,7 +359,9 @@
     const completion = Math.min(100,Math.max(0,Number(stats.completionRate) || 0));
     attempt = {
       stats,transcript,words,wpm,completion,status:'all',category:'object',dialogMode:'category',resetListScroll:true,goalPlan:null,
-      practiced:new Set(),kinds
+      practiced:new Set(),kinds,
+      sceneImage:window.currentTheme?.imageSrcA || window.currentTheme?.imageSrc || document.getElementById('prompt-image')?.getAttribute('src') || '',
+      sceneSentences
     };
     const firstUnsaid = visibleCategories().find(c=>categoryEntries(c.id).some(e=>e.status==='missed'));
     attempt.category = firstUnsaid?.id || 'object';
@@ -379,15 +397,20 @@
           '<span>4色のボタンで表現を確認。100％へのボタンから復習もできます。</span></div>'+
         '<div id="snapshot-review-dialog" class="snapshot-review-overlay hidden" role="dialog" aria-modal="true" aria-label="評価要素と音読練習" aria-hidden="true">'+
           '<section class="snapshot-review-list" data-status="all" data-mode="category" aria-label="表現の達成状況">'+
-            '<div class="snapshot-review-top"><span>表現を確認・音読練習</span>'+
+            '<div class="snapshot-review-top"><span class="snapshot-review-title"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16M3 4c4-1 7 0 9 2 2-2 5-3 9-2v15c-4-1-7 0-9 2-2-2-5-3-9-2z"/></svg>表現を確認・音読練習</span>'+
               '<button type="button" class="snapshot-review-close" data-feedback-action="close-review" aria-label="一覧を閉じる">✕ 閉じる</button></div>'+
-            '<div class="snapshot-review-heading">'+
-              '<div class="snapshot-heading-main"><strong id="snapshot-list-title"></strong>'+
-                '<span id="snapshot-list-description"></span></div>'+
-              '<div id="snapshot-status-tabs" class="snapshot-status-tabs" role="tablist" aria-label="表現を絞り込む"></div>'+
+            '<div class="snapshot-review-columns">'+
+              '<aside class="snapshot-review-scene" aria-label="選択した教材画像">'+
+                '<div class="snapshot-review-heading"><div class="snapshot-heading-main"><span class="snapshot-theme-pill">テーマ</span><strong id="snapshot-list-title"></strong><span id="snapshot-list-description"></span></div></div>'+
+                '<figure class="snapshot-scene-photo"><img id="snapshot-scene-image" alt="今回の写真描写に使った教材画像"><span id="snapshot-scene-unavailable" hidden>教材画像を表示できません。</span></figure>'+
+                '<section class="snapshot-scene-guide"><h3>💡 この場面のポイント</h3><ul id="snapshot-scene-points"></ul></section>'+
+              '</aside>'+
+              '<div class="snapshot-review-expressions">'+
+                '<div id="snapshot-status-tabs" class="snapshot-status-tabs" role="tablist" aria-label="表現を絞り込む"></div>'+
+                '<p id="snapshot-list-tip" class="snapshot-list-tip"></p>'+
+                '<div id="snapshot-item-grid" class="snapshot-expression-list" role="tabpanel" aria-live="polite"></div>'+
+              '</div>'+
             '</div>'+
-            '<p id="snapshot-list-tip" class="snapshot-list-tip"></p>'+
-            '<div id="snapshot-item-grid" class="snapshot-expression-list" role="tabpanel" aria-live="polite"></div>'+
           '</section>'+
         '</div>'+
         '<div id="snapshot-transcript-dialog" class="snapshot-transcript-overlay hidden" role="dialog" aria-modal="true" aria-label="話した英語の全文">'+
@@ -396,6 +419,13 @@
           '<div class="snapshot-full-transcript">'+safe(transcript||'No speech recorded.')+'</div>'+
         '</div>'+
       '</section>';
+    const sceneImage=container.querySelector('#snapshot-scene-image');
+    const unavailable=container.querySelector('#snapshot-scene-unavailable');
+    if(sceneImage&&unavailable){
+      const fail=()=>{sceneImage.hidden=true;unavailable.hidden=false;};
+      sceneImage.addEventListener('error',fail,{once:true});
+      try{const src=new URL(attempt.sceneImage,document.baseURI);if(!attempt.sceneImage||!['https:','http:'].includes(src.protocol))fail();else sceneImage.src=src.href;}catch(_){fail();}
+    }
     refresh();
 
     // Speaking Report: use existing verified results, never adjust scores or logs.
