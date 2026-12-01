@@ -157,56 +157,106 @@
           "grammar": "There are",
           "ja": "電車にはたくさんの人がいます。",
           "type": "gist",
-          "points": 40
+          "points": 40,
+          "region": {
+            "scope": "scene",
+            "label": "場面全体"
+          }
         },
         {
           "text": "Some passengers are sitting.",
           "grammar": "現在進行形",
           "ja": "何人かの乗客は座っています。",
           "type": "detail",
-          "points": 40
+          "points": 40,
+          "region": {
+            "x": 50,
+            "y": 69,
+            "w": 100,
+            "h": 62,
+            "label": "座っている乗客"
+          }
         },
         {
           "text": "Some passengers are standing.",
           "grammar": "現在進行形",
           "ja": "何人かの乗客は立っています。",
           "type": "detail",
-          "points": 40
+          "points": 40,
+          "region": {
+            "x": 57,
+            "y": 42,
+            "w": 62,
+            "h": 75,
+            "label": "通路に立つ乗客"
+          }
         },
         {
           "text": "The train looks very crowded.",
           "grammar": "look＋形容詞",
           "ja": "電車はとても混んでいるように見えます。",
           "type": "gist",
-          "points": 40
+          "points": 40,
+          "region": {
+            "scope": "scene",
+            "label": "場面全体"
+          }
         },
         {
           "text": "Many people are looking at their phones.",
           "grammar": "現在進行形",
           "ja": "多くの人がスマートフォンを見ています。",
           "type": "detail",
-          "points": 40
+          "points": 40,
+          "region": {
+            "x": 52,
+            "y": 52,
+            "w": 94,
+            "h": 78,
+            "label": "スマートフォンを見る乗客"
+          }
         },
         {
           "text": "There are blue seats on both sides.",
           "grammar": "There are",
           "ja": "両側に青い座席があります。",
           "type": "detail",
-          "points": 40
+          "points": 40,
+          "region": {
+            "x": 50,
+            "y": 69,
+            "w": 100,
+            "h": 62,
+            "label": "座っている乗客"
+          }
         },
         {
           "text": "There are many straps above the passengers.",
           "grammar": "There are",
           "ja": "乗客の上にはたくさんのつり革があります。",
           "type": "detail",
-          "points": 40
+          "points": 40,
+          "region": {
+            "x": 51,
+            "y": 9,
+            "w": 66,
+            "h": 17,
+            "label": "つり革"
+          }
         },
         {
           "text": "Several passengers are carrying bags.",
           "grammar": "現在進行形",
           "ja": "何人かの乗客はバッグを持っています。",
           "type": "detail",
-          "points": 40
+          "points": 40,
+          "region": {
+            "x": 48,
+            "y": 70,
+            "w": 92,
+            "h": 53,
+            "label": "かばん"
+          }
         }
       ]
     },
@@ -359,56 +409,103 @@
           "grammar": "be crowded with",
           "ja": "車内はさまざまな年齢の通勤・通学客で混雑しています。",
           "type": "gist",
-          "points": 40
+          "points": 40,
+          "region": {
+            "scope": "scene",
+            "label": "場面全体"
+          }
         },
         {
           "text": "Some passengers are sitting while others are standing in the aisle.",
           "grammar": "while",
           "ja": "座っている乗客もいれば、通路に立っている乗客もいます。",
           "type": "detail",
-          "points": 40
+          "points": 40,
+          "region": {
+            "scope": "scene",
+            "label": "場面全体"
+          }
         },
         {
           "text": "Most of the passengers are looking at their smartphones.",
           "grammar": "most of",
           "ja": "乗客の多くがスマートフォンを見ています。",
           "type": "detail",
-          "points": 40
+          "points": 40,
+          "region": {
+            "x": 52,
+            "y": 52,
+            "w": 94,
+            "h": 78,
+            "label": "スマートフォンを見る乗客"
+          }
         },
         {
           "text": "A businessman on the left is using his phone with a black bag on his lap.",
           "grammar": "with＋名詞",
           "ja": "左側の会社員は黒いバッグを膝に置いてスマートフォンを使っています。",
           "type": "detail",
-          "points": 40
+          "points": 40,
+          "region": {
+            "x": 21,
+            "y": 65,
+            "w": 33,
+            "h": 67,
+            "label": "左の会社員と黒いかばん"
+          }
         },
         {
           "text": "A young man in a blue hoodie is sitting near the camera on the right.",
           "grammar": "現在進行形",
           "ja": "青いパーカーを着た若者が右側の手前に座っています。",
           "type": "detail",
-          "points": 40
+          "points": 40,
+          "region": {
+            "x": 87,
+            "y": 68,
+            "w": 26,
+            "h": 64,
+            "label": "右の青いパーカーの男性"
+          }
         },
         {
           "text": "Several standing passengers are carrying backpacks or shoulder bags.",
           "grammar": "現在進行形",
           "ja": "立っている何人かの乗客はリュックやショルダーバッグを持っています。",
           "type": "detail",
-          "points": 40
+          "points": 40,
+          "region": {
+            "x": 48,
+            "y": 70,
+            "w": 92,
+            "h": 53,
+            "label": "かばん"
+          }
         },
         {
           "text": "Rows of hand straps hang above the crowded aisle.",
           "grammar": "現在形",
           "ja": "混雑した通路の上にたくさんのつり革が並んでいます。",
           "type": "detail",
-          "points": 40
+          "points": 40,
+          "region": {
+            "x": 51,
+            "y": 9,
+            "w": 66,
+            "h": 17,
+            "label": "つり革"
+          }
         },
         {
           "text": "The scene suggests that smartphones are an important part of modern commuting.",
           "grammar": "suggest that",
           "ja": "この場面から、スマートフォンが現代の通勤・通学の重要な一部であることがうかがえます。",
           "type": "inference",
-          "points": 40
+          "points": 40,
+          "region": {
+            "scope": "scene",
+            "label": "場面全体"
+          }
         }
       ]
     },
@@ -567,63 +664,114 @@
           "grammar": "関係詞in which",
           "ja": "この画像は、さまざまな年齢の乗客が比較的限られた公共空間を共有する混雑した通勤車両を描いています。",
           "type": "gist",
-          "points": 40
+          "points": 40,
+          "region": {
+            "scope": "scene",
+            "label": "場面全体"
+          }
         },
         {
           "text": "Although the carriage is crowded, most passengers appear quiet and focused on their own digital devices.",
           "grammar": "although / appear＋形容詞",
           "ja": "車内は混雑していますが、多くの乗客は静かに自分のデジタル端末へ集中しているようです。",
           "type": "inference",
-          "points": 40
+          "points": 40,
+          "region": {
+            "x": 52,
+            "y": 52,
+            "w": 94,
+            "h": 78,
+            "label": "スマートフォンを見る乗客"
+          }
         },
         {
           "text": "Passengers occupy both the blue bench seats and the central aisle, creating a clear contrast between seated and standing commuters.",
           "grammar": "both A and B / 現在分詞",
           "ja": "乗客は青いロングシートと中央通路の両方を占め、座っている人と立っている人との明確な対比を作っています。",
           "type": "detail",
-          "points": 40
+          "points": 40,
+          "region": {
+            "x": 51,
+            "y": 64,
+            "w": 27,
+            "h": 68,
+            "label": "中央の通路"
+          }
         },
         {
           "text": "The repeated sight of smartphones throughout the carriage emphasizes how ubiquitous mobile technology has become in everyday urban life.",
           "grammar": "how節 / 現在完了形",
           "ja": "車内の至るところでスマートフォンが見られることは、携帯技術が日常の都市生活でいかに広く普及したかを強調しています。",
           "type": "inference",
-          "points": 40
+          "points": 40,
+          "region": {
+            "x": 52,
+            "y": 52,
+            "w": 94,
+            "h": 78,
+            "label": "スマートフォンを見る乗客"
+          }
         },
         {
           "text": "Business bags, backpacks, shoulder bags, suits, and casual clothing suggest that the passengers are traveling for a variety of everyday purposes.",
           "grammar": "suggest that",
           "ja": "ビジネスバッグ、リュック、ショルダーバッグ、スーツ、普段着などから、乗客がさまざまな日常目的で移動していることがうかがえます。",
           "type": "inference",
-          "points": 40
+          "points": 40,
+          "region": {
+            "x": 48,
+            "y": 70,
+            "w": 92,
+            "h": 53,
+            "label": "かばん"
+          }
         },
         {
           "text": "Rows of hand straps, poles, seats, and windows create a strong linear perspective that leads the viewer's eye toward the far end of the carriage.",
           "grammar": "関係代名詞that",
           "ja": "つり革、ポール、座席、窓の繰り返しが強い遠近感を生み出し、見る人の視線を車両の奥へ導いています。",
           "type": "detail",
-          "points": 40
+          "points": 40,
+          "region": {
+            "scope": "scene",
+            "label": "場面全体"
+          }
         },
         {
           "text": "The passengers are physically close to one another, yet most of them appear socially separate because their attention is directed toward individual screens.",
           "grammar": "yet / because",
           "ja": "乗客同士は物理的には近くにいますが、多くの人が個々の画面に注意を向けているため、社会的には別々に過ごしているように見えます。",
           "type": "inference",
-          "points": 40
+          "points": 40,
+          "region": {
+            "x": 52,
+            "y": 52,
+            "w": 94,
+            "h": 78,
+            "label": "スマートフォンを見る乗客"
+          }
         },
         {
           "text": "The combination of crowded seating, standing passengers, personal bags, and digital devices reflects a recognizable form of contemporary urban commuting.",
           "grammar": "現在形",
           "ja": "混雑した座席、立っている乗客、個人のバッグ、デジタル端末の組み合わせは、現代的な都市通勤の典型的な姿を反映しています。",
           "type": "gist",
-          "points": 40
+          "points": 40,
+          "region": {
+            "scope": "scene",
+            "label": "場面全体"
+          }
         },
         {
           "text": "Overall, the scene is particularly useful for practicing how to describe crowd density, repeated actions, foreground and background, and the relationship between individual behavior and public space.",
           "grammar": "how節 / between A and B",
           "ja": "全体として、この場面は人の密度、繰り返される動作、前景と背景、そして個人の行動と公共空間の関係を描写する練習に特に適しています。",
           "type": "gist",
-          "points": 40
+          "points": 40,
+          "region": {
+            "scope": "scene",
+            "label": "場面全体"
+          }
         }
       ]
     }
