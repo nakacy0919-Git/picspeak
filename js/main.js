@@ -1222,7 +1222,9 @@ window.finishPracticeSuccess = function(rate) {
     window.practiceSuccess = true;
     window.isPracticeRecording = false;
     window.practiceBestRate = rate;
-    try { window.practiceRec?.stop(); } catch(e) {}
+    const completedRec=window.practiceRec;
+    window.practiceRec=null;window.practiceStopping=false;
+    if(completedRec){completedRec.onresult=completedRec.onend=completedRec.onerror=null;try{completedRec.stop();}catch(e){}}
     try {
         if (rate >= 90 && typeof playSound === 'function') playSound('perfect');
         else window.playSuccessChime();
@@ -1266,7 +1268,6 @@ window.togglePracticeRecording = function() {
         window.practiceRec.lang = 'en-US'; window.practiceRec.interimResults = true; window.practiceRec.continuous = !window.isIOS; 
         
         const rec=window.practiceRec;
-        let failed=false;
         rec.onresult = (e) => {
             if(rec!==window.practiceRec||!window.appState?.isPracticeMode||(!window.isPracticeRecording&&!window.practiceStopping))return;
             const pieces = Array.from(e.results || []).map(r => ({
@@ -1297,7 +1298,8 @@ window.togglePracticeRecording = function() {
 
         rec.onerror = event => {
             if(rec!==window.practiceRec)return;
-            failed=true;window.practiceStopping=false;
+            window.practiceRec=null;window.practiceStopping=false;
+            rec.onresult=rec.onend=rec.onerror=null;try{rec.abort();}catch(e){}
             window.isPracticeRecording=false;
             if(btn){btn.disabled=false;btn.textContent='RETRY';}
             if(feedbackEl){feedbackEl.classList.remove('hidden');feedbackEl.textContent='マイクエラー: '+(event.error||'unknown')+'。マイク権限を確認して再試行してください。';}
@@ -1306,7 +1308,6 @@ window.togglePracticeRecording = function() {
             if(rec!==window.practiceRec)return;
             window.practiceStopping=false;
             if(btn)btn.disabled=false;
-            if(failed){window.practiceRec=null;return;}
             if (window.practiceSuccess || !window.appState?.isPracticeMode) {window.practiceRec=null;return;}
             if (!window.isPracticeRecording) {
                 // Manual STOP: accept the latest complete recognition text even
@@ -1340,8 +1341,10 @@ window.togglePracticeRecording = function() {
         window.isPracticeRecording = false;
         window.practiceStopping=true;
         if(btn){btn.disabled=true;btn.textContent='確認中…';}
-        try { window.practiceRec.stop(); } catch(e){window.practiceRec.onend?.();}
-        if(!window.practiceStopping&&btn)btn.textContent='RETRY';
+        const stoppingRec=window.practiceRec;
+        try { stoppingRec.stop(); } catch(e){stoppingRec.onend?.();}
+        // Some mobile engines omit onend. Finalize the latest transcript without trapping the learner.
+        setTimeout(()=>{if(window.practiceRec===stoppingRec&&window.practiceStopping){stoppingRec.onend?.();try{stoppingRec.abort();}catch(e){}}},2500);
     } else {
         window.appState.practiceRawTranscript = ""; window.practiceSuccess = false; window.practiceBestRate = 0;
         if(transcriptEl) { transcriptEl.innerHTML = "Listening..."; transcriptEl.style.color = "#ef4444"; }
