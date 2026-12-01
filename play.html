@@ -486,6 +486,12 @@
 #ps-pr-result-challenge{background:linear-gradient(120deg,#db2777,#f97316);color:#fff;border:0}
 @media(max-width:700px){.ps-pr-result-window header,.ps-pr-result-window footer{padding:10px}.ps-pr-result-window button{font-size:11px;padding:9px}.ps-pr-result-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.ps-pr-result-groups{grid-template-columns:1fr}#ps-practice-result-content{padding:10px}}
 </style>
+<style id="ps-play-control-reset-style">
+/* Hidden state must beat utility display:flex and animation classes. */
+#view-play #btn-start-turn.hidden,#view-play #recording-indicator.hidden,#view-play #btn-finish-turn.hidden{display:none!important}
+#view-play:not(.ps-keyword-support) #btn-start-turn,#view-play:not(.ps-keyword-support) #recording-indicator{width:85%;max-width:680px;margin-inline:auto;box-sizing:border-box}
+@media(max-width:767px){#view-play:not(.ps-keyword-support) #btn-start-turn,#view-play:not(.ps-keyword-support) #recording-indicator{width:90%}}
+</style>
 </head>
 <body class="text-gray-900 bg-white overflow-hidden">
     <!-- ★ 追加①: 事前練習か本番かを選ぶポップアップ -->
@@ -1331,7 +1337,7 @@
         });
     </script>
     
-    <script src="js/speech.js?v=20261111-asr-word-boundary-1"></script>
+    <script src="js/speech.js?v=20261202-turn-reset-1"></script>
     <script src="js/splash.js"></script>
     <script src="js/scoring.js?v=20261111-practice80-1"></script>
     <script src="js/audio.js"></script>   
@@ -1343,7 +1349,7 @@
     <script src="js/detective_game.js"></script>
     <script src="js/detective_result.js"></script>
     <script src="js/oralquest_game.js?v=20261201-support-launch-fix-1"></script>
-    <script src="js/main.js?v=20261202-embedded-review-1"></script>  
+    <script src="js/main.js?v=20261202-turn-reset-1"></script>  
     <script src="js/snapshot_result_ui.js?v=20261202-ipad-compact-1"></script>
     <script src="js/grammar_filter.js?v=20261201-gallery-practice-1"></script>
 <script src="js/practice_fit.js?v=20261111-ipad-fit-1"></script>
