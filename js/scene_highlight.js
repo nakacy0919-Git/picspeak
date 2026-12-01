@@ -756,7 +756,7 @@ window.PicSpeakSceneHighlight=(function(){
     if(id==='390'&&/\b(hat|hats|lunch box|lunch boxes)\b/i.test(text))return {conflict:true};
     const phrase=tokens(text).join(' ');
     const rules=visualRegions[id]||[];
-    for(const [pattern,label,v] of rules)if(new RegExp('\\b(?:'+pattern+')','i').test(phrase))return {pin:{x:v[0],y:v[1],w:v[2],h:v[3]},label,kind:'visual-region'};
+    for(const [pattern,label,v] of rules)if(new RegExp('\\b(?:'+pattern+')','i').test(phrase))return {pin:{x:v[0],y:v[1],w:v[2],h:v[3]},label,kind:v[2]===100&&v[3]===100?'scene-wide':'visual-region'};
     return null;
   }
   function resolve(text,pins,themeId,key='',explicit=null){
@@ -764,7 +764,7 @@ window.PicSpeakSceneHighlight=(function(){
     if(!words.length)return null;
     if(explicit?.scope==='scene'||explicit?.scope==='unshown')return {pin:{x:50,y:50,w:100,h:100},label:explicit.label||(explicit.scope==='unshown'?'画像内に明確な描写なし':'場面全体'),kind:explicit.scope==='unshown'?'not-depicted':'scene-wide'};
     if(valid(explicit))return {pin:explicit,label:explicit.label||'登録範囲',kind:'registered'};
-    const visual=visualOverride(text,themeId);if(visual?.conflict)return null;if(visual)return visual;
+    const visual=visualOverride(text,themeId);if(visual?.conflict)return {pin:{x:50,y:50,w:100,h:100},label:'画像内に明確な描写なし',kind:'not-depicted'};if(visual)return visual;
     // Review regions for Missing Wallet, measured approximately from the actual scene.
     // Cover the depicted action, not merely a single keyword or its old point.
     if(String(themeId)==='theme_l2_001'){
