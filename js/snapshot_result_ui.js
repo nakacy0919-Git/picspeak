@@ -26,6 +26,7 @@
   const originalRender = window.renderSnapshotResult;
   let attempt = null;
   let pendingPractice = null;
+  let inlinePractice = null;
   let reviewReturnFocus = null;
   const safe = value => typeof window.picSpeakEscapeHTML === 'function'
     ? window.picSpeakEscapeHTML(String(value == null ? '' : value))
@@ -271,6 +272,7 @@
   function closeReview() {
     const dialog=document.getElementById('snapshot-review-dialog');
     if (!dialog)return;
+    if(inlinePractice) window.closePracticeModal?.();
     dialog.classList.add('hidden');
     dialog.setAttribute('aria-hidden','true');
     // Category tabs are re-rendered on selection, so focus the new live
@@ -502,11 +504,32 @@
     }
   }
 
-  function preparePracticeModal() {
+  // Move the one existing practice panel, never duplicate its IDs or microphone.
+  function restoreInlinePractice() {
+    const saved=inlinePractice;
+    if(!saved)return;
+    inlinePractice=null;
+    saved.modal.classList.remove('snapshot-inline-practice');
+    saved.workspace.classList.remove('snapshot-practicing');
+    saved.marker.replaceWith(saved.modal);
+    if(saved.grid){saved.grid.scrollTop=saved.scroll;const buttons=saved.grid.querySelectorAll('[data-feedback-action="practice"]');buttons[saved.index]?.focus({preventScroll:true});}
+  }
+  function preparePracticeModal(invoker) {
     const modal = document.getElementById('practice-modal');
     if (!modal) return;
     modal.classList.add('snapshot-compact-practice');
     document.getElementById('practice-transcript')?.parentElement?.classList.add('snapshot-practice-output');
+    const dialog=document.getElementById('snapshot-review-dialog');
+    const workspace=dialog?.querySelector('.snapshot-review-list');
+    const pane=dialog?.querySelector('.snapshot-review-expressions');
+    const grid=document.getElementById('snapshot-item-grid');
+    if(!workspace||!pane||dialog.classList.contains('hidden')||inlinePractice)return;
+    const marker=document.createComment('practice panel original position');
+    modal.before(marker);
+    inlinePractice={modal,marker,workspace,grid,scroll:grid?.scrollTop||0,index:Number(invoker?.dataset.index)||0};
+    pane.append(modal);
+    workspace.classList.add('snapshot-practicing');
+    modal.classList.add('snapshot-inline-practice');
   }
   function handleClick(event) {
     if (!attempt || window.appState?.selectedMode !== 'snapshot') return;
@@ -542,9 +565,10 @@
         if (typeof window.playResultTTS === 'function') window.playResultTTS(item.text);
       } else {
         pendingPractice={text:item.text};
-        preparePracticeModal();
+        preparePracticeModal(button);
         if (typeof window.openPractice === 'function') {
           window.openPractice(item.text,item.ja || '');
+          if(inlinePractice) document.getElementById('btn-start-practice')?.focus({preventScroll:true});
         }
       }
     }
@@ -553,6 +577,7 @@
   function init() {
     if (typeof originalRender !== 'function') return;
     window.renderSnapshotResult=function() {
+      if(inlinePractice)window.closePracticeModal?.();
       if (window.appState?.selectedMode !== 'snapshot') {
         attempt=null;
         reviewReturnFocus=null;
@@ -562,12 +587,15 @@
       return renderNewResult();
     };
     document.addEventListener('click',handleClick);
+    document.addEventListener('click',e=>{if(inlinePractice&&e.target.closest('.action-btn-home,.action-btn-back,#btn-play-again'))window.closePracticeModal?.();},true);
+    const resultView=document.getElementById('view-result');
+    if(resultView)new MutationObserver(()=>{if(inlinePractice&&resultView.classList.contains('hidden'))window.closePracticeModal?.();}).observe(resultView,{attributes:true,attributeFilter:['class']});
     // CSS handles responsive layout without resetting the scroll position on rotation.
     document.addEventListener('keydown',e => {
-      if (e.key==='Escape') {closeReview();closeTranscript();return;}
+      if (e.key==='Escape') {if(inlinePractice){window.closePracticeModal?.();return;}closeReview();closeTranscript();return;}
       const dialog=document.getElementById('snapshot-review-dialog');
       if (e.key==='Tab' && dialog && !dialog.classList.contains('hidden')) {
-        const controls=Array.from(dialog.querySelectorAll('button:not([disabled])'));
+        const controls=Array.from(dialog.querySelectorAll('button:not([disabled])')).filter(b=>b.getClientRects().length>0);
         if (!controls.length)return;
         const first=controls[0],last=controls[controls.length-1];
         if (e.shiftKey && document.activeElement===first) {e.preventDefault();last.focus();}
@@ -579,7 +607,7 @@
     const previousExcellent=window.showExcellentPrompt;
     if (typeof previousExcellent==='function') {
       window.showExcellentPrompt=function() {
-        const result=previousExcellent.apply(this,arguments);
+        const result=inlinePractice?undefined:previousExcellent.apply(this,arguments);
         if (attempt && pendingPractice && window.practiceSuccess) {
           attempt.practiced.add(pendingPractice.text);
           renderItems();
@@ -592,6 +620,7 @@
       window.closePracticeModal=function() {
         const result=previousClose.apply(this,arguments);
         pendingPractice=null;
+        restoreInlinePractice();
         document.getElementById('practice-modal')?.classList.remove('snapshot-compact-practice');
         return result;
       };
