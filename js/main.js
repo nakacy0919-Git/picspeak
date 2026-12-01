@@ -680,6 +680,7 @@ window.startGameWithTheme = async function(id,options={}) {
         return false;
     }
     window.psSupportPractice=false;
+    window.psSupportResultPending=null;
     window.psSupportPausePending=null;
     const supportControl=document.getElementById('support-toggle');
     if(supportControl)supportControl.checked=false;
@@ -902,6 +903,7 @@ window.changeTranscriptSize = function(delta) {
 window.leaveSupportPractice=function(destination='select'){
     if(!window.psSupportPractice)return false;
     window.psSupportPractice=false;
+    window.psSupportResultPending=null;
     window.psSupportPausePending=null;
     clearInterval(window.gameTimer);window.gameTimer=null;
     clearInterval(window.supportInterval);window.supportInterval=null;
@@ -913,8 +915,78 @@ window.leaveSupportPractice=function(destination='select'){
     if(destination==='select'){window.showView?.(document.getElementById('view-select'));window.PicSpeakGallery?.refresh();}
     return true;
 };
+// Practice results are local, ephemeral and never invoke the formal result renderer.
+window.buildSupportPracticeSummary=function(stats,cards,transcript,seconds){
+    const unique=items=>Array.from(new Map((items||[]).filter(x=>x?.text).map(x=>[String(x.text).trim().toLowerCase(),x])).values());
+    const groups=[['単語','Words'],['チャンク','Chunks'],['例文','Sentences']].map(([label,key])=>{
+        const cleared=unique(stats['cleared'+key]),done=new Set(cleared.map(x=>String(x.text).trim().toLowerCase()));
+        const missed=unique(stats['missed'+key]).filter(x=>!done.has(String(x.text).trim().toLowerCase()));
+        return {label,cleared,missed};
+    });
+    const done=new Set(groups[2].cleared.map(x=>String(x.text).trim().toLowerCase()));
+    const offered=unique(cards);
+    const words=window.picSpeakTokens(transcript).length;
+    return {coverage:Math.max(0,Math.min(100,Number(stats.completionRate)||0)),words,wpm:seconds>0?Math.round(words*60/seconds):0,groups,offered:offered.length,passed:offered.filter(x=>done.has(String(x.text).trim().toLowerCase())).length,remaining:groups.reduce((n,g)=>n+g.missed.length,0)};
+};
+window.showSupportPracticeSummary=function(summary,themeId,level){
+    const dialog=document.getElementById('ps-practice-result');if(!dialog)return;
+    const host=document.getElementById('ps-practice-result-content');
+    const make=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
+    host.replaceChildren();
+    const metrics=make('div','ps-pr-result-metrics');
+    for(const [label,value] of [['表現カバー率',summary.coverage+'%'],['WORDS',String(summary.words)],['WPM',String(summary.wpm)],['練習例文の合格',summary.passed+' / '+summary.offered]]){
+        const tile=make('div','ps-pr-result-metric');tile.append(make('span','',label),make('strong','',value));metrics.append(tile);
+    }
+    host.append(metrics);
+    const note=summary.remaining?(summary.coverage===100?'目標のカバー率は100%！ まだ使っていない登録表現が '+summary.remaining+' 件あります。':'まだ確認できていない登録表現が '+summary.remaining+' 件あります。次の練習に活かしましょう。'):'登録表現をすべて確認できました！';
+    host.append(make('p','ps-pr-result-note',note));
+    host.append(make('p','ps-pr-result-help','○・×は音声認識で確認できたかどうかです。カバー率100%は、全登録表現の使用を意味するわけではありません。'));
+    const list=make('div','ps-pr-result-groups');
+    for(const group of summary.groups){
+        const section=make('section','ps-pr-result-group');
+        section.append(make('h3','',group.label+'　'+group.cleared.length+' / '+(group.cleared.length+group.missed.length)));
+        for(const [label,items,kind] of [['まだ確認できていない',group.missed,'missed'],['確認できた',group.cleared,'cleared']]){
+            const details=make('details','ps-pr-result-details '+kind);details.open=kind==='missed'&&items.length>0;
+            details.append(make('summary','',label+'（'+items.length+'）'));
+            for(const item of items){const row=make('div','ps-pr-result-row');row.append(make('strong','',item.text),make('small','',item.ja||''));details.append(row);}
+            if(!items.length)details.append(make('p','ps-pr-result-help','該当する表現はありません。'));
+            section.append(details);
+        }
+        list.append(section);
+    }
+    host.append(list);
+    dialog.classList.remove('hidden');dialog.setAttribute('aria-hidden','false');
+    const close=()=>{dialog.classList.add('hidden');dialog.setAttribute('aria-hidden','true');};
+    const launch=(kind)=>{close();window.appState.selectedMode='snapshot';window.appState.selectedLevel=level;window.tempSelectedThemeId=themeId;if(kind==='list')window.startPrePracticeWithTheme(themeId,{listOnly:true});else window.startGameWithTheme(themeId,kind==='retry'?{supportPractice:true}:{});};
+    document.getElementById('ps-pr-result-close').onclick=close;
+    document.getElementById('ps-pr-result-retry').onclick=()=>launch('retry');
+    document.getElementById('ps-pr-result-list').onclick=()=>launch('list');
+    document.getElementById('ps-pr-result-challenge').onclick=()=>launch('challenge');
+    dialog.querySelector('button')?.focus();
+};
+window.finishSupportPractice=async function(){
+    if(!window.psSupportPractice||window.psSupportResultPending)return;
+    const token={};window.psSupportResultPending=token;
+    const themeId=window.tempSelectedThemeId||window.currentTheme?.id,level=window.appState.selectedLevel;
+    clearInterval(window.gameTimer);window.gameTimer=null;
+    try{
+        if(window.finishSnapshotSpeech)await window.finishSnapshotSpeech();else window.stopSpeech?.();
+        if(window.psSupportResultPending!==token||!window.psSupportPractice)return;
+        const transcript=String(window.rawTranscriptForCounting||'').trim();
+        const cards=window.PicSpeakKeywordSupport?.getPracticeCards()||[];
+        window.resetScore();
+        if(transcript)window.calculateScore(transcript,window.currentTheme,level);
+        const stats=window.getCompletionStats(window.currentTheme,level);
+        const summary=window.buildSupportPracticeSummary(stats,cards,transcript,Number(window.timeElapsed)||0);
+        window.leaveSupportPractice();
+        window.showSupportPracticeSummary(summary,themeId,level);
+    }catch(error){
+        console.error('Support practice result:',error);
+        if(window.psSupportResultPending===token){window.leaveSupportPractice();alert('練習結果を表示できませんでした。もう一度お試しください。');}
+    }finally{if(window.psSupportResultPending===token)window.psSupportResultPending=null;}
+};
 window.finishGameAndShowResult = async function() {
-    if(window.leaveSupportPractice())return;
+    if(window.psSupportPractice){return window.finishSupportPractice();}
     if (window.__snapshotFinishingResult) return;
     window.__snapshotFinishingResult = true;
     clearInterval(window.gameTimer);
@@ -1696,7 +1768,7 @@ document.addEventListener('click', (e) => {
 
     const btnStartTurn = e.target.closest('#btn-start-turn');
     if (btnStartTurn) {
-        if(window.psSupportPausePending)return;
+        if(window.psSupportPausePending||window.psSupportResultPending)return;
         let started = false;
 
         if (typeof window.startSpeech === 'function') {
