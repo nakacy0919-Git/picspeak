@@ -752,6 +752,108 @@ window.PicSpeakSceneHighlight=(function(){
 };
   // Exact sentence assignments: individually compared with the source illustration and surrounding model sentences.
   const inspectedSentenceRegions={
+  "316": {
+    "they are happy": {
+      "label": "ソファで笑う三人の家族",
+      "x": 72,
+      "y": 60,
+      "w": 49,
+      "h": 80
+    },
+    "this is a living room": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    },
+    "there are three people in the living room": {
+      "label": "ソファで笑う三人の家族",
+      "x": 72,
+      "y": 60,
+      "w": 49,
+      "h": 80
+    },
+    "it is eight o'clock in the morning": {
+      "label": "8時を示す壁時計",
+      "x": 34,
+      "y": 20,
+      "w": 12,
+      "h": 24
+    },
+    "it seems like they are spending quality time together on a weekend morning": {
+      "label": "ソファで笑う三人の家族",
+      "x": 72,
+      "y": 60,
+      "w": 49,
+      "h": 80
+    }
+  },
+  "317": {
+    "the boy is tall": {
+      "label": "手前の黒板を消す男子",
+      "x": 32,
+      "y": 62,
+      "w": 27,
+      "h": 76
+    },
+    "the sun is big": {
+      "label": "窓の右上に見える太陽",
+      "x": 91,
+      "y": 25,
+      "w": 18,
+      "h": 35
+    },
+    "this is a school": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    },
+    "they are wearing school uniforms": {
+      "label": "教室を清掃する三人",
+      "x": 49,
+      "y": 62,
+      "w": 60,
+      "h": 76
+    },
+    "they are working hard because it is their cleaning duty": {
+      "label": "教室を清掃する三人",
+      "x": 49,
+      "y": 62,
+      "w": 60,
+      "h": 76
+    }
+  },
+  "322": {
+    "they are in a classroom": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    },
+    "they are sitting around the desk to study": {
+      "label": "机を囲む四人の生徒",
+      "x": 50,
+      "y": 51,
+      "w": 100,
+      "h": 98
+    },
+    "they are discussing a problem together": {
+      "label": "机を囲む四人の生徒",
+      "x": 50,
+      "y": 51,
+      "w": 100,
+      "h": 98
+    },
+    "they are drawing a line graph to analyze some data": {
+      "label": "紙に描かれた折れ線グラフ",
+      "x": 53,
+      "y": 74,
+      "w": 50,
+      "h": 43
+    },
+    "they are working well as a team because interactive learning is important": {
+      "label": "机を囲む四人の生徒",
+      "x": 50,
+      "y": 51,
+      "w": 100,
+      "h": 98
+    }
+  },
   "323": {
     "i see a sad boy": {
       "label": "右側の赤い服の少年",
@@ -838,6 +940,40 @@ window.PicSpeakSceneHighlight=(function(){
       "h": 84
     }
   },
+  "334": {
+    "they play basketball": {
+      "label": "赤と青のユニフォームの選手",
+      "x": 50,
+      "y": 65,
+      "w": 96,
+      "h": 68
+    },
+    "this is a gym": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    },
+    "they are wearing red and blue uniforms": {
+      "label": "赤と青のユニフォームの選手",
+      "x": 50,
+      "y": 65,
+      "w": 96,
+      "h": 68
+    },
+    "the score on the board is 40 to 38": {
+      "label": "40対38の得点板",
+      "x": 37,
+      "y": 27,
+      "w": 22,
+      "h": 23
+    },
+    "everyone looks energetic because they are enjoying the competitive match": {
+      "label": "赤と青のユニフォームの選手",
+      "x": 50,
+      "y": 65,
+      "w": 96,
+      "h": 68
+    }
+  },
   "347": {
     "they play music": {
       "label": "楽器を演奏する生徒たち",
@@ -880,6 +1016,71 @@ window.PicSpeakSceneHighlight=(function(){
       "y": 62,
       "w": 100,
       "h": 72
+    }
+  },
+  "354": {
+    "they are in a room": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    },
+    "they are happy": {
+      "label": "絵を描く三人と作品",
+      "x": 58,
+      "y": 69,
+      "w": 84,
+      "h": 60
+    },
+    "the girl is pointing at her painting on the table": {
+      "scope": "unshown",
+      "label": "画像内に明確な描写なし"
+    },
+    "they are expressing their creativity because they love art": {
+      "label": "絵を描く三人と作品",
+      "x": 58,
+      "y": 69,
+      "w": 84,
+      "h": 60
+    },
+    "we can see some pottery and a sculpture on the cabinet in the background": {
+      "label": "棚の壺と彫刻",
+      "x": 50,
+      "y": 45,
+      "w": 19,
+      "h": 27
+    }
+  },
+  "357": {
+    "they make things": {
+      "label": "木工作業中の生徒たち",
+      "x": 50,
+      "y": 55,
+      "w": 100,
+      "h": 88
+    },
+    "they are happy": {
+      "label": "木工作業中の生徒たち",
+      "x": 50,
+      "y": 55,
+      "w": 100,
+      "h": 88
+    },
+    "they are working in a workshop": {
+      "scope": "scene",
+      "label": "場面全体・内容の説明"
+    },
+    "the boy cuts wood": {
+      "label": "左側の男子と木材を切るのこぎり",
+      "x": 24,
+      "y": 55,
+      "w": 45,
+      "h": 90
+    },
+    "the boy is wearing safety glasses to protect his eyes": {
+      "label": "左側の男子の保護眼鏡",
+      "x": 27,
+      "y": 29,
+      "w": 17,
+      "h": 16
     }
   },
   "365": {
