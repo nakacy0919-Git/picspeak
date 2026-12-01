@@ -29,6 +29,9 @@ assert.equal(resolve('We should not ignore such bad behavior in the schoolyard.'
 assert.equal(resolve('They are pointing at a colorful bar chart.',{},'theme_328').label,'タブレットの棒グラフと指');
 assert.equal(resolve('There is a watering can on the right.',{},'theme_l2_052').pin.x,90);
 assert.equal(resolve('She is wearing a helmet.',{},'theme_l2_019').pin.x,18);
+assert.equal(resolve('The line becomes almost flat at the end.',{},'theme_l2_097').label,'グラフ右下の横ばい部分');
+assert.equal(resolve('The other student is wearing a helmet.',{},'theme_l2_036').pin.x,79);
+assert.equal(resolve('There is a wide crosswalk in front.',{},'theme_l2_038').label,'手前の横断歩道');
 const mark={style:{},dataset:{}},img={naturalWidth:1600,naturalHeight:900,getBoundingClientRect:()=>({left:10,top:10,width:800,height:600})},frame={getBoundingClientRect:()=>({left:10,top:10})},label={};
 assert(paint(mark,img,frame,null,label));assert.equal(mark.dataset.scope,'scene');assert.equal(mark.style.height,'450px');assert.equal(label.textContent,'場面全体・位置未特定');
 assert(paint(mark,img,frame,resolve('book',{book:{x:55,y:50}},'legacy'),label));assert.equal(mark.dataset.scope,'region');
