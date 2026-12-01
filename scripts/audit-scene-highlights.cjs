@@ -1,0 +1,36 @@
+// Run from repository root: node scripts/audit-scene-highlights.cjs
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const window={};
+new Function('window',fs.readFileSync('js/scoring.js','utf8')+'\n'+fs.readFileSync('js/scene_highlight.js','utf8'))(window);
+const {resolve,paint}=window.PicSpeakSceneHighlight;
+assert.equal(resolve('Her friend is pointing at the floor.',{},'theme_l2_001').label,'friend / pointing');
+assert.equal(resolve('She looks very worried.',{woman:{x:55,y:45}},'legacy').kind,'pronoun');
+assert.equal(resolve('Unrelated statement',{},'legacy'),null);
+assert.equal(resolve('book',{book:{x:999,y:50}},'legacy'),null);
+assert.equal(resolve('book',{book:{x:55,y:50}},'legacy').kind,'registered');
+assert.equal(resolve('A woman is reading a book.',{woman:{x:20,y:40},book:{x:80,y:60}},'legacy').kind,'combined');
+const mark={style:{},dataset:{}},img={naturalWidth:1600,naturalHeight:900,getBoundingClientRect:()=>({left:10,top:10,width:800,height:600})},frame={getBoundingClientRect:()=>({left:10,top:10})},label={};
+assert(paint(mark,img,frame,null,label));assert.equal(mark.dataset.scope,'scene');assert.equal(mark.style.height,'450px');assert.equal(label.textContent,'場面全体・位置未特定');
+assert(paint(mark,img,frame,resolve('book',{book:{x:55,y:50}},'legacy'),label));assert.equal(mark.dataset.scope,'region');
+const catalog=JSON.parse(fs.readFileSync('data/theme_catalog.json','utf8'));
+const rows=[];
+for(const entry of catalog){
+  const raw=JSON.parse(fs.readFileSync(path.join('data/themes',entry.id+'.json'),'utf8'));
+  const theme=Array.isArray(raw)?raw[0]:raw;
+  assert(theme&&theme.scoringData,entry.id+': missing scoringData');
+  const targets=[...new Map(Object.values(theme.scoringData).flatMap(level=>['words','chunks','sentences'].flatMap(kind=>(level[kind]||[]).map(a=>[kind+':'+a.text,{...a,kind}])))).values()];
+  const row={id:entry.id,title:entry.titleJa,legacy:!String(entry.id).startsWith('theme_l2_'),pins:Object.keys(theme.pins||{}).length,total:targets.length,counts:{},sentences:0,unresolvedSentences:0,unresolved:[]};
+  for(const item of targets){
+    const found=resolve(item.text,theme.pins,theme.id,'',item.region||item.pin);
+    const kind=found?.kind||'unresolved';row.counts[kind]=(row.counts[kind]||0)+1;
+    if(item.kind==='sentences')row.sentences++;
+    if(!found){row.unresolved.push({text:item.text,ja:item.ja,kind:item.kind});if(item.kind==='sentences')row.unresolvedSentences++;}
+    else {assert(Number.isFinite(Number(found.pin.x))&&Number.isFinite(Number(found.pin.y)),entry.id+': invalid region');assert(Number(found.pin.x)>=0&&Number(found.pin.x)<=100&&Number(found.pin.y)>=0&&Number(found.pin.y)<=100,entry.id+': out of bounds');}
+  }
+  rows.push(row);
+}
+function summarize(rows){return {themes:rows.length,pins:rows.reduce((n,r)=>n+r.pins,0),expressions:rows.reduce((n,r)=>n+r.total,0),unresolved:rows.reduce((n,r)=>n+r.unresolved.length,0),sentences:rows.reduce((n,r)=>n+r.sentences,0),unresolvedSentences:rows.reduce((n,r)=>n+r.unresolvedSentences,0),zeroPins:rows.filter(r=>r.pins===0).map(r=>r.id)};}
+const summary={all:summarize(rows),legacy:summarize(rows.filter(r=>r.legacy)),newSeries:summarize(rows.filter(r=>!r.legacy))};
+fs.writeFileSync('highlight-audit.json',JSON.stringify({method:'Data-only audit, not visual verification; unresolved entries use labeled whole-scene fallback.',summary,rows},null,2));
+console.log('HIGHLIGHT_AUDIT '+JSON.stringify(summary));
+for(const r of rows)console.log(r.id+' '+r.sentences+' sentences, '+r.unresolvedSentences+' unresolved; '+r.total+' expressions, '+r.unresolved.length+' unresolved');
