@@ -29,7 +29,119 @@ window.processPracticeDiff = function(spoken, target) {
     return { html: html.trim(), isPerfect };
 };
 
+
+// Snapshot Support: keyword -> registered model sentence. Presentation only.
+// Interim ASR may suggest a card; only the game's confirmed sentence set clears it.
+window.PicSpeakKeywordSupport=(function(){
+    'use strict';
+    const $=id=>document.getElementById(id);
+    let state=null,observer=null;
+    const normalize=s=>window.picSpeakTokens(s).join(' ');
+    const matches=(key,text)=>window.picSpeakMatchPhrase(key,text,true);
+    const active=()=>Boolean(state&&window.appState?.selectedMode==='snapshot'&&$('support-toggle')?.checked);
+    function buildIndex(data,pins){
+        const sentences=(data?.sentences||[]).filter(x=>x?.text&&window.picSpeakTokens(x.text).length>1);
+        const words=[...new Set([...(data?.words||[]).map(x=>normalize(x?.text)),...Object.keys(pins||{}).map(normalize)])]
+            .filter(k=>k&&window.picSpeakTokens(k).some(t=>!window.STOP_WORDS?.has(t)));
+        return words.map(key=>({key,sentences:sentences.filter(s=>matches(key,s.text))})).filter(x=>x.sentences.length);
+    }
+    function hideHighlight(){const mark=$('ps-support-highlight');if(mark)mark.hidden=true;}
+    function paintHighlight(){
+        const mark=$('ps-support-highlight'),img=$('prompt-image'),panel=$('image-panel');
+        const pin=state?.pins?.[state?.latestKey];
+        if(!active()||!mark||!img||!panel||!pin||!img.naturalWidth||!img.naturalHeight){hideHighlight();return;}
+        const x=Number(pin.x),y=Number(pin.y);
+        if(!Number.isFinite(x)||!Number.isFinite(y)||x<0||x>100||y<0||y>100){hideHighlight();return;}
+        const bounds=img.getBoundingClientRect(),parent=panel.getBoundingClientRect();
+        const scale=Math.min(bounds.width/img.naturalWidth,bounds.height/img.naturalHeight);
+        const w=img.naturalWidth*scale,h=img.naturalHeight*scale;
+        if(!w||!h){hideHighlight();return;}
+        mark.style.left=(bounds.left-parent.left+(bounds.width-w)/2+w*x/100)+'px';
+        mark.style.top=(bounds.top-parent.top+(bounds.height-h)/2+h*y/100)+'px';
+        mark.style.width=Math.min(96,Math.max(30,w*.17))+'px';
+        mark.style.height=Math.min(96,Math.max(30,h*.20))+'px';
+        mark.hidden=false;
+    }
+    function make(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
+    function draw(){
+        const host=$('ps-support-cards'),empty=$('ps-support-empty'),count=$('ps-support-count');
+        if(!host||!state)return;
+        if(empty)empty.hidden=state.cards.length>0;
+        if(count)count.textContent=state.cards.filter(c=>c.done).length+' / '+state.cards.length;
+        for(const card of state.cards){
+            if(!card.node){
+                const row=make('article','ps-support-card');
+                const top=make('div','ps-support-card-top');
+                const key=make('span','ps-support-key',card.key);
+                card.status=make('span','ps-support-status','読む');
+                top.append(key,card.status);
+                const en=make('p','ps-support-en',String(card.sentence.text));
+                const ja=make('p','ps-support-ja',String(card.sentence.ja||''));
+                row.append(top,en,ja);card.node=row;host.prepend(row);
+            }
+            card.node.classList.toggle('is-done',card.done);
+            card.node.classList.toggle('is-active',!card.done&&card.key===state.latestKey);
+            card.status.textContent=card.done?'✓ 合格':'読む';
+        }
+    }
+    function reset(detail){
+        const view=$('view-play'),pane=$('ps-support-panel'),host=$('ps-support-cards');
+        state=null;hideHighlight();if(host)host.replaceChildren();
+        const enabled=detail?.mode==='snapshot'&&detail?.support===true;
+        view?.classList.toggle('ps-keyword-support',enabled);
+        if(pane)pane.hidden=!enabled;
+        if(!enabled)return;
+        const data=window.getAggregatedData(window.currentTheme,detail.level),pins=window.currentTheme?.pins||{};
+        state={index:buildIndex(data,pins),pins,cards:[],keys:new Set(),sentences:new Set(),latestKey:''};
+        draw();
+    }
+    function consume(speech,confirmed,found){
+        if(!active())return;
+        const tokens=window.picSpeakTokens(speech);
+        if(!tokens.length){for(const c of state.cards)c.done=found.has(c.sentence.text);draw();return;}
+        // Reading a displayed sentence should not spawn a chain of extra prompts
+        // from its own words. A different standalone keyword still opens a card.
+        const normalized=tokens.join(' ');
+        const reading=state.cards.some(c=>{
+            const expected=normalize(c.sentence.text);
+            return expected===normalized||(tokens.length>1&&expected.startsWith(normalized+' '));
+        });
+        if(!reading){
+            const hits=state.index.filter(x=>!state.keys.has(x.key)&&matches(x.key,speech))
+                .sort((a,b)=>tokens.findIndex(t=>matches(a.key,t))-tokens.findIndex(t=>matches(b.key,t)));
+            for(const hit of hits){
+                state.keys.add(hit.key);
+                const available=hit.sentences.filter(s=>!state.sentences.has(normalize(s.text)));
+                const sentence=available.find(s=>!found.has(s.text))||available[0];
+                if(!sentence)continue;
+                state.sentences.add(normalize(sentence.text));
+                state.cards.push({key:hit.key,sentence,done:found.has(sentence.text),node:null});
+                state.latestKey=hit.key;
+            }
+        }
+        for(const card of state.cards)card.done=found.has(card.sentence.text);
+        draw();paintHighlight();
+    }
+    function update(finalText,interimText){
+        if(!active()||!window.isRecording)return;
+        const found=window.foundSentencesSet||new Set();
+        // Use the current recognition segment, not the entire cumulative
+        // transcript, so completed utterances do not keep opening cards.
+        consume(String(finalText||'').trim()||String(interimText||''),Boolean(finalText),found);
+        if(finalText&&interimText)consume(interimText,false,found);
+    }
+    document.addEventListener('picspeak:challenge-ready',e=>reset(e.detail));
+    document.addEventListener('DOMContentLoaded',()=>{
+        const img=$('prompt-image'),panel=$('image-panel');
+        img?.addEventListener('load',paintHighlight);
+        if(panel&&typeof ResizeObserver==='function'){observer=new ResizeObserver(paintHighlight);observer.observe(panel);}
+    },{once:true});
+    window.addEventListener('resize',paintHighlight);
+    return {reset,update,active,buildIndex};
+})();
+
 window.triggerSupportHint = function() {
+    if(window.PicSpeakKeywordSupport?.active())return;
     const supportToggle = document.getElementById('support-toggle');
     const supportTextContainer = document.getElementById('support-text-container');
     if (!supportToggle || !supportToggle.checked || !window.currentTheme || window.timeLeft <= 0 || !window.isRecording) return;
@@ -269,6 +381,7 @@ window.handleSpeechResult = function(finalText, interimText) {
         if (!provisional) window.currentScore = preview.score;
     }
 
+    window.PicSpeakKeywordSupport?.update(finalText,interimText);
     let highlightedHTML = window.highlightGlobalText(currentTempText);
     if(transcriptBox) {
         if (currentTempText.trim().length > 0) {
