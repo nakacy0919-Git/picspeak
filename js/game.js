@@ -35,7 +35,7 @@ window.processPracticeDiff = function(spoken, target) {
 window.PicSpeakKeywordSupport=(function(){
     'use strict';
     const $=id=>document.getElementById(id);
-    let state=null,observer=null,flightQueue=[],flight=null,flightEpoch=0;
+    let state=null,observer=null,flightQueue=[],flight=null,flightEpoch=0,rewardTimer=null;
     const normalize=s=>window.picSpeakTokens(s).join(' ');
     const matches=(key,text)=>window.picSpeakMatchPhrase(key,text,true);
     const active=()=>Boolean(state&&window.appState?.selectedMode==='snapshot'&&$('support-toggle')?.checked);
@@ -84,6 +84,7 @@ window.PicSpeakKeywordSupport=(function(){
     }
     function make(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
     function clearFlights(){
+        clearTimeout(rewardTimer);rewardTimer=null;const reward=$('ps-support-reward');if(reward){reward.hidden=true;reward.textContent='';}
         flightEpoch++;flightQueue=[];
         if(flight){const old=flight;flight=null;old.animation?.cancel();old.node.remove();}
     }
@@ -119,6 +120,12 @@ window.PicSpeakKeywordSupport=(function(){
     function queueFlights(cards){
         if(!window.psSupportPractice||!cards.length)return;
         flightQueue.push(...cards);playNextFlight();
+    }
+    function reward(text){
+        const badge=$('ps-support-reward');if(!badge||!active())return;
+        clearTimeout(rewardTimer);badge.textContent=text;badge.hidden=false;
+        if(badge.animate&&!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){try{badge.animate([{transform:'scale(.8)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:280});}catch(_){}}
+        rewardTimer=setTimeout(()=>{badge.hidden=true;},1600);
     }
     function draw(){
         const host=$('ps-support-cards'),empty=$('ps-support-empty'),count=$('ps-support-count');
@@ -205,7 +212,7 @@ window.PicSpeakKeywordSupport=(function(){
         if(panel&&typeof ResizeObserver==='function'){observer=new ResizeObserver(paintHighlight);observer.observe(panel);}
     },{once:true});
     window.addEventListener('resize',paintHighlight);
-    return {reset,update,active,buildIndex,resolvePin,clearFlights};
+    return {reset,update,active,buildIndex,resolvePin,clearFlights,reward};
 })();
 
 window.triggerSupportHint = function() {
@@ -533,7 +540,7 @@ window.stopRecording = function() {
 };
 
 window.showComboAnimation = function(multiplier, points) {
-    if(window.psSupportPractice)return;
+    if(window.psSupportPractice){window.PicSpeakKeywordSupport?.reward('×'+multiplier+' COMBO!');return;}
     const comboOverlay = document.getElementById('combo-overlay');
     const comboContent = document.getElementById('combo-content');
     if(!comboOverlay || !comboContent) return;
@@ -543,7 +550,7 @@ window.showComboAnimation = function(multiplier, points) {
 };
 
 window.showPerfectAnimation = function(points) {
-    if(window.psSupportPractice)return;
+    if(window.psSupportPractice){window.PicSpeakKeywordSupport?.reward('Great! ✓');return;}
     const perfectOverlay = document.getElementById('perfect-overlay');
     const perfectContent = document.getElementById('perfect-content');
     if(!perfectOverlay || !perfectContent) return;
