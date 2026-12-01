@@ -672,6 +672,13 @@ document.addEventListener('click', function(event) {
     }
 });
 
+window.resetPlayTurnControls=function(){
+    const start=document.getElementById('btn-start-turn');
+    if(start){start.classList.remove('hidden');start.classList.add('animate-attention');}
+    document.getElementById('recording-indicator')?.classList.add('hidden');
+    document.getElementById('btn-finish-turn')?.classList.add('hidden');
+    const status=document.getElementById('status-text');if(status)status.textContent='Ready';
+};
 window.startGameWithTheme = async function(id,options={}) {
     const requestedSupport=options?.supportPractice===true;
     const supportPractice=requestedSupport&&window.appState?.selectedMode==='snapshot'&&!window.appState.formId;
@@ -684,13 +691,10 @@ window.startGameWithTheme = async function(id,options={}) {
     window.psSupportPausePending=null;
     const supportControl=document.getElementById('support-toggle');
     if(supportControl)supportControl.checked=false;
-    // End the previous attempt before resetting game state.
-    if (window.myRecognition) {
-        window.myRecognition.onend = null;
-    }
-    if (typeof window.stopSpeech === 'function') {
-        window.stopSpeech();
-    }
+    // End the previous attempt and invalidate stale callbacks before loading a new theme.
+    if(typeof window.resetSpeechSession==='function')window.resetSpeechSession();
+    else {if(window.myRecognition)window.myRecognition.onend=null;window.stopSpeech?.();}
+    window.resetPlayTurnControls();
     clearInterval(window.gameTimer);
     clearInterval(window.supportInterval);
     window.gameTimer = null;
@@ -834,11 +838,7 @@ window.startGameWithTheme = async function(id,options={}) {
         }
     }
 
-    const btnStartTurn = document.getElementById('btn-start-turn');
-    if(btnStartTurn) {
-        btnStartTurn.classList.remove('hidden');
-        btnStartTurn.classList.add('animate-attention');
-    }
+    window.resetPlayTurnControls();
     
     if (window.appState.selectedMode === 'oralquest') {
         if (typeof showView === 'function') showView(document.getElementById('view-oralquest'));
@@ -907,7 +907,9 @@ window.leaveSupportPractice=function(destination='select'){
     window.psSupportPausePending=null;
     clearInterval(window.gameTimer);window.gameTimer=null;
     clearInterval(window.supportInterval);window.supportInterval=null;
-    window.stopSpeech?.();window.isRecording=false;
+    if(typeof window.resetSpeechSession==='function')window.resetSpeechSession();else window.stopSpeech?.();
+    window.isRecording=false;
+    window.resetPlayTurnControls();
     const toggle=document.getElementById('support-toggle');if(toggle)toggle.checked=false;
     window.PicSpeakKeywordSupport?.reset({mode:'snapshot',support:false,level:window.appState.selectedLevel});
     document.getElementById('view-play')?.classList.add('hidden');
@@ -1791,7 +1793,7 @@ document.addEventListener('click', (e) => {
 
     const btnStartTurn = e.target.closest('#btn-start-turn');
     if (btnStartTurn) {
-        if(window.psSupportPausePending||window.psSupportResultPending)return;
+        if(window.psSupportPausePending||window.psSupportResultPending||window.isRecording||window.isSpeechStarting)return;
         let started = false;
 
         if (typeof window.startSpeech === 'function') {

@@ -96,6 +96,7 @@ window.createNewRecognition = function() {
     // ======================================
 
     recognition.onstart = function() {
+        if(recognition!==window.myRecognition||window.isForceStopped||!window.isRecording)return;
 
         console.log(
             '[SpeechRecognition] started'
@@ -172,6 +173,7 @@ window.createNewRecognition = function() {
     // ======================================
 
     recognition.onerror = function(event) {
+        if(recognition!==window.myRecognition||window.isForceStopped||!window.isRecording)return;
 
         console.error(
             '[SpeechRecognition] error:',
@@ -241,6 +243,7 @@ window.createNewRecognition = function() {
     // ======================================
 
     recognition.onend = function() {
+        if(recognition!==window.myRecognition)return;
 
         console.log(
             '[SpeechRecognition] ended',
@@ -427,6 +430,7 @@ window.startSpeech = function() {
 // speech result before disabling result callbacks. A bounded fallback avoids
 // trapping the interface if a mobile browser omits the end event.
 window.snapshotRecognitionFinishPromise = null;
+let cancelSnapshotFinish=null;
 window.finishSnapshotSpeech = function() {
     if (window.snapshotRecognitionFinishPromise) {
         return window.snapshotRecognitionFinishPromise;
@@ -439,7 +443,7 @@ window.finishSnapshotSpeech = function() {
 
     window.cancelSpeechRestart();
     const recognition = window.myRecognition;
-    window.snapshotRecognitionFinishPromise = new Promise(resolve => {
+    const pending = new Promise(resolve => {
         let done = false;
         let fallbackTimer = null;
         const settle = () => {
@@ -458,6 +462,7 @@ window.finishSnapshotSpeech = function() {
             }
             resolve();
         };
+        cancelSnapshotFinish=settle;
         recognition.onend = settle; // Suppress the normal auto-restart path.
         recognition.onerror = event => {
             console.warn('[SpeechRecognition] finish event:', event?.error);
@@ -474,15 +479,36 @@ window.finishSnapshotSpeech = function() {
             settle();
         }
     }).finally(() => {
-        window.snapshotRecognitionFinishPromise = null;
+        if(window.snapshotRecognitionFinishPromise===pending){window.snapshotRecognitionFinishPromise=null;cancelSnapshotFinish=null;}
     });
-    return window.snapshotRecognitionFinishPromise;
+    window.snapshotRecognitionFinishPromise=pending;
+    return pending;
 };
 
 // ==========================================
 // STOP
 // ==========================================
 
+// A new attempt must never inherit a microphone, pending finalization or restart.
+window.resetSpeechSession=function(){
+    window.cancelSpeechRestart();
+    window.speechSessionId++;
+    window.speechRetryCount=0;
+    window.isForceStopped=true;
+    window.isRecording=false;
+    window.isSpeechStarting=false;
+    window.lastSpeechError=null;
+    const previous=window.myRecognition;
+    window.myRecognition=null;
+    if(previous){
+        previous.onstart=previous.onresult=previous.onerror=previous.onend=null;
+    }
+    const settle=cancelSnapshotFinish;
+    cancelSnapshotFinish=null;
+    window.snapshotRecognitionFinishPromise=null;
+    if(settle)settle();
+    if(previous){try{previous.abort();}catch(_){}}
+};
 window.stopSpeech = function() {
 
     window.cancelSpeechRestart();
