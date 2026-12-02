@@ -1,0 +1,5547 @@
+{
+  "schemaVersion": 1,
+  "goal": {
+    "stories": 150,
+    "scenes": 600,
+    "levels": 3,
+    "levelScenes": 1800
+  },
+  "genreCatalog": [
+    {
+      "id": "adventure",
+      "titleEn": "Adventure",
+      "titleJa": "冒険",
+      "target": 10
+    },
+    {
+      "id": "mystery",
+      "titleEn": "Mystery",
+      "titleJa": "謎解き",
+      "target": 10
+    },
+    {
+      "id": "comedy",
+      "titleEn": "Comedy",
+      "titleJa": "コメディ",
+      "target": 10
+    },
+    {
+      "id": "daily",
+      "titleEn": "Daily Life",
+      "titleJa": "日常生活",
+      "target": 10
+    },
+    {
+      "id": "friendship",
+      "titleEn": "Friendship",
+      "titleJa": "友情",
+      "target": 10
+    },
+    {
+      "id": "family",
+      "titleEn": "Family",
+      "titleJa": "家族・感動",
+      "target": 10
+    },
+    {
+      "id": "school",
+      "titleEn": "School Life",
+      "titleJa": "学校生活",
+      "target": 10
+    },
+    {
+      "id": "global",
+      "titleEn": "Global Culture",
+      "titleJa": "異文化理解",
+      "target": 10
+    },
+    {
+      "id": "environment",
+      "titleEn": "Environment",
+      "titleJa": "環境・SDGs",
+      "target": 10
+    },
+    {
+      "id": "community",
+      "titleEn": "Community",
+      "titleJa": "地域社会",
+      "target": 10
+    },
+    {
+      "id": "science",
+      "titleEn": "Science & Future",
+      "titleJa": "科学・未来",
+      "target": 10
+    },
+    {
+      "id": "sports",
+      "titleEn": "Sports",
+      "titleJa": "スポーツ",
+      "target": 10
+    },
+    {
+      "id": "history",
+      "titleEn": "History",
+      "titleJa": "歴史",
+      "target": 10
+    },
+    {
+      "id": "fantasy",
+      "titleEn": "Fantasy",
+      "titleJa": "ファンタジー",
+      "target": 10
+    },
+    {
+      "id": "choices",
+      "titleEn": "Life Choices",
+      "titleJa": "人生の選択",
+      "target": 10
+    }
+  ],
+  "levels": {
+    "elementary": {
+      "cefr": "Pre-A1–A1",
+      "sceneWords": [
+        25,
+        45
+      ],
+      "retelling": "4–8 sentences per story"
+    },
+    "junior_high": {
+      "cefr": "A1–A2",
+      "sceneWords": [
+        50,
+        90
+      ],
+      "retelling": "8–12 sentences per story"
+    },
+    "high_school": {
+      "cefr": "B1–B2",
+      "sceneWords": [
+        90,
+        150
+      ],
+      "retelling": "12–20 sentences per story"
+    }
+  },
+  "workflow": [
+    "outline",
+    "character_sheet",
+    "three_level_script_and_translation",
+    "vocabulary_and_grammar",
+    "retelling_model_and_cues",
+    "four_images",
+    "scene_by_scene_QA",
+    "publish"
+  ],
+  "stories": [
+    {
+      "id": "story1",
+      "number": 1,
+      "genre": "daily",
+      "titleEn": "A Day Glued to a Smartphone",
+      "titleJa": "スマホに夢中な一日",
+      "phase": 1,
+      "status": "existing_published_review_pending",
+      "source": "data/stories/story1.json",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "ケンが混んだ通りを歩いていた／スマホのゲームに集中している／顔を上げず、周りを見ていない",
+          "image": "assets/images/story/story1_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "反対から重い袋を持った女性が来る／ケンが彼女に激突する／物が散乱し、女性が激怒する",
+          "image": "assets/images/story/story1_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "慌てて野菜やパンを袋に戻す／女性と通行人が厳しい目で見下ろす／ケンはひどく恥ずかしく感じる",
+          "image": "assets/images/story/story1_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "事故の後、公園で一人反省する／前を向いて歩く老人たちを見る／二度と歩きスマホをしないと約束する",
+          "image": "assets/images/story/story1_scene4.webp"
+        }
+      ],
+      "production": {
+        "script": "existing",
+        "images": "existing_unverified",
+        "qa": "pending"
+      }
+    },
+    {
+      "id": "story2",
+      "number": 2,
+      "genre": "school",
+      "titleEn": "The Regret of Neglecting Schoolwork",
+      "titleJa": "勉強をサボった後悔",
+      "phase": 1,
+      "status": "existing_published_review_pending",
+      "source": "data/stories/story2.json",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "宿題をせず、先生や母親に心配されていたが、SNSに夢中だった",
+          "image": "assets/images/story/story2_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "高3の面談で、成績が悪すぎて卒業後の進路が決まっていないことに気づいた",
+          "image": "assets/images/story/story2_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "大学に行けず工場で働き始め、毎日の単純作業で疲れ果てている",
+          "image": "assets/images/story/story2_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "勉強せず母親の助言を無視したことを後悔し、時間を巻き戻したいと思っている",
+          "image": "assets/images/story/story2_scene4.webp"
+        }
+      ],
+      "production": {
+        "script": "existing",
+        "images": "existing_unverified",
+        "qa": "pending"
+      }
+    },
+    {
+      "id": "story3",
+      "number": 3,
+      "genre": "family",
+      "titleEn": "Gratitude for My Lunchbox",
+      "titleJa": "お弁当への感謝",
+      "phase": 1,
+      "status": "existing_published_review_pending",
+      "source": "data/stories/story3.json",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "高校時代、母が毎日作る同じようなお弁当に文句を言っていた",
+          "image": "assets/images/story/story3_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "夜遅くまで母が仕事をし、朝早くからお弁当を作っているのを目撃または聞いた",
+          "image": "assets/images/story/story3_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "翌朝、自分でお弁当を作ろうとしたが、オムレツを焦がしたりしてうまくいかなかった",
+          "image": "assets/images/story/story3_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "帰宅後、母にお弁当を作ってくれることへの感謝を伝えると、母は驚きつつも温かく幸せに微笑んだ",
+          "image": "assets/images/story/story3_scene4.webp"
+        }
+      ],
+      "production": {
+        "script": "existing",
+        "images": "existing_unverified",
+        "qa": "pending"
+      }
+    },
+    {
+      "id": "story4",
+      "number": 4,
+      "genre": "environment",
+      "titleEn": "A Miracle That Begins with One Person",
+      "titleJa": "一人の行動から始まる奇跡",
+      "phase": 1,
+      "status": "existing_published_review_pending",
+      "source": "data/stories/story4.json",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "放課後の公園はゴミでいっぱいだが、みんな他の誰かがやるのを待っている",
+          "image": "assets/images/story/story4_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "一人の子が静かにゴミを拾い続ける中、周囲は無関心で会話を続けている",
+          "image": "assets/images/story/story4_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "数人が少しずつ手伝い始め、やがて小さなグループが協力して働き始めた",
+          "image": "assets/images/story/story4_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "公園がきれいになり、一人の人の行動がどれほどの大きな違いをもたらすかを悟った",
+          "image": "assets/images/story/story4_scene4.webp"
+        }
+      ],
+      "production": {
+        "script": "existing",
+        "images": "existing_unverified",
+        "qa": "pending"
+      }
+    },
+    {
+      "id": "story5",
+      "number": 5,
+      "genre": "global",
+      "titleEn": "Beyond the Language Barrier",
+      "titleJa": "言葉の壁を越えて",
+      "phase": 1,
+      "status": "existing_published_review_pending",
+      "source": "data/stories/story5.json",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "新しい留学生は自己紹介を試みたが日本語が下手で、クラスメイトの誤解を招き孤立した",
+          "image": "assets/images/story/story5_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "主人公は留学生の孤立を見て行動することを決め、ジェスチャー、簡単な英語、絵を使って彼を笑顔にした",
+          "image": "assets/images/story/story5_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "数人が少しずつ手伝い始め、絵や翻訳アプリを使って興味を共有し、彼を理解してクラスの雰囲気も良くなった",
+          "image": "assets/images/story/story5_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "学期末までに、クラス全体が学び合い、互いの違いを受け入れ、讃え、讃え、一人の人の行動が大きな変化をもたらすことを学んだ",
+          "image": "assets/images/story/story5_scene4.webp"
+        }
+      ],
+      "production": {
+        "script": "existing",
+        "images": "existing_unverified",
+        "qa": "pending"
+      }
+    },
+    {
+      "id": "story6",
+      "number": 6,
+      "genre": "community",
+      "titleEn": "Our Changing Town",
+      "titleJa": "変わりゆく私たちの町",
+      "phase": 1,
+      "status": "existing_published_review_pending",
+      "source": "data/stories/story6.json",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "近所に空き家が増え、昔の活気が失われている。",
+          "image": "assets/images/story/story6_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "高齢者が増え若者が少ない現状に、寂しさと将来への不安を感じる。",
+          "image": "assets/images/story/story6_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "地元のイベントでお年寄りの思い出話を聞き、町の大きな変化を実感した。",
+          "image": "assets/images/story/story6_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "人々を集めコミュニティを活発にするため、解決策を見つけたい。",
+          "image": "assets/images/story/story6_scene4.webp"
+        }
+      ],
+      "production": {
+        "script": "existing",
+        "images": "existing_unverified",
+        "qa": "pending"
+      }
+    },
+    {
+      "id": "story7",
+      "number": 7,
+      "genre": "environment",
+      "titleEn": "Fast Fashion and the Environment",
+      "titleJa": "ファストファッションと環境問題",
+      "phase": 1,
+      "status": "existing_published_review_pending",
+      "source": "data/stories/story7.json",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "ネットで流行の服を注文し、試着して喜ぶ",
+          "image": "assets/images/story/story7_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "ニュースで捨てられた服の巨大なゴミの山を見る",
+          "image": "assets/images/story/story7_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "自分の行動が環境破壊に繋がっている現実に気づく",
+          "image": "assets/images/story/story7_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "安易に買わず、必要な服だけを選んで大切にすると誓う",
+          "image": "assets/images/story/story7_scene4.webp"
+        }
+      ],
+      "production": {
+        "script": "existing",
+        "images": "existing_unverified",
+        "qa": "pending"
+      }
+    },
+    {
+      "id": "story8",
+      "number": 8,
+      "genre": "community",
+      "titleEn": "Poverty and the Food Bank",
+      "titleJa": "終わらない貧困とフードバンク",
+      "phase": 1,
+      "status": "existing_unpublished_review_required",
+      "source": "data/stories/story8.json",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "地元のフードバンクで食料を配る手伝いをする",
+          "image": "assets/images/story/story8_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "予想以上に多くの人が飢えに苦しんでいる現状を目の当たりにする",
+          "image": "assets/images/story/story8_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "食料が底をつき、食べ物を渡せない親子に罪悪感を抱く",
+          "image": "assets/images/story/story8_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "食料支援は一時的だと悟り、貧困の根本原因について本で学ぶ",
+          "image": "assets/images/story/story8_scene4.webp"
+        }
+      ],
+      "production": {
+        "script": "existing",
+        "images": "existing_unverified",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "adventure",
+      "titleEn": "The Secret Key",
+      "titleJa": "秘密の鍵",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "トムが祖父の古箱で金色の鍵を発見",
+          "image": "assets/images/story/story9_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "家中の扉を試しても開かない",
+          "image": "assets/images/story/story9_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "祖父の日記の絵から庭の小屋を探す",
+          "image": "assets/images/story/story9_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "小屋で祖父が残した模型の町を見つける",
+          "image": "assets/images/story/story9_scene4.webp"
+        }
+      ],
+      "id": "story9",
+      "number": 9,
+      "phase": 1,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "mystery",
+      "titleEn": "The Missing Clock",
+      "titleJa": "消えた教室の時計",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "朝の教室で時計がないことに気づく",
+          "image": "assets/images/story/story10_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "友人が盗難を疑う",
+          "image": "assets/images/story/story10_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "修理札と先生のメモを発見",
+          "image": "assets/images/story/story10_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "修理中だったと判明する",
+          "image": "assets/images/story/story10_scene4.webp"
+        }
+      ],
+      "id": "story10",
+      "number": 10,
+      "phase": 1,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "comedy",
+      "titleEn": "The Wrong Shoes",
+      "titleJa": "左右違う靴で登校した日",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "寝坊した生徒が急いで靴を履く",
+          "image": "assets/images/story/story11_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "学校で左右違うと気づく",
+          "image": "assets/images/story/story11_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "友人と笑いながら説明する",
+          "image": "assets/images/story/story11_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "写真撮影で意外に人気者になる",
+          "image": "assets/images/story/story11_scene4.webp"
+        }
+      ],
+      "id": "story11",
+      "number": 11,
+      "phase": 1,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "daily",
+      "titleEn": "The Last Train",
+      "titleJa": "終電がつないだ出会い",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "少年が駅で終電を急ぐ",
+          "image": "assets/images/story/story12_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "年配の女性が荷物を落とす",
+          "image": "assets/images/story/story12_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "女性を手伝い電車に間に合わない",
+          "image": "assets/images/story/story12_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "家族に連絡し安全に帰宅する",
+          "image": "assets/images/story/story12_scene4.webp"
+        }
+      ],
+      "id": "story12",
+      "number": 12,
+      "phase": 1,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "friendship",
+      "titleEn": "The Lonely New Student",
+      "titleJa": "一人ぼっちの転校生",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "新入生が昼休みに一人で座る",
+          "image": "assets/images/story/story13_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "話しかけたい生徒がためらう",
+          "image": "assets/images/story/story13_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "共通の趣味を見つけ会話する",
+          "image": "assets/images/story/story13_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "一緒にクラブへ参加する",
+          "image": "assets/images/story/story13_scene4.webp"
+        }
+      ],
+      "id": "story13",
+      "number": 13,
+      "phase": 1,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "family",
+      "titleEn": "Grandpa's Old Camera",
+      "titleJa": "おじいちゃんの古いカメラ",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "少女が祖父のカメラを見つける",
+          "image": "assets/images/story/story14_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "使い方が分からない",
+          "image": "assets/images/story/story14_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "祖父と昔の写真を見ながら撮影する",
+          "image": "assets/images/story/story14_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "同じ場所で新しい家族写真を撮る",
+          "image": "assets/images/story/story14_scene4.webp"
+        }
+      ],
+      "id": "story14",
+      "number": 14,
+      "phase": 1,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "global",
+      "titleEn": "My First Homestay",
+      "titleJa": "初めてのホームステイ",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "少女が海外のホスト家庭に到着",
+          "image": "assets/images/story/story15_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "食事の習慣の違いに戸惑う",
+          "image": "assets/images/story/story15_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "理由を尋ね自分の文化も紹介",
+          "image": "assets/images/story/story15_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "互いの料理を一緒に作る",
+          "image": "assets/images/story/story15_scene4.webp"
+        }
+      ],
+      "id": "story15",
+      "number": 15,
+      "phase": 1,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "science",
+      "titleEn": "A Message from Mars",
+      "titleJa": "火星からのメッセージ",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "宇宙研究クラブが模擬信号を受ける",
+          "image": "assets/images/story/story16_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "暗号らしい波形に戸惑う",
+          "image": "assets/images/story/story16_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "観測データを比較する",
+          "image": "assets/images/story/story16_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "遠隔探査機の状態通知を解読する",
+          "image": "assets/images/story/story16_scene4.webp"
+        }
+      ],
+      "id": "story16",
+      "number": 16,
+      "phase": 1,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "sports",
+      "titleEn": "The Last Second",
+      "titleJa": "最後の1秒",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "バスケット部が接戦を迎える",
+          "image": "assets/images/story/story17_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "残り時間がわずかになる",
+          "image": "assets/images/story/story17_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "仲間へパスを出す",
+          "image": "assets/images/story/story17_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "チームで結果を受け止める",
+          "image": "assets/images/story/story17_scene4.webp"
+        }
+      ],
+      "id": "story17",
+      "number": 17,
+      "phase": 1,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "fantasy",
+      "titleEn": "The Clock That Stops Time",
+      "titleJa": "時間を止める時計",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "少女が不思議な時計を拾う",
+          "image": "assets/images/story/story18_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "時計を止めると町が静止する",
+          "image": "assets/images/story/story18_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "時間の使い方を考え時計を戻す",
+          "image": "assets/images/story/story18_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "友人との時間を大切にする",
+          "image": "assets/images/story/story18_scene4.webp"
+        }
+      ],
+      "id": "story18",
+      "number": 18,
+      "phase": 1,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "adventure",
+      "titleEn": "Escape from the Island",
+      "titleJa": "無人島からの脱出",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "友人二人が小島でボートを係留",
+          "image": "assets/images/story/story19_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "波でボートが流される",
+          "image": "assets/images/story/story19_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "高台から救助船に目印を示す",
+          "image": "assets/images/story/story19_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "救助され準備の大切さを知る",
+          "image": "assets/images/story/story19_scene4.webp"
+        }
+      ],
+      "id": "story19",
+      "number": 19,
+      "phase": 1,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "adventure",
+      "titleEn": "The Village Beyond the Map",
+      "titleJa": "地図にない村",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "ハイキング中の姉弟が古い道標を発見",
+          "image": "assets/images/story/story20_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "地図にない道で迷う",
+          "image": "assets/images/story/story20_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "村人に出会い帰り道を聞く",
+          "image": "assets/images/story/story20_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "村の景色を地図に記録する",
+          "image": "assets/images/story/story20_scene4.webp"
+        }
+      ],
+      "id": "story20",
+      "number": 20,
+      "phase": 1,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "adventure",
+      "titleEn": "Treasure in the Mountains",
+      "titleJa": "山奥で見つけた宝物",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "少年が祖母の古地図を持って山へ",
+          "image": "assets/images/story/story21_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "目印の木が倒れている",
+          "image": "assets/images/story/story21_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "仲間と地形を観察し箱を発見",
+          "image": "assets/images/story/story21_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "箱から昔の山の写真を取り出す",
+          "image": "assets/images/story/story21_scene4.webp"
+        }
+      ],
+      "id": "story21",
+      "number": 21,
+      "phase": 1,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "mystery",
+      "titleEn": "The Midnight Letter",
+      "titleJa": "午前0時の手紙",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "少女が古い机から深夜指定の手紙を発見",
+          "image": "assets/images/story/story22_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "誰が書いたか分からない",
+          "image": "assets/images/story/story22_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "家族のアルバムと筆跡を照合",
+          "image": "assets/images/story/story22_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "祖母の誕生日の仕掛けだと知る",
+          "image": "assets/images/story/story22_scene4.webp"
+        }
+      ],
+      "id": "story22",
+      "number": 22,
+      "phase": 1,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "mystery",
+      "titleEn": "The Library Code",
+      "titleJa": "図書館に隠された暗号",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "図書館で本の間に数字の紙を発見",
+          "image": "assets/images/story/story23_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "数字の意味が分からない",
+          "image": "assets/images/story/story23_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "友人と書架番号を照合",
+          "image": "assets/images/story/story23_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "司書の読書クイズを解く",
+          "image": "assets/images/story/story23_scene4.webp"
+        }
+      ],
+      "id": "story23",
+      "number": 23,
+      "phase": 1,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "mystery",
+      "titleEn": "The Empty Music Room",
+      "titleJa": "誰もいない音楽室",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "放課後に音楽室から曲が聞こえる",
+          "image": "assets/images/story/story24_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "部屋をのぞくと誰もいない",
+          "image": "assets/images/story/story24_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "棚のタイマーを調べる",
+          "image": "assets/images/story/story24_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "練習用録音の自動再生と判明",
+          "image": "assets/images/story/story24_scene4.webp"
+        }
+      ],
+      "id": "story24",
+      "number": 24,
+      "phase": 1,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "comedy",
+      "titleEn": "The Wrong Bus",
+      "titleJa": "間違ったバスに乗って",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "少年が試合会場へ向かう",
+          "image": "assets/images/story/story25_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "見慣れない景色に気づく",
+          "image": "assets/images/story/story25_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "運転手に尋ねて引き返す",
+          "image": "assets/images/story/story25_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "応援席で失敗談を披露する",
+          "image": "assets/images/story/story25_scene4.webp"
+        }
+      ],
+      "id": "story25",
+      "number": 25,
+      "phase": 1,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "comedy",
+      "titleEn": "Dad's Cooking Disaster",
+      "titleJa": "料理が苦手な父",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "父が家族の夕食を担当",
+          "image": "assets/images/story/story26_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "塩と砂糖を取り違える",
+          "image": "assets/images/story/story26_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "家族と味を確認し作り直す",
+          "image": "assets/images/story/story26_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "最後は甘い卵焼きが好評になる",
+          "image": "assets/images/story/story26_scene4.webp"
+        }
+      ],
+      "id": "story26",
+      "number": 26,
+      "phase": 1,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "comedy",
+      "titleEn": "The Robot's Big Mistake",
+      "titleJa": "ロボットの大失敗",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "少年が掃除ロボットを試す",
+          "image": "assets/images/story/story27_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "ロボットが靴下を集め続ける",
+          "image": "assets/images/story/story27_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "床を片付け設定を見直す",
+          "image": "assets/images/story/story27_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "犬が靴下を運びロボットを追う",
+          "image": "assets/images/story/story27_scene4.webp"
+        }
+      ],
+      "id": "story27",
+      "number": 27,
+      "phase": 1,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "daily",
+      "titleEn": "The Forgotten Wallet",
+      "titleJa": "財布を忘れた買い物",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "少女が店で商品を選ぶ",
+          "image": "assets/images/story/story28_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "財布を家に置いたと気づく",
+          "image": "assets/images/story/story28_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "店員に事情を説明し取り置きを頼む",
+          "image": "assets/images/story/story28_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "財布を持って戻り買い物をする",
+          "image": "assets/images/story/story28_scene4.webp"
+        }
+      ],
+      "id": "story28",
+      "number": 28,
+      "phase": 1,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "daily",
+      "titleEn": "The Rainy Day Umbrella",
+      "titleJa": "雨の日の忘れ物",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "突然の雨で傘がない少女",
+          "image": "assets/images/story/story29_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "バス停に困った人がいる",
+          "image": "assets/images/story/story29_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "友人が大きな傘を持って来る",
+          "image": "assets/images/story/story29_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "三人で屋根のある場所まで歩く",
+          "image": "assets/images/story/story29_scene4.webp"
+        }
+      ],
+      "id": "story29",
+      "number": 29,
+      "phase": 1,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "friendship",
+      "titleEn": "The Last Promise",
+      "titleJa": "最後の約束",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "転校前の友人二人が公園で会う",
+          "image": "assets/images/story/story30_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "離れることを悲しむ",
+          "image": "assets/images/story/story30_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "定期的に手紙を書くと約束",
+          "image": "assets/images/story/story30_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "新しい学校から最初の手紙が届く",
+          "image": "assets/images/story/story30_scene4.webp"
+        }
+      ],
+      "id": "story30",
+      "number": 30,
+      "phase": 1,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "friendship",
+      "titleEn": "The Message of Peace",
+      "titleJa": "仲直りのメッセージ",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "親友同士が誤解で口論する",
+          "image": "assets/images/story/story31_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "互いに話せなくなる",
+          "image": "assets/images/story/story31_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "一人が謝罪の手紙を書く",
+          "image": "assets/images/story/story31_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "誤解を解いて仲直りする",
+          "image": "assets/images/story/story31_scene4.webp"
+        }
+      ],
+      "id": "story31",
+      "number": 31,
+      "phase": 1,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "friendship",
+      "titleEn": "A Surprise for My Friend",
+      "titleJa": "親友へのサプライズ",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "友人が大会で落ち込む",
+          "image": "assets/images/story/story32_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "励まし方が分からない",
+          "image": "assets/images/story/story32_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "仲間とメッセージを集める",
+          "image": "assets/images/story/story32_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "友人が笑顔で練習を再開する",
+          "image": "assets/images/story/story32_scene4.webp"
+        }
+      ],
+      "id": "story32",
+      "number": 32,
+      "phase": 1,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "family",
+      "titleEn": "Mom's Birthday",
+      "titleJa": "母の誕生日",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "兄妹が母の誕生日を計画",
+          "image": "assets/images/story/story33_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "準備したケーキが崩れる",
+          "image": "assets/images/story/story33_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "二人で飾り直し手紙を添える",
+          "image": "assets/images/story/story33_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "母が笑顔で受け取る",
+          "image": "assets/images/story/story33_scene4.webp"
+        }
+      ],
+      "id": "story33",
+      "number": 33,
+      "phase": 1,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "school",
+      "titleEn": "Seven Days to the Festival",
+      "titleJa": "文化祭までの七日間",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "クラスが展示を計画",
+          "image": "assets/images/story/story34_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "準備が遅れ意見が対立",
+          "image": "assets/images/story/story34_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "役割と日程を組み直す",
+          "image": "assets/images/story/story34_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "来場者を迎え展示を成功させる",
+          "image": "assets/images/story/story34_scene4.webp"
+        }
+      ],
+      "id": "story34",
+      "number": 34,
+      "phase": 1,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "school",
+      "titleEn": "My First English Speech",
+      "titleJa": "初めての英語スピーチ",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "生徒が英語スピーチに挑戦",
+          "image": "assets/images/story/story35_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "緊張して練習で言葉が出ない",
+          "image": "assets/images/story/story35_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "友人と短い練習を重ねる",
+          "image": "assets/images/story/story35_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "本番で最後まで伝える",
+          "image": "assets/images/story/story35_scene4.webp"
+        }
+      ],
+      "id": "story35",
+      "number": 35,
+      "phase": 1,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "global",
+      "titleEn": "Letters from Around the World",
+      "titleJa": "世界から届いた手紙",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "クラスが海外の学校と手紙を交換",
+          "image": "assets/images/story/story36_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "相手の日常を想像できない",
+          "image": "assets/images/story/story36_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "質問を作り写真を送り合う",
+          "image": "assets/images/story/story36_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "共通点と違いを発表する",
+          "image": "assets/images/story/story36_scene4.webp"
+        }
+      ],
+      "id": "story36",
+      "number": 36,
+      "phase": 1,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "environment",
+      "titleEn": "The Turtle Returns to the Sea",
+      "titleJa": "海に戻ったウミガメ",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "海岸清掃中に弱ったカメを見つける",
+          "image": "assets/images/story/story37_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "海岸のごみに気づく",
+          "image": "assets/images/story/story37_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "専門施設に連絡し清掃を続ける",
+          "image": "assets/images/story/story37_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "専門家による放流を見守る",
+          "image": "assets/images/story/story37_scene4.webp"
+        }
+      ],
+      "id": "story37",
+      "number": 37,
+      "phase": 1,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "community",
+      "titleEn": "The Last Little Bookshop",
+      "titleJa": "最後の小さな本屋",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "少女が近所の本屋を訪れる",
+          "image": "assets/images/story/story38_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "閉店の可能性を知る",
+          "image": "assets/images/story/story38_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "店主と読書会を企画する",
+          "image": "assets/images/story/story38_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "地域の人が店に集まる",
+          "image": "assets/images/story/story38_scene4.webp"
+        }
+      ],
+      "id": "story38",
+      "number": 38,
+      "phase": 1,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "science",
+      "titleEn": "The Robot from Tomorrow",
+      "titleJa": "未来から来たロボット",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "少年が未来型のロボットに出会う",
+          "image": "assets/images/story/story39_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "命令の意味を誤解される",
+          "image": "assets/images/story/story39_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "具体的な指示と条件を伝える",
+          "image": "assets/images/story/story39_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "互いに協力する",
+          "image": "assets/images/story/story39_scene4.webp"
+        }
+      ],
+      "id": "story39",
+      "number": 39,
+      "phase": 1,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "science",
+      "titleEn": "School in 2050",
+      "titleJa": "2050年の学校",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "未来の生徒がAI教材を使う",
+          "image": "assets/images/story/story40_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "機械の答えに疑問を持つ",
+          "image": "assets/images/story/story40_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "友人と資料を調べ話し合う",
+          "image": "assets/images/story/story40_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "AIと人間の役割を考える",
+          "image": "assets/images/story/story40_scene4.webp"
+        }
+      ],
+      "id": "story40",
+      "number": 40,
+      "phase": 1,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "sports",
+      "titleEn": "From the Bench",
+      "titleJa": "ベンチから見た決勝戦",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "選手が決勝戦で控えになる",
+          "image": "assets/images/story/story41_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "出場できず悔しがる",
+          "image": "assets/images/story/story41_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "仲間の動きを観察し励ます",
+          "image": "assets/images/story/story41_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "試合後に次の目標を決める",
+          "image": "assets/images/story/story41_scene4.webp"
+        }
+      ],
+      "id": "story41",
+      "number": 41,
+      "phase": 1,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "sports",
+      "titleEn": "More Than Winning",
+      "titleJa": "勝利より大切なもの",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "長距離走で選手が先頭を目指す",
+          "image": "assets/images/story/story42_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "他の選手が転倒する",
+          "image": "assets/images/story/story42_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "係員に知らせ安全を確認する",
+          "image": "assets/images/story/story42_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "ゴール後に互いの健闘を称える",
+          "image": "assets/images/story/story42_scene4.webp"
+        }
+      ],
+      "id": "story42",
+      "number": 42,
+      "phase": 1,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "history",
+      "titleEn": "A Boy in Edo",
+      "titleJa": "江戸時代に迷い込んだ少年",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "現代の少年が夢の中で江戸の町を訪ねる",
+          "image": "assets/images/story/story43_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "現代の生活との違いに戸惑う",
+          "image": "assets/images/story/story43_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "町人から暮らしを教わる",
+          "image": "assets/images/story/story43_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "目覚めて資料館で確かめる",
+          "image": "assets/images/story/story43_scene4.webp"
+        }
+      ],
+      "id": "story43",
+      "number": 43,
+      "phase": 1,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "history",
+      "titleEn": "Grandma's Childhood",
+      "titleJa": "祖母が語った昔の暮らし",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "少女が祖母の古写真を見る",
+          "image": "assets/images/story/story44_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "昔の生活が想像できない",
+          "image": "assets/images/story/story44_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "祖母に学校や家事の話を聞く",
+          "image": "assets/images/story/story44_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "聞き書きをまとめる",
+          "image": "assets/images/story/story44_scene4.webp"
+        }
+      ],
+      "id": "story44",
+      "number": 44,
+      "phase": 1,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "history",
+      "titleEn": "A Photo from a Century Ago",
+      "titleJa": "100年前の写真",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "生徒が地域資料館で古写真を見る",
+          "image": "assets/images/story/story45_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "今の景色との違いに驚く",
+          "image": "assets/images/story/story45_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "地図と資料で撮影場所を探す",
+          "image": "assets/images/story/story45_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "同じ場所を撮影して比べる",
+          "image": "assets/images/story/story45_scene4.webp"
+        }
+      ],
+      "id": "story45",
+      "number": 45,
+      "phase": 1,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "fantasy",
+      "titleEn": "The Flying Library",
+      "titleJa": "空飛ぶ図書館",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "少年が空から降りた図書館を見る",
+          "image": "assets/images/story/story46_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "読みたい本が見つからない",
+          "image": "assets/images/story/story46_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "案内役の鳥と書架を探す",
+          "image": "assets/images/story/story46_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "新しい物語を借りて帰る",
+          "image": "assets/images/story/story46_scene4.webp"
+        }
+      ],
+      "id": "story46",
+      "number": 46,
+      "phase": 1,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "fantasy",
+      "titleEn": "The Girl Who Talks to Animals",
+      "titleJa": "動物と話せる少女",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "少女が鳥の言葉を理解する",
+          "image": "assets/images/story/story47_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "鳥が巣の場所に困る",
+          "image": "assets/images/story/story47_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "森の仲間と安全な場所を探す",
+          "image": "assets/images/story/story47_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "鳥が新しい巣を作る",
+          "image": "assets/images/story/story47_scene4.webp"
+        }
+      ],
+      "id": "story47",
+      "number": 47,
+      "phase": 1,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "choices",
+      "titleEn": "The Girl Who Kept Dreaming",
+      "titleJa": "夢を諦めなかった少女",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "少女が絵の仕事を夢見る",
+          "image": "assets/images/story/story48_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "応募作品が選ばれず落ち込む",
+          "image": "assets/images/story/story48_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "助言をもとに練習と修正を続ける",
+          "image": "assets/images/story/story48_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "次の機会に作品を提出する",
+          "image": "assets/images/story/story48_scene4.webp"
+        }
+      ],
+      "id": "story48",
+      "number": 48,
+      "phase": 1,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "choices",
+      "titleEn": "Two Paths",
+      "titleJa": "二つの進路",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "生徒が進路選択に迷う",
+          "image": "assets/images/story/story49_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "周囲の希望と自分の興味が異なる",
+          "image": "assets/images/story/story49_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "学校見学と相談で情報を集める",
+          "image": "assets/images/story/story49_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "納得した進路を選ぶ",
+          "image": "assets/images/story/story49_scene4.webp"
+        }
+      ],
+      "id": "story49",
+      "number": 49,
+      "phase": 1,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "choices",
+      "titleEn": "When No One Is Watching",
+      "titleJa": "誰も見ていないときの選択",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "少年が廊下で落とし物を見つける",
+          "image": "assets/images/story/story50_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "そのままにするか迷う",
+          "image": "assets/images/story/story50_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "職員室へ届ける",
+          "image": "assets/images/story/story50_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "持ち主の安心した表情を見る",
+          "image": "assets/images/story/story50_scene4.webp"
+        }
+      ],
+      "id": "story50",
+      "number": 50,
+      "phase": 1,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "adventure",
+      "titleEn": "The River Crossing",
+      "titleJa": "川を渡る冒険",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "探検クラブが川沿いを歩く",
+          "image": "assets/images/story/story51_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "橋が通行止めになる",
+          "image": "assets/images/story/story51_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "地図で安全な迂回路を探す",
+          "image": "assets/images/story/story51_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "予定のキャンプ場に到着",
+          "image": "assets/images/story/story51_scene4.webp"
+        }
+      ],
+      "id": "story51",
+      "number": 51,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "mystery",
+      "titleEn": "The Lost Trophy",
+      "titleJa": "消えたトロフィー",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "大会前に展示棚が空になる",
+          "image": "assets/images/story/story52_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "部員が心配して探す",
+          "image": "assets/images/story/story52_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "清掃予定と写真を確認",
+          "image": "assets/images/story/story52_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "職員が磨いていたと判明",
+          "image": "assets/images/story/story52_scene4.webp"
+        }
+      ],
+      "id": "story52",
+      "number": 52,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "comedy",
+      "titleEn": "The Giant Sandwich",
+      "titleJa": "巨大サンドイッチ",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "友人の弁当を作る少年",
+          "image": "assets/images/story/story53_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "具材を入れすぎて閉じない",
+          "image": "assets/images/story/story53_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "仲間と分けて食べる",
+          "image": "assets/images/story/story53_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "巨大弁当が昼休みの名物になる",
+          "image": "assets/images/story/story53_scene4.webp"
+        }
+      ],
+      "id": "story53",
+      "number": 53,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "daily",
+      "titleEn": "The Broken Bicycle",
+      "titleJa": "壊れた自転車",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "少年が自転車で出かける",
+          "image": "assets/images/story/story54_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "タイヤがパンクする",
+          "image": "assets/images/story/story54_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "店で修理を見学する",
+          "image": "assets/images/story/story54_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "空気圧を確認する習慣をつける",
+          "image": "assets/images/story/story54_scene4.webp"
+        }
+      ],
+      "id": "story54",
+      "number": 54,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "friendship",
+      "titleEn": "The Shared Sketchbook",
+      "titleJa": "二人のスケッチブック",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "絵好きの二人が出会う",
+          "image": "assets/images/story/story55_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "一冊の本に描く順番でもめる",
+          "image": "assets/images/story/story55_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "交互に描くルールを考える",
+          "image": "assets/images/story/story55_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "共同作品を展示する",
+          "image": "assets/images/story/story55_scene4.webp"
+        }
+      ],
+      "id": "story55",
+      "number": 55,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "family",
+      "titleEn": "The Empty Chair",
+      "titleJa": "空っぽの椅子",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "家族が食卓に集まる",
+          "image": "assets/images/story/story56_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "遠くに住む祖父の席が空いている",
+          "image": "assets/images/story/story56_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "ビデオ通話で食事を共有する",
+          "image": "assets/images/story/story56_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "次の再会の日を決める",
+          "image": "assets/images/story/story56_scene4.webp"
+        }
+      ],
+      "id": "story56",
+      "number": 56,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "school",
+      "titleEn": "The Science Fair",
+      "titleJa": "科学発表会",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "生徒が植物の実験を始める",
+          "image": "assets/images/story/story57_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "予想と違う結果が出る",
+          "image": "assets/images/story/story57_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "条件を確認し再実験する",
+          "image": "assets/images/story/story57_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "結果を正直に発表する",
+          "image": "assets/images/story/story57_scene4.webp"
+        }
+      ],
+      "id": "story57",
+      "number": 57,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "global",
+      "titleEn": "The Festival of Many Cultures",
+      "titleJa": "多文化フェスティバル",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "地域の交流イベントに参加",
+          "image": "assets/images/story/story58_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "知らない料理や音楽に出会う",
+          "image": "assets/images/story/story58_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "出展者に由来を尋ねる",
+          "image": "assets/images/story/story58_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "自分の文化も紹介する",
+          "image": "assets/images/story/story58_scene4.webp"
+        }
+      ],
+      "id": "story58",
+      "number": 58,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "environment",
+      "titleEn": "The Lunch Left Behind",
+      "titleJa": "残された給食",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "学校で食べ残しを観察",
+          "image": "assets/images/story/story59_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "廃棄量が多いと知る",
+          "image": "assets/images/story/story59_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "希望量を選ぶ提案をする",
+          "image": "assets/images/story/story59_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "記録で変化を確認する",
+          "image": "assets/images/story/story59_scene4.webp"
+        }
+      ],
+      "id": "story59",
+      "number": 59,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "community",
+      "titleEn": "Smiles on Main Street",
+      "titleJa": "商店街に笑顔を取り戻す",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "商店街で空き店舗が増える",
+          "image": "assets/images/story/story60_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "店主の困り事を聞く",
+          "image": "assets/images/story/story60_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "学校と地域の小イベントを企画",
+          "image": "assets/images/story/story60_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "来場者の声を集め次につなげる",
+          "image": "assets/images/story/story60_scene4.webp"
+        }
+      ],
+      "id": "story60",
+      "number": 60,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "science",
+      "titleEn": "The Solar-Powered Boat",
+      "titleJa": "太陽光で動く船",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "生徒が模型船を作る",
+          "image": "assets/images/story/story61_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "曇天で動きが弱い",
+          "image": "assets/images/story/story61_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "パネルの向きと蓄電を試す",
+          "image": "assets/images/story/story61_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "晴れた日に航行実験をする",
+          "image": "assets/images/story/story61_scene4.webp"
+        }
+      ],
+      "id": "story61",
+      "number": 61,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "sports",
+      "titleEn": "The First Swim",
+      "titleJa": "初めての水泳",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "泳げない子が水泳教室に参加",
+          "image": "assets/images/story/story62_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "水に顔をつけられない",
+          "image": "assets/images/story/story62_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "指導者と段階的に練習する",
+          "image": "assets/images/story/story62_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "短い距離を自力で泳ぐ",
+          "image": "assets/images/story/story62_scene4.webp"
+        }
+      ],
+      "id": "story62",
+      "number": 62,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "history",
+      "titleEn": "The Old Railway Ticket",
+      "titleJa": "古い鉄道切符",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "少年が記念切符を見つける",
+          "image": "assets/images/story/story63_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "昔の路線が分からない",
+          "image": "assets/images/story/story63_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "鉄道資料館で地図を調べる",
+          "image": "assets/images/story/story63_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "町の交通の変化を発表する",
+          "image": "assets/images/story/story63_scene4.webp"
+        }
+      ],
+      "id": "story63",
+      "number": 63,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "fantasy",
+      "titleEn": "The Door in the Tree",
+      "titleJa": "木の中の扉",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "子どもが木の根元の扉を見つける",
+          "image": "assets/images/story/story64_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "小さな世界に迷い込む",
+          "image": "assets/images/story/story64_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "住人を助け帰り道を聞く",
+          "image": "assets/images/story/story64_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "元の世界に戻る",
+          "image": "assets/images/story/story64_scene4.webp"
+        }
+      ],
+      "id": "story64",
+      "number": 64,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "choices",
+      "titleEn": "The Difficult Apology",
+      "titleJa": "難しい謝罪",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "生徒が共同作業でミスをする",
+          "image": "assets/images/story/story65_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "隠すか話すか悩む",
+          "image": "assets/images/story/story65_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "仲間に正直に伝える",
+          "image": "assets/images/story/story65_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "協力して修正する",
+          "image": "assets/images/story/story65_scene4.webp"
+        }
+      ],
+      "id": "story65",
+      "number": 65,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "adventure",
+      "titleEn": "The Hidden Garden",
+      "titleJa": "秘密の庭園",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "少女が塀越しに珍しい花を見る",
+          "image": "assets/images/story/story66_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "入口が見つからない",
+          "image": "assets/images/story/story66_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "庭師に案内を頼む",
+          "image": "assets/images/story/story66_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "手入れを手伝い庭を公開する",
+          "image": "assets/images/story/story66_scene4.webp"
+        }
+      ],
+      "id": "story66",
+      "number": 66,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "mystery",
+      "titleEn": "Footprints in the Snow",
+      "titleJa": "雪の足跡",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "庭に奇妙な足跡が残る",
+          "image": "assets/images/story/story67_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "兄妹が動物を推測する",
+          "image": "assets/images/story/story67_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "足跡と雪の落ちた枝を観察",
+          "image": "assets/images/story/story67_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "近所の犬が通ったと分かる",
+          "image": "assets/images/story/story67_scene4.webp"
+        }
+      ],
+      "id": "story67",
+      "number": 67,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "comedy",
+      "titleEn": "The Talking Parrot",
+      "titleJa": "おしゃべりオウム",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "家族がオウムに挨拶を教える",
+          "image": "assets/images/story/story68_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "オウムが父の口癖ばかり覚える",
+          "image": "assets/images/story/story68_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "来客の前で口癖を連発",
+          "image": "assets/images/story/story68_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "父も笑ってしまう",
+          "image": "assets/images/story/story68_scene4.webp"
+        }
+      ],
+      "id": "story68",
+      "number": 68,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "daily",
+      "titleEn": "A Morning Without Power",
+      "titleJa": "電気のない朝",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "家族が停電の朝を迎える",
+          "image": "assets/images/story/story69_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "家電が使えず困る",
+          "image": "assets/images/story/story69_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "懐中電灯と備蓄を使う",
+          "image": "assets/images/story/story69_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "復旧後に防災用品を点検する",
+          "image": "assets/images/story/story69_scene4.webp"
+        }
+      ],
+      "id": "story69",
+      "number": 69,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "friendship",
+      "titleEn": "The New Team",
+      "titleJa": "新しい仲間",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "グループ活動で一人が仲間に入れない",
+          "image": "assets/images/story/story70_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "役割が偏って作業が進まない",
+          "image": "assets/images/story/story70_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "全員で得意分野を共有する",
+          "image": "assets/images/story/story70_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "協力して発表を完成させる",
+          "image": "assets/images/story/story70_scene4.webp"
+        }
+      ],
+      "id": "story70",
+      "number": 70,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "family",
+      "titleEn": "A Letter from Grandma",
+      "titleJa": "祖母からの手紙",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "少女が祖母の手紙を受け取る",
+          "image": "assets/images/story/story71_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "古い言葉や絵の意味が分からない",
+          "image": "assets/images/story/story71_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "祖母に電話して思い出を聞く",
+          "image": "assets/images/story/story71_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "自分も手紙を書いて返す",
+          "image": "assets/images/story/story71_scene4.webp"
+        }
+      ],
+      "id": "story71",
+      "number": 71,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "school",
+      "titleEn": "The Class Election",
+      "titleJa": "クラスの選挙",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "生徒が学級委員に立候補",
+          "image": "assets/images/story/story72_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "友人と公約が異なる",
+          "image": "assets/images/story/story72_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "互いの提案を聞く",
+          "image": "assets/images/story/story72_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "選挙後に協力する",
+          "image": "assets/images/story/story72_scene4.webp"
+        }
+      ],
+      "id": "story72",
+      "number": 72,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "global",
+      "titleEn": "A Greeting in Another Language",
+      "titleJa": "知らない言葉でこんにちは",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "生徒がオンライン交流に参加",
+          "image": "assets/images/story/story73_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "挨拶の発音に自信がない",
+          "image": "assets/images/story/story73_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "相手に教えてもらい練習する",
+          "image": "assets/images/story/story73_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "互いの言語で挨拶を交わす",
+          "image": "assets/images/story/story73_scene4.webp"
+        }
+      ],
+      "id": "story73",
+      "number": 73,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "environment",
+      "titleEn": "The River Gets Cleaner",
+      "titleJa": "きれいになる川",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "生徒が川辺で生き物を探す",
+          "image": "assets/images/story/story74_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "ごみで環境が悪化している",
+          "image": "assets/images/story/story74_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "地域の清掃活動に参加",
+          "image": "assets/images/story/story74_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "再訪して変化を記録する",
+          "image": "assets/images/story/story74_scene4.webp"
+        }
+      ],
+      "id": "story74",
+      "number": 74,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "community",
+      "titleEn": "The Community Bench",
+      "titleJa": "みんなのベンチ",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "公園の利用者が休めず困る",
+          "image": "assets/images/story/story75_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "ベンチの不足を調べる",
+          "image": "assets/images/story/story75_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "自治会へ場所の提案をする",
+          "image": "assets/images/story/story75_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "新しい休憩場所ができる",
+          "image": "assets/images/story/story75_scene4.webp"
+        }
+      ],
+      "id": "story75",
+      "number": 75,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "science",
+      "titleEn": "The Tiny Weather Station",
+      "titleJa": "小さな気象観測所",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "生徒が気象計を設置",
+          "image": "assets/images/story/story76_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "予報と実測値が異なる",
+          "image": "assets/images/story/story76_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "設置場所と観測時刻を確認",
+          "image": "assets/images/story/story76_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "データの変化をグラフにする",
+          "image": "assets/images/story/story76_scene4.webp"
+        }
+      ],
+      "id": "story76",
+      "number": 76,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "sports",
+      "titleEn": "A Team of Five",
+      "titleJa": "五人のチーム",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "新チームが練習を始める",
+          "image": "assets/images/story/story77_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "連携がうまくいかない",
+          "image": "assets/images/story/story77_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "役割と声かけを確認する",
+          "image": "assets/images/story/story77_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "練習試合で協力する",
+          "image": "assets/images/story/story77_scene4.webp"
+        }
+      ],
+      "id": "story77",
+      "number": 77,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "history",
+      "titleEn": "The Village's Stone Bridge",
+      "titleJa": "村の石橋",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "生徒が古い石橋を訪れる",
+          "image": "assets/images/story/story78_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "建造時期が分からない",
+          "image": "assets/images/story/story78_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "案内板と地域資料を読む",
+          "image": "assets/images/story/story78_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "橋の役割を紹介する",
+          "image": "assets/images/story/story78_scene4.webp"
+        }
+      ],
+      "id": "story78",
+      "number": 78,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "fantasy",
+      "titleEn": "The Lantern of Wishes",
+      "titleJa": "願いをかなえるランタン",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "少年が光るランタンを見つける",
+          "image": "assets/images/story/story79_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "願いを一つだけ選べると知る",
+          "image": "assets/images/story/story79_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "家族と町のことを考える",
+          "image": "assets/images/story/story79_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "みんなで見る星空を願う",
+          "image": "assets/images/story/story79_scene4.webp"
+        }
+      ],
+      "id": "story79",
+      "number": 79,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "choices",
+      "titleEn": "The Honest Shopkeeper",
+      "titleJa": "正直な店員",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "アルバイト中の生徒が釣り銭の誤りに気づく",
+          "image": "assets/images/story/story80_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "客が店を出るところだ",
+          "image": "assets/images/story/story80_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "店長に伝えて正しい金額を返す",
+          "image": "assets/images/story/story80_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "客が感謝する",
+          "image": "assets/images/story/story80_scene4.webp"
+        }
+      ],
+      "id": "story80",
+      "number": 80,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "adventure",
+      "titleEn": "The Lighthouse Trail",
+      "titleJa": "灯台への道",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "兄妹が海岸の灯台を目指す",
+          "image": "assets/images/story/story81_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "霧で道が見えにくくなる",
+          "image": "assets/images/story/story81_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "案内所で待機し安全な道を確認",
+          "image": "assets/images/story/story81_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "晴れて灯台から海を眺める",
+          "image": "assets/images/story/story81_scene4.webp"
+        }
+      ],
+      "id": "story81",
+      "number": 81,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "mystery",
+      "titleEn": "The Blue Umbrella",
+      "titleJa": "青い傘の謎",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "駅で自分と同じ青い傘を受け取る",
+          "image": "assets/images/story/story82_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "名前が違うことに気づく",
+          "image": "assets/images/story/story82_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "忘れ物窓口で連絡を取る",
+          "image": "assets/images/story/story82_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "持ち主と傘を交換する",
+          "image": "assets/images/story/story82_scene4.webp"
+        }
+      ],
+      "id": "story82",
+      "number": 82,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "comedy",
+      "titleEn": "A Very Bad Hair Day",
+      "titleJa": "髪型が決まらない日",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "写真の日に少年が寝ぐせに気づく",
+          "image": "assets/images/story/story83_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "水をつけても逆に立つ",
+          "image": "assets/images/story/story83_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "友人に整えてもらう",
+          "image": "assets/images/story/story83_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "集合写真の風で全員の髪が乱れる",
+          "image": "assets/images/story/story83_scene4.webp"
+        }
+      ],
+      "id": "story83",
+      "number": 83,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "daily",
+      "titleEn": "The Lost Shopping List",
+      "titleJa": "消えた買い物メモ",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "兄妹が夕食の材料を買いに行く",
+          "image": "assets/images/story/story84_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "メモをなくしてしまう",
+          "image": "assets/images/story/story84_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "献立を思い出して相談する",
+          "image": "assets/images/story/story84_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "家族と新しい料理を完成させる",
+          "image": "assets/images/story/story84_scene4.webp"
+        }
+      ],
+      "id": "story84",
+      "number": 84,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "friendship",
+      "titleEn": "The Missing Lunch Partner",
+      "titleJa": "いない昼食仲間",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "友人が数日学校を休む",
+          "image": "assets/images/story/story85_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "主人公が心配する",
+          "image": "assets/images/story/story85_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "負担にならない連絡をする",
+          "image": "assets/images/story/story85_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "復帰した友人と昼食を取る",
+          "image": "assets/images/story/story85_scene4.webp"
+        }
+      ],
+      "id": "story85",
+      "number": 85,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "family",
+      "titleEn": "The Family Recipe",
+      "titleJa": "家族のレシピ",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "少年が祖母の料理ノートを見る",
+          "image": "assets/images/story/story86_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "同じ味にならない",
+          "image": "assets/images/story/story86_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "祖母と手順を確認する",
+          "image": "assets/images/story/story86_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "家族全員で食卓を囲む",
+          "image": "assets/images/story/story86_scene4.webp"
+        }
+      ],
+      "id": "story86",
+      "number": 86,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "school",
+      "titleEn": "The Library at Lunch",
+      "titleJa": "昼休みの図書室",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "本好きの生徒が図書室に通う",
+          "image": "assets/images/story/story87_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "利用者が少ない",
+          "image": "assets/images/story/story87_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "友人とおすすめ本を紹介する",
+          "image": "assets/images/story/story87_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "昼休みの読書仲間が増える",
+          "image": "assets/images/story/story87_scene4.webp"
+        }
+      ],
+      "id": "story87",
+      "number": 87,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "global",
+      "titleEn": "The Shared Classroom",
+      "titleJa": "世界とつながる教室",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "日本の生徒が海外の同年代と接続",
+          "image": "assets/images/story/story88_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "時差で予定が合いにくい",
+          "image": "assets/images/story/story88_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "両校で時間を調整する",
+          "image": "assets/images/story/story88_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "交流会で趣味を紹介する",
+          "image": "assets/images/story/story88_scene4.webp"
+        }
+      ],
+      "id": "story88",
+      "number": 88,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "environment",
+      "titleEn": "The Second Life of a Bottle",
+      "titleJa": "ボトルの第二の人生",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "空き容器を捨てようとする",
+          "image": "assets/images/story/story89_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "再利用の展示を見る",
+          "image": "assets/images/story/story89_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "安全な材料で植木鉢を作る",
+          "image": "assets/images/story/story89_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "学校で作品を紹介する",
+          "image": "assets/images/story/story89_scene4.webp"
+        }
+      ],
+      "id": "story89",
+      "number": 89,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "community",
+      "titleEn": "The Repair Café",
+      "titleJa": "修理カフェ",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "壊れた時計を持つ少年が来店",
+          "image": "assets/images/story/story90_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "部品が見つからない",
+          "image": "assets/images/story/story90_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "ボランティアと修理方法を探す",
+          "image": "assets/images/story/story90_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "時計を直し技術を学ぶ",
+          "image": "assets/images/story/story90_scene4.webp"
+        }
+      ],
+      "id": "story90",
+      "number": 90,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "science",
+      "titleEn": "The Smart Greenhouse",
+      "titleJa": "スマート温室",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "クラスがセンサーで苗を育てる",
+          "image": "assets/images/story/story91_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "水やり装置が過剰に動く",
+          "image": "assets/images/story/story91_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "測定値と設定を調整する",
+          "image": "assets/images/story/story91_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "植物の成長を比較する",
+          "image": "assets/images/story/story91_scene4.webp"
+        }
+      ],
+      "id": "story91",
+      "number": 91,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "sports",
+      "titleEn": "The Runner's New Goal",
+      "titleJa": "ランナーの新しい目標",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "ランナーが記録更新を目指す",
+          "image": "assets/images/story/story92_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "疲労で練習が進まない",
+          "image": "assets/images/story/story92_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "指導者と休養計画を見直す",
+          "image": "assets/images/story/story92_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "無理なく復帰する",
+          "image": "assets/images/story/story92_scene4.webp"
+        }
+      ],
+      "id": "story92",
+      "number": 92,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "history",
+      "titleEn": "The Traveling Merchant",
+      "titleJa": "旅する商人",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "歴史を学ぶ少女が昔の市場を想像する",
+          "image": "assets/images/story/story93_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "商品の運搬が大変だと知る",
+          "image": "assets/images/story/story93_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "資料で街道と交易を調べる",
+          "image": "assets/images/story/story93_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "現代の流通と比較する",
+          "image": "assets/images/story/story93_scene4.webp"
+        }
+      ],
+      "id": "story93",
+      "number": 93,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "fantasy",
+      "titleEn": "The City of Clouds",
+      "titleJa": "雲の上の町",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "少女が雲の町に招かれる",
+          "image": "assets/images/story/story94_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "雲の橋が消えてしまう",
+          "image": "assets/images/story/story94_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "住人と新しい橋を編む",
+          "image": "assets/images/story/story94_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "夕暮れに地上へ帰る",
+          "image": "assets/images/story/story94_scene4.webp"
+        }
+      ],
+      "id": "story94",
+      "number": 94,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "choices",
+      "titleEn": "The Choice to Rest",
+      "titleJa": "休むという選択",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "生徒が多くの予定を抱える",
+          "image": "assets/images/story/story95_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "疲れて集中できなくなる",
+          "image": "assets/images/story/story95_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "家族と先生に相談し優先順位を決める",
+          "image": "assets/images/story/story95_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "休養後に活動を再開する",
+          "image": "assets/images/story/story95_scene4.webp"
+        }
+      ],
+      "id": "story95",
+      "number": 95,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "adventure",
+      "titleEn": "Across the Desert",
+      "titleJa": "砂漠を越えて",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "家族がガイドと砂漠を旅する",
+          "image": "assets/images/story/story96_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "風で砂が舞い進めなくなる",
+          "image": "assets/images/story/story96_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "ガイドの指示で休憩所へ避難",
+          "image": "assets/images/story/story96_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "天候回復後にオアシスへ到着",
+          "image": "assets/images/story/story96_scene4.webp"
+        }
+      ],
+      "id": "story96",
+      "number": 96,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "mystery",
+      "titleEn": "The Vanishing Painting",
+      "titleJa": "消えた絵画",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "美術展の壁から絵が消える",
+          "image": "assets/images/story/story97_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "来場者が不思議がる",
+          "image": "assets/images/story/story97_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "展示順と案内札を確認",
+          "image": "assets/images/story/story97_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "別室で照明調整中と判明",
+          "image": "assets/images/story/story97_scene4.webp"
+        }
+      ],
+      "id": "story97",
+      "number": 97,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "comedy",
+      "titleEn": "The Birthday Mix-Up",
+      "titleJa": "誕生日の勘違い",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "友人たちが誕生会を準備",
+          "image": "assets/images/story/story98_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "日付を一週間間違えたと知る",
+          "image": "assets/images/story/story98_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "準備した菓子をみんなで食べる",
+          "image": "assets/images/story/story98_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "本番に同じ飾りを再利用する",
+          "image": "assets/images/story/story98_scene4.webp"
+        }
+      ],
+      "id": "story98",
+      "number": 98,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "daily",
+      "titleEn": "The Busy Bakery",
+      "titleJa": "忙しいパン屋",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "少年がパン屋を手伝う",
+          "image": "assets/images/story/story99_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "注文が重なり混乱する",
+          "image": "assets/images/story/story99_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "店主と注文を整理する",
+          "image": "assets/images/story/story99_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "最後の客にパンを渡す",
+          "image": "assets/images/story/story99_scene4.webp"
+        }
+      ],
+      "id": "story99",
+      "number": 99,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "friendship",
+      "titleEn": "Two Different Dreams",
+      "titleJa": "違う夢を持つ二人",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "親友が別々の部活を選ぶ",
+          "image": "assets/images/story/story100_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "一緒の時間が減り寂しくなる",
+          "image": "assets/images/story/story100_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "互いの活動を応援する",
+          "image": "assets/images/story/story100_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "発表会と試合で再会する",
+          "image": "assets/images/story/story100_scene4.webp"
+        }
+      ],
+      "id": "story100",
+      "number": 100,
+      "phase": 2,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "adventure",
+      "titleEn": "The Cave of Echoes",
+      "titleJa": "こだまの洞窟",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "洞窟ツアーに少年が参加",
+          "image": "assets/images/story/story101_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "反響する声に驚く",
+          "image": "assets/images/story/story101_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "ガイドと音の仕組みを観察",
+          "image": "assets/images/story/story101_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "地上で発見をノートにまとめる",
+          "image": "assets/images/story/story101_scene4.webp"
+        }
+      ],
+      "id": "story101",
+      "number": 101,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "mystery",
+      "titleEn": "The Secret in the Attic",
+      "titleJa": "屋根裏の秘密",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "屋根裏で小さな箱を見つける",
+          "image": "assets/images/story/story102_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "鍵も宛名もない",
+          "image": "assets/images/story/story102_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "箱の模様と家族写真を比べる",
+          "image": "assets/images/story/story102_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "曾祖父の手紙入れと判明",
+          "image": "assets/images/story/story102_scene4.webp"
+        }
+      ],
+      "id": "story102",
+      "number": 102,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "comedy",
+      "titleEn": "The Silent Phone",
+      "titleJa": "鳴らない電話",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "少女が電話の着信を待つ",
+          "image": "assets/images/story/story103_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "故障を疑い設定を調べる",
+          "image": "assets/images/story/story103_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "家族に試しに電話してもらう",
+          "image": "assets/images/story/story103_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "自分が別の番号を伝えたと気づく",
+          "image": "assets/images/story/story103_scene4.webp"
+        }
+      ],
+      "id": "story103",
+      "number": 103,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "daily",
+      "titleEn": "The First Solo Trip",
+      "titleJa": "初めての一人旅",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "少女が祖父母の家へ電車で向かう",
+          "image": "assets/images/story/story104_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "乗換駅で迷う",
+          "image": "assets/images/story/story104_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "案内板を見て駅員に尋ねる",
+          "image": "assets/images/story/story104_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "到着して家族に連絡する",
+          "image": "assets/images/story/story104_scene4.webp"
+        }
+      ],
+      "id": "story104",
+      "number": 104,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "friendship",
+      "titleEn": "The Small Act of Trust",
+      "titleJa": "小さな信頼",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "友人が大切な本を借りる",
+          "image": "assets/images/story/story105_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "本を汚してしまう",
+          "image": "assets/images/story/story105_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "正直に伝え修復を相談する",
+          "image": "assets/images/story/story105_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "二人で直し信頼を取り戻す",
+          "image": "assets/images/story/story105_scene4.webp"
+        }
+      ],
+      "id": "story105",
+      "number": 105,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "family",
+      "titleEn": "My Brother's First Step",
+      "titleJa": "弟の最初の一歩",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "兄が幼い弟を見守る",
+          "image": "assets/images/story/story106_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "弟が何度も座り込む",
+          "image": "assets/images/story/story106_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "家族が無理なく応援する",
+          "image": "assets/images/story/story106_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "弟が一歩を踏み出し兄が喜ぶ",
+          "image": "assets/images/story/story106_scene4.webp"
+        }
+      ],
+      "id": "story106",
+      "number": 106,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "school",
+      "titleEn": "The School Garden",
+      "titleJa": "学校の小さな庭",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "生徒が花壇に苗を植える",
+          "image": "assets/images/story/story107_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "休日に水やりが不足する",
+          "image": "assets/images/story/story107_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "当番と記録表を作る",
+          "image": "assets/images/story/story107_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "花が咲き学校で共有する",
+          "image": "assets/images/story/story107_scene4.webp"
+        }
+      ],
+      "id": "story107",
+      "number": 107,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "global",
+      "titleEn": "The Different Table",
+      "titleJa": "食卓の違い",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "留学生と昼食を取る",
+          "image": "assets/images/story/story108_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "食べられない食材があると知る",
+          "image": "assets/images/story/story108_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "理由と希望を本人に尋ねる",
+          "image": "assets/images/story/story108_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "みんなが楽しめる献立を考える",
+          "image": "assets/images/story/story108_scene4.webp"
+        }
+      ],
+      "id": "story108",
+      "number": 108,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "environment",
+      "titleEn": "The Hot Classroom",
+      "titleJa": "暑すぎる教室",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "夏の教室が暑くなる",
+          "image": "assets/images/story/story109_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "強い日差しの影響を調べる",
+          "image": "assets/images/story/story109_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "日よけと換気を工夫する",
+          "image": "assets/images/story/story109_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "室温を測り比較する",
+          "image": "assets/images/story/story109_scene4.webp"
+        }
+      ],
+      "id": "story109",
+      "number": 109,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "community",
+      "titleEn": "The Friendly Crossing",
+      "titleJa": "やさしい横断歩道",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "生徒が通学路の危険を感じる",
+          "image": "assets/images/story/story110_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "見通しの悪い交差点を確認",
+          "image": "assets/images/story/story110_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "学校と地域に改善を提案",
+          "image": "assets/images/story/story110_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "安全対策を学び見守りに参加",
+          "image": "assets/images/story/story110_scene4.webp"
+        }
+      ],
+      "id": "story110",
+      "number": 110,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "science",
+      "titleEn": "The Missing Data",
+      "titleJa": "消えたデータ",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "研究クラブが観測結果を記録",
+          "image": "assets/images/story/story111_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "ファイルが見つからなくなる",
+          "image": "assets/images/story/story111_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "バックアップを調べる",
+          "image": "assets/images/story/story111_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "復元し保存ルールを作る",
+          "image": "assets/images/story/story111_scene4.webp"
+        }
+      ],
+      "id": "story111",
+      "number": 111,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "sports",
+      "titleEn": "The Snowboard Lesson",
+      "titleJa": "スノーボードの授業",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "少年が初心者講習に参加",
+          "image": "assets/images/story/story112_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "転倒が続き自信を失う",
+          "image": "assets/images/story/story112_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "指導者と基礎姿勢を練習",
+          "image": "assets/images/story/story112_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "緩斜面を滑り切る",
+          "image": "assets/images/story/story112_scene4.webp"
+        }
+      ],
+      "id": "story112",
+      "number": 112,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "history",
+      "titleEn": "The Old School Desk",
+      "titleJa": "昔の学校机",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "博物館で古い机を見つける",
+          "image": "assets/images/story/story113_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "現在の教室との違いを疑問に思う",
+          "image": "assets/images/story/story113_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "展示解説を読み当時の写真を見る",
+          "image": "assets/images/story/story113_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "学び方の変化をまとめる",
+          "image": "assets/images/story/story113_scene4.webp"
+        }
+      ],
+      "id": "story113",
+      "number": 113,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "fantasy",
+      "titleEn": "The Mirror of Tomorrow",
+      "titleJa": "明日を映す鏡",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "少年が未来の自分を映す鏡を見る",
+          "image": "assets/images/story/story114_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "異なる未来の姿に迷う",
+          "image": "assets/images/story/story114_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "今日できる行動を選ぶ",
+          "image": "assets/images/story/story114_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "鏡の未来が変化する",
+          "image": "assets/images/story/story114_scene4.webp"
+        }
+      ],
+      "id": "story114",
+      "number": 114,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "choices",
+      "titleEn": "The Two Invitations",
+      "titleJa": "二つの招待",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "少女が同じ日に二つの約束をする",
+          "image": "assets/images/story/story115_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "両方に行けず悩む",
+          "image": "assets/images/story/story115_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "友人たちに事情を説明する",
+          "image": "assets/images/story/story115_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "別の日程を相談する",
+          "image": "assets/images/story/story115_scene4.webp"
+        }
+      ],
+      "id": "story115",
+      "number": 115,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "adventure",
+      "titleEn": "The Mountain Sunrise",
+      "titleJa": "山頂の朝日",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "仲間が早朝登山に出発",
+          "image": "assets/images/story/story116_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "一人が疲れて立ち止まる",
+          "image": "assets/images/story/story116_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "休憩を取り歩調を合わせる",
+          "image": "assets/images/story/story116_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "全員で朝日を見る",
+          "image": "assets/images/story/story116_scene4.webp"
+        }
+      ],
+      "id": "story116",
+      "number": 116,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "mystery",
+      "titleEn": "The Light in the Window",
+      "titleJa": "窓に灯る光",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "空き家の窓に毎晩光が見える",
+          "image": "assets/images/story/story117_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "近所の子が不安になる",
+          "image": "assets/images/story/story117_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "大人と管理人に尋ねる",
+          "image": "assets/images/story/story117_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "防犯用の自動照明と分かる",
+          "image": "assets/images/story/story117_scene4.webp"
+        }
+      ],
+      "id": "story117",
+      "number": 117,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "comedy",
+      "titleEn": "The Costume Surprise",
+      "titleJa": "仮装のサプライズ",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "生徒が学校の仮装イベントを楽しみにする",
+          "image": "assets/images/story/story118_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "一日早く仮装して登校",
+          "image": "assets/images/story/story118_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "先生とクラスが笑顔になる",
+          "image": "assets/images/story/story118_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "翌日は普通の服で来てまた驚く",
+          "image": "assets/images/story/story118_scene4.webp"
+        }
+      ],
+      "id": "story118",
+      "number": 118,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "daily",
+      "titleEn": "A Day Without a Phone",
+      "titleJa": "スマホのない一日",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "生徒がスマホを家に忘れる",
+          "image": "assets/images/story/story119_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "暇な時間に戸惑う",
+          "image": "assets/images/story/story119_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "友人と散歩し本を読む",
+          "image": "assets/images/story/story119_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "帰宅して使い方を見直す",
+          "image": "assets/images/story/story119_scene4.webp"
+        }
+      ],
+      "id": "story119",
+      "number": 119,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "friendship",
+      "titleEn": "The Friend Across the Street",
+      "titleJa": "通りの向こうの友達",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "少女が近所の子と挨拶する",
+          "image": "assets/images/story/story120_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "雨で外遊びができない",
+          "image": "assets/images/story/story120_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "窓越しに絵を交換する",
+          "image": "assets/images/story/story120_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "晴れた日に一緒に遊ぶ",
+          "image": "assets/images/story/story120_scene4.webp"
+        }
+      ],
+      "id": "story120",
+      "number": 120,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "family",
+      "titleEn": "The Birthday Far Away",
+      "titleJa": "遠く離れた誕生日",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "海外勤務の父と離れて暮らす家族",
+          "image": "assets/images/story/story121_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "誕生日に会えない",
+          "image": "assets/images/story/story121_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "動画と手紙を準備する",
+          "image": "assets/images/story/story121_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "通話で一緒に祝う",
+          "image": "assets/images/story/story121_scene4.webp"
+        }
+      ],
+      "id": "story121",
+      "number": 121,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "school",
+      "titleEn": "The Group Presentation",
+      "titleJa": "グループ発表",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "四人が発表を準備する",
+          "image": "assets/images/story/story122_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "話す人が一人に偏る",
+          "image": "assets/images/story/story122_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "役割を分担し練習する",
+          "image": "assets/images/story/story122_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "全員で発表を終える",
+          "image": "assets/images/story/story122_scene4.webp"
+        }
+      ],
+      "id": "story122",
+      "number": 122,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "global",
+      "titleEn": "The Lost Tourist",
+      "titleJa": "道に迷った旅行者",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "旅行者が駅前で地図を見る",
+          "image": "assets/images/story/story123_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "案内が通じず困っている",
+          "image": "assets/images/story/story123_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "生徒が簡単な英語と地図で説明",
+          "image": "assets/images/story/story123_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "旅行者が目的地へ向かう",
+          "image": "assets/images/story/story123_scene4.webp"
+        }
+      ],
+      "id": "story123",
+      "number": 123,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "environment",
+      "titleEn": "A Home for Bees",
+      "titleJa": "ハチたちの居場所",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "少女が花壇で昆虫を観察",
+          "image": "assets/images/story/story124_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "花が少ないと気づく",
+          "image": "assets/images/story/story124_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "先生と在来植物を植える",
+          "image": "assets/images/story/story124_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "訪れる昆虫を離れて観察する",
+          "image": "assets/images/story/story124_scene4.webp"
+        }
+      ],
+      "id": "story124",
+      "number": 124,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "community",
+      "titleEn": "The Festival Volunteers",
+      "titleJa": "祭りのボランティア",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "地域祭りの準備に参加",
+          "image": "assets/images/story/story125_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "高齢の運営者が負担を感じる",
+          "image": "assets/images/story/story125_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "若者が案内や片付けを担当",
+          "image": "assets/images/story/story125_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "世代を越えて交流する",
+          "image": "assets/images/story/story125_scene4.webp"
+        }
+      ],
+      "id": "story125",
+      "number": 125,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "science",
+      "titleEn": "The Moon Garden",
+      "titleJa": "月面の庭",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "未来の月面基地で苗を育てる",
+          "image": "assets/images/story/story126_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "限られた水と光に悩む",
+          "image": "assets/images/story/story126_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "循環装置と照明を調整",
+          "image": "assets/images/story/story126_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "小さな葉が育つ",
+          "image": "assets/images/story/story126_scene4.webp"
+        }
+      ],
+      "id": "story126",
+      "number": 126,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "sports",
+      "titleEn": "The Captain's Decision",
+      "titleJa": "キャプテンの決断",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "主将が練習メニューを決める",
+          "image": "assets/images/story/story127_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "部員の疲れに気づく",
+          "image": "assets/images/story/story127_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "顧問と相談し負荷を調整",
+          "image": "assets/images/story/story127_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "全員が練習に戻る",
+          "image": "assets/images/story/story127_scene4.webp"
+        }
+      ],
+      "id": "story127",
+      "number": 127,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "history",
+      "titleEn": "The Time Capsule",
+      "titleJa": "タイムカプセル",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "地域の記念行事で箱を開ける",
+          "image": "assets/images/story/story128_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "昔の品の用途が分からない",
+          "image": "assets/images/story/story128_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "当時を知る住民に尋ねる",
+          "image": "assets/images/story/story128_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "次世代への手紙を入れる",
+          "image": "assets/images/story/story128_scene4.webp"
+        }
+      ],
+      "id": "story128",
+      "number": 128,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "fantasy",
+      "titleEn": "The Dragon's Lost Voice",
+      "titleJa": "声をなくしたドラゴン",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "小さなドラゴンが声を失う",
+          "image": "assets/images/story/story129_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "仲間に伝えられず困る",
+          "image": "assets/images/story/story129_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "少女と絵や動きで意思を伝える",
+          "image": "assets/images/story/story129_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "仲間と再会する",
+          "image": "assets/images/story/story129_scene4.webp"
+        }
+      ],
+      "id": "story129",
+      "number": 129,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "choices",
+      "titleEn": "The First Part-Time Job",
+      "titleJa": "初めてのアルバイト",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "少年が初仕事に向かう",
+          "image": "assets/images/story/story130_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "指示が多く混乱する",
+          "image": "assets/images/story/story130_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "先輩に確認しメモを取る",
+          "image": "assets/images/story/story130_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "仕事を終え次の目標を決める",
+          "image": "assets/images/story/story130_scene4.webp"
+        }
+      ],
+      "id": "story130",
+      "number": 130,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "family",
+      "titleEn": "The Old Toy",
+      "titleJa": "古いおもちゃ",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "少年が幼い頃のおもちゃを整理",
+          "image": "assets/images/story/story131_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "捨てるか迷う",
+          "image": "assets/images/story/story131_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "家族と相談して修理する",
+          "image": "assets/images/story/story131_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "次の子に大切に渡す",
+          "image": "assets/images/story/story131_scene4.webp"
+        }
+      ],
+      "id": "story131",
+      "number": 131,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "school",
+      "titleEn": "The Exchange of Notebooks",
+      "titleJa": "ノート交換",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "生徒が授業の要点を書き逃す",
+          "image": "assets/images/story/story132_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "復習が進まない",
+          "image": "assets/images/story/story132_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "友人とノートを比較する",
+          "image": "assets/images/story/story132_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "自分に合う記録方法を見つける",
+          "image": "assets/images/story/story132_scene4.webp"
+        }
+      ],
+      "id": "story132",
+      "number": 132,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "global",
+      "titleEn": "A Game Across Borders",
+      "titleJa": "国境を越えるゲーム",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "海外の友人と遊びを紹介し合う",
+          "image": "assets/images/story/story133_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "ルールが違って戸惑う",
+          "image": "assets/images/story/story133_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "互いに説明して混合ルールを作る",
+          "image": "assets/images/story/story133_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "新しい遊びを楽しむ",
+          "image": "assets/images/story/story133_scene4.webp"
+        }
+      ],
+      "id": "story133",
+      "number": 133,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "environment",
+      "titleEn": "The Vanishing Forest",
+      "titleJa": "消えていく森",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "家族が昔の森を訪ねる",
+          "image": "assets/images/story/story134_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "伐採跡を見て驚く",
+          "image": "assets/images/story/story134_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "地域の人に土地利用を聞く",
+          "image": "assets/images/story/story134_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "植樹活動と保全を学ぶ",
+          "image": "assets/images/story/story134_scene4.webp"
+        }
+      ],
+      "id": "story134",
+      "number": 134,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "community",
+      "titleEn": "The Mobile Library",
+      "titleJa": "移動図書館",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "山間の住民が本を借りにくい",
+          "image": "assets/images/story/story135_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "生徒が希望を聞き取る",
+          "image": "assets/images/story/story135_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "図書館の移動サービスを紹介",
+          "image": "assets/images/story/story135_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "住民が本を選ぶ",
+          "image": "assets/images/story/story135_scene4.webp"
+        }
+      ],
+      "id": "story135",
+      "number": 135,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "science",
+      "titleEn": "The Helpful Drone",
+      "titleJa": "役立つドローン",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "研究チームが救援用ドローンを試す",
+          "image": "assets/images/story/story136_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "風で予定経路を飛べない",
+          "image": "assets/images/story/story136_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "安全条件を再確認し地上班と協力",
+          "image": "assets/images/story/story136_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "模擬救援物資を届ける",
+          "image": "assets/images/story/story136_scene4.webp"
+        }
+      ],
+      "id": "story136",
+      "number": 136,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "sports",
+      "titleEn": "The Unusual Relay",
+      "titleJa": "いつもと違うリレー",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "クラスがリレーの順番を決める",
+          "image": "assets/images/story/story137_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "速さだけで役割が偏る",
+          "image": "assets/images/story/story137_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "全員の希望を聞き練習する",
+          "image": "assets/images/story/story137_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "協力してバトンをつなぐ",
+          "image": "assets/images/story/story137_scene4.webp"
+        }
+      ],
+      "id": "story137",
+      "number": 137,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "history",
+      "titleEn": "The Map of the Old Town",
+      "titleJa": "昔の町の地図",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "生徒が古地図を手に取る",
+          "image": "assets/images/story/story138_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "川や道の位置が現在と違う",
+          "image": "assets/images/story/story138_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "新旧地図を重ねて確認する",
+          "image": "assets/images/story/story138_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "変化の理由を資料で調べる",
+          "image": "assets/images/story/story138_scene4.webp"
+        }
+      ],
+      "id": "story138",
+      "number": 138,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "fantasy",
+      "titleEn": "The Moonlight Market",
+      "titleJa": "月明かりの市場",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "兄妹が夜だけ開く市場を訪ねる",
+          "image": "assets/images/story/story139_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "帰り道の印をなくす",
+          "image": "assets/images/story/story139_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "店主の助言で星をたどる",
+          "image": "assets/images/story/story139_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "夜明け前に家へ帰る",
+          "image": "assets/images/story/story139_scene4.webp"
+        }
+      ],
+      "id": "story139",
+      "number": 139,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "choices",
+      "titleEn": "The Voice in the Meeting",
+      "titleJa": "会議での一言",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "生徒が会議で違う意見を持つ",
+          "image": "assets/images/story/story140_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "反対されるのを恐れる",
+          "image": "assets/images/story/story140_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "根拠を示して丁寧に話す",
+          "image": "assets/images/story/story140_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "新しい案に意見が生かされる",
+          "image": "assets/images/story/story140_scene4.webp"
+        }
+      ],
+      "id": "story140",
+      "number": 140,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "family",
+      "titleEn": "The Quilt of Memories",
+      "titleJa": "思い出のキルト",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "家族が古い布を集める",
+          "image": "assets/images/story/story141_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "一枚ずつの思い出が異なる",
+          "image": "assets/images/story/story141_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "祖母と布を縫い合わせる",
+          "image": "assets/images/story/story141_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "完成したキルトを家族で眺める",
+          "image": "assets/images/story/story141_scene4.webp"
+        }
+      ],
+      "id": "story141",
+      "number": 141,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "school",
+      "titleEn": "The Last School Bell",
+      "titleJa": "最後のチャイム",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "卒業前の生徒が教室を見渡す",
+          "image": "assets/images/story/story142_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "別れの実感が湧く",
+          "image": "assets/images/story/story142_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "仲間と先生に感謝を伝える",
+          "image": "assets/images/story/story142_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "新生活へ歩き出す",
+          "image": "assets/images/story/story142_scene4.webp"
+        }
+      ],
+      "id": "story142",
+      "number": 142,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "global",
+      "titleEn": "The Museum of Stories",
+      "titleJa": "物語の博物館",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "国際交流グループが博物館へ",
+          "image": "assets/images/story/story143_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "同じ展示から異なる印象を持つ",
+          "image": "assets/images/story/story143_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "互いの感想を聞く",
+          "image": "assets/images/story/story143_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "共同で紹介文を作る",
+          "image": "assets/images/story/story143_scene4.webp"
+        }
+      ],
+      "id": "story143",
+      "number": 143,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "environment",
+      "titleEn": "The Water We Save",
+      "titleJa": "大切な水",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "生徒が学校の水使用量を調べる",
+          "image": "assets/images/story/story144_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "蛇口の漏れを見つける",
+          "image": "assets/images/story/story144_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "職員に知らせ節水方法を提案",
+          "image": "assets/images/story/story144_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "使用量の変化を確認する",
+          "image": "assets/images/story/story144_scene4.webp"
+        }
+      ],
+      "id": "story144",
+      "number": 144,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "community",
+      "titleEn": "The Accessible Park",
+      "titleJa": "誰もが使える公園",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "友人たちが公園へ行く",
+          "image": "assets/images/story/story145_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "車いすで通れない段差がある",
+          "image": "assets/images/story/story145_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "利用者と改善案を考える",
+          "image": "assets/images/story/story145_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "自治体に提案し改修計画を知る",
+          "image": "assets/images/story/story145_scene4.webp"
+        }
+      ],
+      "id": "story145",
+      "number": 145,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "science",
+      "titleEn": "The Question for AI",
+      "titleJa": "AIへの質問",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "生徒がAIに調べ物を頼む",
+          "image": "assets/images/story/story146_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "もっともらしい誤情報を見つける",
+          "image": "assets/images/story/story146_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "一次資料と照合する",
+          "image": "assets/images/story/story146_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "根拠を確かめる習慣を身につける",
+          "image": "assets/images/story/story146_scene4.webp"
+        }
+      ],
+      "id": "story146",
+      "number": 146,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "sports",
+      "titleEn": "The First Climbing Wall",
+      "titleJa": "初めてのクライミング",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "少女が屋内クライミングに挑戦",
+          "image": "assets/images/story/story147_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "途中で怖くなる",
+          "image": "assets/images/story/story147_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "指導者と足場を確認する",
+          "image": "assets/images/story/story147_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "安全に降りて次の挑戦を決める",
+          "image": "assets/images/story/story147_scene4.webp"
+        }
+      ],
+      "id": "story147",
+      "number": 147,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "history",
+      "titleEn": "The Museum Volunteer",
+      "titleJa": "博物館の案内人",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "生徒が展示案内を担当する",
+          "image": "assets/images/story/story148_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "質問にすぐ答えられない",
+          "image": "assets/images/story/story148_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "学芸員と根拠を確認する",
+          "image": "assets/images/story/story148_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "正確な説明を来場者に伝える",
+          "image": "assets/images/story/story148_scene4.webp"
+        }
+      ],
+      "id": "story148",
+      "number": 148,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "fantasy",
+      "titleEn": "The Book That Writes Back",
+      "titleJa": "返事を書く本",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "少女が白い本に質問を書く",
+          "image": "assets/images/story/story149_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "本から謎めいた返事が現れる",
+          "image": "assets/images/story/story149_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "自分で考え答えを見つける",
+          "image": "assets/images/story/story149_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "最後のページに自分の物語を書く",
+          "image": "assets/images/story/story149_scene4.webp"
+        }
+      ],
+      "id": "story149",
+      "number": 149,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    },
+    {
+      "genre": "choices",
+      "titleEn": "The Unfinished Dream",
+      "titleJa": "まだ途中の夢",
+      "scenes": [
+        {
+          "scene": 1,
+          "outlineJa": "卒業生が夢の仕事に挑戦する",
+          "image": "assets/images/story/story150_scene1.webp"
+        },
+        {
+          "scene": 2,
+          "outlineJa": "最初の選考に通らない",
+          "image": "assets/images/story/story150_scene2.webp"
+        },
+        {
+          "scene": 3,
+          "outlineJa": "経験を振り返り学び直す",
+          "image": "assets/images/story/story150_scene3.webp"
+        },
+        {
+          "scene": 4,
+          "outlineJa": "別の機会へ応募する",
+          "image": "assets/images/story/story150_scene4.webp"
+        }
+      ],
+      "id": "story150",
+      "number": 150,
+      "phase": 3,
+      "status": "planned",
+      "production": {
+        "script": "pending",
+        "images": "pending",
+        "qa": "pending"
+      }
+    }
+  ]
+}
