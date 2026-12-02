@@ -492,6 +492,7 @@
 #view-play:not(.ps-keyword-support) #btn-start-turn,#view-play:not(.ps-keyword-support) #recording-indicator{width:85%;max-width:680px;margin-inline:auto;box-sizing:border-box}
 @media(max-width:767px){#view-play:not(.ps-keyword-support) #btn-start-turn,#view-play:not(.ps-keyword-support) #recording-indicator{width:90%}}
 </style>
+    <link rel="stylesheet" href="css/home-world.css?v=20261202-world-1">
 </head>
 <body class="text-gray-900 bg-white overflow-hidden">
     <!-- ★ 追加①: 事前練習か本番かを選ぶポップアップ -->
@@ -639,6 +640,7 @@
     <div class="app-container h-[100dvh] w-screen flex flex-col overflow-hidden relative">
 
         <div id="view-start" class="flex-1 overflow-y-auto w-full z-10 relative fade-in bg-canvas">
+            <div class="ps-world-decor" aria-hidden="true"><div class="ps-world-stars"></div><div class="ps-world-stage"><div class="ps-world-halo"></div><div class="ps-world-globe"></div><div class="ps-world-orbit ps-world-orbit-a"></div><div class="ps-world-orbit ps-world-orbit-b"></div><div class="ps-world-orbit ps-world-orbit-c"></div></div></div>
             
             <div class="absolute top-4 left-4 md:top-6 md:left-6 z-30">
                 <div id="rabbit-char" class="text-6xl md:text-7xl cursor-pointer animate-float drop-shadow-md hover:scale-110 transition-transform origin-bottom">🐰</div>
@@ -758,8 +760,8 @@
                 </div>
             </div>
             
-            <div class="flex flex-col items-center justify-center min-h-full w-full px-4 md:px-8 pt-24 pb-8">
-                <div class="mb-6 md:mb-8 text-center shrink-0 relative z-20 flex flex-col items-center">
+            <div class="ps-world-main flex flex-col items-center justify-center min-h-full w-full px-4 md:px-8 pt-24 pb-8">
+                <div class="ps-world-hero mb-6 md:mb-8 text-center shrink-0 relative z-20 flex flex-col items-center">
                     <div class="flex items-center justify-center gap-3 md:gap-5 mb-1 pt-2 pb-1">
                         <img src="assets/picspeaklogo.png" alt="PicSpeak Logo" class="w-14 h-14 md:w-20 md:h-20 rounded-full shadow-[0_0_15px_rgba(236,72,153,0.4)] border-2 border-white/50">
                         <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold drop-shadow-md tracking-wide" style="font-family: 'Georgia', 'Times New Roman', 'Lora', serif;">
@@ -771,40 +773,40 @@
                     <div class="mt-2 md:mt-3 inline-block bg-white/70 px-4 py-1.5 rounded-full text-[10px] md:text-sm font-black text-gray-900 border border-gray-200 shadow-sm backdrop-blur-md">Complete Edition</div>
                 </div>
                 
-                <div class="sns-card p-5 md:p-6 lg:p-8 w-full max-w-[95%] md:max-w-2xl lg:max-w-7xl shrink-0 bg-white/95 backdrop-blur-sm shadow-xl rounded-[2rem] md:rounded-[3rem] mb-4 md:mb-5">
+                <div class="ps-world-menu sns-card p-5 md:p-6 lg:p-8 w-full max-w-[95%] md:max-w-2xl lg:max-w-7xl shrink-0 bg-white/95 backdrop-blur-sm shadow-xl rounded-[2rem] md:rounded-[3rem] mb-4 md:mb-5">
                     <div id="step-mode" class="mb-5 md:mb-8 relative transition-all duration-500">
                         <h2 id="mode-question" class="text-base md:text-lg lg:text-xl font-black text-gray-900 mb-4 tracking-wider text-center transition-opacity duration-300">どちらのGameで遊びますか？</h2>
                         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-5">
                             
-                            <button class="mode-btn btn-stitch bg-blue-300 py-4 md:py-5 rounded-3xl flex flex-col items-center justify-center transition-all duration-300 hover:brightness-110 opacity-80 scale-100" data-mode="snapshot">
+                            <button class="mode-btn btn-stitch bg-blue-300 py-4 md:py-5 rounded-3xl flex flex-col items-center justify-center transition-all duration-300 hover:brightness-110 opacity-80 scale-100" data-mode="snapshot"><img class="ps-world-mode-art" src="assets/home/snapshot.png" alt="" aria-hidden="true" decoding="async" draggable="false">
                                 <span class="text-xl md:text-2xl lg:text-3xl font-black uppercase tracking-wider leading-none mt-1 mb-2 text-white drop-shadow-md z-10">SNAPSHOT</span>
                                 <span class="text-xs md:text-sm font-bold text-blue-800 z-10">1枚の写真をとことん説明する<br><span class="text-[11px] md:text-xs">（話す快適さを実感！）</span></span>
                             </button>
                             
-                            <button class="mode-btn btn-stitch bg-emerald-300 py-4 md:py-5 rounded-3xl flex flex-col items-center justify-center transition-all duration-300 hover:brightness-110 opacity-80 scale-100" data-mode="story">
+                            <button class="mode-btn btn-stitch bg-emerald-300 py-4 md:py-5 rounded-3xl flex flex-col items-center justify-center transition-all duration-300 hover:brightness-110 opacity-80 scale-100" data-mode="story"><img class="ps-world-mode-art" src="assets/home/story.png" alt="" aria-hidden="true" decoding="async" draggable="false">
                                 <span class="text-xl md:text-2xl lg:text-3xl font-black uppercase tracking-wider leading-none mt-1 mb-2 text-white drop-shadow-md z-10">STORY</span>
                                 <span class="text-xs md:text-sm font-bold text-emerald-800 z-10">4枚の写真を順番に説明する<br><span class="text-[11px] md:text-xs">（音読＆リテリング練習！）</span></span>
                             </button>
 
-                            <button class="mode-btn btn-stitch bg-purple-300 py-4 md:py-5 rounded-3xl flex flex-col items-center justify-center transition-all duration-300 hover:brightness-110 opacity-80 scale-100" onclick="window.location.href='picflash.html'">
+                            <button class="mode-btn btn-stitch bg-purple-300 py-4 md:py-5 rounded-3xl flex flex-col items-center justify-center transition-all duration-300 hover:brightness-110 opacity-80 scale-100" onclick="window.location.href='picflash.html'"><img class="ps-world-mode-art" src="assets/home/pic_flash.png" alt="" aria-hidden="true" decoding="async" draggable="false">
                                 <span class="text-xl md:text-2xl lg:text-3xl font-black uppercase tracking-wider leading-none mt-1 mb-2 text-white drop-shadow-md z-10">PIC FLASH</span>
                                 <span class="text-xs md:text-sm font-bold text-purple-800 z-10">声でめくる瞬間英単語<br><span class="text-[11px] md:text-xs">（英語の瞬発力を鍛える！）</span></span>
                             </button>
 
                             <!-- ORAL QUEST ボタン -->
-                            <button class="mode-btn btn-stitch bg-yellow-400 py-4 md:py-5 rounded-3xl flex flex-col items-center justify-center transition-all duration-300 hover:brightness-110 opacity-80 scale-100 relative" data-mode="oralquest">
+                            <button class="mode-btn btn-stitch bg-yellow-400 py-4 md:py-5 rounded-3xl flex flex-col items-center justify-center transition-all duration-300 hover:brightness-110 opacity-80 scale-100 relative" data-mode="oralquest"><img class="ps-world-mode-art" src="assets/home/oral_quest.png" alt="" aria-hidden="true" decoding="async" draggable="false">
                                 <div class="absolute -top-3 -right-2 md:-top-4 md:-right-3 bg-red-500 text-white border-2 border-white text-[11px] md:text-sm font-black px-3 py-1 rounded-full shadow-lg transform rotate-12 z-20 animate-pulse">TEST!</div>
                                 <span class="text-xl md:text-2xl lg:text-3xl font-black uppercase tracking-wider leading-none mt-1 mb-2 text-white drop-shadow-md z-10">ORAL QUEST</span>
                                 <span class="text-xs md:text-sm font-bold text-yellow-900 z-10">3ステージの実践テスト<br><span class="text-[11px] md:text-xs">（総合スピーキング力を測る！）</span></span>
                             </button>
 
-                            <button class="mode-btn btn-stitch bg-pink-300 py-4 md:py-5 rounded-3xl flex flex-col items-center justify-center transition-all duration-300 hover:brightness-110 opacity-80 scale-100" data-mode="mosaic">
+                            <button class="mode-btn btn-stitch bg-pink-300 py-4 md:py-5 rounded-3xl flex flex-col items-center justify-center transition-all duration-300 hover:brightness-110 opacity-80 scale-100" data-mode="mosaic"><img class="ps-world-mode-art" src="assets/home/mosaic.png" alt="" aria-hidden="true" decoding="async" draggable="false">
                                <div class="absolute -top-3 -right-2 md:-top-4 md:-right-3 bg-yellow-400 text-red-600 border-2 border-white text-[11px] md:text-sm font-black px-3 py-1 rounded-full shadow-lg transform rotate-12 z-20 animate-bounce">NEW!</div>
                                <span class="text-xl md:text-2xl lg:text-3xl font-black uppercase tracking-wider leading-none mt-1 mb-2 text-white drop-shadow-md z-10">MOSAIC</span>
                                <span class="text-xs md:text-sm font-bold text-pink-800 z-10">話した分だけモザイクが晴れる<br><span class="text-[11px] md:text-xs">（圧倒的な発話量を引き出す！）</span></span>
                             </button>
 
-                            <button class="mode-btn btn-stitch bg-blue-300 py-4 md:py-5 rounded-3xl flex flex-col items-center justify-center transition-all duration-300 hover:brightness-110 opacity-80 scale-100 relative" data-mode="detective">
+                            <button class="mode-btn btn-stitch bg-blue-300 py-4 md:py-5 rounded-3xl flex flex-col items-center justify-center transition-all duration-300 hover:brightness-110 opacity-80 scale-100 relative" data-mode="detective"><img class="ps-world-mode-art" src="assets/home/detective.png" alt="" aria-hidden="true" decoding="async" draggable="false">
                                 <div class="absolute -top-3 -right-2 md:-top-4 md:-right-3 bg-yellow-400 text-red-600 border-2 border-white text-[11px] md:text-sm font-black px-3 py-1 rounded-full shadow-lg transform rotate-12 z-20 animate-bounce">NEW!</div>
                                 <span class="text-xl md:text-2xl lg:text-3xl font-black uppercase tracking-wider leading-none mt-1 mb-2 text-white drop-shadow-md z-10">DETECTIVE</span>
                                 <span class="text-xs md:text-sm font-bold text-blue-800 z-10">2枚の絵の間違いを<br>英語で指摘せよ！<span class="text-[11px] md:text-xs">（主語＋動詞の特訓）</span></span>
@@ -1834,5 +1836,6 @@ render();setPicture(false);
   <footer><button id="ps-pr-result-retry" type="button">もう一度練習</button><button id="ps-pr-result-list" type="button">表現一覧</button><button id="ps-pr-result-challenge" type="button">本番へ進む →</button></footer>
  </section>
 </div>
+    <script src="js/home-world.js?v=20261202-world-1" defer></script>
 </body>
 </html>
