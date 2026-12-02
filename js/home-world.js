@@ -6,6 +6,9 @@ if(!home)return;
 const globe=home.querySelector('.ps-world-globe'),stars=home.querySelector('.ps-world-stars');
 if(!globe||!stars)return;
 let loaded=false,loading=false,hdStarted=false,hdUrl=null;
+// The deferred home script runs before DOMContentLoaded creates the splash.
+let splashPending=true,starsReady=false;
+function homeActive(){return !splashPending&&!document.getElementById('dynamicSplashScreen')&&!home.classList.contains('hidden')&&getComputedStyle(home).display!=='none'&&!document.hidden;}
 const rand=(a,b)=>a+Math.random()*(b-a);
 const compact=window.matchMedia('(max-width:767px)').matches;
 const reduced=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -62,14 +65,17 @@ async function highDefinition(){
  }catch(e){console.warn('[PicSpeak World] Using lightweight background',e);}
 }
 function sync(){
- const active=!home.classList.contains('hidden')&&getComputedStyle(home).display!=='none'&&!document.hidden;
+ const active=homeActive();
  home.classList.toggle('ps-world-paused',!active||reduced);
  if(active){
+  if(!starsReady){starField();starsReady=true;}
   if(!loaded&&!loading)makeGlobe();
-  if(!hdStarted&&!compact&&!saveData){if('requestIdleCallback'in window)window.requestIdleCallback(()=>{if(!home.classList.contains('hidden'))highDefinition();},{timeout:2200});else setTimeout(()=>{if(!home.classList.contains('hidden'))highDefinition();},900);}
+  if(!hdStarted&&!compact&&!saveData){if('requestIdleCallback'in window)window.requestIdleCallback(()=>{if(homeActive())highDefinition();},{timeout:2200});else setTimeout(()=>{if(homeActive())highDefinition();},900);}
  }
 }
-starField();
+document.addEventListener('picspeak:splash-dismissed',()=>{splashPending=false;sync();});
+function checkSplash(){splashPending=Boolean(document.getElementById('dynamicSplashScreen'));sync();}
+if(document.readyState==='complete')checkSplash();else document.addEventListener('DOMContentLoaded',checkSplash,{once:true});
 new MutationObserver(sync).observe(home,{attributes:true,attributeFilter:['class','style']});
 document.addEventListener('visibilitychange',sync);
 window.addEventListener('pagehide',e=>{if(!e.persisted&&hdUrl){URL.revokeObjectURL(hdUrl);hdUrl=null;}});
