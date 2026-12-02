@@ -4,7 +4,7 @@
 // ==========================================
 
 function showStoryView(viewElement) {
-    ['view-select', 'view-reading', 'view-retelling', 'view-result-story'].forEach(id => {
+    ['view-select', 'view-theater', 'view-reading', 'view-retelling', 'view-result-story'].forEach(id => {
         const el = document.getElementById(id);
         if(el) {
             el.classList.add('hidden');

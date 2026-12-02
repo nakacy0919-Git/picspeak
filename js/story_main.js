@@ -32,7 +32,7 @@ window.levelMap = { 'elementary': '小学生', 'junior_high': '中学生', 'high
 // --- アプリ初期化 ---
 async function initStoryApp() {
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRecognition) { alert("お使いのブラウザは音声認識に非対応です。"); return; }
+    if (!SpeechRecognition) { console.warn("Speech recognition unavailable; theater remains available."); }
     
     // 分離したscoringファイルの関数を紐付け（音声認識用）
     if(typeof handleStorySpeechResult === 'function') {
@@ -44,7 +44,7 @@ async function initStoryApp() {
         }
     };
     
-    if(typeof initSpeechRecognition === 'function') {
+    if(SpeechRecognition && typeof initSpeechRecognition === 'function') {
         initSpeechRecognition(window.handleSpeechResult, window.handleSpeechEnd);
     }
 

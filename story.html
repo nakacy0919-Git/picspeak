@@ -29,6 +29,7 @@
         }
         .animate-scene-change { animation: sceneSlideIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
     </style>
+<link rel="stylesheet" href="css/story-theater.css?v=2">
 </head>
 <body class="bg-gray-100 text-gray-800 h-[100dvh] flex flex-col overflow-hidden relative">
 
@@ -55,6 +56,15 @@
             <div id="story-grid" class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 pb-20"></div>
         </div>
 
+        <section id="view-theater" class="hidden theater-view" aria-label="Story Theater">
+  <div class="theater-top"><div><small>STORY THEATER · STEP 1</small><h2 id="theater-title"></h2></div><div class="theater-top-actions"><span id="theater-progress"></span><button id="theater-full" type="button">⛶ 全画面</button><button id="theater-exit" type="button">✕ 一覧へ</button></div></div>
+  <div class="theater-layout">
+    <div class="theater-stage"><div class="theater-screen"><img id="theater-img" alt=""><div id="theater-caption" class="theater-caption" aria-live="polite"></div><span id="theater-page" class="theater-page"></span></div></div>
+    <aside class="theater-sidebar"><div class="theater-tabs" role="group" aria-label="学習サポート"><button data-theater-tab="text" aria-pressed="true">本文</button><button data-theater-tab="vocab" aria-pressed="false">語彙</button><button data-theater-tab="points" aria-pressed="false">要点</button></div><div id="theater-support" class="theater-support"></div></aside>
+  </div>
+  <div class="theater-controls"><button id="theater-prev">◀ 前へ</button><button id="theater-play" class="theater-gold">▶ 再生</button><button id="theater-replay">↻ 最初から</button><button id="theater-next">次へ ▶</button><button id="theater-auto" aria-pressed="false">自動再生 OFF</button><button id="theater-ja" aria-pressed="false">和訳 OFF</button><button id="theater-panel" aria-pressed="true">サポート ON</button><label class="theater-speed">速度 <select id="theater-rate"><option value=".65">0.65×</option><option value=".85" selected>0.85×</option><option value="1">1.0×</option><option value="1.15">1.15×</option></select></label><button id="theater-reading" class="theater-green">音読練習へ ▶</button></div>
+  <div id="theater-strip" class="theater-strip" aria-label="シーン一覧"></div><div id="theater-status" role="status" class="theater-status"></div>
+</section>
         <div id="view-reading" class="hidden flex-col h-full w-full relative">
             <div class="flex flex-col md:flex-row flex-1 overflow-hidden min-h-0 p-1 md:p-3 gap-1 md:gap-3" id="reading-panes-container">
                 
@@ -159,7 +169,7 @@
             </div>
         </div>
 
-        <div id="view-retelling" class="hidden flex-col h-full w-full relative bg-gray-900 overflow-hidden">
+        <div id="view-retelling" class="hidden flex-col h-full w-full relative bg-gray-900 overflow-hidden theater-retell">
             <div class="flex justify-between items-center p-3 bg-gray-800 shrink-0 z-10 border-b border-gray-700">
                 <div id="retelling-scene-badge" class="font-bold text-gray-200 text-sm md:text-base"></div>
                 <div class="flex items-center gap-3">
@@ -168,9 +178,10 @@
                 </div>
             </div>
             <div class="w-full h-1.5 bg-gray-700 shrink-0"><div id="retelling-timer-bar" class="h-full bg-pink-500 w-full"></div></div>
+<div class="retell-intro"><div><small>STORY THEATER · STEP 3</small><strong>Retelling Challenge</strong></div><div class="retell-intro-actions"><button id="retell-hints" aria-pressed="false">ヒント OFF</button><button id="retell-retry" type="button">↻ 最初から</button><button id="retell-exit" type="button">✕ 一覧へ</button></div></div><div id="retell-strip" class="theater-strip retell-strip"></div>
             
             <div class="flex-1 relative overflow-hidden flex flex-col items-center justify-center p-2 bg-black min-h-0">
-                <img id="retelling-image" src="" class="max-w-full max-h-full object-contain rounded-2xl">
+                <img id="retelling-image" src="" alt="現在の場面" class="max-w-full max-h-full object-contain rounded-2xl"><aside id="retell-support" class="retell-support" hidden></aside>
                 <div id="retelling-recording-indicator" class="hidden absolute top-4 right-4 bg-red-500/90 text-white px-3 py-1.5 rounded-full text-xs font-bold animate-pulse flex items-center gap-2 shadow-lg backdrop-blur-sm"><div class="w-2 h-2 bg-white rounded-full"></div> REC</div>
             </div>
             
@@ -179,9 +190,9 @@
                 <div id="retelling-transcript-box" class="flex-1 overflow-y-auto text-base md:text-lg text-gray-200 font-medium leading-relaxed"></div>
             </div>
 
-            <div id="retelling-start-overlay" class="absolute inset-0 bg-gray-900/85 backdrop-blur-sm z-20 flex flex-col items-center justify-center p-6 hidden">
+            <div id="retelling-start-overlay" class="absolute inset-0 bg-gray-900/85 backdrop-blur-sm z-20 flex flex-col items-center justify-center p-6 hidden retell-start">
                 <h3 class="text-3xl font-black text-white mb-2 text-center drop-shadow-md" id="retelling-start-scene-num">Scene 1</h3>
-                <p class="text-gray-300 text-center mb-10 font-bold text-lg"><span id="retelling-start-time-num">20</span>秒間で絵の状況を英語で説明しましょう！</p>
+                <p class="text-gray-300 text-center mb-10 font-bold text-lg"><span id="retelling-start-time-num">20</span>秒ずつ、場面を順に自分の英語で語りましょう！</p>
                 <button id="btn-start-retelling" class="px-10 py-5 rounded-2xl bg-pink-500 hover:bg-pink-400 text-white font-black text-2xl shadow-[0_8px_0_#be185d] active:translate-y-2 transition-all">🎤 録音スタート</button>
             </div>
             <div id="retelling-finish-overlay" class="absolute inset-0 bg-gray-900/90 backdrop-blur-md z-30 flex-col items-center justify-center p-6 hidden">
@@ -189,7 +200,7 @@
                 <h3 class="text-3xl md:text-4xl font-black text-white mb-4 text-center">Great Job!</h3>
                 <button id="btn-finish-retelling" class="px-10 py-5 rounded-2xl bg-blue-500 hover:bg-blue-400 text-white font-black text-2xl shadow-[0_8px_0_#1d4ed8] active:translate-y-2 transition-all">結果を見る ➔</button>
             </div>
-            <button id="btn-next-retelling" class="hidden absolute bottom-6 right-6 z-10 px-6 py-3 rounded-xl bg-gray-600/80 hover:bg-gray-500 text-white font-bold shadow-lg backdrop-blur-sm border border-gray-500 transition-colors">SKIP ➔</button>
+            <button id="btn-next-retelling" class="hidden absolute bottom-6 right-6 z-10 px-6 py-3 rounded-xl bg-gray-600/80 hover:bg-gray-500 text-white font-bold shadow-lg backdrop-blur-sm border border-gray-500 transition-colors">次の場面へ ➔</button>
         </div>
 
         <div id="view-result-story" class="hidden flex-col h-full w-full bg-gray-50 overflow-hidden relative max-w-6xl mx-auto">
@@ -207,11 +218,12 @@
             <h3 class="text-2xl font-black text-gray-800 mb-2 text-center">モード選択</h3>
             <p class="text-gray-500 text-sm font-bold text-center mb-6">学習方法を選んでください</p>
             <div class="flex flex-col gap-4">
+                <button onclick="selectStoryMode('theater')" class="theater-launch"><span>🎬</span><span><strong>Story Theater</strong><small>映画館で読む・聞く → 音読 → Retelling</small></span><span>▶</span></button>
                 <button onclick="selectStoryMode('reading')" class="w-full p-4 rounded-2xl border-2 border-blue-200 bg-blue-50 hover:bg-blue-100 text-left transition-colors flex items-center gap-4 group">
                     <div class="text-4xl group-hover:scale-110 transition-transform drop-shadow-sm">📖</div>
                     <div>
                         <div class="font-black text-blue-800 text-lg">Reading Practice</div>
-                        <div class="text-xs font-bold text-blue-600 mt-1 leading-relaxed">お手本を聞いて音読練習をします。<br>発音の誤りは紫色で教えてくれます。</div>
+                        <div class="text-xs font-bold text-blue-600 mt-1 leading-relaxed">お手本を聞いて音読練習をします。<br>認識された単語の一致状況を確認できます。</div>
                     </div>
                 </button>
                 <button onclick="selectStoryMode('retelling')" class="w-full p-4 rounded-2xl border-2 border-pink-200 bg-pink-50 hover:bg-pink-100 text-left transition-colors flex items-center gap-4 group">
@@ -277,6 +289,7 @@
     <script src="js/scoring.js"></script>
     <script src="js/story_scoring.js"></script> 
     <script src="js/story_main.js"></script>
+<script src="js/story_theater.js?v=2"></script>
 <script defer src="bridge/copeak-lms-bridge.js"></script>
 </body>
 </html>

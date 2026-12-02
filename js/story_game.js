@@ -22,18 +22,24 @@ window.selectStoryMode = function(mode) {
     window.storyState.playMode = mode;
     window.storyState.currentStory = window.storyList.find(s => s.id === window.storyState.currentStoryId);
     window.storyState.currentSceneIndex = 0;
+    clearInterval(window.retellingTimer);
+    window.setMicState('idle');
+    if (window.speechSynthesis) speechSynthesis.cancel();
     
     const nextBtn = document.getElementById('btn-next-retelling');
     if(nextBtn) nextBtn.classList.add('hidden');
 
-    if (mode === 'reading') {
+    if (mode === 'theater') {
+        window.storyState.phase = "theater";
+        window.openStoryTheater();
+    } else if (mode === 'reading') {
         window.storyState.phase = 'reading';
-        window.storyState.readingTranscripts = ["", "", "", ""];
+        window.storyState.readingTranscripts = Array(window.storyState.currentStory.scenes.length).fill("");
         window.loadReadingScene(0);
         if(typeof showStoryView === 'function') showStoryView(document.getElementById('view-reading'));
     } else if (mode === 'retelling') {
         window.storyState.phase = 'retelling';
-        window.storyState.retellingTranscripts = ["", "", "", ""];
+        window.storyState.retellingTranscripts = Array(window.storyState.currentStory.scenes.length).fill("");
         const finishOverlay = document.getElementById('retelling-finish-overlay');
         const startOverlay = document.getElementById('retelling-start-overlay');
         if(finishOverlay) finishOverlay.classList.add('hidden');
@@ -181,7 +187,7 @@ window.loadReadingScene = function(index) {
     
     const sceneBadge = document.getElementById('reading-scene-badge');
     if (sceneBadge) {
-        sceneBadge.innerHTML = `Scene <span class="text-2xl text-blue-600 mx-1">${index + 1}</span> / 4 <span class="text-xs md:text-sm ml-3 px-3 py-1 bg-blue-100 rounded-lg text-blue-600 align-middle shadow-sm border border-blue-200">${window.levelMap[level]}</span>`;
+        sceneBadge.innerHTML = `Scene <span class="text-2xl text-blue-600 mx-1">${index + 1}</span> / ${window.storyState.currentStory.scenes.length} <span class="text-xs md:text-sm ml-3 px-3 py-1 bg-blue-100 rounded-lg text-blue-600 align-middle shadow-sm border border-blue-200">${window.levelMap[level]}</span>`;
     }
     
     window.isSupportMode = false;
@@ -223,8 +229,8 @@ window.loadReadingScene = function(index) {
     
     const btnNext = document.getElementById('btn-next-scene');
     if (btnNext) {
-        if (index === 3) {
-            btnNext.innerHTML = '✨ 終了する';
+        if (index === window.storyState.currentStory.scenes.length - 1) {
+            btnNext.innerHTML = '🎤 Retellingへ';
             btnNext.classList.replace('bg-blue-600', 'bg-pink-500');
             btnNext.classList.replace('hover:bg-blue-500', 'hover:bg-pink-400');
             btnNext.classList.replace('shadow-blue-200', 'shadow-pink-200');
@@ -240,11 +246,11 @@ window.loadReadingScene = function(index) {
 document.getElementById('btn-next-scene')?.addEventListener('click', () => {
     window.setMicState('idle');
     speechSynthesis.cancel();
-    if (window.storyState.currentSceneIndex < 3) {
+    if (window.storyState.currentSceneIndex < window.storyState.currentStory.scenes.length - 1) {
         window.storyState.currentSceneIndex++;
         window.loadReadingScene(window.storyState.currentSceneIndex);
     } else {
-        if(typeof showStoryView === 'function') showStoryView(document.getElementById('view-select'));
+        window.selectStoryMode('retelling');
     }
 });
 
@@ -287,7 +293,7 @@ window.loadRetellingScene = function(index) {
     const level = window.storyState.selectedLevel;
     const sceneBadge = document.getElementById('retelling-scene-badge');
     if (sceneBadge) {
-        sceneBadge.innerHTML = `Scene <span class="text-2xl text-pink-400 mx-1">${index + 1}</span> / 4 <span class="text-xs md:text-sm ml-3 px-3 py-1 bg-pink-100 rounded-lg text-pink-600 align-middle shadow-sm">${window.levelMap[level]}</span>`;
+        sceneBadge.innerHTML = `Scene <span class="text-2xl text-pink-400 mx-1">${index + 1}</span> / ${window.storyState.currentStory.scenes.length} <span class="text-xs md:text-sm ml-3 px-3 py-1 bg-pink-100 rounded-lg text-pink-600 align-middle shadow-sm">${window.levelMap[level]}</span>`;
     }
     
     const imgEl = document.getElementById('retelling-image');
@@ -341,7 +347,7 @@ document.getElementById('btn-finish-retelling')?.addEventListener('click', () =>
 
 window.advanceRetellingScene = function() {
     clearInterval(window.retellingTimer);
-    if (window.storyState.currentSceneIndex < 3) {
+    if (window.storyState.currentSceneIndex < window.storyState.currentStory.scenes.length - 1) {
         window.storyState.currentSceneIndex++;
         window.loadRetellingScene(window.storyState.currentSceneIndex);
         window.startRetellingTimer();
