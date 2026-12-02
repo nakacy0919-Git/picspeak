@@ -152,7 +152,7 @@
                 </div>
             </div>
 
-            <div class="p-3 md:p-4 bg-white border-t border-gray-200 flex justify-center shrink-0 z-10 shadow-[0_-10px_15px_-3px_rgba(0,0,0,0.05)]">
+            <div class="p-3 md:p-4 bg-white border-t border-gray-200 flex justify-center shrink-0 z-10 shadow-[0_-10px_15px_-3px_rgba(0,0,0,0.05)]"><button id="reading-back-theater" class="px-3 py-2 rounded-xl font-bold text-gray-600">◀ Theater</button>
                 <div class="flex gap-3 w-full max-w-2xl">
                     <button id="btn-start-reading" class="flex-1 px-4 py-3 md:py-4 rounded-2xl bg-red-500 hover:bg-red-400 text-white font-black text-lg md:text-xl shadow-md transition-all active:scale-95 flex justify-center items-center gap-2">
                         🎤 START
@@ -178,9 +178,9 @@
                 </div>
             </div>
             <div class="w-full h-1.5 bg-gray-700 shrink-0"><div id="retelling-timer-bar" class="h-full bg-pink-500 w-full"></div></div>
-<div class="retell-intro"><div><small>STORY THEATER · STEP 3</small><strong>Retelling Challenge</strong></div><div class="retell-intro-actions"><button id="retell-hints" aria-pressed="false">ヒント OFF</button><button id="retell-retry" type="button">↻ 最初から</button><button id="retell-exit" type="button">✕ 一覧へ</button></div></div><div id="retell-strip" class="theater-strip retell-strip"></div>
+<div class="retell-intro"><div><small>STORY THEATER · STEP 3</small><strong>Retelling Challenge</strong></div><div class="retell-intro-actions"><button id="retell-hints" aria-pressed="false">ヒント OFF</button><button id="retell-retry" type="button">↻ 最初から</button><button id="retell-exit" type="button">✕ 一覧へ</button></div></div><div id="retell-strip" class="theater-strip retell-strip"></div><div class="retell-metrics"><span>要点カバー率 <strong id="retelling-accuracy">—</strong></span><span>認識語数 <strong id="retelling-word-count">0</strong></span><span id="retell-state" role="status">準備中 · ヒントを使って練習できます</span></div>
             
-            <div class="flex-1 relative overflow-hidden flex flex-col items-center justify-center p-2 bg-black min-h-0">
+            <div class="retell-stage flex-1 relative overflow-hidden flex flex-col items-center justify-center p-2 bg-black min-h-0">
                 <img id="retelling-image" src="" alt="現在の場面" class="max-w-full max-h-full object-contain rounded-2xl"><aside id="retell-support" class="retell-support" hidden></aside>
                 <div id="retelling-recording-indicator" class="hidden absolute top-4 right-4 bg-red-500/90 text-white px-3 py-1.5 rounded-full text-xs font-bold animate-pulse flex items-center gap-2 shadow-lg backdrop-blur-sm"><div class="w-2 h-2 bg-white rounded-full"></div> REC</div>
             </div>

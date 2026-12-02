@@ -65,6 +65,7 @@ function handleStorySpeechResult(finalText, interimText) {
         
         const accEl = document.getElementById('retelling-accuracy');
         if(accEl) accEl.textContent = `${acc}%`;
+        const countEl=document.getElementById('retelling-word-count');if(countEl)countEl.textContent=String(window.picSpeakTokens(currentTempText).length);
         
         const scoreEl = document.getElementById('retelling-score');
         if(scoreEl) scoreEl.textContent = Math.floor(acc * 2.0); // スコアの計算例

@@ -39,9 +39,7 @@ async function initStoryApp() {
         window.handleSpeechResult = handleStorySpeechResult;
     }
     window.handleSpeechEnd = function() {
-        if (window.micState === 'listening') {
-            try { startSpeech(); } catch(e) {}
-        }
+        // speech.js owns restart policy; do not restart a stopped session here.
     };
     
     if(SpeechRecognition && typeof initSpeechRecognition === 'function') {

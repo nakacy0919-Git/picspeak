@@ -22,6 +22,8 @@ window.selectStoryMode = function(mode) {
     window.storyState.playMode = mode;
     window.storyState.currentStory = window.storyList.find(s => s.id === window.storyState.currentStoryId);
     window.storyState.currentSceneIndex = 0;
+    window.retellAttempt=(window.retellAttempt||0)+1;window.retellAdvancing=false;
+    if(typeof resetSpeechSession==='function') resetSpeechSession();
     clearInterval(window.retellingTimer);
     window.setMicState('idle');
     if (window.speechSynthesis) speechSynthesis.cancel();
@@ -261,8 +263,7 @@ window.setMicState = function(state) {
     if (!btn || !transcriptBox) return;
     
     if (state === 'listening') {
-        window.isRecording = true;
-        if(typeof startSpeech === 'function') startSpeech();
+        if(typeof startSpeech === 'function' && !startSpeech()) { window.micState='idle'; return; }
         btn.innerHTML = '<span class="animate-pulse">🔴</span> Listening...';
         btn.className = "flex-1 px-4 py-3 md:py-4 rounded-2xl font-black text-lg md:text-xl transition-all active:scale-95 flex justify-center items-center gap-2 bg-red-50 text-red-600 border-2 border-red-200 shadow-inner";
         transcriptBox.className = "flex-1 overflow-y-auto text-gray-800 font-bold leading-relaxed pt-1 transition-all";
@@ -311,9 +312,9 @@ window.loadRetellingScene = function(index) {
     }
 
     const overlay = document.getElementById('retelling-start-overlay');
-    if (index === 0 && overlay) {
+    if (overlay) {
         const sn = document.getElementById('retelling-start-scene-num');
-        if(sn) sn.textContent = `Scene 1`;
+        if(sn) sn.textContent = `Scene ${index+1}`;
         const tn = document.getElementById('retelling-start-time-num');
         if(tn) tn.textContent = window.pssSettings.retellingTime;
         overlay.classList.remove('hidden');
@@ -333,7 +334,9 @@ document.getElementById('btn-start-retelling')?.addEventListener('click', () => 
     const box = document.getElementById('retelling-transcript-box');
     if(box) box.textContent = "";
     
-    if (typeof startSpeech === 'function') { startSpeech(); window.isRecording = true; window.micState = 'listening'; }
+    if (typeof startSpeech !== 'function' || !startSpeech()) { overlay?.classList.remove('hidden'); ind?.classList.add('hidden'); nextBtn?.classList.add('hidden'); return; }
+    window.micState = 'listening';
+    document.getElementById('retell-state').textContent='音声認識中 · 自分の英語で話しましょう';
     window.startRetellingTimer();
 });
 
@@ -345,25 +348,29 @@ document.getElementById('btn-finish-retelling')?.addEventListener('click', () =>
     if(typeof finishStoryRetelling === 'function') finishStoryRetelling();
 });
 
-window.advanceRetellingScene = function() {
+window.advanceRetellingScene = async function() {
+    if(window.retellAdvancing || window.storyState.phase!=='retelling') return;
+    window.retellAdvancing=true;
+    const attempt=window.retellAttempt, index=window.storyState.currentSceneIndex;
     clearInterval(window.retellingTimer);
-    if (window.storyState.currentSceneIndex < window.storyState.currentStory.scenes.length - 1) {
-        window.storyState.currentSceneIndex++;
-        window.loadRetellingScene(window.storyState.currentSceneIndex);
-        window.startRetellingTimer();
-    } else {
-        window.isRecording = false; window.micState = 'idle';
-        if (typeof stopSpeech === 'function') stopSpeech();
-        const ind = document.getElementById('retelling-recording-indicator');
-        if(ind) ind.classList.add('hidden');
-        const nextBtn = document.getElementById('btn-next-retelling');
-        if(nextBtn) nextBtn.classList.add('hidden');
-        const finOverlay = document.getElementById('retelling-finish-overlay');
-        if(finOverlay) {
-            finOverlay.classList.remove('hidden');
-            finOverlay.classList.add('flex');
+    const nextBtn=document.getElementById('btn-next-retelling');
+    if(nextBtn) nextBtn.classList.add('hidden');
+    document.getElementById('retell-state').textContent='音声を確定しています…';
+    try {
+        window.micState='idle';
+        if(typeof finishSnapshotSpeech==='function') await finishSnapshotSpeech();
+        else if(typeof stopSpeech==='function') stopSpeech();
+        if(attempt!==window.retellAttempt||window.storyState.phase!=='retelling'||index!==window.storyState.currentSceneIndex)return;
+        document.getElementById('retelling-recording-indicator')?.classList.add('hidden');
+        if(index+1<window.storyState.currentStory.scenes.length){
+            window.storyState.currentSceneIndex++;
+            window.loadRetellingScene(index+1);
+        } else {
+            document.getElementById('retell-state').textContent='練習終了 · 結果を確認しましょう';
+            const overlay=document.getElementById('retelling-finish-overlay');
+            overlay?.classList.remove('hidden');overlay?.classList.add('flex');
         }
-    }
+    } finally { if(attempt===window.retellAttempt)window.retellAdvancing=false; }
 };
 
 window.startRetellingTimer = function() {
