@@ -1,3 +1,4 @@
+import {passageTranslations} from './oralquest_translations.mjs';
 // Oral Quest: original mock interview content (not official EIKEN scoring).
 const grades = [
     ['3','3級','基本の受け答え'], ['p2','準2級','行動・状況描写'],
@@ -144,8 +145,15 @@ function render(){
     '</div>'+
     (prep?'':'<div class="recognition"><div class="recognition-head"><span>LIVE TRANSCRIPT / 文字起こし</span><span id="status" class="status">回答開始を押してください</span></div><div id="transcript" class="transcript" aria-label="音声認識結果" role="status">音声認識結果がここに表示されます。</div></div>')+
     '<div class="actions exam-actions"><button id="listen" class="secondary" aria-label="質問を聞く">🔊 <span>質問</span></button><button id="control" class="primary">'+(prep?'準備完了 →':'🎙 START')+'</button></div></section></div>';
+    const room=document.querySelector('.room');
+    room.classList.add(s.image?'picture-room':s.text?'reading-room':'conversation-room');
+    if(s.image)room.prepend(room.querySelector('.question-material'));
+    if(s.text&&window.speechSynthesis){
+        $('listen').textContent='本文を聞く';
+        $('listen').setAttribute('aria-label','ヒントとして本文を聞く');
+    }
     $('quit').onclick=()=>{if(confirm('面接を終了して級選択に戻りますか？'))lobby()};
-    $('listen').onclick=()=>{if(phase==='ready')speak($('prompt').textContent)};
+    $('listen').onclick=()=>{if(phase==='ready'){if(prep&&s.text&&window.speechSynthesis){clearInterval(clock);$('timer').textContent='ヒント練習';}speak(s.text||$('prompt').textContent)}};
     $('control').onclick=()=>{if(prep)advance();else if(phase==='ready')record();else if(phase==='recording')finishAnswer();else if(phase==='finished'){if(nextBranch)openFollowup();else advance()}};
     const picture=document.querySelector('.picture');if(picture){picture.onload=fitHighlights;fitHighlights();}
     if(prep){speak((index===0?'Hello. Please have a seat. ':'')+s.prompt);countdown(s.seconds,()=>advance());}
@@ -225,18 +233,65 @@ function report(){
 function paintReport(){
     const total=Math.round(answers.reduce((a,b)=>a+b.score,0)/Math.max(answers.length,1));
     const rank=total>=80?'合格圏を目指せる':total>=65?'あと一歩': '重点練習が必要';
-    const a=answers[reportPage-1];
-    const models=a&&(a.step.type==='reading'?'<p>'+esc(a.step.text)+'</p>':(a.step.question.model_answers||[]).map(m=>'<p>'+esc(m.en)+'<br><small class="muted">'+esc(m.ja)+'</small></p>').join(''));
-    const detail=!a?'':reportTab==='answer'?'<p>'+esc(a.text||'未回答')+'</p>':reportTab==='model'?models:a.coverage.length?a.coverage.map(h=>'<p>'+(h.ratio>=.72?'✓':'△')+' '+esc(h.target)+'</p>').join(''):'<p class="muted">この問題は目標表現の一覧がありません。</p>';
-    $('app').innerHTML='<section class="report"><div class="report-toolbar"><div><span class="eyebrow">INTERVIEW COMPLETED</span><h2>'+esc(lesson.grade_label)+' · Practice report</h2></div><button id="home" class="secondary">教材へ戻る</button></div>'+
-    '<div class="report-body">'+(!a?'<div class="reporthead"><div class="score">'+total+'<small> / 100</small></div><h2>'+rank+'</h2><p class="muted">PicSpeak独自の練習目安</p></div><div class="score-list">'+answers.map((x,i)=>'<button class="score-row" data-result="'+(i+1)+'"><strong>'+esc(x.step.title)+'</strong><span>'+x.score+' / 100</span><div class="meter"><b style="width:'+x.score+'%"></b></div></button>').join('')+'</div><p class="note">認識文の要点・目標表現・応答量による独自指標です。検定の公式採点・合格確率、発音や文法の判定ではありません。</p>':
-    '<div class="detail-head"><h2>'+esc(a.step.title)+'</h2><strong>'+a.score+' / 100</strong></div><div class="meter"><b style="width:'+a.score+'%"></b></div><p class="muted">'+esc(a.label)+'</p><div class="report-tabs">'+[['answer','回答'],['model','模範解答'],['coverage','目標表現']].map(([key,label])=>'<button class="secondary '+(key===reportTab?'selected':'')+'" data-tab="'+key+'">'+label+'</button>').join('')+'</div><div class="report-detail">'+detail+'</div>')+'</div>'+
-    '<nav class="pagination report-nav"><button id="prev-result" class="secondary" '+(!reportPage?'disabled':'')+'>‹ 前へ</button><span>'+(reportPage===0?'総合結果':reportPage+' / '+answers.length+' 問')+'</span><button id="next-result" class="primary" '+(reportPage===answers.length?'disabled':'')+'>次へ ›</button><button id="retry" class="secondary">再挑戦</button></nav></section>';
+    $('app').innerHTML=`<section class="report"><header class="report-toolbar"><h2>${esc(lesson.grade_label)} · 面接結果</h2><button id="home" class="secondary">教材へ戻る</button></header>
+    <div class="summary"><div class="result-ring" style="--score:${total}%"><strong>${total}<small>%</small></strong></div><div><small>総合得点率</small><h2>${rank}</h2><span>PicSpeakの練習目安</span></div></div>
+    <h3 class="review-heading">問題別フィードバック</h3><div class="score-list">${answers.map((a,i)=>`<button class="score-row" data-result="${i}"><strong>${esc(a.step.title)}</strong><b>${a.score}点</b><span>復習・音読する ›</span></button>`).join('')}</div>
+    <footer class="report-nav"><button id="retry" class="secondary">面接に再挑戦</button></footer></section>
+    <dialog id="review" aria-labelledby="review-title"><header class="report-toolbar"><h2 id="review-title"></h2><button id="close-review" class="secondary">閉じる</button></header><div class="report-tabs"><button data-tab="answer" class="secondary">フィードバック</button><button data-tab="model" class="secondary">模範解答を音読</button></div><section id="review-content" class="report-detail"></section></dialog>`;
     $('retry').onclick=()=>start(lesson);$('home').onclick=lobby;
-    $('prev-result').onclick=()=>{reportPage--;reportTab='answer';paintReport()};
-    $('next-result').onclick=()=>{reportPage++;reportTab='answer';paintReport()};
-    document.querySelectorAll('[data-result]').forEach(b=>b.onclick=()=>{reportPage=Number(b.dataset.result);reportTab='answer';paintReport()});
-    document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{reportTab=b.dataset.tab;paintReport()});
+    const dialog=$('review');
+    let current, reader, modelIndex=0;
+    const history=new Map();
+    function silence(){
+        const old=reader; reader=null;
+        if(old){try{old.abort()}catch{}}
+        window.speechSynthesis?.cancel();
+    }
+    dialog.onclose=silence;
+    $('close-review').onclick=()=>dialog.close();
+    document.querySelectorAll('[data-result]').forEach(b=>b.onclick=()=>{
+        current=answers[Number(b.dataset.result)];modelIndex=0;
+        $('review-title').textContent=current.step.title+' · '+current.score+'点';
+        dialog.showModal();tab('answer');
+    });
+    dialog.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+    function tab(key){
+        silence();
+        dialog.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('selected',b.dataset.tab===key));
+        const panel=$('review-content'), step=current.step;
+        if(key==='answer'){
+            panel.innerHTML=`<h3>質問</h3><p>${esc(step.prompt)}</p><h3>あなたの回答</h3><p>${esc(current.text||'未回答')}</p><h3>${esc(current.label)}</h3>${current.coverage.map(h=>`<p>${h.ratio>=.72?'✓':'△'} ${esc(h.target)}</p>`).join('')}<button id="go-model" class="primary">模範解答を音読する →</button>`;
+            $('go-model').onclick=()=>tab('model');return;
+        }
+        const models=step.type==='reading'?[{en:step.text,ja:passageTranslations[lesson.id]}]:step.question.model_answers;
+        const model=models?.[modelIndex];
+        if(!model){panel.textContent='模範解答は準備中です。';return;}
+        const previous=history.get(model.en);
+        panel.innerHTML=`${models.length>1?'<label>模範解答 <select id="model-choice">'+models.map((m,i)=>'<option value="'+i+'" '+(i===modelIndex?'selected':'')+'>'+esc(m.branch||('解答 '+(i+1)))+'</option>').join('')+'</select></label>':''}
+        <p class="model-en">${esc(model.en)}</p><p class="model-ja">${esc(model.ja||'')}</p><div class="practice-actions"><button id="sample" class="secondary">お手本を聞く</button><button id="practice" class="primary">音読開始</button></div><h3>音読の文字起こし</h3><p id="practice-text" role="status"></p><strong id="accuracy"></strong>`;
+        if($('model-choice'))$('model-choice').onchange=e=>{modelIndex=Number(e.target.value);tab('model')};
+        $('sample').onclick=()=>speak(model.en);
+        if(previous){$('practice-text').textContent=previous.text;$('accuracy').textContent=previous.label;}
+        $('practice').onclick=()=>{
+            if(reader){$('practice').disabled=true;const r=reader;try{r.stop()}catch{r.onend()}setTimeout(()=>{if(reader===r)r.onend()},1500);return;}
+            const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+            if(!SR){$('practice-text').textContent='このブラウザは音声認識に対応していません。';return;}
+            silence();
+            const r=new SR();reader=r;r.lang='en-US';r.continuous=true;r.interimResults=true;
+            let spoken='',error='';
+            $('sample').disabled=true;$('practice').textContent='音読終了';$('accuracy').textContent='';
+            $('practice-text').textContent='マイクを接続中…';
+            r.onstart=()=>{if(reader===r)$('practice-text').textContent='聞いています…'};
+            r.onresult=e=>{if(reader!==r)return;spoken=Array.from(e.results,result=>result[0].transcript.trim()).join(' ').trim();$('practice-text').textContent=spoken;};
+            r.onend=()=>{if(reader!==r)return;reader=null;$('sample').disabled=false;$('practice').disabled=false;$('practice').textContent='もう一度音読';
+                $('practice-text').textContent=spoken||error||'音声を認識できませんでした。もう一度お試しください。';
+                if(spoken&&!error){const accuracy=readingScore(model.en,spoken),prev=history.get(model.en),best=Math.max(prev?.best||0,accuracy),count=(prev?.count||0)+1;
+                    const label='Accuracy '+accuracy+'% · 最高 '+best+'% · '+count+'回目';$('accuracy').textContent=label;history.set(model.en,{label,best,count,text:spoken});}
+            };
+            r.onerror=()=>{error='音声認識を利用できませんでした。マイクの許可を確認してください。';r.onend()};
+            try{r.start()}catch{r.onerror()}
+        };
+    }
 }
 if(typeof document!=='undefined') {
     window.addEventListener('pagehide',stopAudio);

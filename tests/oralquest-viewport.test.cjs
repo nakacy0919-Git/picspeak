@@ -41,8 +41,10 @@ const base = process.env.ORALQUEST_TEST_URL || 'http://127.0.0.1:8765/oralquest.
     await control.click();
    }
    await page.locator('.report').waitFor();await fits('.report-nav');
-   await page.locator('#next-result').click();await fits('.report-detail');await fits('.report-nav');
+   await page.locator('[data-result]').first().click();await fits('.report-detail');
    await page.locator('[data-tab="model"]').click();await fits('.report-detail');
+   await page.locator('#practice').click();await page.waitForFunction(()=>document.querySelector('#practice-text')?.textContent.includes('reading books'));await page.locator('#practice').click();await page.waitForFunction(()=>document.querySelector('#accuracy')?.textContent.includes('1回目'));
+   await page.locator('#close-review').click();
    console.log('PASS',width,height);
    await page.close();
   }
