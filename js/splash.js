@@ -1,85 +1,110 @@
-// js/splash.js
-// ==========================================
-// ★PicSpeak用: オープニング スプラッシュスクリーン (豪華アニメーション・ロゴ大型化版)
-// ==========================================
+// PicSpeak splash: compositor-friendly motion, no animated blur or full-screen zoom.
 window.addEventListener('DOMContentLoaded', () => {
+    if (document.getElementById('dynamicSplashScreen')) return;
     const style = document.createElement('style');
-    style.innerHTML = `
-        @keyframes splashEntrance {
-            0% { opacity: 0; transform: translateY(30px) scale(0.95); filter: blur(10px); }
-            100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    style.textContent = `
+        #dynamicSplashScreen {
+            position:fixed; inset:0; z-index:9999; display:flex; align-items:center;
+            justify-content:center; overflow:hidden; isolation:isolate;
+            background:radial-gradient(ellipse at 51% 47%,#1b192b 0%,#101624 42%,#070c16 100%);
+            color:white; opacity:1;
+            transition:opacity .48s cubic-bezier(.22,.61,.36,1);
         }
-        @keyframes warpExit {
-            0% { transform: scale(1); opacity: 1; filter: blur(0); }
-            20% { transform: scale(0.95); opacity: 1; filter: blur(0); } 
-            100% { transform: scale(6); opacity: 0; filter: blur(20px); visibility: hidden; } 
+        #dynamicSplashScreen .ps-splash-content {
+            position:relative; z-index:1; display:flex; flex-direction:column;
+            align-items:center; width:100%; padding:20px; text-align:center;
+            transition:transform .48s cubic-bezier(.22,.61,.36,1);
         }
-        .animate-splash-entrance {
-            animation: splashEntrance 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s forwards;
+        .ps-splash-logo-shell {
+            position:relative; width:clamp(150px,35vh,288px); aspect-ratio:1;
+            margin-bottom:clamp(18px,4vh,32px); isolation:isolate;
+            animation:psSplashRise .85s cubic-bezier(.16,1,.3,1) both;
         }
-        .warp-animation {
-            animation: warpExit 1.2s cubic-bezier(0.7, 0, 0.2, 1) forwards;
-            pointer-events: none;
+        .ps-splash-logo-shell::before {
+            content:""; position:absolute; inset:-27%; z-index:-1; border-radius:50%;
+            background:radial-gradient(circle,#f9731666 0%,#ec48994d 35%,#ec489900 69%);
+            animation:psSplashGlow 4s ease-in-out infinite;
         }
-
-        .mach-anim-text {
-            display: inline-block;
-            font-size: clamp(1.2rem, 6vw, 3.5rem); 
-            font-weight: 700;
-            color: white;
-            position: relative;
-            font-family: 'Georgia', 'Times New Roman', 'Lora', serif; 
-            text-shadow: 0 4px 15px rgba(0,0,0,0.5);
-            letter-spacing: 0.02em;
-            white-space: nowrap; 
+        .ps-splash-logo-shell img {
+            display:block; width:100%; height:100%; object-fit:contain; border-radius:50%;
+            box-shadow:0 0 25px #ec48994d,0 0 45px #f9731629;
         }
-        
-        .mach-anim-text span {
-            display: inline-block;
-            animation: mach-text-fade-up 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-            animation-delay: calc(0.5s + (var(--char-index) * 0.04s));
+        .ps-splash-kicker {
+            margin:0 0 clamp(16px,3.3vh,28px); color:#f472b6; font-weight:700;
+            font-size:clamp(9px,1.3vw,12px); letter-spacing:.29em; text-transform:uppercase;
+            animation:psSplashRise .72s cubic-bezier(.16,1,.3,1) .12s both;
         }
-        @keyframes mach-text-fade-up {
-            0% { opacity: 0; transform: translateY(15px); filter: blur(4px); }
-            100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+        .ps-splash-heading {
+            margin:0 0 clamp(28px,7vh,56px); font-family:Georgia,'Times New Roman',serif;
+            font-size:clamp(1.65rem,5.3vw,3.5rem); line-height:1.18; font-weight:700;
+            letter-spacing:.02em; text-shadow:0 4px 15px #0005;
+            animation:psSplashRise .82s cubic-bezier(.16,1,.3,1) .22s both;
+        }
+        .ps-splash-heading .ps-brand {
+            color:#f43f5e; background:linear-gradient(100deg,#ec4899,#f43f5e 52%,#f97316);
+            -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+            text-shadow:none;
+        }
+        .ps-splash-action { animation:psSplashRise .7s cubic-bezier(.16,1,.3,1) .38s both; }
+        #enterPicSpeakBtn {
+            display:flex; align-items:center; gap:12px; border:1px solid #ffffff4d;
+            background:#ffffff0c; color:#fff; padding:14px 32px; border-radius:999px;
+            font-size:clamp(13px,1.5vw,16px); font-weight:700; letter-spacing:.08em;
+            cursor:pointer; transition:transform .22s ease,background-color .22s ease;
+        }
+        @media(hover:hover){#enterPicSpeakBtn:hover{transform:translateY(-2px) scale(1.025);background:#ffffff20;}}
+        #enterPicSpeakBtn:active{transform:scale(.98);}
+        #enterPicSpeakBtn:focus-visible{outline:2px solid #f9a8d4;outline-offset:5px;}
+        #dynamicSplashScreen.is-leaving {opacity:0;pointer-events:none;will-change:opacity;}
+        #dynamicSplashScreen.is-leaving .ps-splash-content {transform:scale(1.045);}
+        #dynamicSplashScreen.is-leaving .ps-splash-logo-shell::before {animation-play-state:paused;}
+        @keyframes psSplashRise {
+            from{opacity:0;transform:translate3d(0,13px,0) scale(.975);}
+            to{opacity:1;transform:translate3d(0,0,0) scale(1);}
+        }
+        @keyframes psSplashGlow {0%,100%{opacity:.58;transform:scale(.97);}50%{opacity:.9;transform:scale(1.04);}}
+        @media(max-height:500px){.ps-splash-logo-shell{width:clamp(90px,30vh,150px);margin-bottom:12px}.ps-splash-kicker{margin-bottom:12px}.ps-splash-heading{margin-bottom:18px}#enterPicSpeakBtn{padding:10px 24px}}
+        @media(prefers-reduced-motion:reduce){
+            #dynamicSplashScreen,#dynamicSplashScreen *,#dynamicSplashScreen *::before{
+                animation:none!important;transition:none!important;
+            }
         }
     `;
     document.head.appendChild(style);
-
     const splash = document.createElement('div');
     splash.id = 'dynamicSplashScreen';
-    splash.className = 'fixed inset-0 z-[9999] flex flex-col items-center justify-center overflow-hidden transition-colors duration-1000';
-    splash.style.background = 'radial-gradient(circle at center, #111827 0%, #030712 100%)';
-    
+    splash.setAttribute('role','dialog');
+    splash.setAttribute('aria-modal','true');
+    splash.setAttribute('aria-labelledby','psSplashHeading');
     splash.innerHTML = `
-        <div class="absolute inset-0 z-0 flex items-center justify-center opacity-30 pointer-events-none">
-            <div class="w-[30rem] h-[30rem] bg-pink-500/20 rounded-full blur-3xl animate-pulse"></div>
-            <div class="absolute w-[20rem] h-[20rem] bg-orange-400/20 rounded-full blur-3xl animate-pulse" style="animation-delay: 1s;"></div>
-        </div>
-
-        <div id="splashContent" class="relative z-10 flex flex-col items-center opacity-0 animate-splash-entrance w-full px-4 text-center">
-            <img src="assets/picspeaklogo.png" alt="PicSpeak Logo" class="w-48 md:w-64 lg:w-72 mb-8 drop-shadow-2xl rounded-full shadow-[0_0_30px_rgba(236,72,153,0.5),0_0_60px_rgba(249,115,22,0.3)]">
-            
-            <p class="text-pink-400 font-bold tracking-[0.25em] md:tracking-[0.3em] uppercase text-[9px] md:text-xs mb-6 opacity-90">English Speaking Platform</p>
-            
-            <div class="mach-anim-text mb-12" role="text" aria-label="Welcome to PicSpeak!">
-                <span style="--char-index: 0;">W</span><span style="--char-index: 1;">e</span><span style="--char-index: 2;">l</span><span style="--char-index: 3;">c</span><span style="--char-index: 4;">o</span><span style="--char-index: 5;">m</span><span style="--char-index: 6;">e</span>
-                <span style="--char-index: 7; margin-left: 0.35em;">t</span><span style="--char-index: 8;">o</span>
-                <span style="--char-index: 9; margin-left: 0.35em; color: #ec4899;">P</span><span style="--char-index: 10; color: #ec4899;">i</span><span style="--char-index: 11; color: #ec4899;">c</span><span style="--char-index: 12; color: #f43f5e;">S</span><span style="--char-index: 13; color: #f43f5e;">p</span><span style="--char-index: 14; color: #f97316;">e</span><span style="--char-index: 15; color: #f97316;">a</span><span style="--char-index: 16; color: #f97316;">k</span><span style="--char-index: 17; color: #f97316;">!</span>
-            </div>
-            
-            <button id="enterPicSpeakBtn" class="px-6 py-3 md:px-8 md:py-3.5 bg-white/5 hover:bg-white/10 border border-white/30 text-white rounded-full backdrop-blur-sm font-bold text-sm md:text-base transition-all duration-300 transform hover:scale-105 hover:shadow-[0_0_20px_rgba(236,72,153,0.3)] flex items-center gap-3 group">
-                <span class="tracking-widest uppercase">Enter PicSpeak</span>
-                <span class="group-hover:translate-x-1 transition-transform">➔</span>
-            </button>
+        <div id="splashContent" class="ps-splash-content">
+            <div class="ps-splash-logo-shell"><img src="assets/picspeaklogo.png" alt="PicSpeak Logo" decoding="async" fetchpriority="high"></div>
+            <p class="ps-splash-kicker">English Speaking Platform</p>
+            <h1 id="psSplashHeading" class="ps-splash-heading">Welcome to <span class="ps-brand">PicSpeak!</span></h1>
+            <div class="ps-splash-action"><button id="enterPicSpeakBtn" type="button">ENTER PICSPEAK <span aria-hidden="true">➔</span></button></div>
         </div>
     `;
     document.body.appendChild(splash);
-
-    document.getElementById('enterPicSpeakBtn').addEventListener('click', () => {
-        splash.classList.add('warp-animation');
-        setTimeout(() => {
-            splash.remove();
-        }, 1200);
+    const app = document.querySelector('.app-container');
+    const wasInert = app?.hasAttribute('inert');
+    if(app) app.setAttribute('inert','');
+    const button = splash.querySelector('#enterPicSpeakBtn');
+    let leaving = false, finished = false, fallback;
+    const finish = () => {
+        if(finished) return;
+        finished = true; clearTimeout(fallback);
+        splash.remove(); style.remove();
+        if(app && !wasInert) app.removeAttribute('inert');
+        document.dispatchEvent(new Event('picspeak:splash-dismissed'));
+    };
+    button.addEventListener('click', () => {
+        if(leaving) return;
+        leaving = true; button.disabled = true;
+        if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) {finish();return;}
+        splash.addEventListener('transitionend', e => {
+            if(e.target===splash && e.propertyName==='opacity') finish();
+        });
+        splash.classList.add('is-leaving');
+        fallback=setTimeout(finish,650);
     });
 });
