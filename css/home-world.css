@@ -9,7 +9,7 @@
 #view-start .ps-world-halo{position:absolute;left:50%;top:50%;width:91%;height:91%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 44% 40%,#e7faff00 40%,#a9eaff22 58%,#9be5ff66 68%,#e1f3ff00 73%);border:1px solid #e8f9ff85;box-shadow:inset 0 0 42px #bdeaff70,0 0 42px #a2dfff66;opacity:.85;}
 #view-start .ps-world-globe{position:absolute;inset:0;transform-style:preserve-3d;animation:ps-world-spin 72s linear infinite;will-change:transform;}
 @keyframes ps-world-spin{from{transform:rotateZ(-8deg) rotateX(-10deg) rotateY(0deg)}to{transform:rotateZ(-8deg) rotateX(-10deg) rotateY(360deg)}}
-#view-start .ps-world-tile{position:absolute;left:50%;top:50%;width:calc(var(--diameter)*.132);height:calc(var(--diameter)*.092);margin-left:calc(var(--diameter)*-.066);margin-top:calc(var(--diameter)*-.046);transform:rotateY(var(--lon)) rotateX(var(--lat)) translateZ(var(--r));backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border-radius:clamp(6px,1vw,15px);border:1.5px solid #ffffffe0;background:linear-gradient(140deg,#e9f6ff,#a9dfff77);box-shadow:0 0 12px #c9edffb0,0 0 2px #fff;opacity:0;transition:opacity .65s ease;}
+#view-start .ps-world-tile{position:absolute;left:50%;top:50%;--th:.100;width:calc(var(--diameter)*var(--tw,.12));height:calc(var(--diameter)*var(--th));margin-left:calc(var(--diameter)*var(--tw,.12)*-.5);margin-top:calc(var(--diameter)*var(--th)*-.5);transform:rotateY(var(--lon)) rotateX(var(--lat)) translateZ(var(--r));backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border-radius:clamp(4px,.65vw,10px);border:1px solid #ffffffe0;background:linear-gradient(140deg,#e9f6ff,#a9dfff77);box-shadow:0 0 12px #c9edffb0,0 0 2px #fff;opacity:0;transition:opacity .65s ease;}
 #view-start .ps-world-tile.is-loaded{opacity:1;}
 #view-start .ps-world-tile img{width:100%;height:100%;object-fit:cover;display:block;}
 #view-start .ps-world-orbit{position:absolute;left:50%;top:50%;width:110%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(var(--tilt)) scaleY(var(--flat));border-radius:50%;border:1px solid #e9f7ff9e;box-shadow:0 0 12px var(--glow),inset 0 0 9px var(--glow);opacity:.88;}
@@ -23,7 +23,7 @@
 #view-start.ps-world-paused .ps-world-globe,#view-start.ps-world-paused .ps-world-orbit::after,#view-start.ps-world-paused .ps-world-star{animation-play-state:paused!important;}
 #view-start .ps-world-main{position:relative;z-index:1;justify-content:flex-start;padding-top:clamp(70px,9vh,100px);padding-bottom:12px;min-height:100%;gap:0;}
 #view-start .ps-world-hero{width:min(100%,650px);min-height:clamp(185px,24vh,240px);justify-content:center;isolation:isolate;margin-bottom:10px;padding:12px 0 22px;}
-#view-start .ps-world-hero::before{content:"";position:absolute;inset:-45px -15% -32px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at center,#fff 0%,#ffffffed 29%,#fff9 48%,#ffffff00 73%);}
+#view-start .ps-world-hero::before{content:"";position:absolute;inset:-45px -15% -32px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at center,#fff 0%,#ffffffdc 24%,#ffffff70 43%,#ffffff00 69%);}
 #view-start .ps-world-hero h1{font-size:clamp(3rem,5.3vw,5.3rem);letter-spacing:.015em;filter:drop-shadow(0 3px 6px #fff);line-height:1.05;}
 #view-start .ps-world-hero img{box-shadow:0 0 22px #ff9cd0a0,0 3px 10px #ffffffb0;border:2px solid #fff;}
 #view-start .ps-world-hero>p{filter:drop-shadow(0 1px 2px #fff);}
@@ -61,3 +61,6 @@
 @media(max-width:430px){#view-start #step-mode>.grid{grid-template-columns:1fr;}#view-start #step-mode .mode-btn{min-height:95px;padding:13px 36% 13px 7%!important;}#view-start #step-mode .mode-btn>span:first-of-type{font-size:22px!important;white-space:nowrap;}#view-start #step-mode .mode-btn>span:nth-of-type(2){font-size:12px!important;}#view-start .ps-world-mode-art{width:35%;height:95%;}}
 @media(max-height:750px) and (min-width:768px){#view-start .ps-world-main{padding-top:60px;}#view-start .ps-world-hero{min-height:165px;padding:5px 0 12px;}#view-start #step-mode .mode-btn{min-height:100px;}#view-start .ps-world-stage{top:130px;--diameter:clamp(420px,65vw,760px);}#view-start .ps-world-menu{margin-bottom:10px!important;}}
 @media(prefers-reduced-motion:reduce){#view-start .ps-world-globe,#view-start .ps-world-orbit::after,#view-start .ps-world-star{animation:none!important;}#view-start .ps-world-globe{transform:rotateZ(-8deg) rotateX(-10deg) rotateY(15deg);}#view-start .ps-world-mode-art,#view-start #step-mode .mode-btn{transition:none!important;}}
+
+/* Denser photo mosaic on smaller screens. */
+@media(max-width:767px){#view-start .ps-world-tile{--th:.118;}}

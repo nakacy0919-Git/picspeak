@@ -30,19 +30,25 @@ async function makeGlobe(){
  try{
   const rows=typeof window.fetchJsonCached==='function'?await window.fetchJsonCached('data/theme_catalog.json','theme_catalog'):await fetch('data/theme_catalog.json').then(r=>{if(!r.ok)throw Error('catalog');return r.json();});
   const images=shuffle([...new Set((Array.isArray(rows)?rows:[]).filter(x=>x&&safeImage(x.imageSrc)).map(x=>x.imageSrc))]);
-  const bands=compact?[[-49,5],[-24,8],[0,10],[24,8],[49,5]]:[[-60,5],[-38,9],[-15,12],[15,12],[38,9],[60,5]];
+  const bands=compact?[[-60,8],[-40,13],[-20,18],[0,20],[20,18],[40,13],[60,8]]:[[-64,8],[-48,12],[-32,16],[-16,19],[0,20],[16,19],[32,16],[48,12],[64,8]];
   // Cap the number of simultaneous image decodes; choose actual PicSpeak catalog images only.
-  const positions=[];for(const [lat,n] of bands)for(let i=0;i<n;i++)positions.push({lat,lon:i*360/n+(lat<0?18:0)});
+  const positions=[];for(const [band,[lat,n]] of bands.entries())for(let i=0;i<n;i++){
+   const lon=i*360/n+(band%2?180/n:0);
+   const width=Math.min(.17,2*Math.PI*.39*Math.cos(lat*Math.PI/180)/n*.91);
+   positions.push({lat,lon,width,depth:Math.cos(lon*Math.PI/180)*Math.cos(lat*Math.PI/180)});
+  }
+  // Populate the initially visible hemisphere first; the rest loads progressively.
+  positions.sort((a,b)=>b.depth-a.depth);
   const selected=positions.slice(0,Math.min(images.length,positions.length));
   const frag=document.createDocumentFragment(),queue=[];
   selected.forEach((pos,i)=>{
-   const tile=document.createElement('div');tile.className='ps-world-tile';tile.style.setProperty('--lat',pos.lat+'deg');tile.style.setProperty('--lon',pos.lon+'deg');
+   const tile=document.createElement('div');tile.className='ps-world-tile';tile.style.setProperty('--lat',pos.lat+'deg');tile.style.setProperty('--lon',pos.lon+'deg');tile.style.setProperty('--tw',pos.width.toFixed(4));
    const img=document.createElement('img');img.alt='';img.decoding='async';img.draggable=false;
    tile.append(img);frag.append(tile);queue.push({tile,img,src:images[i]});
   });
   globe.append(frag);
   let cursor=0;async function worker(){while(cursor<queue.length){const {tile,img,src}=queue[cursor++];await new Promise(resolve=>{const done=()=>{img.onload=null;img.onerror=null;resolve();};img.onload=()=>{tile.classList.add('is-loaded');done();};img.onerror=()=>{tile.remove();done();};img.src=src;});}}
-  await Promise.all(Array.from({length:compact?3:5},worker));loaded=true;
+  await Promise.all(Array.from({length:compact?4:6},worker));loaded=true;
  }catch(e){console.warn('[PicSpeak World] Catalog decoration unavailable',e);globe.replaceChildren();}
  finally{loading=false;}
 }
