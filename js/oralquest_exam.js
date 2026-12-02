@@ -147,7 +147,17 @@ function render(){
     '<div class="actions exam-actions"><button id="listen" class="secondary" aria-label="質問を聞く">🔊 <span>質問</span></button><button id="control" class="primary">'+(prep?'準備完了 →':'🎙 START')+'</button></div></section></div>';
     const room=document.querySelector('.room');
     room.classList.add(s.image?'picture-room':s.text?'reading-room':'conversation-room');
-    if(s.image)room.prepend(room.querySelector('.question-material'));
+    if(s.image){
+        const material=room.querySelector('.question-material');
+        room.prepend(material);
+        if(lesson.panel_count>=3){
+            room.classList.add('story-strip-room');
+            material.insertAdjacentHTML('beforeend','<button class="secondary image-zoom" id="zoom-image">＋ イラスト拡大</button>');
+            material.insertAdjacentHTML('afterend','<dialog id="picture-dialog"><div class="picture-dialog-bar"><small>左右にスクロールして各コマを確認</small><button class="secondary" id="close-picture">閉じる</button></div><div class="picture-scroll"><img src="'+esc(s.image)+'" alt="問題イラスト（拡大）"></div></dialog>');
+            $('zoom-image').onclick=()=>$('picture-dialog').showModal();
+            $('close-picture').onclick=()=>$('picture-dialog').close();
+        }
+    }
     if(s.text&&window.speechSynthesis){
         $('listen').textContent='本文を聞く';
         $('listen').setAttribute('aria-label','ヒントとして本文を聞く');

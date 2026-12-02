@@ -6,11 +6,11 @@ const {lessons}=JSON.parse(fs.readFileSync(new URL('../data/oralquest_master.jso
 test('all 150 master lessons retained; only image-ready sets exposed',()=>{
  assert.equal(lessons.length,150);
  const available=lessons.filter(l=>l.practice_ready);
- assert.deepEqual(Object.fromEntries(['3','p2','p2plus','2','p1'].map(g=>[g,available.filter(l=>l.grade===g).length])),{'3':20,p2:30,p2plus:22,'2':0,p1:0});
+ assert.deepEqual(Object.fromEntries(['3','p2','p2plus','2','p1'].map(g=>[g,available.filter(l=>l.grade===g).length])),{'3':20,p2:30,p2plus:30,'2':30,p1:30});
  for(const l of available){
   assert.ok(fs.existsSync(new URL('../'+l.practice_image,import.meta.url)));
   const steps=buildSteps(l);
-  assert.equal(steps.filter(s=>s.type==='question').length,l.questions.length);
+  assert.equal(steps.filter(s=>s.type==='question').length,l.questions.length+(l.grade==='p1'&&l.narration?1:0));
   for(const s of steps) if(s.image)assert.ok(fs.existsSync(new URL('../'+s.image,import.meta.url)),s.image);
   for(const s of steps.filter(s=>s.type!=='prep')){
    assert.equal(scoreAnswer(s,'').score,0);

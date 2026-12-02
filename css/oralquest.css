@@ -82,3 +82,18 @@ body{display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:0}
 @media(max-width:660px) and (orientation:portrait){.picture-room>.question-material{flex:0 1 39%;min-height:0}.picture-room .card{min-height:0}.reading-room .passage{font-size:clamp(18px,5vw,24px)}.conversation-room .interviewer,.conversation-room .interviewer img{height:72px}.conversation-room .interviewer img{width:82px}}
 @media(max-height:500px) and (orientation:landscape){.summary{padding:3px}.result-ring{width:48px;padding:4px}.review-heading{font-size:14px}.reading-room .passage{font-size:17px}.conversation-room .card .prompt,.picture-room .card .prompt{font-size:18px}}
 @media(min-width:661px),(orientation:landscape){.conversation-room .interviewer img{width:100%;max-height:54dvh;object-fit:cover;object-position:center 30%}}
+.room.story-strip-room{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.12fr) minmax(0,1fr);gap:8px}
+.story-strip-room>.question-material{position:relative;gap:4px;padding:4px;min-height:0}
+.story-strip-room .image-frame{min-height:0;width:100%;height:100%;flex:1}
+.story-strip-room .image-frame .picture{height:100%;width:100%;object-fit:contain}
+.story-strip-room .card{overflow:hidden;min-height:0}
+.story-strip-room .card .prompt{font-size:clamp(15px,2vw,25px)}
+.image-zoom{position:absolute;right:8px;bottom:8px;padding:7px 10px;font-size:12px;background:#fff;box-shadow:0 2px 9px #20375035;z-index:1}
+.story-strip-room .question-material>.muted{padding:2px 8px 2px 0;max-width:calc(100% - 120px);align-self:flex-start}
+#picture-dialog{width:min(96vw,1600px);max-height:94dvh;border:0;border-radius:12px;padding:9px;overflow:hidden}
+#picture-dialog::backdrop{background:#0d2038c9}
+.picture-dialog-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 4px 6px}
+.picture-scroll{overflow:auto;max-height:80dvh;overscroll-behavior:contain}
+.picture-scroll img{display:block;width:max(100%,1100px);height:auto;max-width:none}
+@media(max-width:660px) and (orientation:portrait){.room.story-strip-room{grid-template-rows:minmax(0,.7fr) minmax(0,1fr)}.story-strip-room .card .prompt{font-size:17px}.story-strip-room .question-material>.muted{font-size:11px}.image-zoom{font-size:11px}}
+@media(max-height:500px) and (orientation:landscape){.room.story-strip-room{grid-template-rows:minmax(0,1fr) minmax(0,1fr)}.story-strip-room .card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}.story-strip-room .question-head{grid-column:1}.story-strip-room .card .prompt{grid-column:1;font-size:13px}.story-strip-room .recognition{grid-column:2;grid-row:1/3;min-height:0}.story-strip-room .exam-actions{grid-column:1/-1}.story-strip-room .image-zoom{padding:4px 6px;font-size:10px}}
