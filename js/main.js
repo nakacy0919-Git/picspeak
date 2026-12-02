@@ -1638,6 +1638,10 @@ document.addEventListener('click', (e) => {
         modeBtn.classList.remove('opacity-80', 'scale-100'); 
         modeBtn.classList.add('ring-4', 'ring-pink-400', 'scale-105', 'shadow-xl', 'opacity-100');
         window.appState.selectedMode = modeBtn.getAttribute('data-mode');
+        if (window.appState.selectedMode === 'oralquest') {
+            window.location.href = 'oralquest.html';
+            return;
+        }
         
         if (window.appState.selectedMode === 'story') {
             window.location.href = 'story.html';
@@ -1974,26 +1978,6 @@ document.addEventListener('click', (e) => {
 window.addEventListener('DOMContentLoaded', () => {
     appDataReadyPromise = initApp();
 });
-
-function setupOqPasswordLock() {
-    const oqBtn = document.querySelector('.mode-btn[data-mode="oralquest"]');
-    if (oqBtn) {
-        oqBtn.addEventListener('click', (e) => {
-            const pass = prompt("ORAL QUESTは現在開発中です。テスト用パスワードを入力してください:");
-            if (pass !== "9999") {
-                e.stopImmediatePropagation();
-                e.preventDefault();
-                alert("パスワードが違います。");
-            }
-        }, true); 
-    }
-}
-
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', setupOqPasswordLock);
-} else {
-    setupOqPasswordLock();
-}
 
 window.checkUrlParameters = function() {
     const urlParams = new URLSearchParams(window.location.search);
