@@ -254,6 +254,7 @@ window.renderThemeGrid = async function() {
 
     const themeGrid = document.getElementById('theme-grid');
     if (!themeGrid) return;
+    window.MosaicGallery?.setMode(window.appState?.selectedMode==='mosaic');
     themeGrid.innerHTML = '<div class="col-span-full text-center text-gray-500 font-bold py-10 text-xl md:text-2xl">Loading Images...</div>';
 
     try {
@@ -344,6 +345,7 @@ window.renderThemeGrid = async function() {
             </div>`;
         });
         themeGrid.innerHTML = html;
+        if(window.appState.selectedMode==='mosaic')window.MosaicGallery?.render();
 
         // フィルター表示の制御
         const filters = document.getElementById('theme-filters');
