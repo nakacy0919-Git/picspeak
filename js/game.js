@@ -623,6 +623,9 @@ window.finishGameAndShowResult = function() {
     const finalWordCount = wordCountDisplay ? parseInt(wordCountDisplay.textContent) || 0 : 0;
     let wpm = window.timeElapsed > 0 ? Math.round(finalWordCount / (window.timeElapsed / 60)) : 0;
     const stats = getCompletionStats(window.currentTheme, window.appState.selectedLevel);
+    if(window.appState?.selectedMode==='mosaic'&&!window.psSupportPractice&&!window.appState?.formId){
+        window.MosaicGallery?.record(window.currentTheme?.id||window.tempSelectedThemeId,finalWordCount);
+    }
 
     let prevScore = "-", prevComp = "-", prevWords = "-", prevWpm = "-";
     try {
@@ -639,6 +642,7 @@ window.finishGameAndShowResult = function() {
     if (typeof window.saveLearningLog === 'function') {
         window.saveLearningLog({ 
             date: new Date().toISOString(), 
+            ...(window.appState.selectedMode==='mosaic'?{mode:'mosaic'}:{}),
             imageId: window.currentTheme.id || 'unknown', 
             level: window.appState.selectedLevel, 
             score: finalScore, 
