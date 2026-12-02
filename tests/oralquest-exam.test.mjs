@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {buildSteps, readingScore, scoreAnswer} from '../js/oralquest_exam.js';
+import {buildSteps, readingScore, scoreAnswer, summarizeAnswers} from '../js/oralquest_exam.js';
 const {lessons}=JSON.parse(fs.readFileSync(new URL('../data/oralquest_master.json',import.meta.url)));
 test('all 150 master lessons retained; only image-ready sets exposed',()=>{
  assert.equal(lessons.length,150);
@@ -24,4 +24,9 @@ test('reading and picture content practice scoring',()=>{
  const s={type:'question',question:{coverage_targets:['A boy is reading a book.','A woman is carrying a bag.']}};
  assert.ok(scoreAnswer(s,'A boy is reading a book. A woman is carrying a bag.').score>scoreAnswer(s,'A boy is reading a book.').score);
  assert.equal(scoreAnswer(s,'unrelated').score,0);
+});
+test('result overview counts recognized responses and selects the lowest score',()=>{
+ assert.deepEqual(summarizeAnswers([{score:80,text:'Hello'},{score:0,text:''},{score:50,text:'A book'}]),{total:43,answered:2,weakest:1});
+ assert.deepEqual(summarizeAnswers([]),{total:0,answered:0,weakest:-1});
+ assert.deepEqual(summarizeAnswers([{score:0,text:' '},{score:0,text:''}]),{total:0,answered:0,weakest:0});
 });

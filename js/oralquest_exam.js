@@ -240,14 +240,21 @@ function report(){
     screen='report';reportPage=0;reportTab='answer';$('app').className='result';
     paintReport();speak('Thank you. This is the end of the interview.');
 }
-function paintReport(){
+export function summarizeAnswers(answers){
     const total=Math.round(answers.reduce((a,b)=>a+b.score,0)/Math.max(answers.length,1));
-    const rank=total>=80?'合格圏を目指せる':total>=65?'あと一歩': '重点練習が必要';
-    $('app').innerHTML=`<section class="report"><header class="report-toolbar"><h2>${esc(lesson.grade_label)} · 面接結果</h2><button id="home" class="secondary">教材へ戻る</button></header>
-    <div class="summary"><div class="result-ring" style="--score:${total}%"><strong>${total}<small>%</small></strong></div><div><small>総合得点率</small><h2>${rank}</h2><span>PicSpeakの練習目安</span></div></div>
-    <h3 class="review-heading">問題別フィードバック</h3><div class="score-list">${answers.map((a,i)=>`<button class="score-row" data-result="${i}"><strong>${esc(a.step.title)}</strong><b>${a.score}点</b><span>復習・音読する ›</span></button>`).join('')}</div>
-    <footer class="report-nav"><button id="retry" class="secondary">面接に再挑戦</button></footer></section>
-    <dialog id="review" aria-labelledby="review-title"><header class="report-toolbar"><h2 id="review-title"></h2><button id="close-review" class="secondary">閉じる</button></header><div class="report-tabs"><button data-tab="answer" class="secondary">フィードバック</button><button data-tab="model" class="secondary">模範解答を音読</button></div><section id="review-content" class="report-detail"></section></dialog>`;
+    const answered=answers.filter(a=>String(a.text||'').trim()).length;
+    const weakest=answers.reduce((low,a,i)=>low<0||a.score<answers[low].score?i:low,-1);
+    return {total,answered,weakest};
+}
+function paintReport(){
+    const {total,answered,weakest}=summarizeAnswers(answers);
+    const rank=answered===0?'回答が認識されませんでした':total>=80?'よくできました':total>=65?'さらに表現を磨こう':'重点練習が必要';
+    $('app').innerHTML=`<section class="report studio-report"><header class="report-toolbar"><div><span class="eyebrow">PERFORMANCE REPORT</span><h2>${esc(lesson.grade_label)} · 面接結果</h2></div><button id="home" class="secondary">‹ 教材へ戻る</button></header>
+    <div class="summary"><div class="result-ring" style="--score:${total}%"><strong>${total}<small>%</small></strong></div><div class="summary-copy"><small>総合練習スコア</small><h2>${rank}</h2><span>${esc(lesson.title_en)} · 公式の合否判定ではありません</span></div><div class="summary-stat"><small>回答認識</small><strong>${answered}<span> / ${answers.length}問</span></strong><small>${answers.length-answered}問 未認識・未回答</small></div></div>
+    <div class="report-section-title"><div><span class="eyebrow">QUESTION BREAKDOWN</span><h3 class="review-heading">問題別フィードバック</h3></div><small>詳細を開いて、回答と模範解答を確認</small></div>
+    <div class="score-list" aria-label="問題別スコアと回答概要">${answers.map((a,i)=>`<article class="score-row"><div class="result-row-heading"><strong>${esc(a.step.title)}</strong><b>${a.score}<small> / 100</small></b></div><div class="result-meter" role="meter" aria-label="${esc(a.step.title)} の練習スコア" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${a.score}"><i style="width:${a.score}%"></i></div><small class="metric-label">${esc(a.label)}</small><p class="answer-preview"><b>回答</b> ${esc(a.text||'音声認識なし・未回答')}</p><button type="button" class="detail-button" data-result="${i}">詳細・復習 <span aria-hidden="true">→</span></button></article>`).join('')}</div>
+    <footer class="report-nav"><button id="retry" class="secondary">↻ 面接に再挑戦</button>${weakest>=0?`<button id="focus-review" class="primary" data-result="${weakest}">重点復習を始める →</button>`:''}</footer></section>
+    <dialog id="review" aria-labelledby="review-title"><header class="report-toolbar"><div><span class="eyebrow">QUESTION REVIEW</span><h2 id="review-title"></h2></div><button id="close-review" class="secondary">× 閉じる</button></header><div class="report-tabs"><button data-tab="answer" class="secondary">回答・フィードバック</button><button data-tab="model" class="secondary">模範解答・音読練習</button></div><section id="review-content" class="report-detail"></section></dialog>`;
     $('retry').onclick=()=>start(lesson);$('home').onclick=lobby;
     const dialog=$('review');
     let current, reader, modelIndex=0;
@@ -267,10 +274,10 @@ function paintReport(){
     dialog.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
     function tab(key){
         silence();
-        dialog.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('selected',b.dataset.tab===key));
+        dialog.querySelectorAll('[data-tab]').forEach(b=>{const selected=b.dataset.tab===key;b.classList.toggle('selected',selected);b.setAttribute('aria-pressed',String(selected))});
         const panel=$('review-content'), step=current.step;
         if(key==='answer'){
-            panel.innerHTML=`<h3>質問</h3><p>${esc(step.prompt)}</p><h3>あなたの回答</h3><p>${esc(current.text||'未回答')}</p><h3>${esc(current.label)}</h3>${current.coverage.map(h=>`<p>${h.ratio>=.72?'✓':'△'} ${esc(h.target)}</p>`).join('')}<button id="go-model" class="primary">模範解答を音読する →</button>`;
+            panel.innerHTML=`<div class="review-score"><div><small>${esc(current.label)}</small><strong>${current.score}<small> / 100</small></strong></div><div class="result-meter" role="meter" aria-label="練習スコア" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${current.score}"><i style="width:${current.score}%"></i></div></div><h3>質問</h3><p>${esc(step.prompt)}</p><h3>あなたの回答</h3><p class="review-answer">${esc(current.text||'音声認識なし・未回答')}</p>${current.coverage.length?'<h3>目標表現のカバー率</h3>':''}${current.coverage.map(h=>`<div class="coverage-row"><p>${h.ratio>=.72?'✓':'△'} ${esc(h.target)}</p><small>${Math.round(h.ratio*100)}%</small><div class="result-meter"><i style="width:${Math.round(h.ratio*100)}%"></i></div></div>`).join('')}<button id="go-model" class="primary">模範解答を音読する →</button>`;
             $('go-model').onclick=()=>tab('model');return;
         }
         const models=step.type==='reading'?[{en:step.text,ja:passageTranslations[lesson.id]}]:step.question.model_answers;

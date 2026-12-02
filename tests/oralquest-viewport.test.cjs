@@ -41,6 +41,9 @@ const base = process.env.ORALQUEST_TEST_URL || 'http://127.0.0.1:8765/oralquest.
     await control.click();
    }
    await page.locator('.report').waitFor();await fits('.report-nav');
+   assert.equal(await page.locator('.score-row').count(),await page.locator('.score-row [role="meter"]').count());
+   assert.ok(await page.locator('.answer-preview').first().innerText().then(s=>s.includes('reading books')));
+   await page.locator('#focus-review').click();assert.ok(await page.locator('#review').evaluate(d=>d.open));await page.locator('#close-review').click();
    await page.locator('[data-result]').first().click();await fits('.report-detail');
    await page.locator('[data-tab="model"]').click();await fits('.report-detail');
    await page.locator('#practice').click();await page.waitForFunction(()=>document.querySelector('#practice-text')?.textContent.includes('reading books'));await page.locator('#practice').click();await page.waitForFunction(()=>document.querySelector('#accuracy')?.textContent.includes('1回目'));
