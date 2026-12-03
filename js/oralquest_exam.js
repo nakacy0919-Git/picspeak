@@ -75,6 +75,34 @@ export function buildSteps(lesson) {
     }
     return result;
 }
+// iPadOS also reports Macintosh when desktop sites are requested.
+export function isAppleMobile(nav){return /iPad|iPhone|iPod/.test(nav.userAgent||'')||(/Mac/.test(nav.platform||'')&&nav.maxTouchPoints>1)}
+export function speechErrorMessage(code){return ({'not-allowed':'マイク・音声認識が許可されていません。SafariのWebサイト設定でマイクを許可してください。','service-not-allowed':'音声認識サービスが許可されていません。端末の音声認識設定を確認してください。','audio-capture':'マイクを使用できません。他のアプリやタブの録音を停止してください。','network':'音声認識サービスに接続できません。通信状況を確認してください。','no-speech':'音声を認識できませんでした。マイクに向かって話して、もう一度お試しください。','aborted':'音声認識が中断されました。もう一度お試しください。','unsupported':'このブラウザは音声認識に対応していません。SafariまたはChromeでお試しください。'})[code]||'音声認識を開始できませんでした。もう一度お試しください。'}
+// One logical answer can span several short Web Speech sessions on iOS.
+export function createSpeechSession({SR,apple=false,onStart=()=>{},onText=()=>{},onReconnect=()=>{},onDone=()=>{},onError=()=>{},restartDelay=350,startTimeout=10000,stopTimeout=3000}){
+    let current=null,closed=false,stopping=false,started=false,segments=[],snapshot='',emptyEnds=0,restartTimer,startTimer,finishTimer;
+    const text=()=>[...segments,snapshot].filter(Boolean).join(' ').trim();
+    const clear=()=>{clearTimeout(restartTimer);clearTimeout(startTimer);clearTimeout(finishTimer)};
+    function settle(error){if(closed)return;closed=true;clear();const r=current;current=null;if(r){try{r.abort()}catch{}}if(error)onError(error,text());else if(text())onDone(text());else onError('no-speech','')}
+    function launch(){
+        if(closed||stopping)return;
+        if(!SR){settle('unsupported');return;}
+        let r;try{r=new SR();current=r;r.lang='en-US';r.continuous=!apple;r.interimResults=true;r.maxAlternatives=1;}catch{settle('start');return;}
+        const valid=()=>!closed&&current===r;
+        r.onstart=()=>{if(!valid())return;clearTimeout(startTimer);if(!started){started=true;onStart()}else onReconnect(false)};
+        r.onresult=e=>{if(!valid())return;const next=Array.from(e.results||[],item=>String(item[0]?.transcript||'').trim()).filter(Boolean).join(' ');if(next){snapshot=next;onText(text())}};
+        r.onerror=e=>{if(!valid())return;if(stopping){if(e.error!=='aborted'&&e.error!=='no-speech')settle(e.error);return;}if(e.error==='no-speech'){clearTimeout(startTimer);startTimer=setTimeout(()=>{if(valid())settle('no-speech')},2000);return;}settle(e.error||'start')};
+        r.onend=()=>{if(!valid())return;clearTimeout(startTimer);current=null;
+            if(snapshot){segments.push(snapshot);snapshot='';emptyEnds=0;onText(text())}else emptyEnds++;
+            if(stopping){settle();return;}
+            if(emptyEnds>=2){settle('no-speech');return;}
+            onReconnect(true);restartTimer=setTimeout(launch,restartDelay);
+        };
+        startTimer=setTimeout(()=>{if(valid())settle('start')},startTimeout);
+        try{r.start()}catch{settle('start')}
+    }
+    return {start:launch,stop(){if(closed||stopping)return;stopping=true;clearTimeout(restartTimer);clearTimeout(startTimer);if(!current){settle();return;}finishTimer=setTimeout(()=>settle(),stopTimeout);try{current.stop()}catch{settle()}},abort(){if(closed)return;closed=true;clear();const r=current;current=null;if(r){try{r.abort()}catch{}}}};
+}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const $=id=>document.getElementById(id);
 let master, grade='3', lesson, steps=[], index=0, answers=[], recognition=null, active=false, finalText='', interim='', clock=null, run=0, interviewer=1, followupUsed=false, priorText='';
@@ -144,7 +172,7 @@ function render(){
     (s.opening?'<p class="muted">Begin with: <strong>'+esc(s.opening)+'</strong></p>':'')+
     '</div>'+
     (prep?'':'<div class="recognition"><div class="recognition-head"><span>LIVE TRANSCRIPT / 文字起こし</span><span id="status" class="status">回答開始を押してください</span></div><div id="transcript" class="transcript" aria-label="音声認識結果" role="status">音声認識結果がここに表示されます。</div></div>')+
-    '<div class="actions exam-actions"><button id="listen" class="secondary" aria-label="質問を聞く">🔊 <span>質問</span></button><button id="control" class="primary">'+(prep?'準備完了 →':'🎙 START')+'</button></div></section></div>';
+    '<div class="actions exam-actions"><button id="listen" class="secondary" aria-label="質問を聞く">🔊 <span>質問</span></button>'+(prep?'':'<button id="skip-answer" class="secondary" hidden>未回答で進む</button>')+'<button id="control" class="primary">'+(prep?'準備完了 →':'🎙 START')+'</button></div></section></div>';
     const room=document.querySelector('.room');
     room.classList.add(s.image?'picture-room':s.text?'reading-room':'conversation-room');
     if(s.image){
@@ -165,6 +193,7 @@ function render(){
     $('quit').onclick=()=>{if(confirm('面接を終了して級選択に戻りますか？'))lobby()};
     $('listen').onclick=()=>{if(phase==='ready'){if(prep&&s.text&&window.speechSynthesis){clearInterval(clock);$('timer').textContent='ヒント練習';}speak(s.text||$('prompt').textContent)}};
     $('control').onclick=()=>{if(prep)advance();else if(phase==='ready')record();else if(phase==='recording')finishAnswer();else if(phase==='finished'){if(nextBranch)openFollowup();else advance()}};
+    if($('skip-answer'))$('skip-answer').onclick=()=>{if(phase==='ready'&&confirm('この回答を未回答として進みますか？')){finalText='';interim='';setPhase('finished');advance()}};
     const picture=document.querySelector('.picture');if(picture){picture.onload=fitHighlights;fitHighlights();}
     if(prep){speak((index===0?'Hello. Please have a seat. ':'')+s.prompt);countdown(s.seconds,()=>advance());}
     else{
@@ -197,35 +226,32 @@ function countdown(seconds,done){
     clock=setInterval(()=>{const left=Math.max(0,Math.ceil((end-Date.now())/1000));if($('timer'))$('timer').textContent=left+'s';if(!left){clearInterval(clock);clock=null;done()}},250);
 }
 function record(){
-    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-    if(!SR){$('status').textContent='このブラウザは音声認識に対応していません。Chrome または Safari をお試しください。';return;}
     if(phase!=='ready')return;
     if(window.speechSynthesis)window.speechSynthesis.cancel();
-    finalText='';interim='';const key=++run;setPhase('starting');
-    let r;
-    try{r=new SR();recognition=r;r.lang='en-US';r.continuous=true;r.interimResults=true;
-        r.onresult=e=>{if(key!==run)return;interim='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)finalText+=' '+t;else interim+=' '+t;}showTranscript(displayText()||'Listening…');};
-        r.onstart=()=>{if(key!==run)return;active=true;setPhase('recording');$('status').textContent='● Listening…';const s=steps[index];if(s.seconds)countdown(s.seconds,()=>finishAnswer());};
-        r.onerror=e=>{if(key!==run)return;if(phase==='finishing')return;active=false;clearInterval(clock);if(phase==='recording'){finishAnswer(true);return;}run++;recognition=null;$('status').textContent='マイクの許可を確認して再試行してください。';setPhase('ready');};
-        r.onend=()=>{if(key===run&&phase==='recording'){active=false;finishAnswer(true)}else if(key===run&&phase==='starting'){run++;recognition=null;setPhase('ready');$('status').textContent='マイクを開始できませんでした。再試行してください。'}};
-        r.start();
-    }catch(e){run++;recognition=null;setPhase('ready');$('status').textContent='マイクを開始できません。許可を確認してください。';}
+    finalText='';interim='';const key=++run;setPhase('starting');$('skip-answer').hidden=true;showTranscript('マイクに接続しています…');$('status').textContent='接続中';
+    const valid=()=>key===run;
+    const session=createSpeechSession({SR:window.SpeechRecognition||window.webkitSpeechRecognition,apple:isAppleMobile(navigator),
+        onStart(){if(!valid())return;active=true;setPhase('recording');$('status').textContent='● Listening…';const s=steps[index];if(s.seconds)countdown(s.seconds,()=>finishAnswer());},
+        onText(text){if(!valid())return;finalText=text;showTranscript(displayText());},
+        onReconnect(waiting){if(valid()&&phase!=='finishing')$('status').textContent=waiting?'マイク再接続中…':'● Listening…';},
+        onDone(text){if(!valid())return;finalText=text;completeAnswer();},
+        onError(code,text){if(!valid())return;run++;recognition=null;active=false;clearInterval(clock);clock=null;finalText='';interim='';setPhase('ready');$('control').textContent='🎙 再試行';$('skip-answer').hidden=false;$('status').textContent='認識を再試行してください';showTranscript(speechErrorMessage(code)+(text?'\n今回の認識途中: '+text:''));}
+    });recognition=session;session.start();
 }
-function finishAnswer(alreadyEnded=false){
+function finishAnswer(){
     if(phase!=='recording')return;
     clearInterval(clock);clock=null;active=false;
     setPhase('finishing');
-    const r=recognition, key=run;
-    const finish=()=>{
-        if(key!==run)return;run++;recognition=null;
-        const spoken=displayText();showTranscript(spoken||'音声を認識できませんでした。未回答として進みます。');
+    recognition?.stop();
+}
+function completeAnswer(){
+        run++;recognition=null;active=false;clearInterval(clock);clock=null;
+        const spoken=displayText();showTranscript(spoken);
         const q=steps[index].question, branch=/^\s*yes\b/i.test(spoken)?'yes':/^\s*no\b/i.test(spoken)?'no':null;
         if(!followupUsed&&branch&&q?.followups?.[branch]&&tokens(spoken).length<=4){
             nextBranch=q.followups[branch];
         }
-        $('status').textContent=spoken?'✓ 回答確定':'未回答';setPhase('finished');
-    };
-    if(r&&!alreadyEnded){r.onend=finish;try{r.stop()}catch{finish()}setTimeout(finish,1200)}else finish();
+        $('status').textContent='✓ 回答確定';setPhase('finished');
 }
 function advance(){
     const s=steps[index];if(s.type!=='prep'){
@@ -290,23 +316,19 @@ function paintReport(){
         $('sample').onclick=()=>speak(model.en);
         if(previous){$('practice-text').textContent=previous.text;$('accuracy').textContent=previous.label;}
         $('practice').onclick=()=>{
-            if(reader){$('practice').disabled=true;const r=reader;try{r.stop()}catch{r.onend()}setTimeout(()=>{if(reader===r)r.onend()},1500);return;}
-            const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-            if(!SR){$('practice-text').textContent='このブラウザは音声認識に対応していません。';return;}
+            if(reader){$('practice').disabled=true;reader.stop();return;}
             silence();
-            const r=new SR();reader=r;r.lang='en-US';r.continuous=true;r.interimResults=true;
-            let spoken='',error='';
             $('sample').disabled=true;$('practice').textContent='音読終了';$('accuracy').textContent='';
             $('practice-text').textContent='マイクを接続中…';
-            r.onstart=()=>{if(reader===r)$('practice-text').textContent='聞いています…'};
-            r.onresult=e=>{if(reader!==r)return;spoken=Array.from(e.results,result=>result[0].transcript.trim()).join(' ').trim();$('practice-text').textContent=spoken;};
-            r.onend=()=>{if(reader!==r)return;reader=null;$('sample').disabled=false;$('practice').disabled=false;$('practice').textContent='もう一度音読';
-                $('practice-text').textContent=spoken||error||'音声を認識できませんでした。もう一度お試しください。';
-                if(spoken&&!error){const accuracy=readingScore(model.en,spoken),prev=history.get(model.en),best=Math.max(prev?.best||0,accuracy),count=(prev?.count||0)+1;
+            const reset=()=>{reader=null;$('sample').disabled=false;$('practice').disabled=false;$('practice').textContent='もう一度音読'};
+            const r=createSpeechSession({SR:window.SpeechRecognition||window.webkitSpeechRecognition,apple:isAppleMobile(navigator),
+                onStart(){if(reader===r)$('practice-text').textContent='聞いています…';},
+                onText(spoken){if(reader===r)$('practice-text').textContent=spoken;},
+                onDone(spoken){if(reader!==r)return;reset();$('practice-text').textContent=spoken;
+                    const accuracy=readingScore(model.en,spoken),prev=history.get(model.en),best=Math.max(prev?.best||0,accuracy),count=(prev?.count||0)+1;
                     const label='Accuracy '+accuracy+'% · 最高 '+best+'% · '+count+'回目';$('accuracy').textContent=label;history.set(model.en,{label,best,count,text:spoken});}
-            };
-            r.onerror=()=>{error='音声認識を利用できませんでした。マイクの許可を確認してください。';r.onend()};
-            try{r.start()}catch{r.onerror()}
+                ,onError(code,spoken){if(reader!==r)return;reset();$('practice-text').textContent=speechErrorMessage(code)+(spoken?'\n今回の認識途中: '+spoken:'');}
+            });reader=r;r.start();
         };
     }
 }

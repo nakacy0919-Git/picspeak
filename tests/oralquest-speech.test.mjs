@@ -1,0 +1,44 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createSpeechSession,isAppleMobile,speechErrorMessage} from '../js/oralquest_exam.js';
+
+function fixture(options={}){
+ const instances=[],events=[];
+ class FakeRecognition{
+  constructor(){instances.push(this)}
+  start(){this.onstart?.()}
+  stop(){this.onend?.()}
+  abort(){this.onend?.()}
+  result(...values){this.onresult?.({results:values.map(v=>[{transcript:v}])})}
+  end(){this.onend?.()}
+  error(error){this.onerror?.({error})}
+ }
+ const session=createSpeechSession({SR:FakeRecognition,apple:true,restartDelay:0,onStart:()=>events.push(['start']),onText:t=>events.push(['text',t]),onDone:t=>events.push(['done',t]),onError:(e,t)=>events.push(['error',e,t]),...options});
+ return {session,instances,events};
+}
+const tick=()=>new Promise(r=>setTimeout(r,10));
+test('iPad desktop UA detection and single-utterance mode',()=>{
+ assert.equal(isAppleMobile({userAgent:'Macintosh',platform:'MacIntel',maxTouchPoints:5}),true);
+ assert.equal(isAppleMobile({userAgent:'Macintosh',platform:'MacIntel',maxTouchPoints:0}),false);
+ const {session,instances}=fixture();session.start();assert.equal(instances[0].continuous,false);session.abort();
+});
+test('iOS automatic onend reconnects and preserves full answer without duplicated snapshots',async()=>{
+ const {session,instances,events}=fixture();session.start();const a=instances[0];a.result('A girl');a.result('A girl is cooking.');a.end();await tick();
+ assert.equal(instances.length,2);assert.equal(events.some(e=>e[0]==='done'),false);
+ a.result('stale');instances[1].result('A boy washes dishes.');session.stop();
+ assert.deepEqual(events.at(-1),['done','A girl is cooking. A boy washes dishes.']);
+});
+test('empty auto-end retries then surfaces failure instead of submitting zero',async()=>{
+ const {session,instances,events}=fixture();session.start();instances[0].error('no-speech');instances[0].end();await tick();instances[1].end();
+ assert.deepEqual(events.at(-1),['error','no-speech','']);assert.equal(events.some(e=>e[0]==='done'),false);
+});
+test('permission errors never restart or finalize a response',async()=>{
+ const {session,instances,events}=fixture();session.start();instances[0].error('not-allowed');instances[0].end();await tick();assert.equal(instances.length,1);assert.deepEqual(events.at(-1),['error','not-allowed','']);assert.match(speechErrorMessage('not-allowed'),/マイク/);
+});
+test('explicit stop while waiting for reconnect preserves captured text',async()=>{
+ const {session,instances,events}=fixture();session.start();instances[0].result('I agree.');instances[0].end();session.stop();await tick();assert.equal(instances.length,1);assert.deepEqual(events.at(-1),['done','I agree.']);
+});
+test('explicit stop with no speech is retryable and abort prevents stale callbacks',()=>{
+ const {session,instances,events}=fixture();session.start();session.stop();assert.deepEqual(events.at(-1),['error','no-speech','']);
+ const other=fixture();other.session.start();other.session.abort();other.instances[0].result('stale');assert.deepEqual(other.events,[['start']]);
+});
