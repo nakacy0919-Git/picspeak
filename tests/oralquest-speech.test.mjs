@@ -7,8 +7,8 @@ function fixture(options={}){
  class FakeRecognition{
   constructor(){instances.push(this)}
   start(){this.onstart?.()}
-  stop(){this.onend?.()}
-  abort(){this.onend?.()}
+  stop(){this.stopCalls=(this.stopCalls||0)+1;if(!options.deferStop)this.onend?.()}
+  abort(){this.abortCalls=(this.abortCalls||0)+1;this.onend?.()}
   result(...values){this.onresult?.({results:values.map(v=>[{transcript:v}])})}
   end(){this.onend?.()}
   error(error){this.onerror?.({error})}
@@ -58,8 +58,16 @@ test('received result cancels first-result watchdog',async()=>{
 });
 test('PowerSlide-style natural mode waits for cue, then final result and natural end',()=>{
  let cue;const host={SpeechSynthesisUtterance:class{constructor(text){this.text=text;}},speechSynthesis:{cancel(){},speak(u){cue=u}}};
- const {session,instances,events}=fixture({mode:'natural',host});session.start();assert.equal(instances.length,0);assert.equal(cue.text,'Please wait.');cue.onend();assert.equal(instances.length,1);assert.equal(instances[0].continuous,false);
- instances[0].result('The girl is reading.');session.stop();assert.equal(events.some(e=>e[0]==='done'),false);instances[0].result('The girl is reading a book.');instances[0].end();assert.deepEqual(events.at(-1),['done','The girl is reading a book.']);
+ const {session,instances,events}=fixture({mode:'natural',host,deferStop:true});session.start();assert.equal(instances.length,0);assert.equal(cue.text,'Please wait.');cue.onend();assert.equal(instances.length,1);assert.equal(instances[0].continuous,false);
+ instances[0].result('The girl is reading.');session.stop();assert.equal(instances[0].stopCalls,1);assert.equal(events.some(e=>e[0]==='done'),false);instances[0].result('The girl is reading a book.');instances[0].end();assert.deepEqual(events.at(-1),['done','The girl is reading a book.']);assert.equal(instances[0].abortCalls,1);
+});
+test('FINISH immediately stops both recognition modes and forcibly releases a stalled recognizer',async()=>{
+ for(const mode of ['natural','normal']){
+  const f=fixture({mode,deferStop:true,stopTimeout:5});f.session.start();const mic=f.instances[0];mic.result('Hello.');const late=mic.onresult;f.session.stop();f.session.stop();assert.equal(mic.stopCalls,1);await tick();assert.equal(mic.abortCalls,1);assert.deepEqual(f.events.at(-1),['done','Hello.']);late({results:[[{transcript:'late'}]]});assert.deepEqual(f.events.at(-1),['done','Hello.']);assert.equal(f.instances.length,1);
+ }
+});
+test('stopping during natural cue prevents delayed microphone start',async()=>{
+ let cue;const host={SpeechSynthesisUtterance:class{},speechSynthesis:{cancel(){},speak(u){cue=u}}};const f=fixture({mode:'natural',host});f.session.start();const late=cue.onend;f.session.stop();late();await tick();assert.equal(f.instances.length,0);assert.deepEqual(f.events.at(-1),['error','no-speech','']);
 });
 test('natural end auto-finalizes without restarting, normal mode uses continuous recognition',()=>{
  const natural=fixture({mode:'natural'});natural.session.start();natural.instances[0].result('Yes, I do.');natural.instances[0].end();assert.deepEqual(natural.events.at(-1),['done','Yes, I do.']);assert.equal(natural.instances.length,1);
