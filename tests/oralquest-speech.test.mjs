@@ -13,14 +13,14 @@ function fixture(options={}){
   end(){this.onend?.()}
   error(error){this.onerror?.({error})}
  }
- const session=createSpeechSession({SR:FakeRecognition,apple:true,restartDelay:0,onStart:()=>events.push(['start']),onText:t=>events.push(['text',t]),onDone:t=>events.push(['done',t]),onError:(e,t)=>events.push(['error',e,t]),...options});
+ const session=createSpeechSession({SR:FakeRecognition,mode:'normal',restartDelay:0,onStart:()=>events.push(['start']),onText:t=>events.push(['text',t]),onDone:t=>events.push(['done',t]),onError:(e,t)=>events.push(['error',e,t]),...options});
  return {session,instances,events};
 }
 const tick=()=>new Promise(r=>setTimeout(r,10));
 test('iPad desktop UA detection and single-utterance mode',()=>{
  assert.equal(isAppleMobile({userAgent:'Macintosh',platform:'MacIntel',maxTouchPoints:5}),true);
  assert.equal(isAppleMobile({userAgent:'Macintosh',platform:'MacIntel',maxTouchPoints:0}),false);
- const {session,instances}=fixture();session.start();assert.equal(instances[0].continuous,false);session.abort();
+ const {session,instances}=fixture({mode:'natural'});session.start();assert.equal(instances[0].continuous,false);session.abort();
 });
 test('iOS automatic onend reconnects and preserves full answer without duplicated snapshots',async()=>{
  const {session,instances,events}=fixture();session.start();const a=instances[0];a.result('A girl');a.result('A girl is cooking.');a.end();await tick();
@@ -40,7 +40,7 @@ test('explicit stop while waiting for reconnect preserves captured text',async()
 });
 test('explicit stop with no speech is retryable and abort prevents stale callbacks',()=>{
  const {session,instances,events}=fixture();session.start();session.stop();assert.deepEqual(events.at(-1),['error','no-speech','']);
- const other=fixture();other.session.start();other.session.abort();other.instances[0].result('stale');assert.deepEqual(other.events,[['start']]);
+ const other=fixture();other.session.start();other.session.abort();other.instances[0].result('stale');assert.deepEqual(other.events,[]);
 });
 test('iPad uses the native WebKit recognition constructor when both are present',()=>{
  const win={SpeechRecognition:class Standard{},webkitSpeechRecognition:class WebKit{}};
@@ -48,11 +48,20 @@ test('iPad uses the native WebKit recognition constructor when both are present'
  assert.equal(selectRecognition(win,{userAgent:'Windows'}),win.SpeechRecognition);
 });
 test('start without audio or transcription cannot stay listening indefinitely',async()=>{
- const {session,events}=fixture({resultTimeout:5});session.start();await tick();assert.deepEqual(events.at(-1),['error','no-audio','']);
+ const {session,events}=fixture({mode:'natural',resultTimeout:5});session.start();await tick();assert.deepEqual(events.at(-1),['error','no-audio','']);
 });
 test('audio events without transcript produce a distinct error and release recognizer',async()=>{
- const signals=[];const {session,instances,events}=fixture({resultTimeout:5,onSignal:s=>signals.push(s)});session.start();instances[0].onaudiostart();instances[0].onspeechstart();await tick();assert.deepEqual(signals,['audio','speech']);assert.deepEqual(events.at(-1),['error','no-transcript','']);instances[0].result('late');assert.deepEqual(events.at(-1),['error','no-transcript','']);
+ const signals=[];const {session,instances,events}=fixture({mode:'natural',resultTimeout:5,onSignal:s=>signals.push(s)});session.start();instances[0].onaudiostart();instances[0].onspeechstart();await tick();assert.deepEqual(signals,['service','audio','speech']);assert.deepEqual(events.at(-1),['error','no-transcript','']);instances[0].result('late');assert.deepEqual(events.at(-1),['error','no-transcript','']);
 });
 test('received result cancels first-result watchdog',async()=>{
  const {session,instances,events}=fixture({resultTimeout:5});session.start();instances[0].result('This is a book.');await tick();session.stop();assert.deepEqual(events.at(-1),['done','This is a book.']);
+});
+test('PowerSlide-style natural mode waits for cue, then final result and natural end',()=>{
+ let cue;const host={SpeechSynthesisUtterance:class{constructor(text){this.text=text;}},speechSynthesis:{cancel(){},speak(u){cue=u}}};
+ const {session,instances,events}=fixture({mode:'natural',host});session.start();assert.equal(instances.length,0);assert.equal(cue.text,'Please wait.');cue.onend();assert.equal(instances.length,1);assert.equal(instances[0].continuous,false);
+ instances[0].result('The girl is reading.');session.stop();assert.equal(events.some(e=>e[0]==='done'),false);instances[0].result('The girl is reading a book.');instances[0].end();assert.deepEqual(events.at(-1),['done','The girl is reading a book.']);
+});
+test('natural end auto-finalizes without restarting, normal mode uses continuous recognition',()=>{
+ const natural=fixture({mode:'natural'});natural.session.start();natural.instances[0].result('Yes, I do.');natural.instances[0].end();assert.deepEqual(natural.events.at(-1),['done','Yes, I do.']);assert.equal(natural.instances.length,1);
+ const normal=fixture();normal.session.start();assert.equal(normal.instances[0].continuous,true);normal.session.abort();
 });
