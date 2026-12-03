@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createSpeechSession,isAppleMobile,speechErrorMessage} from '../js/oralquest_exam.js';
+import {createSpeechSession,isAppleMobile,speechErrorMessage,selectRecognition} from '../js/oralquest_exam.js';
 
 function fixture(options={}){
  const instances=[],events=[];
@@ -41,4 +41,18 @@ test('explicit stop while waiting for reconnect preserves captured text',async()
 test('explicit stop with no speech is retryable and abort prevents stale callbacks',()=>{
  const {session,instances,events}=fixture();session.start();session.stop();assert.deepEqual(events.at(-1),['error','no-speech','']);
  const other=fixture();other.session.start();other.session.abort();other.instances[0].result('stale');assert.deepEqual(other.events,[['start']]);
+});
+test('iPad uses the native WebKit recognition constructor when both are present',()=>{
+ const win={SpeechRecognition:class Standard{},webkitSpeechRecognition:class WebKit{}};
+ assert.equal(selectRecognition(win,{userAgent:'iPad'}),win.webkitSpeechRecognition);
+ assert.equal(selectRecognition(win,{userAgent:'Windows'}),win.SpeechRecognition);
+});
+test('start without audio or transcription cannot stay listening indefinitely',async()=>{
+ const {session,events}=fixture({resultTimeout:5});session.start();await tick();assert.deepEqual(events.at(-1),['error','no-audio','']);
+});
+test('audio events without transcript produce a distinct error and release recognizer',async()=>{
+ const signals=[];const {session,instances,events}=fixture({resultTimeout:5,onSignal:s=>signals.push(s)});session.start();instances[0].onaudiostart();instances[0].onspeechstart();await tick();assert.deepEqual(signals,['audio','speech']);assert.deepEqual(events.at(-1),['error','no-transcript','']);instances[0].result('late');assert.deepEqual(events.at(-1),['error','no-transcript','']);
+});
+test('received result cancels first-result watchdog',async()=>{
+ const {session,instances,events}=fixture({resultTimeout:5});session.start();instances[0].result('This is a book.');await tick();session.stop();assert.deepEqual(events.at(-1),['done','This is a book.']);
 });
