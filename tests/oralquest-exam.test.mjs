@@ -30,3 +30,11 @@ test('result overview counts recognized responses and selects the lowest score',
  assert.deepEqual(summarizeAnswers([]),{total:0,answered:0,weakest:-1});
  assert.deepEqual(summarizeAnswers([{score:0,text:' '},{score:0,text:''}]),{total:0,answered:0,weakest:0});
 });
+test('per-question score exposes bounded components and actual keyword evidence',()=>{
+ const photo={type:'question',question:{coverage_targets:['A boy is reading a book.','A woman is carrying a bag.']}};
+ const full=scoreAnswer(photo,'A boy is reading a book. A woman is carrying a bag.');assert.equal(full.score,100);assert.equal(full.components.reduce((n,c)=>n+c.max,0),100);assert.ok(full.keywords.includes('book'));
+ const partial=scoreAnswer(photo,'A boy is reading a book.');assert.ok(partial.score<full.score);assert.equal(partial.components.reduce((n,c)=>n+c.points,0),partial.score);
+ const general={type:'question',question:{type:'opinion',prompt_en:'Should schools provide books?',model_answers:[{en:'Yes. Books help students learn.'}]}};
+ const detailed=scoreAnswer(general,'Yes, because books help students learn and improve their reading skills.');const short=scoreAnswer(general,'Yes.');assert.ok(detailed.score>short.score);assert.ok(detailed.keywords.includes('books'));assert.equal(detailed.components.reduce((n,c)=>n+c.max,0),100);
+ assert.ok(detailed.note.includes('未判定'));assert.equal(scoreAnswer(general,'').score,0);
+});

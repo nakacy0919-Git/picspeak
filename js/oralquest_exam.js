@@ -29,28 +29,33 @@ function coverage(target,spoken) {
     if(!required.length)return 0;
     return required.filter(w=>supplied.has(w)).length/required.length;
 }
+const part=(label,points,max,detail='')=>({label,points:Math.round(Math.min(max,Math.max(0,points))),max,detail});
+const scored=(label,components,extra={})=>({score:components.reduce((n,c)=>n+c.points,0),coverage:[],label,components,...extra});
+function matchedWords(reference,spoken){const supplied=new Set(meaningful(spoken));return [...new Set(tokens(reference).filter(w=>!stop.has(w)&&supplied.has(stem(w))))]}
+function sentenceSignal(text){return /\b(?:am|is|are|was|were|can|cannot|can't|could|should|would|will|has|have|had|do|does|did|went|made|said|bought|found|wants?|wanted|likes?|liked|need|needs|think|thinks|believe|because|enjoy|enjoys|plays?|reads?|writes?)\b/i.test(text)||/\b\w+(?:ed|ing)\b/i.test(text)}
 export function scoreAnswer(step, spoken) {
-    if(step.type==='reading')return {score:readingScore(step.text,spoken),coverage:[],label:'音読認識一致率'};
+    if(step.type==='reading'){const score=readingScore(step.text,spoken);return scored('Accuracy · 音読認識一致率',[part('原文との語句一致',score,100,`${tokens(spoken).length} / 原文 ${tokens(step.text).length} 語`)],{note:'音声認識された語句の順序・一致度。発音そのものの採点ではありません。'});}
     const words=tokens(spoken), q=step.question;
-    if(!words.length)return {score:0,coverage:[],label:'未回答'};
+    if(!words.length)return {score:0,coverage:[],label:'未回答',components:[],note:'認識結果がないため採点できません。'};
     if(q.coverage_targets?.length){
         const hits=q.coverage_targets.map(target=>({target,ratio:coverage(target,spoken)}));
-        const raw=hits.reduce((sum,h)=>sum+Math.min(1,h.ratio/0.72),0)/hits.length;
-        // Do not treat unconnected keyword lists as a complete description.
-        const sentenceEvidence=/\b(is|are|was|were|can|cannot|can't|could|has|have|had|went|made|said|bought|found|wants|wanted|likes|because)\b/i.test(spoken);
-        return {score:Math.round(100*raw*(sentenceEvidence?1:.65)),coverage:hits,label:'描写の目標表現カバー率'};
+        const raw=hits.reduce((sum,h)=>sum+h.ratio,0)/hits.length;
+        const complete=hits.filter(h=>h.ratio>=.72).length;
+        return scored('画像描写・ナレーション',[part('描写のキーワード',75*raw,75),part('描写項目の充足',15*complete/hits.length,15,`${complete} / ${hits.length} 項目`),part('文の形の手がかり',raw>0&&sentenceSignal(spoken)?10*raw:0,10)],{coverage:hits,keywords:matchedWords(q.coverage_targets.join(' '),spoken),note:'目標描写との語句一致と情報量を採点。意味・文法・発音の正確さは人による確認が必要です。'});
     }
     if(q.type==='passage_comprehension'){
-        const best=Math.max(0,...q.model_answers.map(a=>coverage(a.en,spoken)));
-        return {score:Math.round(100*Math.min(1,best/.8)),coverage:[],label:'本文の要点一致'};
+        const models=q.model_answers||[];const best=[...models].sort((a,b)=>coverage(b.en,spoken)-coverage(a.en,spoken))[0]?.en||'';
+        return scored('本文の要点一致',[part('模範解答の重要語',100*coverage(best,spoken),100)],{keywords:matchedWords(best,spoken),note:'模範解答との重要語の一致が目安です。異なる正しい言い換えは低く出る場合があります。'});
     }
-    // Open answers admit other valid ideas; do not penalize a different opinion.
-    const unique=meaningful(spoken).length;
-    const reason=/\b(because|since|so|for example|such as|as a result)\b/i.test(spoken);
-    const sentence=words.length>=5&&unique>=2;
-    const isOpinion=/opinion|yes_no/.test(q.type);
-    const score=isOpinion?(sentence?65:25)+(reason&&unique>=4?35:0):(sentence?80:Math.min(65,unique*20))+(sentence&&unique>=5?20:0);
-    return {score:Math.min(100,score),coverage:[],label:'応答量・理由の練習指標（意味は未判定）'};
+    // Open questions allow different ideas. Keywords are reference evidence,
+    // not a required answer key or a semantic / grammar judgement.
+    const unique=meaningful(spoken).length, model=(q.model_answers||[]).map(a=>a.en).join(' '),reference=(q.prompt_en||step.prompt||'')+' '+model;
+    const keywords=matchedWords(reference,spoken), personal=/personal/.test(q.type), needsReason=/opinion|yes_no|perspective/.test(q.type);
+    const keywordPoints=Math.min(1,keywords.length/(personal?2:3))*30;
+    const amount=Math.min(1,unique/(personal?3:q.type==='social_opinion'?10:5));
+    const reason=/\b(because|since|so|for example|such as|as a result)\b/i.test(spoken)||/^\s*(yes|no)\b[\s,.!?]+\w/i.test(spoken)&&unique>=3;
+    const form=sentenceSignal(spoken)&&words.length>=3;
+    return scored('General Questions · 応答指標',[part('関連キーワード',keywordPoints,30,`${keywords.length} 語`),part('回答の情報量',amount*(needsReason?30:50),needsReason?30:50,`${unique} 種類の内容語`),part('文の形の手がかり',form?20:0,20),...(needsReason?[part('理由・補足の手がかり',reason&&unique>=3?20:0,20)]:[])],{keywords,note:'質問・模範例に関連する語、情報量、文・理由の手がかりによる参考点。異なる意見も正解になり得ます。意味・発音・文法は未判定です。'});
 }
 export function buildSteps(lesson) {
     const result=[];
@@ -287,7 +292,16 @@ function completeAnswer(){
         if(!followupUsed&&branch&&q?.followups?.[branch]&&tokens(spoken).length<=4){
             nextBranch=q.followups[branch];
         }
-        $('status').textContent='✓ マイク終了 · NEXTで判定へ';setPhase('finished');
+        $('status').textContent=nextBranch?'✓ マイク終了 · 追加質問へ':'✓ マイク終了 · 判定完了';setPhase('finished');
+        if(!nextBranch)showMissionScore(steps[index],spoken);
+}
+function scoreComponents(result){return (result.components||[]).map(c=>`<div class="score-component"><div><strong>${esc(c.label)}</strong><small>${esc(c.detail)}</small></div><b>${c.points}<small> / ${c.max}</small></b><div class="result-meter"><i style="width:${c.max?c.points/c.max*100:0}%"></i></div></div>`).join('')}
+function scoreKeywords(result){return result.keywords?.length?`<div class="keyword-evidence"><span>認識できた関連語</span><div>${result.keywords.slice(0,14).map(w=>`<em>${esc(w)}</em>`).join('')}</div></div>`:''}
+function showMissionScore(step,spoken){
+    const result=scoreAnswer(step,spoken),reading=step.type==='reading',gradedSteps=steps.filter(s=>s.type!=='prep'),number=gradedSteps.indexOf(step)+1;
+    const dialog=document.createElement('dialog');dialog.id='mission-result';dialog.setAttribute('aria-labelledby','mission-result-title');dialog.dataset.tone=result.score>=80?'gold':result.score>=60?'teal':'blue';
+    dialog.innerHTML=`<header class="mission-top"><div><span>MISSION ${String(number).padStart(2,'0')} / ${String(gradedSteps.length).padStart(2,'0')}</span><h2 id="mission-result-title">${esc(step.title)} · 判定完了</h2></div><button id="mission-close" class="secondary" aria-label="結果を閉じる">×</button></header><div class="mission-score-box"><span>${reading?'ACCURACY':'MISSION SCORE'}</span><strong>${result.score}<small>${reading?'%':' / 100'}</small></strong><p>${result.score>=80?'EXCELLENT':result.score>=60?'GOOD PROGRESS':'KEEP PRACTICING'}</p><div class="mission-score-track"><i style="width:${result.score}%"></i></div></div><div class="mission-analysis"><h3>${esc(result.label)}</h3>${scoreComponents(result)}${scoreKeywords(result)}<p class="score-disclaimer">${esc(result.note)} 英検公式の配点・合否判定ではありません。</p></div><footer class="mission-actions"><button id="mission-more" class="secondary">続けて回答</button><button id="mission-next" class="primary">${number===gradedSteps.length?'総合結果を見る':'次のミッション'} →</button></footer>`;
+    $('app').append(dialog);dialog.onclose=()=>dialog.remove();$('mission-close').onclick=()=>dialog.close();$('mission-more').onclick=()=>{dialog.close();$('continue-answer').click()};$('mission-next').onclick=()=>{dialog.close();advance()};dialog.showModal();
 }
 function advance(){
     const s=steps[index];if(s.type!=='prep'){
@@ -314,7 +328,7 @@ function paintReport(){
     $('app').innerHTML=`<section class="report studio-report"><header class="report-toolbar"><div><span class="eyebrow">PERFORMANCE REPORT</span><h2>${esc(lesson.grade_label)} · 面接結果</h2></div><button id="home" class="secondary">‹ 教材へ戻る</button></header>
     <div class="summary"><div class="result-ring" style="--score:${total}%"><strong>${total}<small>%</small></strong></div><div class="summary-copy"><small>総合練習スコア</small><h2>${rank}</h2><span>${esc(lesson.title_en)} · 公式の合否判定ではありません</span></div><div class="summary-stat"><small>回答認識</small><strong>${answered}<span> / ${answers.length}問</span></strong><small>${answers.length-answered}問 未認識・未回答</small></div></div>
     <div class="report-section-title"><div><span class="eyebrow">QUESTION BREAKDOWN</span><h3 class="review-heading">問題別フィードバック</h3></div><small>詳細を開いて、回答と模範解答を確認</small></div>
-    <div class="score-list" aria-label="問題別スコアと回答概要">${answers.map((a,i)=>`<article class="score-row"><div class="result-row-heading"><strong>${esc(a.step.title)}</strong><b>${a.score}<small> / 100</small></b></div><div class="result-meter" role="meter" aria-label="${esc(a.step.title)} の練習スコア" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${a.score}"><i style="width:${a.score}%"></i></div><small class="metric-label">${esc(a.label)}</small><p class="answer-preview"><b>回答</b> ${esc(a.text||'音声認識なし・未回答')}</p><button type="button" class="detail-button" data-result="${i}">詳細・復習 <span aria-hidden="true">→</span></button></article>`).join('')}</div>
+    <div class="score-list" style="--question-count:${answers.length}" aria-label="問題別スコアと回答概要">${answers.map((a,i)=>`<article class="score-row" data-tone="${a.score>=80?'gold':a.score>=60?'teal':'blue'}"><div class="result-row-heading"><strong>${esc(a.step.title)}</strong><b>${a.score}<small>${a.step.type==='reading'?'%':' / 100'}</small></b></div><div class="result-meter" role="meter" aria-label="${esc(a.step.title)} の練習スコア" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${a.score}"><i style="width:${a.score}%"></i></div><small class="metric-label">${esc(a.label)}</small><p class="answer-preview"><b>回答</b> ${esc(a.text||'音声認識なし・未回答')}</p><button type="button" class="detail-button" data-result="${i}">詳細・復習 <span aria-hidden="true">→</span></button></article>`).join('')}</div>
     <footer class="report-nav"><button id="retry" class="secondary">↻ 面接に再挑戦</button>${weakest>=0?`<button id="focus-review" class="primary" data-result="${weakest}">重点復習を始める →</button>`:''}</footer></section>
     <dialog id="review" aria-labelledby="review-title"><header class="report-toolbar"><div><span class="eyebrow">QUESTION REVIEW</span><h2 id="review-title"></h2></div><button id="close-review" class="secondary">× 閉じる</button></header><div class="report-tabs"><button data-tab="answer" class="secondary">回答・フィードバック</button><button data-tab="model" class="secondary">模範解答・音読練習</button></div><section id="review-content" class="report-detail"></section></dialog>`;
     $('retry').onclick=()=>start(lesson);$('home').onclick=lobby;
@@ -332,7 +346,7 @@ function paintReport(){
     $('close-review').onclick=()=>{silence();dialog.close()};
     document.querySelectorAll('[data-result]').forEach(b=>b.onclick=()=>{
         current=answers[Number(b.dataset.result)];modelIndex=0;
-        $('review-title').textContent=current.step.title+' · '+current.score+'点';
+        $('review-title').textContent=current.step.title+' · '+current.score+(current.step.type==='reading'?'%':'点');
         dialog.showModal();tab('answer');
     });
     dialog.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
@@ -341,7 +355,7 @@ function paintReport(){
         dialog.querySelectorAll('[data-tab]').forEach(b=>{const selected=b.dataset.tab===key;b.classList.toggle('selected',selected);b.setAttribute('aria-pressed',String(selected))});
         const panel=$('review-content'), step=current.step;
         if(key==='answer'){
-            panel.innerHTML=`<div class="review-score"><div><small>${esc(current.label)}</small><strong>${current.score}<small> / 100</small></strong></div><div class="result-meter" role="meter" aria-label="練習スコア" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${current.score}"><i style="width:${current.score}%"></i></div></div><h3>質問</h3><p>${esc(step.prompt)}</p><h3>あなたの回答</h3><p class="review-answer">${esc(current.text||'音声認識なし・未回答')}</p>${current.coverage.length?'<h3>目標表現のカバー率</h3>':''}${current.coverage.map(h=>`<div class="coverage-row"><p>${h.ratio>=.72?'✓':'△'} ${esc(h.target)}</p><small>${Math.round(h.ratio*100)}%</small><div class="result-meter"><i style="width:${Math.round(h.ratio*100)}%"></i></div></div>`).join('')}<button id="go-model" class="primary">模範解答を音読する →</button>`;
+            panel.innerHTML=`<div class="review-score"><div><small>${esc(current.label)}</small><strong>${current.score}<small>${step.type==='reading'?'%':' / 100'}</small></strong></div><div class="result-meter" role="meter" aria-label="練習スコア" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${current.score}"><i style="width:${current.score}%"></i></div></div><h3>採点の内訳</h3>${scoreComponents(current)}${scoreKeywords(current)}<p class="score-disclaimer">${esc(current.note)} 英検公式の配点・合否判定ではありません。</p><h3>質問</h3><p>${esc(step.prompt)}</p><h3>あなたの回答</h3><p class="review-answer">${esc(current.text||'音声認識なし・未回答')}</p>${current.coverage.length?'<h3>目標表現のカバー率</h3>':''}${current.coverage.map(h=>`<div class="coverage-row"><p>${h.ratio>=.72?'✓':'△'} ${esc(h.target)}</p><small>${Math.round(h.ratio*100)}%</small><div class="result-meter"><i style="width:${Math.round(h.ratio*100)}%"></i></div></div>`).join('')}<button id="go-model" class="primary">模範解答を音読する →</button>`;
             $('go-model').onclick=()=>tab('model');return;
         }
         const models=step.type==='reading'?[{en:step.text,ja:passageTranslations[lesson.id]}]:step.question.model_answers;

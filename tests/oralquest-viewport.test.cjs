@@ -38,11 +38,13 @@ const base = process.env.ORALQUEST_TEST_URL || 'http://127.0.0.1:8765/oralquest.
     await fits('#transcript');await control.click();
     await page.waitForFunction(()=>document.querySelector('#control')?.textContent.includes('NEXT'));
     assert.equal(await page.locator('#listen').isDisabled(),true);
-    await control.click();
+    const mission=page.locator('#mission-result');
+    if(await mission.count()){await fits('.mission-actions');assert.ok(await mission.locator('.mission-score-box strong').isVisible());await mission.locator('#mission-next').click();}else await control.click();
    }
    await page.locator('.report').waitFor();await fits('.report-nav');
    assert.equal(await page.locator('.score-row').count(),await page.locator('.score-row [role="meter"]').count());
-   assert.ok(await page.locator('.answer-preview').first().innerText().then(s=>s.includes('reading books')));
+   assert.ok(await page.locator('.answer-preview').first().textContent().then(s=>s.includes('reading books')));
+   if(width>=700&&width>height){const box=await page.locator('.score-list').evaluate(el=>({scroll:el.scrollHeight,height:el.clientHeight}));assert.ok(box.scroll<=box.height+1,JSON.stringify(box));}
    await page.locator('#focus-review').click();assert.ok(await page.locator('#review').evaluate(d=>d.open));await page.locator('#close-review').click();
    await page.locator('[data-result]').first().click();await fits('.report-detail');
    await page.locator('[data-tab="model"]').click();await fits('.report-detail');
