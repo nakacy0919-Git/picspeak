@@ -59,7 +59,7 @@ test('received result cancels first-result watchdog',async()=>{
 test('PowerSlide-style natural mode waits for cue, then final result and natural end',()=>{
  let cue;const host={SpeechSynthesisUtterance:class{constructor(text){this.text=text;}},speechSynthesis:{cancel(){},speak(u){cue=u}}};
  const {session,instances,events}=fixture({mode:'natural',host,deferStop:true});session.start();assert.equal(instances.length,0);assert.equal(cue.text,'Please wait.');cue.onend();assert.equal(instances.length,1);assert.equal(instances[0].continuous,false);
- instances[0].result('The girl is reading.');session.stop();assert.equal(instances[0].stopCalls,1);assert.equal(events.some(e=>e[0]==='done'),false);instances[0].result('The girl is reading a book.');instances[0].end();assert.deepEqual(events.at(-1),['done','The girl is reading a book.']);assert.equal(instances[0].abortCalls,1);
+ instances[0].result('The girl is reading.');session.stop();assert.equal(instances[0].stopCalls,1);assert.equal(events.some(e=>e[0]==='done'),false);instances[0].result('The girl is reading a book.');instances[0].end();assert.deepEqual(events.at(-1),['done','The girl is reading a book.']);assert.equal(instances[0].abortCalls,undefined);
 });
 test('FINISH immediately stops both recognition modes and forcibly releases a stalled recognizer',async()=>{
  for(const mode of ['natural','normal']){
@@ -72,4 +72,9 @@ test('stopping during natural cue prevents delayed microphone start',async()=>{
 test('natural end auto-finalizes without restarting, normal mode uses continuous recognition',()=>{
  const natural=fixture({mode:'natural'});natural.session.start();natural.instances[0].result('Yes, I do.');natural.instances[0].end();assert.deepEqual(natural.events.at(-1),['done','Yes, I do.']);assert.equal(natural.instances.length,1);
  const normal=fixture();normal.session.start();assert.equal(normal.instances[0].continuous,true);normal.session.abort();
+});
+test('ten consecutive natural answers release old callbacks without aborting a completed microphone',()=>{
+ for(let i=0;i<10;i++){
+  const f=fixture({mode:'natural'});f.session.start();const mic=f.instances[0],late=mic.onresult;mic.result('Answer '+i);mic.end();assert.deepEqual(f.events.at(-1),['done','Answer '+i]);assert.equal(mic.abortCalls,undefined);late({results:[[{transcript:'old answer'}]]});assert.deepEqual(f.events.at(-1),['done','Answer '+i]);assert.equal(f.instances.length,1);
+ }
 });
