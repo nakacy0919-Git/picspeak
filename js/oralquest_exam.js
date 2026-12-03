@@ -131,8 +131,12 @@ let master, grade='3', lesson, steps=[], index=0, answers=[], recognition=null, 
 let screen='lobby', galleryPage=0, search='', phase='ready', nextBranch=null, reportPage=0, reportTab='answer';
 let micModeOverride=null;
 let stopReviewAudio=null;
-function micMode(){return micModeOverride||(isAppleMobile(navigator)?'natural':'normal')}
-function retryMicMode(){micModeOverride=micMode()==='natural'?'normal':'natural'}
+export function preferredMicMode(nav,override){return isAppleMobile(nav)?'natural':override||'normal'}
+function micMode(){return preferredMicMode(navigator,micModeOverride)}
+// iOS 27 WebKit bug 321436: cutting recognition can poison subsequent sessions.
+// Never switch an Apple touch device to continuous mode after an empty result.
+function retryMicMode(){micModeOverride=isAppleMobile(navigator)?'natural':micMode()==='natural'?'normal':'natural'}
+function retryGuidance(code){return speechErrorMessage(code)+(isAppleMobile(navigator)&&!['not-allowed','service-not-allowed','unsupported'].includes(code)?'\n文字起こしが繰り返し止まる場合は、Chrome/Safariをアプリ切替画面から完全終了し、開き直してください。再読み込みだけでは復旧しないことがあります。':'')}
 function modeRecognition(){return micMode()==='natural'?window.webkitSpeechRecognition||window.SpeechRecognition:window.SpeechRecognition||window.webkitSpeechRecognition}
 const displayText=()=>[priorText,finalText,interim].filter(Boolean).join(' ').trim();
 function stopAudio(){
@@ -228,7 +232,7 @@ function render(){
     $('control').onclick=()=>{if(prep)advance();else if(phase==='ready')record();else if(phase==='recording')finishAnswer();else if(phase==='finished'){if(nextBranch)openFollowup();else advance()}};
     if($('continue-answer'))$('continue-answer').onclick=()=>{if(phase!=='finished')return;priorText=displayText();finalText='';interim='';nextBranch=null;setPhase('ready');record()};
     if($('skip-answer'))$('skip-answer').onclick=()=>{if(phase==='ready'&&confirm('この回答を未回答として進みますか？')){finalText='';interim='';setPhase('finished');advance()}};
-    if($('reset-mic'))$('reset-mic').onclick=()=>{if(phase==='recording'||phase==='starting'){stopAudio();retryMicMode();setPhase('ready');$('control').textContent='🎙 再接続';$('status').textContent='マイク停止済み';showTranscript('マイクを停止しました。「再接続」を押して、もう一度話してください。');}};
+    if($('reset-mic')){$('reset-mic').textContent=micMode()==='natural'?'録音中止':'マイク再接続';$('reset-mic').onclick=()=>{if(phase==='recording'||phase==='starting'){stopAudio();retryMicMode();setPhase('ready');$('control').textContent='🎙 再接続';$('status').textContent='マイク停止済み';showTranscript(retryGuidance('aborted'));}};}
     const picture=document.querySelector('.picture');if(picture){picture.onload=fitHighlights;fitHighlights();}
     if(prep){speak((index===0?'Hello. Please have a seat. ':'')+s.prompt);countdown(s.seconds,()=>advance());}
     // Like scene reading, model/question playback is user initiated. Do not
@@ -242,9 +246,10 @@ function fitHighlights(){
 }
 function setPhase(value){
     phase=value;const b=$('control');if(!b)return;
-    b.disabled=value==='starting'||value==='finishing';
+    b.disabled=value==='starting'||value==='finishing'||(value==='recording'&&micMode()==='natural');
     b.className=value==='recording'?'danger recording':'primary';
     b.textContent={ready:'🎙 START',starting:'接続中…',recording:'■ FINISH',finishing:'認識結果を確定中…',finished:'NEXT →'}[value];
+    if(value==='recording'&&micMode()==='natural')b.textContent='● 自動判定待ち';
     $('listen').disabled=value!=='ready';
     if($('continue-answer'))$('continue-answer').hidden=value!=='finished'||!displayText();
     if($('reset-mic'))$('reset-mic').hidden=!['recording','starting'].includes(value);
@@ -276,11 +281,12 @@ function record(){
         onText(text){if(!valid())return;finalText=text;if(phase!=='finishing')$('status').textContent='● 文字起こし中';showTranscript(displayText());},
         onReconnect(waiting){if(valid()&&phase!=='finishing')$('status').textContent=waiting?'マイク再接続中 · 話さないでください':'● Speak now!';},
         onDone(text){if(!valid())return;finalText=text;completeAnswer();},
-        onError(code,text){if(!valid())return;run++;recognition=null;active=false;clearInterval(clock);clock=null;finalText='';interim='';if(!['not-allowed','service-not-allowed','audio-capture','unsupported'].includes(code))retryMicMode();setPhase('ready');$('control').textContent='🎙 再試行';$('skip-answer').hidden=false;$('status').textContent='認識を再試行してください';showTranscript(speechErrorMessage(code)+(text?'\n今回の認識途中: '+text:''));}
+        onError(code,text){if(!valid())return;run++;recognition=null;active=false;clearInterval(clock);clock=null;finalText='';interim='';if(!['not-allowed','service-not-allowed','audio-capture','unsupported'].includes(code))retryMicMode();setPhase('ready');$('control').textContent='🎙 再試行';$('skip-answer').hidden=false;$('status').textContent='認識を再試行してください';showTranscript(retryGuidance(code)+(text?'\n今回の認識途中: '+text:''));}
     });recognition=session;session.start();
 }
 function finishAnswer(){
     if(phase!=='recording')return;
+    if(micMode()==='natural'){$('status').textContent='時間終了 · 話すのを止めて自動判定を待ってください';return;}
     clearInterval(clock);clock=null;active=false;
     setPhase('finishing');
     recognition?.stop();
@@ -368,19 +374,19 @@ function paintReport(){
         $('sample').onclick=()=>speak(model.en);
         if(previous){$('practice-text').textContent=previous.text;$('accuracy').textContent=previous.label;}
         $('practice').onclick=()=>{
-            if(reader){$('practice').disabled=true;reader.stop();return;}
+            if(reader){if(micMode()==='natural')return;$('practice').disabled=true;reader.stop();return;}
             silence();
-            $('sample').disabled=true;$('practice').textContent='音読終了';$('accuracy').textContent='';
+            $('sample').disabled=true;$('practice').disabled=micMode()==='natural';$('practice').textContent=micMode()==='natural'?'自動判定待ち':'音読終了';$('accuracy').textContent='';
             $('practice-text').textContent='マイクを接続中…';
             const reset=()=>{reader=null;stopReviewAudio=null;$('sample').disabled=false;$('practice').disabled=false;$('practice').textContent='もう一度音読'};
             const r=createSpeechSession({SR:modeRecognition(),mode:micMode(),host:window,resultTimeout:micMode()==='natural'?45000:12000,
-                onStart(){if(reader===r)$('practice-text').textContent='● Speak now! 英語で音読してください。';},
+                onStart(){if(reader===r)$('practice-text').textContent='● Speak now! 英語で音読してください。読み終えたら静かにして自動判定を待ちます。';},
                 onSignal(signal){if(reader===r&&signal==='stopping')$('practice-text').textContent='マイク停止処理中 · 最終結果を取得しています…';},
                 onText(spoken){if(reader===r)$('practice-text').textContent=spoken;},
                 onDone(spoken){if(reader!==r)return;reset();$('practice-text').textContent=spoken;
                     const accuracy=readingScore(model.en,spoken),prev=history.get(model.en),best=Math.max(prev?.best||0,accuracy),count=(prev?.count||0)+1;
                     const label='Accuracy '+accuracy+'% · 最高 '+best+'% · '+count+'回目';$('accuracy').textContent=label;history.set(model.en,{label,best,count,text:spoken});}
-                ,onError(code,spoken){if(reader!==r)return;reset();if(!['not-allowed','service-not-allowed','audio-capture','unsupported'].includes(code))retryMicMode();$('practice-text').textContent=speechErrorMessage(code)+(spoken?'\n今回の認識途中: '+spoken:'');}
+                ,onError(code,spoken){if(reader!==r)return;reset();if(!['not-allowed','service-not-allowed','audio-capture','unsupported'].includes(code))retryMicMode();$('practice-text').textContent=retryGuidance(code)+(spoken?'\n今回の認識途中: '+spoken:'');}
             });reader=r;stopReviewAudio=()=>{silence();reset();$('practice-text').textContent='録音を中断しました。もう一度音読してください。'};r.start();
         };
     }
