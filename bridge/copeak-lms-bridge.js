@@ -9,8 +9,7 @@
   const mode=hash.get('copeak_mode'),content=hash.get('copeak_content'),level=hash.get('copeak_level');
   const seconds=Number(hash.get('copeak_time'));
   const expected={snapshot:'play.html',mosaic:'play.html',detective:'play.html',oralquest:'play.html',story:'story.html',picflash:'picflash.html'};
-  // Remove the nonsecret launch hint from browser history at startup.
-  history.replaceState(history.state,'',location.pathname+location.search);
+  // Keep nonsecret launch parameters so assigned-mode UI stays active. No token is in the URL.
   const ENDPOINT='https://sxcbudhcxiblpdzpgfep.supabase.co/rest/v1/rpc/picspeak_finish_attempt_v3';
   const API_KEY='sb_publishable_X01jWRkXutwwxhFAud3VwA_UGAYw05l'; // public, NOT service_role
   const cacheKey='copeak-picspeak-pending-v1';
@@ -81,7 +80,7 @@
         metrics:{reading_accuracy:reading,picture_completion:picture,qa1_rating:qa1,qa2_rating:qa2,qa_completion_percent:qaPercent,practice_score:mean,stages_completed:3}};
     }
     if(mode==='snapshot'&&completion==null){notice('確定した達成率を取得できませんでした。',true);return null;}
-    const completionPct=round(completion??0);
+    const completionPct=mode==='snapshot'&&words===0?0:round(completion??0);
     // PicSpeak Score is a raw game-point value, NOT an accuracy/percentage.
     const displayScore=num(document.getElementById('scoreDisplay')?.textContent,1000000);
     return {score_raw:displayScore,score_percent:completionPct,completion_percent:completionPct,word_count:words,wpm,duration_seconds:sec};
@@ -183,6 +182,7 @@
       window.tempSelectedThemeId=content;
       if(mode==='oralquest')await new Promise(r=>setTimeout(r,650));
       await window.startGameWithTheme(content);
+      if(mode==='snapshot'&&!window.currentTheme)throw Error('指定されたSnapshot教材を開けませんでした。');
     }
   }
   // The launch token is never included in the URL. Request it from the exact
@@ -200,6 +200,7 @@
     window.opener.postMessage({type:'copeak-picspeak-ack',assignment_id:assignment},parentOrigin);
     void boot().catch(e=>{notice('課題の開始に失敗しました: '+(e.message||String(e)),true);console.error(e);});
   });
+  notice('Classroomの課題を認証しています。しばらくお待ちください。');
   askParent();
   readyTimer=window.setInterval(()=>{if(!started)askParent();},1300);
   window.setTimeout(()=>{if(!started){window.clearInterval(readyTimer);notice('Classroomの認証がタイムアウトしました。',true);}},30000);
