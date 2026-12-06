@@ -16,7 +16,7 @@
   const cacheKey='copeak-picspeak-pending-v1';
   const VALID_ID=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
   let runCount=0, lastFinished=0, banner;
-  const num=(v,max=100)=>{const n=Number(v);return Number.isFinite(n)?Math.max(0,Math.min(max,n)):null;};
+  const num=(v,max=100)=>{if(v==null||v==='')return null;const n=Number(v);return Number.isFinite(n)?Math.max(0,Math.min(max,n)):null;};
   const round=n=>n==null?null:Math.round(n*100)/100;
   function notice(message,error=false){
     if(!banner){banner=document.createElement('aside');banner.setAttribute('role','status');banner.style.cssText='position:fixed;bottom:12px;left:12px;right:12px;z-index:2147483646;padding:11px 13px;border-radius:11px;color:white;font:700 13px/1.6 system-ui;box-shadow:0 4px 18px #0003;text-align:center';document.body.append(banner);}
@@ -46,7 +46,7 @@
       p_completion_percent:result.completion_percent??null,p_wpm:result.wpm??null,
       p_word_count:result.word_count??null,p_duration_seconds:result.duration_seconds??null,p_metrics:result.metrics??{}};
     runCount++;
-    try{await request(payload);notice('結果を保存しました（'+runCount+'回）。Classroomに戻ると成績を確認できます。');}
+    try{await request(payload);notice('結果を保存しました（'+runCount+'回）。Classroomに戻ると成績を確認できます。');window.opener?.postMessage({type:'copeak-picspeak-saved',assignment_id:assignment},parentOrigin);}
     catch(e){const x=pending();x.push(payload);setPending(x);notice('送信に失敗したため、このタブに結果を一時保存しました。再送が必要です。',true);console.warn('PicSpeak attempt sync failed',e);}
   }
   function pictureResult(){
@@ -80,6 +80,7 @@
         wpm:oralWpm,word_count:num(q?.lmsTotalWords,10000),duration_seconds:null,
         metrics:{reading_accuracy:reading,picture_completion:picture,qa1_rating:qa1,qa2_rating:qa2,qa_completion_percent:qaPercent,practice_score:mean,stages_completed:3}};
     }
+    if(mode==='snapshot'&&completion==null){notice('確定した達成率を取得できませんでした。',true);return null;}
     const completionPct=round(completion??0);
     // PicSpeak Score is a raw game-point value, NOT an accuracy/percentage.
     const displayScore=num(document.getElementById('scoreDisplay')?.textContent,1000000);
@@ -152,6 +153,27 @@
           try{const result=pictureResult();if(result)void save(result);}
           catch(e){notice('ORAL QUESTの結果取得に失敗しました。',true);console.error(e);}
           return response;
+        };
+      }else if(mode==='snapshot'){
+        // Snapshot now finalizes speech asynchronously. Capture only after the
+        // confirmed transcript is rescored, never during the support practice.
+        const finish=window.finishGameAndShowResult;
+        const start=window.startGameWithTheme;
+        let generation=0,submitted=-1,finishing=false;
+        window.startGameWithTheme=function(id,...args){
+          generation++;
+          return start.call(this,id,...args);
+        };
+        window.finishGameAndShowResult=async function(...args){
+          const eligible=!window.psSupportPractice && window.appState?.selectedMode==='snapshot' &&
+            window.appState?.selectedLevel===level && String(window.tempSelectedThemeId)===content;
+          if(!eligible || finishing || submitted===generation)return eligible?undefined:finish.apply(this,args);
+          const current=generation;finishing=true;
+          try{
+            const out=await finish.apply(this,args);
+            if(current===generation){const result=pictureResult();if(result){submitted=current;void save(result);}}
+            return out;
+          }finally{finishing=false;}
         };
       }else{
         wrap('finishGameAndShowResult',pictureResult);
