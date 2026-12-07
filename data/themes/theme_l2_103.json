@@ -20,9 +20,202 @@
           "ja": "数",
           "type": "detail",
           "points": 10
+        },
+        {
+          "text": "show",
+          "ja": "示す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "high",
+          "ja": "高い",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "low",
+          "ja": "低い",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "more",
+          "ja": "より多い",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "less",
+          "ja": "より少ない",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "most",
+          "ja": "最も多い",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "least",
+          "ja": "最も少ない",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "compare",
+          "ja": "比べる",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "line",
+          "ja": "線",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "learner",
+          "ja": "受講者",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "course",
+          "ja": "講座",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "year",
+          "ja": "年",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "rise",
+          "ja": "上がる",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "fall",
+          "ja": "下がる",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "start",
+          "ja": "始まる",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "end",
+          "ja": "終わる",
+          "type": "object",
+          "points": 10
         }
       ],
-      "chunks": [],
+      "chunks": [
+        {
+          "text": "this chart shows",
+          "ja": "このグラフは〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the highest number",
+          "ja": "最も多い数",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the lowest number",
+          "ja": "最も少ない数",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "more than",
+          "ja": "〜より多い",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "fewer than",
+          "ja": "〜より少ない",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "look at the chart",
+          "ja": "グラフを見る",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in total",
+          "ja": "合計で",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the same as",
+          "ja": "〜と同じ",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "go up",
+          "ja": "上がる",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "go down",
+          "ja": "下がる",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "twenty learners",
+          "ja": "20人の受講者",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "eighty learners",
+          "ja": "80人の受講者",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in 2020",
+          "ja": "2020年に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in 2024",
+          "ja": "2024年に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "from twenty to eighty",
+          "ja": "20から80へ",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "at the end",
+          "ja": "最後に",
+          "type": "detail",
+          "points": 20
+        }
+      ],
       "sentences": [
         {
           "text": "This chart shows online course enrolment.",
@@ -71,9 +264,214 @@
           "ja": "数",
           "type": "detail",
           "points": 10
+        },
+        {
+          "text": "graph",
+          "ja": "グラフ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "figure",
+          "ja": "数値",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "data",
+          "ja": "データ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "difference",
+          "ja": "差",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "overall",
+          "ja": "全体として",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "average",
+          "ja": "平均",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "total",
+          "ja": "合計",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "approximately",
+          "ja": "約",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "comparison",
+          "ja": "比較",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "category",
+          "ja": "項目",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "enrolment",
+          "ja": "受講登録",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "increase",
+          "ja": "増える",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "decrease",
+          "ja": "減る",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "trend",
+          "ja": "傾向",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "peak",
+          "ja": "最高値",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "drop",
+          "ja": "減少",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "gradual",
+          "ja": "徐々の",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "steady",
+          "ja": "着実な",
+          "type": "object",
+          "points": 10
         }
       ],
-      "chunks": [],
+      "chunks": [
+        {
+          "text": "the graph illustrates",
+          "ja": "グラフは〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "according to the chart",
+          "ja": "グラフによると",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "compared with",
+          "ja": "〜と比較して",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in comparison with",
+          "ja": "〜と比較して",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the difference between",
+          "ja": "〜の間の差",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the overall pattern",
+          "ja": "全体の傾向",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "slightly higher than",
+          "ja": "〜よりわずかに高い",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the figure for",
+          "ja": "〜の数値",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "a line graph",
+          "ja": "折れ線グラフ",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the number of learners",
+          "ja": "受講者数",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "increase from twenty to eighty",
+          "ja": "20から80へ増える",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "fall from fifty to forty-five",
+          "ja": "50から45へ減る",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "rise sharply",
+          "ja": "急上昇する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "a slight decrease",
+          "ja": "わずかな減少",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "reach a peak of eighty",
+          "ja": "80の最高値に達する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "between 2020 and 2024",
+          "ja": "2020年から2024年の間",
+          "type": "detail",
+          "points": 20
+        }
+      ],
       "sentences": [
         {
           "text": "There were twenty learners in 2020.",
@@ -122,9 +520,214 @@
           "ja": "数",
           "type": "detail",
           "points": 10
+        },
+        {
+          "text": "illustrate",
+          "ja": "示す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "indicate",
+          "ja": "示す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "represent",
+          "ja": "表す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "account",
+          "ja": "占める",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "respectively",
+          "ja": "それぞれ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "roughly",
+          "ja": "およそ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "approximately",
+          "ja": "約",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "notably",
+          "ja": "特に",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "whereas",
+          "ja": "〜である一方",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "significant",
+          "ja": "顕著な",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "decline",
+          "ja": "減少",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "surge",
+          "ja": "急増",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "dip",
+          "ja": "一時的な減少",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "fourfold",
+          "ja": "4倍",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "upward",
+          "ja": "上向きの",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "recover",
+          "ja": "回復する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "fluctuate",
+          "ja": "変動する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "marked",
+          "ja": "顕著な",
+          "type": "object",
+          "points": 10
         }
       ],
-      "chunks": [],
+      "chunks": [
+        {
+          "text": "the data indicate that",
+          "ja": "データは〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the main feature is",
+          "ja": "主な特徴は〜",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "it is evident that",
+          "ja": "〜は明らかである",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in contrast to",
+          "ja": "〜とは対照的に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "by comparison",
+          "ja": "比較すると",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the corresponding figure",
+          "ja": "対応する数値",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "roughly equivalent to",
+          "ja": "およそ〜に相当する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "with regard to",
+          "ja": "〜に関して",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "an upward trend",
+          "ja": "上昇傾向",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "rise fourfold",
+          "ja": "4倍に増える",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "a temporary dip",
+          "ja": "一時的な落ち込み",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "experience a slight decline",
+          "ja": "わずかな減少を経験する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "recover sharply",
+          "ja": "急速に回復する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the figure peaked at eighty",
+          "ja": "数値は80で最高となった",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "a net increase of sixty",
+          "ja": "差し引き60の増加",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "despite a slight decline",
+          "ja": "わずかな減少にもかかわらず",
+          "type": "detail",
+          "points": 20
+        }
+      ],
       "sentences": [
         {
           "text": "Enrolment rose fourfold between 2020 and 2024.",

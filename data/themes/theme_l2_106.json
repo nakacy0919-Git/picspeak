@@ -12,7 +12,7 @@
         {
           "text": "table",
           "ja": "表",
-          "type": "detail",
+          "type": "object",
           "points": 10
         },
         {
@@ -20,9 +20,202 @@
           "ja": "数",
           "type": "detail",
           "points": 10
+        },
+        {
+          "text": "show",
+          "ja": "示す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "high",
+          "ja": "高い",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "low",
+          "ja": "低い",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "more",
+          "ja": "より多い",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "less",
+          "ja": "より少ない",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "most",
+          "ja": "最も多い",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "least",
+          "ja": "最も少ない",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "compare",
+          "ja": "比べる",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "museum",
+          "ja": "博物館",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "history",
+          "ja": "歴史",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "science",
+          "ja": "科学",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "art",
+          "ja": "美術",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "visitor",
+          "ja": "入館者",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "thousand",
+          "ja": "千",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "year",
+          "ja": "年",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "double",
+          "ja": "2倍になる",
+          "type": "object",
+          "points": 10
         }
       ],
-      "chunks": [],
+      "chunks": [
+        {
+          "text": "this table shows",
+          "ja": "この表は〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the highest number",
+          "ja": "最も多い数",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the lowest number",
+          "ja": "最も少ない数",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "more than",
+          "ja": "〜より多い",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "fewer than",
+          "ja": "〜より少ない",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "look at the table",
+          "ja": "表を見る",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in total",
+          "ja": "合計で",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the same as",
+          "ja": "〜と同じ",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "history museum",
+          "ja": "歴史博物館",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "science museum",
+          "ja": "科学館",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "art museum",
+          "ja": "美術館",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in 2020",
+          "ja": "2020年に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in 2025",
+          "ja": "2025年に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the most visitors",
+          "ja": "最多の入館者",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the fewest visitors",
+          "ja": "最少の入館者",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "one hundred eighty thousand",
+          "ja": "18万人",
+          "type": "detail",
+          "points": 20
+        }
+      ],
       "sentences": [
         {
           "text": "This table shows museum attendance.",
@@ -63,7 +256,7 @@
         {
           "text": "table",
           "ja": "表",
-          "type": "detail",
+          "type": "object",
           "points": 10
         },
         {
@@ -71,12 +264,198 @@
           "ja": "数",
           "type": "detail",
           "points": 10
+        },
+        {
+          "text": "figure",
+          "ja": "数値",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "data",
+          "ja": "データ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "difference",
+          "ja": "差",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "overall",
+          "ja": "全体として",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "average",
+          "ja": "平均",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "total",
+          "ja": "合計",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "approximately",
+          "ja": "約",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "comparison",
+          "ja": "比較",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "category",
+          "ja": "項目",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "attendance",
+          "ja": "入館者数",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "row",
+          "ja": "行",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "column",
+          "ja": "列",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "increase",
+          "ja": "増加",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "double",
+          "ja": "倍増する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "rank",
+          "ja": "順位",
+          "type": "object",
+          "points": 10
         }
       ],
       "chunks": [
         {
           "text": "the most",
           "ja": "最も",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the table illustrates",
+          "ja": "表は〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "according to the table",
+          "ja": "表によると",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "compared with",
+          "ja": "〜と比較して",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in comparison with",
+          "ja": "〜と比較して",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the difference between",
+          "ja": "〜の間の差",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the overall pattern",
+          "ja": "全体の傾向",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "slightly higher than",
+          "ja": "〜よりわずかに高い",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the figure for",
+          "ja": "〜の数値",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the table shows",
+          "ja": "表は〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the number of museum visitors",
+          "ja": "博物館の入館者数",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "double from ninety to one hundred eighty thousand",
+          "ja": "9万人から18万人に倍増する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "increase by twenty-five percent",
+          "ja": "25%増加する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "all three museums",
+          "ja": "3館すべて",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the most visited museum",
+          "ja": "最も訪問者の多い館",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the highest figure",
+          "ja": "最も高い数値",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "compared with 2020",
+          "ja": "2020年と比較して",
           "type": "detail",
           "points": 20
         }
@@ -129,12 +508,216 @@
           "ja": "数",
           "type": "detail",
           "points": 10
+        },
+        {
+          "text": "illustrate",
+          "ja": "示す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "indicate",
+          "ja": "示す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "represent",
+          "ja": "表す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "account",
+          "ja": "占める",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "respectively",
+          "ja": "それぞれ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "roughly",
+          "ja": "およそ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "approximately",
+          "ja": "約",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "notably",
+          "ja": "特に",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "whereas",
+          "ja": "〜である一方",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "significant",
+          "ja": "顕著な",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "attendance",
+          "ja": "入館者数",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "absolute",
+          "ja": "絶対的な",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "relative",
+          "ja": "相対的な",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "growth",
+          "ja": "増加",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "surpass",
+          "ja": "上回る",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "ranking",
+          "ja": "順位",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "identical",
+          "ja": "同一の",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "proportional",
+          "ja": "割合に関する",
+          "type": "object",
+          "points": 10
         }
       ],
       "chunks": [
         {
           "text": "the most",
           "ja": "最も",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the data indicate that",
+          "ja": "データは〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the main feature is",
+          "ja": "主な特徴は〜",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "it is evident that",
+          "ja": "〜は明らかである",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in contrast to",
+          "ja": "〜とは対照的に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "by comparison",
+          "ja": "比較すると",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the corresponding figure",
+          "ja": "対応する数値",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "roughly equivalent to",
+          "ja": "およそ〜に相当する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "with regard to",
+          "ja": "〜に関して",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the largest absolute increase",
+          "ja": "最大の実数増加",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "experience identical percentage growth",
+          "ja": "同じ増加率を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "overtake the history museum",
+          "ja": "歴史博物館を追い抜く",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "record an increase of ninety thousand",
+          "ja": "9万人の増加を記録する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the lowest attendance",
+          "ja": "最少の入館者数",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "a twofold increase",
+          "ja": "2倍の増加",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the figures are given in thousands",
+          "ja": "数値は千単位で示される",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in terms of visitor numbers",
+          "ja": "入館者数の観点で",
           "type": "detail",
           "points": 20
         }

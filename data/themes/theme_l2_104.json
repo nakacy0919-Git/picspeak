@@ -20,9 +20,190 @@
           "ja": "数",
           "type": "detail",
           "points": 10
+        },
+        {
+          "text": "show",
+          "ja": "示す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "high",
+          "ja": "高い",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "low",
+          "ja": "低い",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "more",
+          "ja": "より多い",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "less",
+          "ja": "より少ない",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "most",
+          "ja": "最も多い",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "least",
+          "ja": "最も少ない",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "compare",
+          "ja": "比べる",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "city",
+          "ja": "都市",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "energy",
+          "ja": "エネルギー",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "electricity",
+          "ja": "電力",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "percent",
+          "ja": "パーセント",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "change",
+          "ja": "変化",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "increase",
+          "ja": "増加",
+          "type": "object",
+          "points": 10
         }
       ],
-      "chunks": [],
+      "chunks": [
+        {
+          "text": "this chart shows",
+          "ja": "このグラフは〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the highest number",
+          "ja": "最も多い数",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the lowest number",
+          "ja": "最も少ない数",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "more than",
+          "ja": "〜より多い",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "less than",
+          "ja": "〜より少ない",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "look at the chart",
+          "ja": "グラフを見る",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in total",
+          "ja": "合計で",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the same as",
+          "ja": "〜と同じ",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "City A",
+          "ja": "A市",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "City B",
+          "ja": "B市",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "City C",
+          "ja": "C市",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in 2020",
+          "ja": "2020年に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in 2025",
+          "ja": "2025年に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "sixty percent",
+          "ja": "60%",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "all three cities",
+          "ja": "3都市すべて",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "go up",
+          "ja": "増える",
+          "type": "detail",
+          "points": 20
+        }
+      ],
       "sentences": [
         {
           "text": "This chart shows renewable energy use.",
@@ -71,9 +252,214 @@
           "ja": "数",
           "type": "detail",
           "points": 10
+        },
+        {
+          "text": "graph",
+          "ja": "グラフ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "figure",
+          "ja": "数値",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "data",
+          "ja": "データ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "difference",
+          "ja": "差",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "overall",
+          "ja": "全体として",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "average",
+          "ja": "平均",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "total",
+          "ja": "合計",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "approximately",
+          "ja": "約",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "comparison",
+          "ja": "比較",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "category",
+          "ja": "項目",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "renewable",
+          "ja": "再生可能な",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "share",
+          "ja": "割合",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "percentage",
+          "ja": "割合",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "growth",
+          "ja": "増加",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "leader",
+          "ja": "首位",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "gap",
+          "ja": "差",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "initial",
+          "ja": "当初の",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "final",
+          "ja": "最終の",
+          "type": "object",
+          "points": 10
         }
       ],
-      "chunks": [],
+      "chunks": [
+        {
+          "text": "the graph illustrates",
+          "ja": "グラフは〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "according to the chart",
+          "ja": "グラフによると",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "compared with",
+          "ja": "〜と比較して",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in comparison with",
+          "ja": "〜と比較して",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the difference between",
+          "ja": "〜の間の差",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the overall pattern",
+          "ja": "全体の傾向",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "slightly higher than",
+          "ja": "〜よりわずかに高い",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the figure for",
+          "ja": "〜の数値",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "renewable energy",
+          "ja": "再生可能エネルギー",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "share of electricity",
+          "ja": "電力の割合",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "rise from twenty to forty-five percent",
+          "ja": "20%から45%へ上昇",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the highest percentage",
+          "ja": "最も高い割合",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "an increase of ten percentage points",
+          "ja": "10ポイントの増加",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "compare the three cities",
+          "ja": "3都市を比較する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "remain the leader",
+          "ja": "首位を維持する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "increase in every city",
+          "ja": "すべての都市で増える",
+          "type": "detail",
+          "points": 20
+        }
+      ],
       "sentences": [
         {
           "text": "All three cities show an increase.",
@@ -122,9 +508,214 @@
           "ja": "数",
           "type": "detail",
           "points": 10
+        },
+        {
+          "text": "illustrate",
+          "ja": "示す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "indicate",
+          "ja": "示す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "represent",
+          "ja": "表す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "account",
+          "ja": "占める",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "respectively",
+          "ja": "それぞれ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "roughly",
+          "ja": "およそ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "approximately",
+          "ja": "約",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "notably",
+          "ja": "特に",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "whereas",
+          "ja": "〜である一方",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "significant",
+          "ja": "顕著な",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "percentage point",
+          "ja": "パーセントポイント",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "outpace",
+          "ja": "上回る",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "adoption",
+          "ja": "導入",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "substantial",
+          "ja": "大幅な",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "modest",
+          "ja": "小幅な",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "narrow",
+          "ja": "縮める",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "record",
+          "ja": "記録する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "proportion",
+          "ja": "割合",
+          "type": "object",
+          "points": 10
         }
       ],
-      "chunks": [],
+      "chunks": [
+        {
+          "text": "the data indicate that",
+          "ja": "データは〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the main feature is",
+          "ja": "主な特徴は〜",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "it is evident that",
+          "ja": "〜は明らかである",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in contrast to",
+          "ja": "〜とは対照的に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "by comparison",
+          "ja": "比較すると",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the corresponding figure",
+          "ja": "対応する数値",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "roughly equivalent to",
+          "ja": "およそ〜に相当する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "with regard to",
+          "ja": "〜に関して",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "record the largest increase",
+          "ja": "最大の増加を記録する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "twenty-five percentage points",
+          "ja": "25ポイント",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "narrow the gap",
+          "ja": "差を縮める",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "remain in first place",
+          "ja": "首位を維持する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "a modest rise",
+          "ja": "小幅な上昇",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "a substantial increase",
+          "ja": "大幅な上昇",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the proportion of renewable electricity",
+          "ja": "再生可能電力の割合",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "outperform City B",
+          "ja": "B市を上回る",
+          "type": "detail",
+          "points": 20
+        }
+      ],
       "sentences": [
         {
           "text": "City A recorded the largest increase, at 25 percentage points.",

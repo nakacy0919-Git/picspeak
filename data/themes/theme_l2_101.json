@@ -20,12 +20,204 @@
           "ja": "パーセント",
           "type": "detail",
           "points": 10
+        },
+        {
+          "text": "show",
+          "ja": "示す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "number",
+          "ja": "数",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "high",
+          "ja": "高い",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "low",
+          "ja": "低い",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "more",
+          "ja": "より多い",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "less",
+          "ja": "より少ない",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "most",
+          "ja": "最も多い",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "least",
+          "ja": "最も少ない",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "compare",
+          "ja": "比べる",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "bus",
+          "ja": "バス",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "walk",
+          "ja": "歩く",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "bicycle",
+          "ja": "自転車",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "car",
+          "ja": "車",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "student",
+          "ja": "生徒",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "choice",
+          "ja": "選択",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "half",
+          "ja": "半分",
+          "type": "object",
+          "points": 10
         }
       ],
       "chunks": [
         {
           "text": "the most",
           "ja": "最も",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "this chart shows",
+          "ja": "このグラフは〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the highest number",
+          "ja": "最も多い数",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the lowest number",
+          "ja": "最も少ない数",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "more than",
+          "ja": "〜より多い",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "less than",
+          "ja": "〜より少ない",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "look at the chart",
+          "ja": "グラフを見る",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in total",
+          "ja": "合計で",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the same as",
+          "ja": "〜と同じ",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "by bus",
+          "ja": "バスで",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "on foot",
+          "ja": "徒歩で",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "by bicycle",
+          "ja": "自転車で",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "by car",
+          "ja": "車で",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "forty percent",
+          "ja": "40%",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "ten percent",
+          "ja": "10%",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the most popular choice",
+          "ja": "最も人気の選択",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the smallest group",
+          "ja": "最も小さい集団",
           "type": "detail",
           "points": 20
         }
@@ -78,9 +270,214 @@
           "ja": "パーセント",
           "type": "detail",
           "points": 10
+        },
+        {
+          "text": "graph",
+          "ja": "グラフ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "figure",
+          "ja": "数値",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "data",
+          "ja": "データ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "difference",
+          "ja": "差",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "overall",
+          "ja": "全体として",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "average",
+          "ja": "平均",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "total",
+          "ja": "合計",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "approximately",
+          "ja": "約",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "comparison",
+          "ja": "比較",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "category",
+          "ja": "項目",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "share",
+          "ja": "割合",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "proportion",
+          "ja": "割合",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "percentage",
+          "ja": "百分率",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "transport",
+          "ja": "交通手段",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "cycling",
+          "ja": "自転車利用",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "popular",
+          "ja": "人気のある",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "twice",
+          "ja": "2倍",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "quarter",
+          "ja": "4分の1",
+          "type": "object",
+          "points": 10
         }
       ],
-      "chunks": [],
+      "chunks": [
+        {
+          "text": "the graph illustrates",
+          "ja": "グラフは〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "according to the chart",
+          "ja": "グラフによると",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "compared with",
+          "ja": "〜と比較して",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in comparison with",
+          "ja": "〜と比較して",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the difference between",
+          "ja": "〜の間の差",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the overall pattern",
+          "ja": "全体の傾向",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "slightly higher than",
+          "ja": "〜よりわずかに高い",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the figure for",
+          "ja": "〜の数値",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "a pie chart",
+          "ja": "円グラフ",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the percentage of students",
+          "ja": "生徒の割合",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "travel by bus",
+          "ja": "バスで通学する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "make up forty percent",
+          "ja": "40%を占める",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "twice as many as",
+          "ja": "〜の2倍の人数",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the largest share",
+          "ja": "最大の割合",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the smallest proportion",
+          "ja": "最小の割合",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "seventy percent in total",
+          "ja": "合計70%",
+          "type": "detail",
+          "points": 20
+        }
+      ],
       "sentences": [
         {
           "text": "Forty percent of students travel by bus.",
@@ -129,9 +526,214 @@
           "ja": "パーセント",
           "type": "detail",
           "points": 10
+        },
+        {
+          "text": "illustrate",
+          "ja": "示す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "indicate",
+          "ja": "示す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "represent",
+          "ja": "表す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "account",
+          "ja": "占める",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "respectively",
+          "ja": "それぞれ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "roughly",
+          "ja": "およそ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "approximately",
+          "ja": "約",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "notably",
+          "ja": "特に",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "whereas",
+          "ja": "〜である一方",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "significant",
+          "ja": "顕著な",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "distribution",
+          "ja": "分布",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "mode",
+          "ja": "手段",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "constitute",
+          "ja": "構成する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "comprise",
+          "ja": "占める",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "predominant",
+          "ja": "主な",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "combined",
+          "ja": "合計した",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "minority",
+          "ja": "少数",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "fraction",
+          "ja": "割合",
+          "type": "object",
+          "points": 10
         }
       ],
-      "chunks": [],
+      "chunks": [
+        {
+          "text": "the data indicate that",
+          "ja": "データは〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the main feature is",
+          "ja": "主な特徴は〜",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "it is evident that",
+          "ja": "〜は明らかである",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in contrast to",
+          "ja": "〜とは対照的に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "by comparison",
+          "ja": "比較すると",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the corresponding figure",
+          "ja": "対応する数値",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "roughly equivalent to",
+          "ja": "およそ〜に相当する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "with regard to",
+          "ja": "〜に関して",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "account for forty percent",
+          "ja": "40%を占める",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "constitute forty percent",
+          "ja": "40%を占める",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "represent the largest share",
+          "ja": "最大の割合を占める",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "twice the share of cycling",
+          "ja": "自転車の割合の2倍",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the combined share of bus travel and walking",
+          "ja": "バスと徒歩を合わせた割合",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "only one in ten",
+          "ja": "10人に1人だけ",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the least common mode of transport",
+          "ja": "最も少ない交通手段",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "three out of ten",
+          "ja": "10人中3人",
+          "type": "detail",
+          "points": 20
+        }
+      ],
       "sentences": [
         {
           "text": "Bus travel accounts for 40 percent, twice the share of cycling.",

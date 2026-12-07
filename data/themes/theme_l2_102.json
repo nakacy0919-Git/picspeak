@@ -20,12 +20,204 @@
           "ja": "数",
           "type": "detail",
           "points": 10
+        },
+        {
+          "text": "show",
+          "ja": "示す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "high",
+          "ja": "高い",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "low",
+          "ja": "低い",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "more",
+          "ja": "より多い",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "less",
+          "ja": "より少ない",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "most",
+          "ja": "最も多い",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "least",
+          "ja": "最も少ない",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "compare",
+          "ja": "比べる",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "library",
+          "ja": "図書館",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "visitor",
+          "ja": "利用者",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "visit",
+          "ja": "訪れる",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Monday",
+          "ja": "月曜日",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Tuesday",
+          "ja": "火曜日",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Wednesday",
+          "ja": "水曜日",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Thursday",
+          "ja": "木曜日",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Friday",
+          "ja": "金曜日",
+          "type": "object",
+          "points": 10
         }
       ],
       "chunks": [
         {
           "text": "the most",
           "ja": "最も",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "this chart shows",
+          "ja": "このグラフは〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the highest number",
+          "ja": "最も多い数",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the lowest number",
+          "ja": "最も少ない数",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "more than",
+          "ja": "〜より多い",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "fewer than",
+          "ja": "〜より少ない",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "look at the chart",
+          "ja": "グラフを見る",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in total",
+          "ja": "合計で",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the same as",
+          "ja": "〜と同じ",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "on Monday",
+          "ja": "月曜日に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "on Friday",
+          "ja": "金曜日に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "forty visitors",
+          "ja": "40人の利用者",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "one hundred visitors",
+          "ja": "100人の利用者",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "visit the library",
+          "ja": "図書館を利用する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the busiest day",
+          "ja": "最も混む日",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the quietest day",
+          "ja": "最も空いている日",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "more visitors",
+          "ja": "より多くの利用者",
           "type": "detail",
           "points": 20
         }
@@ -78,9 +270,214 @@
           "ja": "数",
           "type": "detail",
           "points": 10
+        },
+        {
+          "text": "graph",
+          "ja": "グラフ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "figure",
+          "ja": "数値",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "data",
+          "ja": "データ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "difference",
+          "ja": "差",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "overall",
+          "ja": "全体として",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "average",
+          "ja": "平均",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "total",
+          "ja": "合計",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "approximately",
+          "ja": "約",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "comparison",
+          "ja": "比較",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "category",
+          "ja": "項目",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "bar",
+          "ja": "棒",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "weekly",
+          "ja": "週ごとの",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "attendance",
+          "ja": "来館者数",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "weekday",
+          "ja": "平日",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "increase",
+          "ja": "増加",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "decrease",
+          "ja": "減少",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "peak",
+          "ja": "最高値",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "record",
+          "ja": "記録する",
+          "type": "object",
+          "points": 10
         }
       ],
-      "chunks": [],
+      "chunks": [
+        {
+          "text": "the graph illustrates",
+          "ja": "グラフは〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "according to the chart",
+          "ja": "グラフによると",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "compared with",
+          "ja": "〜と比較して",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in comparison with",
+          "ja": "〜と比較して",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the difference between",
+          "ja": "〜の間の差",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the overall pattern",
+          "ja": "全体の傾向",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "slightly higher than",
+          "ja": "〜よりわずかに高い",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the figure for",
+          "ja": "〜の数値",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "a bar chart",
+          "ja": "棒グラフ",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the number of visitors",
+          "ja": "利用者数",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "at the beginning of the week",
+          "ja": "週の初めに",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "toward the end of the week",
+          "ja": "週の終わりに向けて",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "reach one hundred",
+          "ja": "100人に達する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "fall by ten",
+          "ja": "10人減る",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "rise by thirty",
+          "ja": "30人増える",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "twice as many",
+          "ja": "2倍の人数",
+          "type": "detail",
+          "points": 20
+        }
+      ],
       "sentences": [
         {
           "text": "Forty people visit on Monday.",
@@ -129,9 +526,208 @@
           "ja": "数",
           "type": "detail",
           "points": 10
+        },
+        {
+          "text": "illustrate",
+          "ja": "示す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "indicate",
+          "ja": "示す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "represent",
+          "ja": "表す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "account",
+          "ja": "占める",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "respectively",
+          "ja": "それぞれ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "roughly",
+          "ja": "およそ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "approximately",
+          "ja": "約",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "notably",
+          "ja": "特に",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "whereas",
+          "ja": "〜である一方",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "significant",
+          "ja": "顕著な",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "fluctuation",
+          "ja": "変動",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "attendance",
+          "ja": "来館者数",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "variation",
+          "ja": "変化",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "upward",
+          "ja": "上向きの",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "maximum",
+          "ja": "最大値",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "minimum",
+          "ja": "最小値",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "notable",
+          "ja": "顕著な",
+          "type": "object",
+          "points": 10
         }
       ],
-      "chunks": [],
+      "chunks": [
+        {
+          "text": "the data indicate that",
+          "ja": "データは〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the main feature is",
+          "ja": "主な特徴は〜",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "it is evident that",
+          "ja": "〜は明らかである",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in contrast to",
+          "ja": "〜とは対照的に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "by comparison",
+          "ja": "比較すると",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the corresponding figure",
+          "ja": "対応する数値",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "roughly equivalent to",
+          "ja": "およそ〜に相当する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "with regard to",
+          "ja": "〜に関して",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "record the highest attendance",
+          "ja": "最多の来館者数を記録する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "register fifty visitors",
+          "ja": "50人の利用者を記録する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "two and a half times",
+          "ja": "2.5倍",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "a temporary decline",
+          "ja": "一時的な減少",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "an overall upward pattern",
+          "ja": "全体として上昇傾向",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the lowest turnout",
+          "ja": "最少の来館者数",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "a difference of sixty visitors",
+          "ja": "60人の差",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "peak on Friday",
+          "ja": "金曜日に最高となる",
+          "type": "detail",
+          "points": 20
+        }
+      ],
       "sentences": [
         {
           "text": "The number of visitors on Friday is two and a half times that on Monday.",

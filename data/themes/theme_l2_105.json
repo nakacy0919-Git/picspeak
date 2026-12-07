@@ -20,9 +20,202 @@
           "ja": "数",
           "type": "detail",
           "points": 10
+        },
+        {
+          "text": "show",
+          "ja": "示す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "high",
+          "ja": "高い",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "low",
+          "ja": "低い",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "more",
+          "ja": "より多い",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "less",
+          "ja": "より少ない",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "most",
+          "ja": "最も多い",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "least",
+          "ja": "最も少ない",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "compare",
+          "ja": "比べる",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "book",
+          "ja": "本",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "digital",
+          "ja": "電子の",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "printed",
+          "ja": "印刷された",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "sales",
+          "ja": "販売数",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "sell",
+          "ja": "売る",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "year",
+          "ja": "年",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "thousand",
+          "ja": "千",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "change",
+          "ja": "変化",
+          "type": "object",
+          "points": 10
         }
       ],
-      "chunks": [],
+      "chunks": [
+        {
+          "text": "this chart shows",
+          "ja": "このグラフは〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the highest number",
+          "ja": "最も多い数",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the lowest number",
+          "ja": "最も少ない数",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "more than",
+          "ja": "〜より多い",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "fewer than",
+          "ja": "〜より少ない",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "look at the chart",
+          "ja": "グラフを見る",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in total",
+          "ja": "合計で",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the same as",
+          "ja": "〜と同じ",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "digital books",
+          "ja": "電子書籍",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "printed books",
+          "ja": "紙の本",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "go up",
+          "ja": "増加する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "go down",
+          "ja": "減少する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "seventy thousand",
+          "ja": "7万冊",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "thirty thousand",
+          "ja": "3万冊",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in 2023",
+          "ja": "2023年に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "more books",
+          "ja": "より多くの本",
+          "type": "detail",
+          "points": 20
+        }
+      ],
       "sentences": [
         {
           "text": "This chart shows digital and printed books.",
@@ -71,9 +264,214 @@
           "ja": "数",
           "type": "detail",
           "points": 10
+        },
+        {
+          "text": "graph",
+          "ja": "グラフ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "figure",
+          "ja": "数値",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "data",
+          "ja": "データ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "difference",
+          "ja": "差",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "overall",
+          "ja": "全体として",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "average",
+          "ja": "平均",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "total",
+          "ja": "合計",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "approximately",
+          "ja": "約",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "comparison",
+          "ja": "比較",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "category",
+          "ja": "項目",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "trend",
+          "ja": "傾向",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "increase",
+          "ja": "増加",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "decrease",
+          "ja": "減少",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "opposite",
+          "ja": "反対の",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "decline",
+          "ja": "減少",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "rise",
+          "ja": "増える",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "overtake",
+          "ja": "追い抜く",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "period",
+          "ja": "期間",
+          "type": "object",
+          "points": 10
         }
       ],
-      "chunks": [],
+      "chunks": [
+        {
+          "text": "the graph illustrates",
+          "ja": "グラフは〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "according to the chart",
+          "ja": "グラフによると",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "compared with",
+          "ja": "〜と比較して",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in comparison with",
+          "ja": "〜と比較して",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the difference between",
+          "ja": "〜の間の差",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the overall pattern",
+          "ja": "全体の傾向",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "slightly higher than",
+          "ja": "〜よりわずかに高い",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the figure for",
+          "ja": "〜の数値",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "book sales",
+          "ja": "書籍販売数",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "two lines",
+          "ja": "2本の線",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "increase by fifty thousand",
+          "ja": "5万冊増加する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "fall by fifty thousand",
+          "ja": "5万冊減少する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "opposite trends",
+          "ja": "反対の傾向",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "more than printed books",
+          "ja": "紙の本より多い",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "throughout the period",
+          "ja": "期間を通して",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "reach seventy thousand",
+          "ja": "7万冊に達する",
+          "type": "detail",
+          "points": 20
+        }
+      ],
       "sentences": [
         {
           "text": "Printed book sales go down.",
@@ -122,9 +520,208 @@
           "ja": "数",
           "type": "detail",
           "points": 10
+        },
+        {
+          "text": "illustrate",
+          "ja": "示す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "indicate",
+          "ja": "示す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "represent",
+          "ja": "表す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "account",
+          "ja": "占める",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "respectively",
+          "ja": "それぞれ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "roughly",
+          "ja": "およそ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "approximately",
+          "ja": "約",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "notably",
+          "ja": "特に",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "whereas",
+          "ja": "〜である一方",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "significant",
+          "ja": "顕著な",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "divergent",
+          "ja": "異なる方向の",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "converge",
+          "ja": "近づく",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "surpass",
+          "ja": "上回る",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "reverse",
+          "ja": "逆転する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "trajectory",
+          "ja": "推移",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "steady",
+          "ja": "着実な",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "contrast",
+          "ja": "対照",
+          "type": "object",
+          "points": 10
         }
       ],
-      "chunks": [],
+      "chunks": [
+        {
+          "text": "the data indicate that",
+          "ja": "データは〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the main feature is",
+          "ja": "主な特徴は〜",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "it is evident that",
+          "ja": "〜は明らかである",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in contrast to",
+          "ja": "〜とは対照的に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "by comparison",
+          "ja": "比較すると",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the corresponding figure",
+          "ja": "対応する数値",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "roughly equivalent to",
+          "ja": "およそ〜に相当する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "with regard to",
+          "ja": "〜に関して",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "follow opposite trends",
+          "ja": "反対の傾向をたどる",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "surpass print sales",
+          "ja": "紙の本の販売数を上回る",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the gap narrowed",
+          "ja": "差が縮まった",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the gap widened",
+          "ja": "差が拡大した",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "an equal absolute change",
+          "ja": "同じ実数の変化",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "by the end of the period",
+          "ja": "期間の終わりまでに",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in marked contrast",
+          "ja": "著しい対照をなして",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the two series crossed",
+          "ja": "2系列の線が交差した",
+          "type": "detail",
+          "points": 20
+        }
+      ],
       "sentences": [
         {
           "text": "Digital sales increased by 50 thousand, while print sales fell by the same amount.",
