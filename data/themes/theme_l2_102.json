@@ -1,0 +1,191 @@
+{
+  "id": "theme_l2_102",
+  "imageSrc": "assets/images/l2_102.webp",
+  "titleEn": "Weekly Library Visits",
+  "titleJa": "図書館の利用者数（棒グラフ）",
+  "category": "chart",
+  "description": "架空の練習データです。全体の特徴、具体的な数値、比較を英語で説明しましょう。",
+  "timeLimit": 60,
+  "scoringData": {
+    "elementary": {
+      "words": [
+        {
+          "text": "chart",
+          "ja": "グラフ",
+          "type": "detail",
+          "points": 10
+        },
+        {
+          "text": "number",
+          "ja": "数",
+          "type": "detail",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "the most",
+          "ja": "最も",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "This chart shows weekly library visits.",
+          "ja": "この図は図書館の利用者数を示しています。",
+          "grammar": "現在形",
+          "type": "gist",
+          "coverageCategories": [
+            "object"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Friday has the most visitors.",
+          "ja": "金曜日の利用者が最も多いです。",
+          "grammar": "最上級",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Forty people visit on Monday.",
+          "ja": "月曜日には40人が利用します。",
+          "grammar": "現在形",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "junior_high": {
+      "words": [
+        {
+          "text": "chart",
+          "ja": "グラフ",
+          "type": "detail",
+          "points": 10
+        },
+        {
+          "text": "number",
+          "ja": "数",
+          "type": "detail",
+          "points": 10
+        }
+      ],
+      "chunks": [],
+      "sentences": [
+        {
+          "text": "Forty people visit on Monday.",
+          "ja": "月曜日には40人が利用します。",
+          "grammar": "現在形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Thursday has more visitors than Wednesday.",
+          "ja": "木曜日は水曜日より利用者が多いです。",
+          "grammar": "比較級",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The number of visitors on Friday is two and a half times that on Monday.",
+          "ja": "金曜日の利用者は月曜日の2.5倍です。",
+          "grammar": "倍数表現",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "high_school": {
+      "words": [
+        {
+          "text": "chart",
+          "ja": "グラフ",
+          "type": "detail",
+          "points": 10
+        },
+        {
+          "text": "number",
+          "ja": "数",
+          "type": "detail",
+          "points": 10
+        }
+      ],
+      "chunks": [],
+      "sentences": [
+        {
+          "text": "The number of visitors on Friday is two and a half times that on Monday.",
+          "ja": "金曜日の利用者は月曜日の2.5倍です。",
+          "grammar": "倍数表現",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Overall, visits tend to increase toward the end of the week.",
+          "ja": "全体として週末に向けて利用者が増える傾向があります。",
+          "grammar": "to不定詞",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Wednesday records 50 visitors, compared with 60 on Tuesday.",
+          "ja": "水曜日は50人で、火曜日の60人と対照的です。",
+          "grammar": "比較表現",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    }
+  },
+  "pins": {},
+  "chartData": {
+    "labels": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri"
+    ],
+    "series": [
+      [
+        40,
+        60,
+        50,
+        80,
+        100
+      ]
+    ],
+    "unit": "Number of visitors"
+  }
+}

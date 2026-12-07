@@ -1,0 +1,191 @@
+{
+  "id": "theme_l2_105",
+  "imageSrc": "assets/images/l2_105.webp",
+  "titleEn": "Digital and Printed Books",
+  "titleJa": "電子書籍と紙の本（複数折れ線）",
+  "category": "chart",
+  "description": "架空の練習データです。全体の特徴、具体的な数値、比較を英語で説明しましょう。",
+  "timeLimit": 60,
+  "scoringData": {
+    "elementary": {
+      "words": [
+        {
+          "text": "chart",
+          "ja": "グラフ",
+          "type": "detail",
+          "points": 10
+        },
+        {
+          "text": "number",
+          "ja": "数",
+          "type": "detail",
+          "points": 10
+        }
+      ],
+      "chunks": [],
+      "sentences": [
+        {
+          "text": "This chart shows digital and printed books.",
+          "ja": "この図は電子書籍と紙の本を示しています。",
+          "grammar": "現在形",
+          "type": "gist",
+          "coverageCategories": [
+            "object"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Digital book sales go up.",
+          "ja": "電子書籍の売上冊数は増えます。",
+          "grammar": "現在形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Printed book sales go down.",
+          "ja": "紙の本の売上冊数は減ります。",
+          "grammar": "現在形",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "junior_high": {
+      "words": [
+        {
+          "text": "chart",
+          "ja": "グラフ",
+          "type": "detail",
+          "points": 10
+        },
+        {
+          "text": "number",
+          "ja": "数",
+          "type": "detail",
+          "points": 10
+        }
+      ],
+      "chunks": [],
+      "sentences": [
+        {
+          "text": "Printed book sales go down.",
+          "ja": "紙の本の売上冊数は減ります。",
+          "grammar": "現在形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Digital books sold more than printed books in 2023.",
+          "ja": "2023年には電子書籍が紙の本より多く売れました。",
+          "grammar": "比較級",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Digital sales increased by 50 thousand, while print sales fell by the same amount.",
+          "ja": "電子書籍は5万冊増え、紙の本は同じ冊数減りました。",
+          "grammar": "接続詞while",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "high_school": {
+      "words": [
+        {
+          "text": "chart",
+          "ja": "グラフ",
+          "type": "detail",
+          "points": 10
+        },
+        {
+          "text": "number",
+          "ja": "数",
+          "type": "detail",
+          "points": 10
+        }
+      ],
+      "chunks": [],
+      "sentences": [
+        {
+          "text": "Digital sales increased by 50 thousand, while print sales fell by the same amount.",
+          "ja": "電子書籍は5万冊増え、紙の本は同じ冊数減りました。",
+          "grammar": "接続詞while",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Overall, the two categories followed opposite trends throughout the period.",
+          "ja": "全体として2種類は期間を通して反対の傾向を示しました。",
+          "grammar": "過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "By 2024, digital sales had reached 70 thousand, compared with 30 thousand printed books.",
+          "ja": "2024年までに電子書籍は7万冊、紙の本は3万冊となりました。",
+          "grammar": "過去完了",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    }
+  },
+  "pins": {},
+  "chartData": {
+    "labels": [
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024"
+    ],
+    "series": [
+      [
+        20,
+        30,
+        40,
+        55,
+        70
+      ],
+      [
+        80,
+        70,
+        60,
+        45,
+        30
+      ]
+    ],
+    "unit": "Books sold (thousands)"
+  }
+}

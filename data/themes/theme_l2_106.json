@@ -1,0 +1,199 @@
+{
+  "id": "theme_l2_106",
+  "imageSrc": "assets/images/l2_106.webp",
+  "titleEn": "Museum Attendance",
+  "titleJa": "博物館の入館者数（表）",
+  "category": "chart",
+  "description": "架空の練習データです。全体の特徴、具体的な数値、比較を英語で説明しましょう。",
+  "timeLimit": 60,
+  "scoringData": {
+    "elementary": {
+      "words": [
+        {
+          "text": "table",
+          "ja": "表",
+          "type": "detail",
+          "points": 10
+        },
+        {
+          "text": "number",
+          "ja": "数",
+          "type": "detail",
+          "points": 10
+        }
+      ],
+      "chunks": [],
+      "sentences": [
+        {
+          "text": "This table shows museum attendance.",
+          "ja": "この図は博物館の入館者数を示しています。",
+          "grammar": "現在形",
+          "type": "gist",
+          "coverageCategories": [
+            "object"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Art has the fewest visitors in 2025.",
+          "ja": "2025年は美術館の利用者が最も少ないです。",
+          "grammar": "最上級",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "All three museums gained visitors.",
+          "ja": "3館すべてで入館者が増えました。",
+          "grammar": "過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "junior_high": {
+      "words": [
+        {
+          "text": "table",
+          "ja": "表",
+          "type": "detail",
+          "points": 10
+        },
+        {
+          "text": "number",
+          "ja": "数",
+          "type": "detail",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "the most",
+          "ja": "最も",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "All three museums gained visitors.",
+          "ja": "3館すべてで入館者が増えました。",
+          "grammar": "過去形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Science attendance doubled from 90 to 180 thousand.",
+          "ja": "科学館は9万人から18万人へ倍増しました。",
+          "grammar": "過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Science overtook history to become the most visited museum in 2025.",
+          "ja": "科学館は歴史博物館を抜き、2025年に最も訪問者の多い館になりました。",
+          "grammar": "to不定詞",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "high_school": {
+      "words": [
+        {
+          "text": "table",
+          "ja": "表",
+          "type": "detail",
+          "points": 10
+        },
+        {
+          "text": "number",
+          "ja": "数",
+          "type": "detail",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "the most",
+          "ja": "最も",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Science overtook history to become the most visited museum in 2025.",
+          "ja": "科学館は歴史博物館を抜き、2025年に最も訪問者の多い館になりました。",
+          "grammar": "to不定詞",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The largest absolute increase was recorded at the science museum.",
+          "ja": "最大の実数増加は科学館で記録されました。",
+          "grammar": "受動態",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "History and art both experienced a 25 percent increase.",
+          "ja": "歴史博物館と美術館はいずれも25%増加しました。",
+          "grammar": "割合表現",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    }
+  },
+  "pins": {},
+  "chartData": {
+    "labels": [
+      "History",
+      "Science",
+      "Art"
+    ],
+    "series": [
+      [
+        120,
+        90,
+        60
+      ],
+      [
+        150,
+        180,
+        75
+      ]
+    ],
+    "unit": "Visitors (thousands)"
+  }
+}

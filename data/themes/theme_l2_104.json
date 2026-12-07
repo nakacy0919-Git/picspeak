@@ -1,0 +1,185 @@
+{
+  "id": "theme_l2_104",
+  "imageSrc": "assets/images/l2_104.webp",
+  "titleEn": "Renewable Energy Use",
+  "titleJa": "再生可能エネルギー利用率（比較棒グラフ）",
+  "category": "chart",
+  "description": "架空の練習データです。全体の特徴、具体的な数値、比較を英語で説明しましょう。",
+  "timeLimit": 60,
+  "scoringData": {
+    "elementary": {
+      "words": [
+        {
+          "text": "chart",
+          "ja": "グラフ",
+          "type": "detail",
+          "points": 10
+        },
+        {
+          "text": "number",
+          "ja": "数",
+          "type": "detail",
+          "points": 10
+        }
+      ],
+      "chunks": [],
+      "sentences": [
+        {
+          "text": "This chart shows renewable energy use.",
+          "ja": "この図は再生可能エネルギー利用率を示しています。",
+          "grammar": "現在形",
+          "type": "gist",
+          "coverageCategories": [
+            "object"
+          ],
+          "points": 40
+        },
+        {
+          "text": "City C has the highest figure in 2025.",
+          "ja": "2025年はC市が最も高い数値です。",
+          "grammar": "最上級",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "All three cities show an increase.",
+          "ja": "3都市すべてが増加しています。",
+          "grammar": "現在形",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "junior_high": {
+      "words": [
+        {
+          "text": "chart",
+          "ja": "グラフ",
+          "type": "detail",
+          "points": 10
+        },
+        {
+          "text": "number",
+          "ja": "数",
+          "type": "detail",
+          "points": 10
+        }
+      ],
+      "chunks": [],
+      "sentences": [
+        {
+          "text": "All three cities show an increase.",
+          "ja": "3都市すべてが増加しています。",
+          "grammar": "現在形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "City A rose from 20 to 45 percent.",
+          "ja": "A市は20%から45%に上昇しました。",
+          "grammar": "過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "City A recorded the largest increase, at 25 percentage points.",
+          "ja": "A市は25パーセントポイントで最大の増加を記録しました。",
+          "grammar": "最上級",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "high_school": {
+      "words": [
+        {
+          "text": "chart",
+          "ja": "グラフ",
+          "type": "detail",
+          "points": 10
+        },
+        {
+          "text": "number",
+          "ja": "数",
+          "type": "detail",
+          "points": 10
+        }
+      ],
+      "chunks": [],
+      "sentences": [
+        {
+          "text": "City A recorded the largest increase, at 25 percentage points.",
+          "ja": "A市は25パーセントポイントで最大の増加を記録しました。",
+          "grammar": "最上級",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Although City C remained the leader, City A narrowed the gap.",
+          "ja": "C市は首位を維持しましたが、A市は差を縮めました。",
+          "grammar": "接続詞although",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "City B increased by just ten percentage points, compared with twenty in City C.",
+          "ja": "B市はわずか10ポイント増、C市は20ポイント増でした。",
+          "grammar": "比較表現",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    }
+  },
+  "pins": {},
+  "chartData": {
+    "labels": [
+      "City A",
+      "City B",
+      "City C"
+    ],
+    "series": [
+      [
+        20,
+        30,
+        40
+      ],
+      [
+        45,
+        40,
+        60
+      ]
+    ],
+    "unit": "Share of electricity (%)"
+  }
+}

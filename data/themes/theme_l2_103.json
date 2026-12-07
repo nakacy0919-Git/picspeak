@@ -1,0 +1,184 @@
+{
+  "id": "theme_l2_103",
+  "imageSrc": "assets/images/l2_103.webp",
+  "titleEn": "Online Course Enrolment",
+  "titleJa": "オンライン講座の受講者（折れ線グラフ）",
+  "category": "chart",
+  "description": "架空の練習データです。全体の特徴、具体的な数値、比較を英語で説明しましょう。",
+  "timeLimit": 60,
+  "scoringData": {
+    "elementary": {
+      "words": [
+        {
+          "text": "chart",
+          "ja": "グラフ",
+          "type": "detail",
+          "points": 10
+        },
+        {
+          "text": "number",
+          "ja": "数",
+          "type": "detail",
+          "points": 10
+        }
+      ],
+      "chunks": [],
+      "sentences": [
+        {
+          "text": "This chart shows online course enrolment.",
+          "ja": "この図はオンライン講座の受講者を示しています。",
+          "grammar": "現在形",
+          "type": "gist",
+          "coverageCategories": [
+            "object"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The number goes up overall.",
+          "ja": "全体として人数は増えます。",
+          "grammar": "現在形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "There were twenty learners in 2020.",
+          "ja": "2020年には20人の受講者がいました。",
+          "grammar": "過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "junior_high": {
+      "words": [
+        {
+          "text": "chart",
+          "ja": "グラフ",
+          "type": "detail",
+          "points": 10
+        },
+        {
+          "text": "number",
+          "ja": "数",
+          "type": "detail",
+          "points": 10
+        }
+      ],
+      "chunks": [],
+      "sentences": [
+        {
+          "text": "There were twenty learners in 2020.",
+          "ja": "2020年には20人の受講者がいました。",
+          "grammar": "過去形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The number fell from fifty to forty-five in 2023.",
+          "ja": "2023年に50人から45人に減りました。",
+          "grammar": "過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Enrolment rose fourfold between 2020 and 2024.",
+          "ja": "2020年から2024年に受講者数は4倍になりました。",
+          "grammar": "前置詞",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "high_school": {
+      "words": [
+        {
+          "text": "chart",
+          "ja": "グラフ",
+          "type": "detail",
+          "points": 10
+        },
+        {
+          "text": "number",
+          "ja": "数",
+          "type": "detail",
+          "points": 10
+        }
+      ],
+      "chunks": [],
+      "sentences": [
+        {
+          "text": "Enrolment rose fourfold between 2020 and 2024.",
+          "ja": "2020年から2024年に受講者数は4倍になりました。",
+          "grammar": "前置詞",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Despite a slight decline in 2023, the overall trend was upward.",
+          "ja": "2023年にわずかな減少があったものの、全体の傾向は上昇でした。",
+          "grammar": "前置詞",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The figure peaked at 80 in 2024, following a temporary dip.",
+          "ja": "一時的な減少の後、2024年に80人で最高になりました。",
+          "grammar": "分詞構文",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    }
+  },
+  "pins": {},
+  "chartData": {
+    "labels": [
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024"
+    ],
+    "series": [
+      [
+        20,
+        35,
+        50,
+        45,
+        80
+      ]
+    ],
+    "unit": "Number of learners"
+  }
+}

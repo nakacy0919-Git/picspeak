@@ -1,0 +1,189 @@
+{
+  "id": "theme_l2_101",
+  "imageSrc": "assets/images/l2_101.webp",
+  "titleEn": "School Transport",
+  "titleJa": "通学手段（円グラフ）",
+  "category": "chart",
+  "description": "架空の練習データです。全体の特徴、具体的な数値、比較を英語で説明しましょう。",
+  "timeLimit": 60,
+  "scoringData": {
+    "elementary": {
+      "words": [
+        {
+          "text": "chart",
+          "ja": "グラフ",
+          "type": "detail",
+          "points": 10
+        },
+        {
+          "text": "percent",
+          "ja": "パーセント",
+          "type": "detail",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "the most",
+          "ja": "最も",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "This chart shows school transport.",
+          "ja": "この図は通学手段を示しています。",
+          "grammar": "現在形",
+          "type": "gist",
+          "coverageCategories": [
+            "object"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Bus is the most popular choice.",
+          "ja": "バスが最も人気のある選択肢です。",
+          "grammar": "最上級",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Forty percent of students travel by bus.",
+          "ja": "生徒の40%がバスで通学します。",
+          "grammar": "割合表現",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "junior_high": {
+      "words": [
+        {
+          "text": "chart",
+          "ja": "グラフ",
+          "type": "detail",
+          "points": 10
+        },
+        {
+          "text": "percent",
+          "ja": "パーセント",
+          "type": "detail",
+          "points": 10
+        }
+      ],
+      "chunks": [],
+      "sentences": [
+        {
+          "text": "Forty percent of students travel by bus.",
+          "ja": "生徒の40%がバスで通学します。",
+          "grammar": "割合表現",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Walking is more common than cycling.",
+          "ja": "徒歩は自転車より一般的です。",
+          "grammar": "比較級",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Bus travel accounts for 40 percent, twice the share of cycling.",
+          "ja": "バスは40%を占め、自転車の2倍です。",
+          "grammar": "倍数表現",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "high_school": {
+      "words": [
+        {
+          "text": "chart",
+          "ja": "グラフ",
+          "type": "detail",
+          "points": 10
+        },
+        {
+          "text": "percent",
+          "ja": "パーセント",
+          "type": "detail",
+          "points": 10
+        }
+      ],
+      "chunks": [],
+      "sentences": [
+        {
+          "text": "Bus travel accounts for 40 percent, twice the share of cycling.",
+          "ja": "バスは40%を占め、自転車の2倍です。",
+          "grammar": "倍数表現",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Overall, bus travel and walking together account for 70 percent of students.",
+          "ja": "全体として、バスと徒歩を合わせると生徒の70%を占めます。",
+          "grammar": "割合表現",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "While 30 percent walk, only 10 percent travel by car.",
+          "ja": "30%が徒歩である一方、車はわずか10%です。",
+          "grammar": "接続詞while",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    }
+  },
+  "pins": {},
+  "chartData": {
+    "labels": [
+      "Bus",
+      "Walk",
+      "Bicycle",
+      "Car"
+    ],
+    "series": [
+      [
+        40,
+        30,
+        20,
+        10
+      ]
+    ],
+    "unit": "Share of students (%)"
+  }
+}
