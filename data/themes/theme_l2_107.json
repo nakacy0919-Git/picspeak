@@ -1,0 +1,917 @@
+{
+  "id": "theme_l2_107",
+  "imageSrc": "assets/images/l2_107.webp",
+  "titleEn": "Household Spending",
+  "titleJa": "家庭の支出割合",
+  "category": "chart",
+  "description": "オリジナルの練習教材です。全体の特徴と具体的な内容を英語で説明しましょう。",
+  "timeLimit": 60,
+  "scoringData": {
+    "elementary": {
+      "words": [
+        {
+          "text": "chart",
+          "ja": "グラフ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "number",
+          "ja": "数",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "high",
+          "ja": "高い",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "low",
+          "ja": "低い",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "more",
+          "ja": "より多い",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "less",
+          "ja": "より少ない",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "most",
+          "ja": "最多",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "least",
+          "ja": "最少",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "show",
+          "ja": "示す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "change",
+          "ja": "変化",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "food",
+          "ja": "食費",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "housing",
+          "ja": "住居費",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "transport",
+          "ja": "交通費",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "spending",
+          "ja": "支出",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "budget",
+          "ja": "予算",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "household",
+          "ja": "世帯",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "share",
+          "ja": "割合",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "percentage",
+          "ja": "百分率",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "proportion",
+          "ja": "比率",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "fraction",
+          "ja": "割合",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "constitute",
+          "ja": "占める",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "account",
+          "ja": "占める",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "combined",
+          "ja": "合計の",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "majority",
+          "ja": "多数",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "minority",
+          "ja": "少数",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "this chart shows",
+          "ja": "グラフは〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the highest figure",
+          "ja": "最高値",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the lowest figure",
+          "ja": "最低値",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "more than",
+          "ja": "〜より多い",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "less than",
+          "ja": "〜より少ない",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in total",
+          "ja": "合計で",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the same as",
+          "ja": "〜と同じ",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "look at the chart",
+          "ja": "グラフを見る",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "account for",
+          "ja": "〜を占める",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "make up",
+          "ja": "〜を占める",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "constitute a share",
+          "ja": "割合を占める",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the largest proportion",
+          "ja": "最大の割合",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the smallest share",
+          "ja": "最小の割合",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the combined share",
+          "ja": "合計割合",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the percentage of",
+          "ja": "〜の割合",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "represent a proportion",
+          "ja": "割合を表す",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "This chart shows household spending.",
+          "ja": "この図は家庭の支出割合を示しています。",
+          "grammar": "現在形・過去形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Food accounts for 35 percent.",
+          "ja": "食費は35%を占めます。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Housing accounts for 30 percent.",
+          "ja": "住居費は30%です。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Food is the largest category.",
+          "ja": "食費が最大の項目です。",
+          "grammar": "比較表現",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "junior_high": {
+      "words": [
+        {
+          "text": "figure",
+          "ja": "数値",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "data",
+          "ja": "データ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "compare",
+          "ja": "比較する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "difference",
+          "ja": "差",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "overall",
+          "ja": "全体として",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "average",
+          "ja": "平均",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "category",
+          "ja": "項目",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "approximately",
+          "ja": "約",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "trend",
+          "ja": "傾向",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "rate",
+          "ja": "割合",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "food",
+          "ja": "食費",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "housing",
+          "ja": "住居費",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "transport",
+          "ja": "交通費",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "spending",
+          "ja": "支出",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "budget",
+          "ja": "予算",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "household",
+          "ja": "世帯",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "share",
+          "ja": "割合",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "percentage",
+          "ja": "百分率",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "proportion",
+          "ja": "比率",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "fraction",
+          "ja": "割合",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "constitute",
+          "ja": "占める",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "account",
+          "ja": "占める",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "combined",
+          "ja": "合計の",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "majority",
+          "ja": "多数",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "minority",
+          "ja": "少数",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "according to the chart",
+          "ja": "グラフによると",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the figure for",
+          "ja": "〜の数値",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "compared with",
+          "ja": "〜と比較して",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the difference between",
+          "ja": "〜の間の差",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the overall pattern",
+          "ja": "全体の傾向",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "slightly higher than",
+          "ja": "〜よりわずかに高い",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in comparison with",
+          "ja": "〜と比較して",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the data show that",
+          "ja": "データは〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "account for",
+          "ja": "〜を占める",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "make up",
+          "ja": "〜を占める",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "constitute a share",
+          "ja": "割合を占める",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the largest proportion",
+          "ja": "最大の割合",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the smallest share",
+          "ja": "最小の割合",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the combined share",
+          "ja": "合計割合",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the percentage of",
+          "ja": "〜の割合",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "represent a proportion",
+          "ja": "割合を表す",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Food accounts for 35 percent.",
+          "ja": "食費は35%を占めます。",
+          "grammar": "現在形・過去形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Housing accounts for 30 percent.",
+          "ja": "住居費は30%です。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Food and housing together make up 65 percent.",
+          "ja": "食費と住居費を合わせると65%です。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Transport makes up one fifth of spending.",
+          "ja": "交通費は支出の5分の1です。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "high_school": {
+      "words": [
+        {
+          "text": "illustrate",
+          "ja": "示す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "indicate",
+          "ja": "示す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "represent",
+          "ja": "表す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "respectively",
+          "ja": "それぞれ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "roughly",
+          "ja": "およそ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "notably",
+          "ja": "特に",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "whereas",
+          "ja": "一方",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "significant",
+          "ja": "顕著な",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "distribution",
+          "ja": "分布",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "contrast",
+          "ja": "対照",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "food",
+          "ja": "食費",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "housing",
+          "ja": "住居費",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "transport",
+          "ja": "交通費",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "spending",
+          "ja": "支出",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "budget",
+          "ja": "予算",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "household",
+          "ja": "世帯",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "share",
+          "ja": "割合",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "percentage",
+          "ja": "百分率",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "proportion",
+          "ja": "比率",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "fraction",
+          "ja": "割合",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "constitute",
+          "ja": "占める",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "account",
+          "ja": "占める",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "combined",
+          "ja": "合計の",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "majority",
+          "ja": "多数",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "minority",
+          "ja": "少数",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "the data indicate that",
+          "ja": "データは〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the main feature is",
+          "ja": "主な特徴は〜",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "it is evident that",
+          "ja": "〜は明らかである",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in contrast to",
+          "ja": "〜とは対照的に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "by comparison",
+          "ja": "比較すると",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the corresponding figure",
+          "ja": "対応する数値",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "roughly equivalent to",
+          "ja": "およそ〜に相当する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "with regard to",
+          "ja": "〜に関して",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "account for",
+          "ja": "〜を占める",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "make up",
+          "ja": "〜を占める",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "constitute a share",
+          "ja": "割合を占める",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the largest proportion",
+          "ja": "最大の割合",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the smallest share",
+          "ja": "最小の割合",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the combined share",
+          "ja": "合計割合",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the percentage of",
+          "ja": "〜の割合",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "represent a proportion",
+          "ja": "割合を表す",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Food and housing together make up 65 percent.",
+          "ja": "食費と住居費を合わせると65%です。",
+          "grammar": "現在形・過去形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Housing accounts for 30 percent.",
+          "ja": "住居費は30%です。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Food accounts for 35 percent.",
+          "ja": "食費は35%を占めます。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Food exceeds housing by five percentage points.",
+          "ja": "食費は住居費を5ポイント上回ります。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    }
+  },
+  "pins": {},
+  "chartData": {
+    "labels": [
+      "Food",
+      "Housing",
+      "Transport",
+      "Other"
+    ],
+    "series": [
+      [
+        35,
+        30,
+        20,
+        15
+      ]
+    ],
+    "unit": "Share of spending (%)"
+  }
+}

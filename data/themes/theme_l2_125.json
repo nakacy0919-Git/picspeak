@@ -1,0 +1,630 @@
+{
+  "id": "theme_l2_125",
+  "imageSrc": "assets/images/l2_125.webp",
+  "titleEn": "Volcano Structure",
+  "titleJa": "火山の構造",
+  "category": "diagram",
+  "description": "オリジナルの練習教材です。全体の特徴と具体的な内容を英語で説明しましょう。",
+  "timeLimit": 60,
+  "scoringData": {
+    "elementary": {
+      "words": [
+        {
+          "text": "part",
+          "ja": "部分",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "top",
+          "ja": "上",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "bottom",
+          "ja": "下",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "inside",
+          "ja": "内部",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "outside",
+          "ja": "外部",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "move",
+          "ja": "動く",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "flow",
+          "ja": "流れる",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "through",
+          "ja": "通って",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "from",
+          "ja": "〜から",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "into",
+          "ja": "〜の中へ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Crater",
+          "ja": "火口",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Vent",
+          "ja": "火道",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "at the top",
+          "ja": "上部に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "at the bottom",
+          "ja": "下部に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "move through",
+          "ja": "〜を通って移動する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "flow into",
+          "ja": "〜へ流れる",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "come from",
+          "ja": "〜から来る",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "this picture shows",
+          "ja": "この図は〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "at the centre",
+          "ja": "中央に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "move toward",
+          "ja": "〜に向かって移動する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "crater",
+          "ja": "火口",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "vent",
+          "ja": "火道",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "magma chamber",
+          "ja": "マグマだまり",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "lava flow",
+          "ja": "溶岩流",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "Magma chamber",
+          "ja": "マグマだまり",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "Lava flow",
+          "ja": "溶岩流",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "This diagram shows volcano structure.",
+          "ja": "この図は火山の構造を示しています。",
+          "grammar": "現在形・過去形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The crater is at the top.",
+          "ja": "火口は頂上にあります。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Magma rises through the vent.",
+          "ja": "マグマは火道を上昇します。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The magma chamber is below the vent.",
+          "ja": "マグマだまりは火道の下にあります。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "junior_high": {
+      "words": [
+        {
+          "text": "structure",
+          "ja": "構造",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "component",
+          "ja": "構成要素",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "function",
+          "ja": "機能",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "system",
+          "ja": "仕組み",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "transfer",
+          "ja": "移す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "energy",
+          "ja": "エネルギー",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "release",
+          "ja": "放出する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "absorb",
+          "ja": "吸収する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "direction",
+          "ja": "方向",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "pathway",
+          "ja": "経路",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Crater",
+          "ja": "火口",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Vent",
+          "ja": "火道",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "the structure of",
+          "ja": "〜の構造",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the function of",
+          "ja": "〜の機能",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "passes through",
+          "ja": "〜を通過する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "is connected to",
+          "ja": "〜に接続される",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "plays a role in",
+          "ja": "〜の役割を果たす",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "from one part to another",
+          "ja": "一部から別の部分へ",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the diagram shows how",
+          "ja": "図は仕組みを示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "as a result",
+          "ja": "結果として",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "crater",
+          "ja": "火口",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "vent",
+          "ja": "火道",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "magma chamber",
+          "ja": "マグマだまり",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "lava flow",
+          "ja": "溶岩流",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "Magma chamber",
+          "ja": "マグマだまり",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "Lava flow",
+          "ja": "溶岩流",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "The crater is at the top.",
+          "ja": "火口は頂上にあります。",
+          "grammar": "現在形・過去形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Magma rises through the vent.",
+          "ja": "マグマは火道を上昇します。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Lava flows down the outer slope after reaching the surface.",
+          "ja": "地表に達した溶岩は外側斜面を流れ下ります。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The vent connects the chamber to the crater.",
+          "ja": "火道はマグマだまりと火口をつなぎます。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "high_school": {
+      "words": [
+        {
+          "text": "mechanism",
+          "ja": "機構",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "conversion",
+          "ja": "変換",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "transmission",
+          "ja": "伝達",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "circulation",
+          "ja": "循環",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "interact",
+          "ja": "相互作用する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "facilitate",
+          "ja": "促進する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "enable",
+          "ja": "可能にする",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "component",
+          "ja": "構成要素",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "transfer",
+          "ja": "移動",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "illustrate",
+          "ja": "示す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Crater",
+          "ja": "火口",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Vent",
+          "ja": "火道",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "the mechanism by which",
+          "ja": "〜する仕組み",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "is responsible for",
+          "ja": "〜を担う",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "allows the system to",
+          "ja": "仕組みが〜できるようにする",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the movement of",
+          "ja": "〜の移動",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "is transferred through",
+          "ja": "〜を通って移動する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the components work together",
+          "ja": "構成要素が連携する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the diagram illustrates how",
+          "ja": "図は〜の仕組みを示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the resulting output",
+          "ja": "結果として生じるもの",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "crater",
+          "ja": "火口",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "vent",
+          "ja": "火道",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "magma chamber",
+          "ja": "マグマだまり",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "lava flow",
+          "ja": "溶岩流",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "Magma chamber",
+          "ja": "マグマだまり",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "Lava flow",
+          "ja": "溶岩流",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Lava flows down the outer slope after reaching the surface.",
+          "ja": "地表に達した溶岩は外側斜面を流れ下ります。",
+          "grammar": "現在形・過去形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Magma rises through the vent.",
+          "ja": "マグマは火道を上昇します。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The crater is at the top.",
+          "ja": "火口は頂上にあります。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The cross-section illustrates the pathway from the magma chamber to the surface.",
+          "ja": "断面図はマグマだまりから地表への経路を示します。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    }
+  },
+  "pins": {}
+}

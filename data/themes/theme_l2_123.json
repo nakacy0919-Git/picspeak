@@ -1,0 +1,702 @@
+{
+  "id": "theme_l2_123",
+  "imageSrc": "assets/images/l2_123.webp",
+  "titleEn": "School Campus Changes",
+  "titleJa": "学校敷地の変化",
+  "category": "map",
+  "description": "オリジナルの練習教材です。全体の特徴と具体的な内容を英語で説明しましょう。",
+  "timeLimit": 60,
+  "scoringData": {
+    "elementary": {
+      "words": [
+        {
+          "text": "north",
+          "ja": "北",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "south",
+          "ja": "南",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "east",
+          "ja": "東",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "west",
+          "ja": "西",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "road",
+          "ja": "道路",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "map",
+          "ja": "地図",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "left",
+          "ja": "左",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "right",
+          "ja": "右",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "old",
+          "ja": "古い",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "new",
+          "ja": "新しい",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Playground",
+          "ja": "運動場",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Classroom",
+          "ja": "教室",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Garden",
+          "ja": "庭",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Storage",
+          "ja": "倉庫",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Gym",
+          "ja": "体育館",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "on the left",
+          "ja": "左側に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "on the right",
+          "ja": "右側に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in the north",
+          "ja": "北に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "next to",
+          "ja": "〜の隣に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "across from",
+          "ja": "〜の向かいに",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in the corner",
+          "ja": "角に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the old map",
+          "ja": "昔の地図",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the new map",
+          "ja": "新しい地図",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "playground",
+          "ja": "運動場",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "classroom",
+          "ja": "教室",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "garden",
+          "ja": "庭",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "storage",
+          "ja": "倉庫",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "science lab",
+          "ja": "理科室",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "gym",
+          "ja": "体育館",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "Science lab",
+          "ja": "理科室",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "These maps show school campus changes.",
+          "ja": "この図は学校敷地の変化を示しています。",
+          "grammar": "現在形・過去形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The playground remains in the north-west.",
+          "ja": "運動場は北西に残っています。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The garden is replaced by a science lab.",
+          "ja": "庭は理科室に置き換わっています。",
+          "grammar": "受動態",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The classroom is on the right.",
+          "ja": "教室は右側にあります。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "junior_high": {
+      "words": [
+        {
+          "text": "location",
+          "ja": "位置",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "building",
+          "ja": "建物",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "replace",
+          "ja": "置き換える",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "remain",
+          "ja": "残る",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "construct",
+          "ja": "建設する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "remove",
+          "ja": "撤去する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "area",
+          "ja": "区域",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "site",
+          "ja": "敷地",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "former",
+          "ja": "以前の",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "development",
+          "ja": "開発",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Playground",
+          "ja": "運動場",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Classroom",
+          "ja": "教室",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Garden",
+          "ja": "庭",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Storage",
+          "ja": "倉庫",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Gym",
+          "ja": "体育館",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "in the north-west",
+          "ja": "北西に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in the south-east",
+          "ja": "南東に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "is replaced by",
+          "ja": "〜に置き換わる",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "remains unchanged",
+          "ja": "変わらず残る",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "on the former site",
+          "ja": "以前の敷地に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the two maps show",
+          "ja": "2枚の地図は〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in the same location",
+          "ja": "同じ場所に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "to the south of",
+          "ja": "〜の南に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "playground",
+          "ja": "運動場",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "classroom",
+          "ja": "教室",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "garden",
+          "ja": "庭",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "storage",
+          "ja": "倉庫",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "science lab",
+          "ja": "理科室",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "gym",
+          "ja": "体育館",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "Science lab",
+          "ja": "理科室",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "The playground remains in the north-west.",
+          "ja": "運動場は北西に残っています。",
+          "grammar": "現在形・過去形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The garden is replaced by a science lab.",
+          "ja": "庭は理科室に置き換わっています。",
+          "grammar": "受動態",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "A gym occupies the former storage site.",
+          "ja": "以前の倉庫の場所に体育館が建っています。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The science lab is in the south-west.",
+          "ja": "理科室は南西にあります。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "high_school": {
+      "words": [
+        {
+          "text": "redevelop",
+          "ja": "再開発する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "retain",
+          "ja": "維持する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "occupy",
+          "ja": "占める",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "alteration",
+          "ja": "変更",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "layout",
+          "ja": "配置",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "infrastructure",
+          "ja": "基盤",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "adjacent",
+          "ja": "隣接した",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "conversion",
+          "ja": "転用",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "relocation",
+          "ja": "移転",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "transformation",
+          "ja": "変化",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Playground",
+          "ja": "運動場",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Classroom",
+          "ja": "教室",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Garden",
+          "ja": "庭",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Storage",
+          "ja": "倉庫",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Gym",
+          "ja": "体育館",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "has been replaced by",
+          "ja": "〜に置き換えられた",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "has remained in place",
+          "ja": "その場所に残っている",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "occupies the former site",
+          "ja": "以前の敷地を占める",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the overall layout",
+          "ja": "全体の配置",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in the intervening years",
+          "ja": "その間の年月に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the most notable change",
+          "ja": "最も顕著な変化",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the site formerly occupied by",
+          "ja": "以前〜があった場所",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in contrast to the earlier map",
+          "ja": "以前の地図とは対照的に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "playground",
+          "ja": "運動場",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "classroom",
+          "ja": "教室",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "garden",
+          "ja": "庭",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "storage",
+          "ja": "倉庫",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "science lab",
+          "ja": "理科室",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "gym",
+          "ja": "体育館",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "Science lab",
+          "ja": "理科室",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "A gym occupies the former storage site.",
+          "ja": "以前の倉庫の場所に体育館が建っています。",
+          "grammar": "現在形・過去形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The garden is replaced by a science lab.",
+          "ja": "庭は理科室に置き換わっています。",
+          "grammar": "受動態",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The playground remains in the north-west.",
+          "ja": "運動場は北西に残っています。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The two southern sites have been redeveloped while the northern facilities remain unchanged.",
+          "ja": "北側の施設は変わらず、南側の2敷地は再開発されました。",
+          "grammar": "受動態",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    }
+  },
+  "pins": {}
+}

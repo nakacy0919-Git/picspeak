@@ -1,0 +1,702 @@
+{
+  "id": "theme_l2_122",
+  "imageSrc": "assets/images/l2_122.webp",
+  "titleEn": "Town Centre Changes",
+  "titleJa": "街中心部の変化",
+  "category": "map",
+  "description": "オリジナルの練習教材です。全体の特徴と具体的な内容を英語で説明しましょう。",
+  "timeLimit": 60,
+  "scoringData": {
+    "elementary": {
+      "words": [
+        {
+          "text": "north",
+          "ja": "北",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "south",
+          "ja": "南",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "east",
+          "ja": "東",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "west",
+          "ja": "西",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "road",
+          "ja": "道路",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "map",
+          "ja": "地図",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "left",
+          "ja": "左",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "right",
+          "ja": "右",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "old",
+          "ja": "古い",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "new",
+          "ja": "新しい",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Park",
+          "ja": "公園",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Library",
+          "ja": "図書館",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Shop",
+          "ja": "商店",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Cafe",
+          "ja": "カフェ",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "on the left",
+          "ja": "左側に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "on the right",
+          "ja": "右側に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in the north",
+          "ja": "北に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "next to",
+          "ja": "〜の隣に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "across from",
+          "ja": "〜の向かいに",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in the corner",
+          "ja": "角に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the old map",
+          "ja": "昔の地図",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the new map",
+          "ja": "新しい地図",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "park",
+          "ja": "公園",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "library",
+          "ja": "図書館",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "shop",
+          "ja": "商店",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "car park",
+          "ja": "駐車場",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "cafe",
+          "ja": "カフェ",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "bus station",
+          "ja": "バス停",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "Car park",
+          "ja": "駐車場",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "Bus station",
+          "ja": "バス停",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "These maps show town centre changes.",
+          "ja": "この図は街中心部の変化を示しています。",
+          "grammar": "現在形・過去形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The park remains in the north-west.",
+          "ja": "公園は北西に残っています。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The shop is replaced by a cafe.",
+          "ja": "商店はカフェに置き換わっています。",
+          "grammar": "受動態",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The library is on the right.",
+          "ja": "図書館は右側にあります。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "junior_high": {
+      "words": [
+        {
+          "text": "location",
+          "ja": "位置",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "building",
+          "ja": "建物",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "replace",
+          "ja": "置き換える",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "remain",
+          "ja": "残る",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "construct",
+          "ja": "建設する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "remove",
+          "ja": "撤去する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "area",
+          "ja": "区域",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "site",
+          "ja": "敷地",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "former",
+          "ja": "以前の",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "development",
+          "ja": "開発",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Park",
+          "ja": "公園",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Library",
+          "ja": "図書館",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Shop",
+          "ja": "商店",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Cafe",
+          "ja": "カフェ",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "in the north-west",
+          "ja": "北西に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in the south-east",
+          "ja": "南東に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "is replaced by",
+          "ja": "〜に置き換わる",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "remains unchanged",
+          "ja": "変わらず残る",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "on the former site",
+          "ja": "以前の敷地に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the two maps show",
+          "ja": "2枚の地図は〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in the same location",
+          "ja": "同じ場所に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "to the south of",
+          "ja": "〜の南に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "park",
+          "ja": "公園",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "library",
+          "ja": "図書館",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "shop",
+          "ja": "商店",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "car park",
+          "ja": "駐車場",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "cafe",
+          "ja": "カフェ",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "bus station",
+          "ja": "バス停",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "Car park",
+          "ja": "駐車場",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "Bus station",
+          "ja": "バス停",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "The park remains in the north-west.",
+          "ja": "公園は北西に残っています。",
+          "grammar": "現在形・過去形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The shop is replaced by a cafe.",
+          "ja": "商店はカフェに置き換わっています。",
+          "grammar": "受動態",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "A bus station occupies the former car park site.",
+          "ja": "以前の駐車場の場所にバス停が建っています。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The cafe is in the south-west of the new map.",
+          "ja": "新しい地図の南西にカフェがあります。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "high_school": {
+      "words": [
+        {
+          "text": "redevelop",
+          "ja": "再開発する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "retain",
+          "ja": "維持する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "occupy",
+          "ja": "占める",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "alteration",
+          "ja": "変更",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "layout",
+          "ja": "配置",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "infrastructure",
+          "ja": "基盤",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "adjacent",
+          "ja": "隣接した",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "conversion",
+          "ja": "転用",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "relocation",
+          "ja": "移転",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "transformation",
+          "ja": "変化",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Park",
+          "ja": "公園",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Library",
+          "ja": "図書館",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Shop",
+          "ja": "商店",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Cafe",
+          "ja": "カフェ",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "has been replaced by",
+          "ja": "〜に置き換えられた",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "has remained in place",
+          "ja": "その場所に残っている",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "occupies the former site",
+          "ja": "以前の敷地を占める",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the overall layout",
+          "ja": "全体の配置",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in the intervening years",
+          "ja": "その間の年月に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the most notable change",
+          "ja": "最も顕著な変化",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the site formerly occupied by",
+          "ja": "以前〜があった場所",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in contrast to the earlier map",
+          "ja": "以前の地図とは対照的に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "park",
+          "ja": "公園",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "library",
+          "ja": "図書館",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "shop",
+          "ja": "商店",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "car park",
+          "ja": "駐車場",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "cafe",
+          "ja": "カフェ",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "bus station",
+          "ja": "バス停",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "Car park",
+          "ja": "駐車場",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "Bus station",
+          "ja": "バス停",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "A bus station occupies the former car park site.",
+          "ja": "以前の駐車場の場所にバス停が建っています。",
+          "grammar": "現在形・過去形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The shop is replaced by a cafe.",
+          "ja": "商店はカフェに置き換わっています。",
+          "grammar": "受動態",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The park remains in the north-west.",
+          "ja": "公園は北西に残っています。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "While the park and library have been retained, the two southern sites have changed.",
+          "ja": "公園と図書館は維持され、南側の2つの敷地は変化しました。",
+          "grammar": "受動態",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    }
+  },
+  "pins": {}
+}

@@ -1,0 +1,871 @@
+{
+  "id": "theme_l2_117",
+  "imageSrc": "assets/images/l2_117.webp",
+  "titleEn": "Study Time and Test Scores",
+  "titleJa": "学習時間と試験結果",
+  "category": "chart",
+  "description": "オリジナルの練習教材です。全体の特徴と具体的な内容を英語で説明しましょう。",
+  "timeLimit": 60,
+  "scoringData": {
+    "elementary": {
+      "words": [
+        {
+          "text": "chart",
+          "ja": "グラフ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "number",
+          "ja": "数",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "high",
+          "ja": "高い",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "low",
+          "ja": "低い",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "more",
+          "ja": "より多い",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "less",
+          "ja": "より少ない",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "most",
+          "ja": "最多",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "least",
+          "ja": "最少",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "show",
+          "ja": "示す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "change",
+          "ja": "変化",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "study",
+          "ja": "学習",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "hour",
+          "ja": "時間",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "score",
+          "ja": "得点",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "test",
+          "ja": "試験",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "point",
+          "ja": "点",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "relationship",
+          "ja": "関係",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "scatter",
+          "ja": "散布",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "association",
+          "ja": "関連",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "correlation",
+          "ja": "相関",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "variation",
+          "ja": "ばらつき",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "positive",
+          "ja": "正の",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "pattern",
+          "ja": "傾向",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "this chart shows",
+          "ja": "グラフは〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the highest figure",
+          "ja": "最高値",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the lowest figure",
+          "ja": "最低値",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "more than",
+          "ja": "〜より多い",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "less than",
+          "ja": "〜より少ない",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in total",
+          "ja": "合計で",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the same as",
+          "ja": "〜と同じ",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "look at the chart",
+          "ja": "グラフを見る",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "a scatter plot",
+          "ja": "散布図",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "each data point",
+          "ja": "各データ点",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the horizontal axis",
+          "ja": "横軸",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the vertical axis",
+          "ja": "縦軸",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "a positive association",
+          "ja": "正の関連",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the general pattern",
+          "ja": "全体傾向",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "some variation",
+          "ja": "多少のばらつき",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "correlation does not imply causation",
+          "ja": "相関は因果を意味しない",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "This chart shows study time and test scores.",
+          "ja": "この図は学習時間と試験結果を示しています。",
+          "grammar": "現在形・過去形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The highest score shown is 91.",
+          "ja": "最高得点は91です。",
+          "grammar": "比較表現",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The score is 45 at one hour and 88 at eight hours.",
+          "ja": "1時間では45点、8時間では88点です。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The lowest score shown is 45.",
+          "ja": "表示された最低点は45です。",
+          "grammar": "比較表現",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "junior_high": {
+      "words": [
+        {
+          "text": "figure",
+          "ja": "数値",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "data",
+          "ja": "データ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "compare",
+          "ja": "比較する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "difference",
+          "ja": "差",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "overall",
+          "ja": "全体として",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "average",
+          "ja": "平均",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "category",
+          "ja": "項目",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "approximately",
+          "ja": "約",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "trend",
+          "ja": "傾向",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "rate",
+          "ja": "割合",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "study",
+          "ja": "学習",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "hour",
+          "ja": "時間",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "score",
+          "ja": "得点",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "test",
+          "ja": "試験",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "point",
+          "ja": "点",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "relationship",
+          "ja": "関係",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "scatter",
+          "ja": "散布",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "association",
+          "ja": "関連",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "correlation",
+          "ja": "相関",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "variation",
+          "ja": "ばらつき",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "positive",
+          "ja": "正の",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "pattern",
+          "ja": "傾向",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "according to the chart",
+          "ja": "グラフによると",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the figure for",
+          "ja": "〜の数値",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "compared with",
+          "ja": "〜と比較して",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the difference between",
+          "ja": "〜の間の差",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the overall pattern",
+          "ja": "全体の傾向",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "slightly higher than",
+          "ja": "〜よりわずかに高い",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in comparison with",
+          "ja": "〜と比較して",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the data show that",
+          "ja": "データは〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "a scatter plot",
+          "ja": "散布図",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "each data point",
+          "ja": "各データ点",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the horizontal axis",
+          "ja": "横軸",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the vertical axis",
+          "ja": "縦軸",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "a positive association",
+          "ja": "正の関連",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the general pattern",
+          "ja": "全体傾向",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "some variation",
+          "ja": "多少のばらつき",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "correlation does not imply causation",
+          "ja": "相関は因果を意味しない",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "The highest score shown is 91.",
+          "ja": "最高得点は91です。",
+          "grammar": "比較表現",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The score is 45 at one hour and 88 at eight hours.",
+          "ja": "1時間では45点、8時間では88点です。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The points suggest a positive association, not proof of causation.",
+          "ja": "点は正の関連を示唆しますが因果関係の証明ではありません。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "At three hours the score is lower than at two hours.",
+          "ja": "3時間の点数は2時間より低いです。",
+          "grammar": "比較表現",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "high_school": {
+      "words": [
+        {
+          "text": "illustrate",
+          "ja": "示す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "indicate",
+          "ja": "示す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "represent",
+          "ja": "表す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "respectively",
+          "ja": "それぞれ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "roughly",
+          "ja": "およそ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "notably",
+          "ja": "特に",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "whereas",
+          "ja": "一方",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "significant",
+          "ja": "顕著な",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "distribution",
+          "ja": "分布",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "contrast",
+          "ja": "対照",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "study",
+          "ja": "学習",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "hour",
+          "ja": "時間",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "score",
+          "ja": "得点",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "test",
+          "ja": "試験",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "point",
+          "ja": "点",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "relationship",
+          "ja": "関係",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "scatter",
+          "ja": "散布",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "association",
+          "ja": "関連",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "correlation",
+          "ja": "相関",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "variation",
+          "ja": "ばらつき",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "positive",
+          "ja": "正の",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "pattern",
+          "ja": "傾向",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "the data indicate that",
+          "ja": "データは〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the main feature is",
+          "ja": "主な特徴は〜",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "it is evident that",
+          "ja": "〜は明らかである",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in contrast to",
+          "ja": "〜とは対照的に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "by comparison",
+          "ja": "比較すると",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the corresponding figure",
+          "ja": "対応する数値",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "roughly equivalent to",
+          "ja": "およそ〜に相当する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "with regard to",
+          "ja": "〜に関して",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "a scatter plot",
+          "ja": "散布図",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "each data point",
+          "ja": "各データ点",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the horizontal axis",
+          "ja": "横軸",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the vertical axis",
+          "ja": "縦軸",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "a positive association",
+          "ja": "正の関連",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the general pattern",
+          "ja": "全体傾向",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "some variation",
+          "ja": "多少のばらつき",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "correlation does not imply causation",
+          "ja": "相関は因果を意味しない",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "The points suggest a positive association, not proof of causation.",
+          "ja": "点は正の関連を示唆しますが因果関係の証明ではありません。",
+          "grammar": "現在形・過去形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The score is 45 at one hour and 88 at eight hours.",
+          "ja": "1時間では45点、8時間では88点です。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The highest score shown is 91.",
+          "ja": "最高得点は91です。",
+          "grammar": "比較表現",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The relationship is not perfectly linear, as the scores fluctuate at some points.",
+          "ja": "一部で得点が変動するため完全な直線関係ではありません。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    }
+  },
+  "pins": {},
+  "chartData": {
+    "labels": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "series": [
+      [
+        45,
+        58,
+        54,
+        70,
+        76,
+        80,
+        91,
+        88
+      ]
+    ],
+    "unit": "Test score"
+  }
+}

@@ -1,0 +1,899 @@
+{
+  "id": "theme_l2_109",
+  "imageSrc": "assets/images/l2_109.webp",
+  "titleEn": "International Visitors",
+  "titleJa": "国別観光客数",
+  "category": "chart",
+  "description": "オリジナルの練習教材です。全体の特徴と具体的な内容を英語で説明しましょう。",
+  "timeLimit": 60,
+  "scoringData": {
+    "elementary": {
+      "words": [
+        {
+          "text": "chart",
+          "ja": "グラフ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "number",
+          "ja": "数",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "high",
+          "ja": "高い",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "low",
+          "ja": "低い",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "more",
+          "ja": "より多い",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "less",
+          "ja": "より少ない",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "most",
+          "ja": "最多",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "least",
+          "ja": "最少",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "show",
+          "ja": "示す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "change",
+          "ja": "変化",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "visitor",
+          "ja": "観光客",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "tourism",
+          "ja": "観光",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "country",
+          "ja": "国",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "destination",
+          "ja": "目的地",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "million",
+          "ja": "百万",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "travel",
+          "ja": "旅行",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "bar",
+          "ja": "棒",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "rank",
+          "ja": "順位",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "maximum",
+          "ja": "最大",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "minimum",
+          "ja": "最小",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "gap",
+          "ja": "差",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "exceed",
+          "ja": "上回る",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "outnumber",
+          "ja": "数で上回る",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "comparison",
+          "ja": "比較",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "this chart shows",
+          "ja": "グラフは〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the highest figure",
+          "ja": "最高値",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the lowest figure",
+          "ja": "最低値",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "more than",
+          "ja": "〜より多い",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "less than",
+          "ja": "〜より少ない",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in total",
+          "ja": "合計で",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the same as",
+          "ja": "〜と同じ",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "look at the chart",
+          "ja": "グラフを見る",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "a bar chart",
+          "ja": "棒グラフ",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the highest value",
+          "ja": "最高値",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the lowest value",
+          "ja": "最低値",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "rank first",
+          "ja": "首位になる",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the gap between",
+          "ja": "〜の差",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "more than twice",
+          "ja": "2倍より多い",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the number of",
+          "ja": "〜の数",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in descending order",
+          "ja": "降順で",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "This chart shows international visitors.",
+          "ja": "この図は国別観光客数を示しています。",
+          "grammar": "現在形・過去形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "France has the most visitors.",
+          "ja": "フランスの観光客が最多です。",
+          "grammar": "比較表現",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Italy receives 55 million visitors.",
+          "ja": "イタリアは5500万人の観光客を迎えます。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Australia has ten million visitors.",
+          "ja": "オーストラリアの観光客は1000万人です。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "junior_high": {
+      "words": [
+        {
+          "text": "figure",
+          "ja": "数値",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "data",
+          "ja": "データ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "compare",
+          "ja": "比較する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "difference",
+          "ja": "差",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "overall",
+          "ja": "全体として",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "average",
+          "ja": "平均",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "category",
+          "ja": "項目",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "approximately",
+          "ja": "約",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "trend",
+          "ja": "傾向",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "rate",
+          "ja": "割合",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "visitor",
+          "ja": "観光客",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "tourism",
+          "ja": "観光",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "country",
+          "ja": "国",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "destination",
+          "ja": "目的地",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "million",
+          "ja": "百万",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "travel",
+          "ja": "旅行",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "bar",
+          "ja": "棒",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "rank",
+          "ja": "順位",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "maximum",
+          "ja": "最大",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "minimum",
+          "ja": "最小",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "gap",
+          "ja": "差",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "exceed",
+          "ja": "上回る",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "outnumber",
+          "ja": "数で上回る",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "comparison",
+          "ja": "比較",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "according to the chart",
+          "ja": "グラフによると",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the figure for",
+          "ja": "〜の数値",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "compared with",
+          "ja": "〜と比較して",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the difference between",
+          "ja": "〜の間の差",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the overall pattern",
+          "ja": "全体の傾向",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "slightly higher than",
+          "ja": "〜よりわずかに高い",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in comparison with",
+          "ja": "〜と比較して",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the data show that",
+          "ja": "データは〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "a bar chart",
+          "ja": "棒グラフ",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the highest value",
+          "ja": "最高値",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the lowest value",
+          "ja": "最低値",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "rank first",
+          "ja": "首位になる",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the gap between",
+          "ja": "〜の差",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "more than twice",
+          "ja": "2倍より多い",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the number of",
+          "ja": "〜の数",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in descending order",
+          "ja": "降順で",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "France has the most visitors.",
+          "ja": "フランスの観光客が最多です。",
+          "grammar": "比較表現",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Italy receives 55 million visitors.",
+          "ja": "イタリアは5500万人の観光客を迎えます。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "France receives eight times as many visitors as Australia.",
+          "ja": "フランスはオーストラリアの8倍の観光客を迎えます。",
+          "grammar": "比較表現",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Japan receives fewer visitors than Italy.",
+          "ja": "日本の観光客はイタリアより少ないです。",
+          "grammar": "比較表現",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "high_school": {
+      "words": [
+        {
+          "text": "illustrate",
+          "ja": "示す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "indicate",
+          "ja": "示す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "represent",
+          "ja": "表す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "respectively",
+          "ja": "それぞれ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "roughly",
+          "ja": "およそ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "notably",
+          "ja": "特に",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "whereas",
+          "ja": "一方",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "significant",
+          "ja": "顕著な",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "distribution",
+          "ja": "分布",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "contrast",
+          "ja": "対照",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "visitor",
+          "ja": "観光客",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "tourism",
+          "ja": "観光",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "country",
+          "ja": "国",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "destination",
+          "ja": "目的地",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "million",
+          "ja": "百万",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "travel",
+          "ja": "旅行",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "bar",
+          "ja": "棒",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "rank",
+          "ja": "順位",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "maximum",
+          "ja": "最大",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "minimum",
+          "ja": "最小",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "gap",
+          "ja": "差",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "exceed",
+          "ja": "上回る",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "outnumber",
+          "ja": "数で上回る",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "comparison",
+          "ja": "比較",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "the data indicate that",
+          "ja": "データは〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the main feature is",
+          "ja": "主な特徴は〜",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "it is evident that",
+          "ja": "〜は明らかである",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in contrast to",
+          "ja": "〜とは対照的に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "by comparison",
+          "ja": "比較すると",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the corresponding figure",
+          "ja": "対応する数値",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "roughly equivalent to",
+          "ja": "およそ〜に相当する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "with regard to",
+          "ja": "〜に関して",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "a bar chart",
+          "ja": "棒グラフ",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the highest value",
+          "ja": "最高値",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the lowest value",
+          "ja": "最低値",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "rank first",
+          "ja": "首位になる",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the gap between",
+          "ja": "〜の差",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "more than twice",
+          "ja": "2倍より多い",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the number of",
+          "ja": "〜の数",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in descending order",
+          "ja": "降順で",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "France receives eight times as many visitors as Australia.",
+          "ja": "フランスはオーストラリアの8倍の観光客を迎えます。",
+          "grammar": "比較表現",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Italy receives 55 million visitors.",
+          "ja": "イタリアは5500万人の観光客を迎えます。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "France has the most visitors.",
+          "ja": "フランスの観光客が最多です。",
+          "grammar": "比較表現",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "France exceeds Italy by 25 million visitors.",
+          "ja": "フランスはイタリアを2500万人上回ります。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    }
+  },
+  "pins": {},
+  "chartData": {
+    "labels": [
+      "Japan",
+      "France",
+      "Italy",
+      "Australia"
+    ],
+    "series": [
+      [
+        30,
+        80,
+        55,
+        10
+      ]
+    ],
+    "unit": "Visitors (millions)"
+  }
+}

@@ -1,0 +1,630 @@
+{
+  "id": "theme_l2_126",
+  "imageSrc": "assets/images/l2_126.webp",
+  "titleEn": "Solar Power System",
+  "titleJa": "太陽光発電の仕組み",
+  "category": "diagram",
+  "description": "オリジナルの練習教材です。全体の特徴と具体的な内容を英語で説明しましょう。",
+  "timeLimit": 60,
+  "scoringData": {
+    "elementary": {
+      "words": [
+        {
+          "text": "part",
+          "ja": "部分",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "top",
+          "ja": "上",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "bottom",
+          "ja": "下",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "inside",
+          "ja": "内部",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "outside",
+          "ja": "外部",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "move",
+          "ja": "動く",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "flow",
+          "ja": "流れる",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "through",
+          "ja": "通って",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "from",
+          "ja": "〜から",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "into",
+          "ja": "〜の中へ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Sunlight",
+          "ja": "太陽光",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Inverter",
+          "ja": "インバーター",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Home",
+          "ja": "住宅",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "at the top",
+          "ja": "上部に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "at the bottom",
+          "ja": "下部に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "move through",
+          "ja": "〜を通って移動する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "flow into",
+          "ja": "〜へ流れる",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "come from",
+          "ja": "〜から来る",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "this picture shows",
+          "ja": "この図は〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "at the centre",
+          "ja": "中央に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "move toward",
+          "ja": "〜に向かって移動する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "sunlight",
+          "ja": "太陽光",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "solar panel",
+          "ja": "太陽光パネル",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "inverter",
+          "ja": "インバーター",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "home",
+          "ja": "住宅",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "Solar panel",
+          "ja": "太陽光パネル",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "This diagram shows solar power system.",
+          "ja": "この図は太陽光発電の仕組みを示しています。",
+          "grammar": "現在形・過去形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Sunlight reaches the solar panel.",
+          "ja": "太陽光がパネルに届きます。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The panel converts light into direct-current electricity.",
+          "ja": "パネルが光を直流電力に変換します。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The home is at the end of the diagram.",
+          "ja": "住宅は図の最後にあります。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "junior_high": {
+      "words": [
+        {
+          "text": "structure",
+          "ja": "構造",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "component",
+          "ja": "構成要素",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "function",
+          "ja": "機能",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "system",
+          "ja": "仕組み",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "transfer",
+          "ja": "移す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "energy",
+          "ja": "エネルギー",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "release",
+          "ja": "放出する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "absorb",
+          "ja": "吸収する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "direction",
+          "ja": "方向",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "pathway",
+          "ja": "経路",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Sunlight",
+          "ja": "太陽光",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Inverter",
+          "ja": "インバーター",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Home",
+          "ja": "住宅",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "the structure of",
+          "ja": "〜の構造",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the function of",
+          "ja": "〜の機能",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "passes through",
+          "ja": "〜を通過する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "is connected to",
+          "ja": "〜に接続される",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "plays a role in",
+          "ja": "〜の役割を果たす",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "from one part to another",
+          "ja": "一部から別の部分へ",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the diagram shows how",
+          "ja": "図は仕組みを示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "as a result",
+          "ja": "結果として",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "sunlight",
+          "ja": "太陽光",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "solar panel",
+          "ja": "太陽光パネル",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "inverter",
+          "ja": "インバーター",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "home",
+          "ja": "住宅",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "Solar panel",
+          "ja": "太陽光パネル",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Sunlight reaches the solar panel.",
+          "ja": "太陽光がパネルに届きます。",
+          "grammar": "現在形・過去形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The panel converts light into direct-current electricity.",
+          "ja": "パネルが光を直流電力に変換します。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The inverter converts direct current into alternating current for the home.",
+          "ja": "インバーターが直流を住宅用の交流に変換します。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Electricity passes from the panel to the inverter.",
+          "ja": "電力はパネルからインバーターに移動します。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "high_school": {
+      "words": [
+        {
+          "text": "mechanism",
+          "ja": "機構",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "conversion",
+          "ja": "変換",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "transmission",
+          "ja": "伝達",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "circulation",
+          "ja": "循環",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "interact",
+          "ja": "相互作用する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "facilitate",
+          "ja": "促進する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "enable",
+          "ja": "可能にする",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "component",
+          "ja": "構成要素",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "transfer",
+          "ja": "移動",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "illustrate",
+          "ja": "示す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Sunlight",
+          "ja": "太陽光",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Inverter",
+          "ja": "インバーター",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Home",
+          "ja": "住宅",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "the mechanism by which",
+          "ja": "〜する仕組み",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "is responsible for",
+          "ja": "〜を担う",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "allows the system to",
+          "ja": "仕組みが〜できるようにする",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the movement of",
+          "ja": "〜の移動",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "is transferred through",
+          "ja": "〜を通って移動する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the components work together",
+          "ja": "構成要素が連携する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the diagram illustrates how",
+          "ja": "図は〜の仕組みを示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the resulting output",
+          "ja": "結果として生じるもの",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "sunlight",
+          "ja": "太陽光",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "solar panel",
+          "ja": "太陽光パネル",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "inverter",
+          "ja": "インバーター",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "home",
+          "ja": "住宅",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "Solar panel",
+          "ja": "太陽光パネル",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "The inverter converts direct current into alternating current for the home.",
+          "ja": "インバーターが直流を住宅用の交流に変換します。",
+          "grammar": "現在形・過去形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The panel converts light into direct-current electricity.",
+          "ja": "パネルが光を直流電力に変換します。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Sunlight reaches the solar panel.",
+          "ja": "太陽光がパネルに届きます。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The system illustrates how solar energy is converted into electricity used in the home.",
+          "ja": "太陽エネルギーが家庭用電力に変換される仕組みを示します。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    }
+  },
+  "pins": {}
+}

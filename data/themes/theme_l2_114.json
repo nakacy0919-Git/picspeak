@@ -1,0 +1,899 @@
+{
+  "id": "theme_l2_114",
+  "imageSrc": "assets/images/l2_114.webp",
+  "titleEn": "Internet Access",
+  "titleJa": "3地域のインターネット普及率",
+  "category": "chart",
+  "description": "オリジナルの練習教材です。全体の特徴と具体的な内容を英語で説明しましょう。",
+  "timeLimit": 60,
+  "scoringData": {
+    "elementary": {
+      "words": [
+        {
+          "text": "chart",
+          "ja": "グラフ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "number",
+          "ja": "数",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "high",
+          "ja": "高い",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "low",
+          "ja": "低い",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "more",
+          "ja": "より多い",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "less",
+          "ja": "より少ない",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "most",
+          "ja": "最多",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "least",
+          "ja": "最少",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "show",
+          "ja": "示す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "change",
+          "ja": "変化",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "internet",
+          "ja": "インターネット",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "access",
+          "ja": "利用環境",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "household",
+          "ja": "世帯",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "region",
+          "ja": "地域",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "connection",
+          "ja": "接続",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "rate",
+          "ja": "割合",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "line",
+          "ja": "線",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "series",
+          "ja": "系列",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "rise",
+          "ja": "上昇",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "gap",
+          "ja": "差",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "diverge",
+          "ja": "離れる",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "converge",
+          "ja": "近づく",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "surpass",
+          "ja": "上回る",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "trend",
+          "ja": "傾向",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "this chart shows",
+          "ja": "グラフは〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the highest figure",
+          "ja": "最高値",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the lowest figure",
+          "ja": "最低値",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "more than",
+          "ja": "〜より多い",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "less than",
+          "ja": "〜より少ない",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in total",
+          "ja": "合計で",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the same as",
+          "ja": "〜と同じ",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "look at the chart",
+          "ja": "グラフを見る",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "multiple lines",
+          "ja": "複数の線",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the two figures",
+          "ja": "2つの数値",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "over the same period",
+          "ja": "同じ期間に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the gap between",
+          "ja": "〜の差",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "follow a trend",
+          "ja": "傾向をたどる",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the figure rose",
+          "ja": "数値が上昇した",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "compare the series",
+          "ja": "系列を比較する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the final figures",
+          "ja": "最終値",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "This chart shows internet access.",
+          "ja": "この図は3地域のインターネット普及率を示しています。",
+          "grammar": "現在形・過去形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "All three regions show an increase.",
+          "ja": "3地域とも増加しています。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Region C rose from fifteen to eighty percent.",
+          "ja": "C地域は15%から80%へ上昇しました。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Region A has the highest rate in every year.",
+          "ja": "A地域は毎年最高の割合です。",
+          "grammar": "比較表現",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "junior_high": {
+      "words": [
+        {
+          "text": "figure",
+          "ja": "数値",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "data",
+          "ja": "データ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "compare",
+          "ja": "比較する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "difference",
+          "ja": "差",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "overall",
+          "ja": "全体として",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "average",
+          "ja": "平均",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "category",
+          "ja": "項目",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "approximately",
+          "ja": "約",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "trend",
+          "ja": "傾向",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "rate",
+          "ja": "割合",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "internet",
+          "ja": "インターネット",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "access",
+          "ja": "利用環境",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "household",
+          "ja": "世帯",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "region",
+          "ja": "地域",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "connection",
+          "ja": "接続",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "line",
+          "ja": "線",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "series",
+          "ja": "系列",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "rise",
+          "ja": "上昇",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "gap",
+          "ja": "差",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "diverge",
+          "ja": "離れる",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "converge",
+          "ja": "近づく",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "surpass",
+          "ja": "上回る",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "according to the chart",
+          "ja": "グラフによると",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the figure for",
+          "ja": "〜の数値",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "compared with",
+          "ja": "〜と比較して",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the difference between",
+          "ja": "〜の間の差",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the overall pattern",
+          "ja": "全体の傾向",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "slightly higher than",
+          "ja": "〜よりわずかに高い",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in comparison with",
+          "ja": "〜と比較して",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the data show that",
+          "ja": "データは〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "multiple lines",
+          "ja": "複数の線",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the two figures",
+          "ja": "2つの数値",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "over the same period",
+          "ja": "同じ期間に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the gap between",
+          "ja": "〜の差",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "follow a trend",
+          "ja": "傾向をたどる",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the figure rose",
+          "ja": "数値が上昇した",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "compare the series",
+          "ja": "系列を比較する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the final figures",
+          "ja": "最終値",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "All three regions show an increase.",
+          "ja": "3地域とも増加しています。",
+          "grammar": "現在形・過去形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Region C rose from fifteen to eighty percent.",
+          "ja": "C地域は15%から80%へ上昇しました。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The gap between regions A and C narrowed from 45 to 15 percentage points.",
+          "ja": "AとCの差は45から15ポイントに縮まりました。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Region B reached ninety percent in 2025.",
+          "ja": "B地域は2025年に90%に達しました。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "high_school": {
+      "words": [
+        {
+          "text": "illustrate",
+          "ja": "示す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "indicate",
+          "ja": "示す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "represent",
+          "ja": "表す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "respectively",
+          "ja": "それぞれ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "roughly",
+          "ja": "およそ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "notably",
+          "ja": "特に",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "whereas",
+          "ja": "一方",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "significant",
+          "ja": "顕著な",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "distribution",
+          "ja": "分布",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "contrast",
+          "ja": "対照",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "internet",
+          "ja": "インターネット",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "access",
+          "ja": "利用環境",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "household",
+          "ja": "世帯",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "region",
+          "ja": "地域",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "connection",
+          "ja": "接続",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "rate",
+          "ja": "割合",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "line",
+          "ja": "線",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "series",
+          "ja": "系列",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "rise",
+          "ja": "上昇",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "gap",
+          "ja": "差",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "diverge",
+          "ja": "離れる",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "converge",
+          "ja": "近づく",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "surpass",
+          "ja": "上回る",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "trend",
+          "ja": "傾向",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "the data indicate that",
+          "ja": "データは〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the main feature is",
+          "ja": "主な特徴は〜",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "it is evident that",
+          "ja": "〜は明らかである",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in contrast to",
+          "ja": "〜とは対照的に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "by comparison",
+          "ja": "比較すると",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the corresponding figure",
+          "ja": "対応する数値",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "roughly equivalent to",
+          "ja": "およそ〜に相当する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "with regard to",
+          "ja": "〜に関して",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "multiple lines",
+          "ja": "複数の線",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the two figures",
+          "ja": "2つの数値",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "over the same period",
+          "ja": "同じ期間に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the gap between",
+          "ja": "〜の差",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "follow a trend",
+          "ja": "傾向をたどる",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the figure rose",
+          "ja": "数値が上昇した",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "compare the series",
+          "ja": "系列を比較する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the final figures",
+          "ja": "最終値",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "The gap between regions A and C narrowed from 45 to 15 percentage points.",
+          "ja": "AとCの差は45から15ポイントに縮まりました。",
+          "grammar": "現在形・過去形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Region C rose from fifteen to eighty percent.",
+          "ja": "C地域は15%から80%へ上昇しました。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "All three regions show an increase.",
+          "ja": "3地域とも増加しています。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Region C recorded the largest absolute increase of 65 percentage points.",
+          "ja": "C地域は65ポイントで最大の増加を記録しました。",
+          "grammar": "比較表現",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    }
+  },
+  "pins": {},
+  "chartData": {
+    "labels": [
+      "2010",
+      "2015",
+      "2020",
+      "2025"
+    ],
+    "series": [
+      [
+        60,
+        72,
+        85,
+        95
+      ],
+      [
+        35,
+        55,
+        75,
+        90
+      ],
+      [
+        15,
+        30,
+        55,
+        80
+      ]
+    ],
+    "unit": "Households with access (%)"
+  }
+}

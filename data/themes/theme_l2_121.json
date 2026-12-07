@@ -1,0 +1,630 @@
+{
+  "id": "theme_l2_121",
+  "imageSrc": "assets/images/l2_121.webp",
+  "titleEn": "Bread Production",
+  "titleJa": "パンの製造工程",
+  "category": "process",
+  "description": "オリジナルの練習教材です。全体の特徴と具体的な内容を英語で説明しましょう。",
+  "timeLimit": 60,
+  "scoringData": {
+    "elementary": {
+      "words": [
+        {
+          "text": "first",
+          "ja": "最初",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "next",
+          "ja": "次",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "last",
+          "ja": "最後",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "step",
+          "ja": "段階",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "make",
+          "ja": "作る",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "change",
+          "ja": "変化",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "start",
+          "ja": "始める",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "finish",
+          "ja": "終える",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "then",
+          "ja": "次に",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "follow",
+          "ja": "続く",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Bake",
+          "ja": "焼く",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "the first step",
+          "ja": "最初の段階",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the next step",
+          "ja": "次の段階",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "after that",
+          "ja": "その後",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "at the end",
+          "ja": "最後に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "step by step",
+          "ja": "段階的に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "start with",
+          "ja": "〜から始める",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "move on to",
+          "ja": "〜に進む",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "this diagram shows",
+          "ja": "図は〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "mix ingredients",
+          "ja": "材料を混ぜる",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "knead dough",
+          "ja": "生地をこねる",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "let dough rise",
+          "ja": "発酵させる",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "bake",
+          "ja": "焼く",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "Mix ingredients",
+          "ja": "材料を混ぜる",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "Knead dough",
+          "ja": "生地をこねる",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "Let dough rise",
+          "ja": "発酵させる",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "This diagram shows bread production.",
+          "ja": "この図はパンの製造工程を示しています。",
+          "grammar": "現在形・過去形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The ingredients are mixed first.",
+          "ja": "最初に材料を混ぜます。",
+          "grammar": "受動態",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The dough is kneaded and left to rise.",
+          "ja": "生地をこねて発酵させます。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The last step is baking.",
+          "ja": "最後の段階は焼くことです。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "junior_high": {
+      "words": [
+        {
+          "text": "process",
+          "ja": "工程",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "stage",
+          "ja": "段階",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "sequence",
+          "ja": "順序",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "material",
+          "ja": "材料",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "produce",
+          "ja": "生産する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "prepare",
+          "ja": "準備する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "complete",
+          "ja": "完了する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "transform",
+          "ja": "変える",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "result",
+          "ja": "結果",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "procedure",
+          "ja": "手順",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Bake",
+          "ja": "焼く",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "at this stage",
+          "ja": "この段階で",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "before moving on",
+          "ja": "次へ進む前に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "is followed by",
+          "ja": "〜が続く",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "is used to",
+          "ja": "〜するために使われる",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the final stage",
+          "ja": "最終段階",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in the following step",
+          "ja": "次の段階で",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "go through a process",
+          "ja": "工程を経る",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the sequence of steps",
+          "ja": "工程の順序",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "mix ingredients",
+          "ja": "材料を混ぜる",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "knead dough",
+          "ja": "生地をこねる",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "let dough rise",
+          "ja": "発酵させる",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "bake",
+          "ja": "焼く",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "Mix ingredients",
+          "ja": "材料を混ぜる",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "Knead dough",
+          "ja": "生地をこねる",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "Let dough rise",
+          "ja": "発酵させる",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "The ingredients are mixed first.",
+          "ja": "最初に材料を混ぜます。",
+          "grammar": "受動態",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The dough is kneaded and left to rise.",
+          "ja": "生地をこねて発酵させます。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "After rising, the dough is baked to make bread.",
+          "ja": "発酵後、生地を焼いてパンを作ります。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Kneading follows the mixing of ingredients.",
+          "ja": "材料を混ぜた後に生地をこねます。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "high_school": {
+      "words": [
+        {
+          "text": "subsequent",
+          "ja": "後続の",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "initial",
+          "ja": "最初の",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "convert",
+          "ja": "変換する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "undergo",
+          "ja": "経る",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "consist",
+          "ja": "構成する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "intermediate",
+          "ja": "中間の",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "output",
+          "ja": "生成物",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "mechanism",
+          "ja": "仕組み",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "phase",
+          "ja": "段階",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "transition",
+          "ja": "移行",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Bake",
+          "ja": "焼く",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "the process begins with",
+          "ja": "工程は〜から始まる",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the subsequent stage",
+          "ja": "次の段階",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "once this is complete",
+          "ja": "これが完了すると",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "is then converted into",
+          "ja": "次に〜へ変換される",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "prior to",
+          "ja": "〜に先だって",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the final outcome",
+          "ja": "最終結果",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "through a series of stages",
+          "ja": "一連の段階を経て",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the diagram illustrates",
+          "ja": "図は〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "mix ingredients",
+          "ja": "材料を混ぜる",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "knead dough",
+          "ja": "生地をこねる",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "let dough rise",
+          "ja": "発酵させる",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "bake",
+          "ja": "焼く",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "Mix ingredients",
+          "ja": "材料を混ぜる",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "Knead dough",
+          "ja": "生地をこねる",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "Let dough rise",
+          "ja": "発酵させる",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "After rising, the dough is baked to make bread.",
+          "ja": "発酵後、生地を焼いてパンを作ります。",
+          "grammar": "現在形・過去形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The dough is kneaded and left to rise.",
+          "ja": "生地をこねて発酵させます。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The ingredients are mixed first.",
+          "ja": "最初に材料を混ぜます。",
+          "grammar": "受動態",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The production process consists of four successive stages.",
+          "ja": "製造工程は連続した4段階からなります。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    }
+  },
+  "pins": {}
+}

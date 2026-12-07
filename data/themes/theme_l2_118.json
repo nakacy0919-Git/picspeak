@@ -1,0 +1,889 @@
+{
+  "id": "theme_l2_118",
+  "imageSrc": "assets/images/l2_118.webp",
+  "titleEn": "Temperature and Ice Cream Sales",
+  "titleJa": "気温とアイスクリーム売上",
+  "category": "chart",
+  "description": "オリジナルの練習教材です。全体の特徴と具体的な内容を英語で説明しましょう。",
+  "timeLimit": 60,
+  "scoringData": {
+    "elementary": {
+      "words": [
+        {
+          "text": "chart",
+          "ja": "グラフ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "number",
+          "ja": "数",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "high",
+          "ja": "高い",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "low",
+          "ja": "低い",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "more",
+          "ja": "より多い",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "less",
+          "ja": "より少ない",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "most",
+          "ja": "最多",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "least",
+          "ja": "最少",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "show",
+          "ja": "示す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "change",
+          "ja": "変化",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "temperature",
+          "ja": "気温",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "sales",
+          "ja": "販売数",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "degree",
+          "ja": "度",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "weather",
+          "ja": "天気",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "point",
+          "ja": "点",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "scatter",
+          "ja": "散布",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "association",
+          "ja": "関連",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "correlation",
+          "ja": "相関",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "variation",
+          "ja": "ばらつき",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "positive",
+          "ja": "正の",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "pattern",
+          "ja": "傾向",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "relationship",
+          "ja": "関係",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "this chart shows",
+          "ja": "グラフは〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the highest figure",
+          "ja": "最高値",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the lowest figure",
+          "ja": "最低値",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "more than",
+          "ja": "〜より多い",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "less than",
+          "ja": "〜より少ない",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in total",
+          "ja": "合計で",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the same as",
+          "ja": "〜と同じ",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "look at the chart",
+          "ja": "グラフを見る",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "a scatter plot",
+          "ja": "散布図",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "each data point",
+          "ja": "各データ点",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the horizontal axis",
+          "ja": "横軸",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the vertical axis",
+          "ja": "縦軸",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "a positive association",
+          "ja": "正の関連",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the general pattern",
+          "ja": "全体傾向",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "some variation",
+          "ja": "多少のばらつき",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "correlation does not imply causation",
+          "ja": "相関は因果を意味しない",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "ice cream",
+          "ja": "アイスクリーム",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "This chart shows temperature and ice cream sales.",
+          "ja": "この図は気温とアイスクリーム売上を示しています。",
+          "grammar": "現在形・過去形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Sales are highest at 33 degrees.",
+          "ja": "33度で販売数が最高です。",
+          "grammar": "比較表現",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "At 25 degrees, 55 ice creams are sold.",
+          "ja": "25度では55個売れています。",
+          "grammar": "受動態",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "At 15 degrees, twenty ice creams are sold.",
+          "ja": "15度では20個売れています。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "junior_high": {
+      "words": [
+        {
+          "text": "figure",
+          "ja": "数値",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "data",
+          "ja": "データ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "compare",
+          "ja": "比較する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "difference",
+          "ja": "差",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "overall",
+          "ja": "全体として",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "average",
+          "ja": "平均",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "category",
+          "ja": "項目",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "approximately",
+          "ja": "約",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "trend",
+          "ja": "傾向",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "rate",
+          "ja": "割合",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "temperature",
+          "ja": "気温",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "sales",
+          "ja": "販売数",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "degree",
+          "ja": "度",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "weather",
+          "ja": "天気",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "point",
+          "ja": "点",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "scatter",
+          "ja": "散布",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "association",
+          "ja": "関連",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "correlation",
+          "ja": "相関",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "variation",
+          "ja": "ばらつき",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "positive",
+          "ja": "正の",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "pattern",
+          "ja": "傾向",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "relationship",
+          "ja": "関係",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "according to the chart",
+          "ja": "グラフによると",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the figure for",
+          "ja": "〜の数値",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "compared with",
+          "ja": "〜と比較して",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the difference between",
+          "ja": "〜の間の差",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the overall pattern",
+          "ja": "全体の傾向",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "slightly higher than",
+          "ja": "〜よりわずかに高い",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in comparison with",
+          "ja": "〜と比較して",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the data show that",
+          "ja": "データは〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "a scatter plot",
+          "ja": "散布図",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "each data point",
+          "ja": "各データ点",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the horizontal axis",
+          "ja": "横軸",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the vertical axis",
+          "ja": "縦軸",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "a positive association",
+          "ja": "正の関連",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the general pattern",
+          "ja": "全体傾向",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "some variation",
+          "ja": "多少のばらつき",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "correlation does not imply causation",
+          "ja": "相関は因果を意味しない",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "ice cream",
+          "ja": "アイスクリーム",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Sales are highest at 33 degrees.",
+          "ja": "33度で販売数が最高です。",
+          "grammar": "比較表現",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "At 25 degrees, 55 ice creams are sold.",
+          "ja": "25度では55個売れています。",
+          "grammar": "受動態",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "There is a generally positive association despite some variation.",
+          "ja": "ばらつきはあるものの全体に正の関連があります。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Sales at thirty degrees are lower than at twenty-eight degrees.",
+          "ja": "30度での売上は28度より少ないです。",
+          "grammar": "比較表現",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "high_school": {
+      "words": [
+        {
+          "text": "illustrate",
+          "ja": "示す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "indicate",
+          "ja": "示す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "represent",
+          "ja": "表す",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "respectively",
+          "ja": "それぞれ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "roughly",
+          "ja": "およそ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "notably",
+          "ja": "特に",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "whereas",
+          "ja": "一方",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "significant",
+          "ja": "顕著な",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "distribution",
+          "ja": "分布",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "contrast",
+          "ja": "対照",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "temperature",
+          "ja": "気温",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "sales",
+          "ja": "販売数",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "degree",
+          "ja": "度",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "weather",
+          "ja": "天気",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "point",
+          "ja": "点",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "scatter",
+          "ja": "散布",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "association",
+          "ja": "関連",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "correlation",
+          "ja": "相関",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "variation",
+          "ja": "ばらつき",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "positive",
+          "ja": "正の",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "pattern",
+          "ja": "傾向",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "relationship",
+          "ja": "関係",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "the data indicate that",
+          "ja": "データは〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the main feature is",
+          "ja": "主な特徴は〜",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "it is evident that",
+          "ja": "〜は明らかである",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in contrast to",
+          "ja": "〜とは対照的に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "by comparison",
+          "ja": "比較すると",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the corresponding figure",
+          "ja": "対応する数値",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "roughly equivalent to",
+          "ja": "およそ〜に相当する",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "with regard to",
+          "ja": "〜に関して",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "a scatter plot",
+          "ja": "散布図",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "each data point",
+          "ja": "各データ点",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the horizontal axis",
+          "ja": "横軸",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the vertical axis",
+          "ja": "縦軸",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "a positive association",
+          "ja": "正の関連",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "the general pattern",
+          "ja": "全体傾向",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "some variation",
+          "ja": "多少のばらつき",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "correlation does not imply causation",
+          "ja": "相関は因果を意味しない",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "ice cream",
+          "ja": "アイスクリーム",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "There is a generally positive association despite some variation.",
+          "ja": "ばらつきはあるものの全体に正の関連があります。",
+          "grammar": "現在形・過去形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "At 25 degrees, 55 ice creams are sold.",
+          "ja": "25度では55個売れています。",
+          "grammar": "受動態",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Sales are highest at 33 degrees.",
+          "ja": "33度で販売数が最高です。",
+          "grammar": "比較表現",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The observed association is positive overall, although individual observations deviate from the trend.",
+          "ja": "一部の観測値は傾向から外れますが全体的には正の関連があります。",
+          "grammar": "現在形・過去形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    }
+  },
+  "pins": {},
+  "chartData": {
+    "labels": [
+      "15",
+      "18",
+      "20",
+      "23",
+      "25",
+      "28",
+      "30",
+      "33"
+    ],
+    "series": [
+      [
+        20,
+        30,
+        28,
+        45,
+        55,
+        65,
+        60,
+        85
+      ]
+    ],
+    "unit": "Ice creams sold"
+  }
+}
