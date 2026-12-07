@@ -23,11 +23,25 @@ const MATCHERS = {
   infinitive: g => /to\s*不定詞|不定詞の|to不定詞|不定詞（|不定詞\(/.test(g),
   passive: g => /受動態/.test(g),
   pastparticiple: g => /(過去分詞[^/]*?(修飾|形容詞)|(修飾|形容詞)[^/]*?過去分詞)/.test(g),
-  comparison: g => /比較級|最上級|比較表現/.test(g),
+  comparison: g => /比較級|最上級|比較表現|倍数表現/.test(g),
   conjunction: g => /接続詞|becauseを用いた|whileを用いた|while\s*[＋+]/.test(g),
-  modal: g => /助動詞|(^|[\s/＋+])(?:may|might|must|could|should)(?:\s|$|[＋+])/i.test(g),
-  there: g => /There\s+(?:is|are)/i.test(g),
-  perfect: g => /現在完了/.test(g)
+  modal: g => /used to（過去の習慣・状態）|助動詞|(^|[\s/＋+])(?:may|might|must|could|should)(?:\s|$|[＋+])/i.test(g),
+  there: g => /There構文|There\s+(?:is|are|was|were)/i.test(g),
+  perfect: g => /現在完了/.test(g),
+  usedto: (g,t) => /used to（過去の習慣・状態）/.test(g) && /\bused to\s+\w+/i.test(t),
+  pastperfect: g => /過去完了/.test(g),
+  past: g => /過去形/.test(g),
+  present: g => /現在形/.test(g),
+  proportion: g => /割合表現/.test(g),
+  multiple: g => /倍数表現/.test(g),
+  trend: g => /数値の差・増減/.test(g),
+  contrast: g => /対比|接続詞while|接続詞although/.test(g),
+  participial: g => /分詞構文/.test(g),
+  indirect: g => /間接疑問文/.test(g),
+  location: g => /位置・方角/.test(g),
+  change: g => /変化・ビフォーアフター/.test(g),
+  sequence: g => /工程・順序/.test(g),
+  mechanism: g => /仕組み・移動経路/.test(g)
 };
 const LEVELS = ['elementary', 'junior_high', 'high_school'];
 let answerCount = 0;
@@ -55,7 +69,7 @@ const items = catalog.map(item => {
   for (const [grammarId, test] of Object.entries(MATCHERS)) {
     const byLevel = {};
     for (const level of LEVELS) {
-      const matches = sentenceRows.filter(s => s.level === level && test(s.grammar));
+      const matches = sentenceRows.filter(s => s.level === level && test(s.grammar, s.text));
       if (matches.length) {
         matches.sort((a, b) => a.text.length - b.text.length);
         const chosen = matches[0];
@@ -68,11 +82,11 @@ const items = catalog.map(item => {
     }
     if (Object.keys(byLevel).length) examples[grammarId] = byLevel;
   }
-  return { id: String(item.id), examples };
+  return { id: String(item.id), examples, sentences: sentenceRows };
 });
 
 const index = {
-  schemaVersion: 1,
+  schemaVersion: 2,
   source: 'data/themes/{id}.json:scoringData.{level}.sentences',
   count: items.length,
   items

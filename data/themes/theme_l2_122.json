@@ -196,7 +196,7 @@
         {
           "text": "These maps show town centre changes.",
           "ja": "この図は街中心部の変化を示しています。",
-          "grammar": "現在形・過去形",
+          "grammar": "現在形",
           "type": "gist",
           "coverageCategories": [
             "object",
@@ -207,7 +207,7 @@
         {
           "text": "The park remains in the north-west.",
           "ja": "公園は北西に残っています。",
-          "grammar": "現在形・過去形",
+          "grammar": "前置詞 / 位置・方角",
           "type": "detail",
           "coverageCategories": [
             "attribute",
@@ -218,7 +218,7 @@
         {
           "text": "The shop is replaced by a cafe.",
           "ja": "商店はカフェに置き換わっています。",
-          "grammar": "受動態",
+          "grammar": "受動態 / 変化・ビフォーアフター",
           "type": "detail",
           "coverageCategories": [
             "detail"
@@ -228,7 +228,7 @@
         {
           "text": "The library is on the right.",
           "ja": "図書館は右側にあります。",
-          "grammar": "現在形・過去形",
+          "grammar": "前置詞 / 位置・方角",
           "type": "detail",
           "coverageCategories": [
             "detail"
@@ -426,7 +426,7 @@
         {
           "text": "The park remains in the north-west.",
           "ja": "公園は北西に残っています。",
-          "grammar": "現在形・過去形",
+          "grammar": "前置詞 / 位置・方角",
           "type": "gist",
           "coverageCategories": [
             "object",
@@ -437,7 +437,7 @@
         {
           "text": "The shop is replaced by a cafe.",
           "ja": "商店はカフェに置き換わっています。",
-          "grammar": "受動態",
+          "grammar": "受動態 / 変化・ビフォーアフター",
           "type": "detail",
           "coverageCategories": [
             "attribute",
@@ -448,7 +448,7 @@
         {
           "text": "A bus station occupies the former car park site.",
           "ja": "以前の駐車場の場所にバス停が建っています。",
-          "grammar": "現在形・過去形",
+          "grammar": "位置・方角 / 変化・ビフォーアフター",
           "type": "detail",
           "coverageCategories": [
             "detail"
@@ -458,7 +458,17 @@
         {
           "text": "The cafe is in the south-west of the new map.",
           "ja": "新しい地図の南西にカフェがあります。",
-          "grammar": "現在形・過去形",
+          "grammar": "前置詞 / 位置・方角",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "There used to be a shop in the south-west.",
+          "ja": "南西には以前、商店がありました。",
+          "grammar": "used to（過去の習慣・状態） / There構文 / 位置・方角 / 前置詞 / 変化・ビフォーアフター",
           "type": "detail",
           "coverageCategories": [
             "detail"
@@ -656,7 +666,7 @@
         {
           "text": "A bus station occupies the former car park site.",
           "ja": "以前の駐車場の場所にバス停が建っています。",
-          "grammar": "現在形・過去形",
+          "grammar": "位置・方角 / 変化・ビフォーアフター",
           "type": "gist",
           "coverageCategories": [
             "object",
@@ -667,7 +677,7 @@
         {
           "text": "The shop is replaced by a cafe.",
           "ja": "商店はカフェに置き換わっています。",
-          "grammar": "受動態",
+          "grammar": "受動態 / 変化・ビフォーアフター",
           "type": "detail",
           "coverageCategories": [
             "attribute",
@@ -678,7 +688,7 @@
         {
           "text": "The park remains in the north-west.",
           "ja": "公園は北西に残っています。",
-          "grammar": "現在形・過去形",
+          "grammar": "前置詞 / 位置・方角",
           "type": "detail",
           "coverageCategories": [
             "detail"
@@ -688,7 +698,17 @@
         {
           "text": "While the park and library have been retained, the two southern sites have changed.",
           "ja": "公園と図書館は維持され、南側の2つの敷地は変化しました。",
-          "grammar": "受動態",
+          "grammar": "受動態 / 現在完了形 / 接続詞・対比 / 位置・方角 / 変化・ビフォーアフター",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "There used to be a shop in the south-west.",
+          "ja": "南西には以前、商店がありました。",
+          "grammar": "used to（過去の習慣・状態） / There構文 / 位置・方角 / 前置詞 / 変化・ビフォーアフター",
           "type": "detail",
           "coverageCategories": [
             "detail"

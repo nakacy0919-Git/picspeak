@@ -230,7 +230,7 @@
         {
           "text": "Digital book sales go up.",
           "ja": "電子書籍の売上冊数は増えます。",
-          "grammar": "現在形",
+          "grammar": "現在形 / 数値の差・増減",
           "type": "gist",
           "coverageCategories": [
             "object",
@@ -241,7 +241,7 @@
         {
           "text": "Printed book sales go down.",
           "ja": "紙の本の売上冊数は減ります。",
-          "grammar": "現在形",
+          "grammar": "現在形 / 数値の差・増減",
           "type": "detail",
           "coverageCategories": [
             "attribute",
@@ -476,7 +476,7 @@
         {
           "text": "Printed book sales go down.",
           "ja": "紙の本の売上冊数は減ります。",
-          "grammar": "現在形",
+          "grammar": "現在形 / 数値の差・増減",
           "type": "gist",
           "coverageCategories": [
             "object",
@@ -498,7 +498,7 @@
         {
           "text": "Digital sales increased by 50 thousand, while print sales fell by the same amount.",
           "ja": "電子書籍は5万冊増え、紙の本は同じ冊数減りました。",
-          "grammar": "接続詞while",
+          "grammar": "接続詞while / 数値の差・増減 / 接続詞・対比",
           "type": "detail",
           "coverageCategories": [
             "detail"
@@ -726,7 +726,7 @@
         {
           "text": "Digital sales increased by 50 thousand, while print sales fell by the same amount.",
           "ja": "電子書籍は5万冊増え、紙の本は同じ冊数減りました。",
-          "grammar": "接続詞while",
+          "grammar": "接続詞while / 数値の差・増減 / 接続詞・対比",
           "type": "gist",
           "coverageCategories": [
             "object",
@@ -748,7 +748,7 @@
         {
           "text": "By 2024, digital sales had reached 70 thousand, compared with 30 thousand printed books.",
           "ja": "2024年までに電子書籍は7万冊、紙の本は3万冊となりました。",
-          "grammar": "過去完了",
+          "grammar": "過去完了 / 過去完了形",
           "type": "detail",
           "coverageCategories": [
             "detail"

@@ -16,8 +16,22 @@
     {id:'comparison',ja:'比較級・最上級',en:'Comparatives',aliases:['比較級','最上級','比較表現','comparative','superlative']},
     {id:'conjunction',ja:'接続詞',en:'Conjunctions',aliases:['接続詞','conjunction','conjunctions','while','because']},
     {id:'modal',ja:'助動詞',en:'Modal Verbs',aliases:['助動詞','modal','modal verbs']},
-    {id:'there',ja:'There is / are',en:'There is / are',aliases:['there is','there are','there is/are']},
-    {id:'perfect',ja:'現在完了形',en:'Present Perfect',aliases:['現在完了形','現在完了','present perfect']}
+    {id:'there',ja:'There is / are',en:'There is / are',aliases:['there is','there are','there is/are','there was','there were','there構文']},
+    {id:'perfect',ja:'現在完了形',en:'Present Perfect',aliases:['現在完了形','現在完了','present perfect']},
+    {id:'usedto',ja:'used to（過去の習慣・状態）',aliases:['used to','助動詞 used to','助動詞のused to','過去の習慣','過去の状態']},
+    {id:'pastperfect',ja:'過去完了形',aliases:['過去完了','過去完了形','past perfect']},
+    {id:'past',ja:'過去形',aliases:['過去形','past tense']},
+    {id:'present',ja:'現在形',aliases:['現在形','present tense']},
+    {id:'proportion',ja:'割合表現',aliases:['割合表現','割合','proportion','percentage']},
+    {id:'multiple',ja:'倍数表現',aliases:['倍数表現','倍数','twice','times']},
+    {id:'trend',ja:'数値の差・増減',aliases:['数値の差・増減','増減','増加','減少','trend']},
+    {id:'contrast',ja:'対比・譲歩',aliases:['対比・譲歩','対比','譲歩','contrast','although','whereas']},
+    {id:'participial',ja:'分詞構文',aliases:['分詞構文','participial clause']},
+    {id:'indirect',ja:'間接疑問文',aliases:['間接疑問文','indirect question']},
+    {id:'location',ja:'位置・方角',aliases:['位置・方角','位置','方角','location','direction']},
+    {id:'change',ja:'変化・ビフォーアフター',aliases:['変化・ビフォーアフター','ビフォーアフター','before and after']},
+    {id:'sequence',ja:'工程・順序',aliases:['工程・順序','工程','順序','sequence']},
+    {id:'mechanism',ja:'仕組み・移動経路',aliases:['仕組み・移動経路','仕組み','移動経路','mechanism']}
   ];
   const LEVELS = [
     {id:'elementary',label:'小学生'},
@@ -27,6 +41,7 @@
   const state = {grammar:'',keyword:'',category:'all'};
   let indexPromise = null;
   let indexed = new Map();
+  let allSentences = new Map();
   let loaded = false;
   const normalize = s => String(s == null ? '' : s).normalize('NFKC').toLocaleLowerCase().trim();
   const escapeHTML = v => String(v == null ? '' : v).replace(/[&<>"']/g, c =>
@@ -37,7 +52,7 @@
   async function ensureIndex() {
     if (loaded) return;
     if (!indexPromise) {
-      indexPromise = fetch('data/snapshot_grammar_index.json?v=20261110-grounded-1')
+      indexPromise = fetch('data/snapshot_grammar_index.json?v=20261208-visual-grammar-2')
         .then(response => {
           if (!response.ok) throw new Error('Grammar index HTTP ' + response.status);
           return response.json();
@@ -47,6 +62,7 @@
             throw new Error('Unexpected grammar index format');
           }
           indexed = new Map(data.items.map(item => [String(item.id), item.examples || {}]));
+          allSentences = new Map(data.items.map(item => [String(item.id), item.sentences || []]));
           loaded = true;
         })
         .catch(err => {
@@ -119,6 +135,8 @@
     });
     panel.querySelector('#grammar-search-input').addEventListener('input', e => {
       state.keyword = String(e.target.value || '');
+      const direct = GRAMMARS.find(g => g.aliases.some(a => normalize(a) === normalize(state.keyword)));
+      if (direct) { state.grammar = ''; paintPills(); }
       applyFilters();
     });
     paintPills();
@@ -147,6 +165,7 @@
     // accidental occurrences of "who", "which", etc. in other text.
     if (typeFromKeyword && !state.grammar) return Boolean(chooseExample(examples,typeFromKeyword.id));
     const pool = [item.id,item.titleEn,item.titleJa,item.category];
+    if (!selectedType) for (const row of allSentences.get(String(item.id)) || []) pool.push(row.text,row.grammar,row.ja);
     if (selectedType) {
       const source = examples?.[selectedType] || {};
       for (const val of Object.values(source)) pool.push(val.text,val.grammar,val.ja);

@@ -172,7 +172,7 @@
         {
           "text": "This diagram shows paper recycling.",
           "ja": "この図は紙のリサイクルを示しています。",
-          "grammar": "現在形・過去形",
+          "grammar": "現在形",
           "type": "gist",
           "coverageCategories": [
             "object",
@@ -183,7 +183,7 @@
         {
           "text": "Used paper is collected.",
           "ja": "使用済みの紙が回収されます。",
-          "grammar": "受動態",
+          "grammar": "受動態 / 過去分詞（名詞修飾）",
           "type": "detail",
           "coverageCategories": [
             "attribute",
@@ -194,7 +194,7 @@
         {
           "text": "The paper is sorted before pulping.",
           "ja": "紙はパルプ化の前に分別されます。",
-          "grammar": "現在形・過去形",
+          "grammar": "受動態 / 動名詞 / 工程・順序",
           "type": "detail",
           "coverageCategories": [
             "detail"
@@ -204,7 +204,7 @@
         {
           "text": "New paper comes at the end.",
           "ja": "最後に新しい紙ができます。",
-          "grammar": "現在形・過去形",
+          "grammar": "前置詞 / 工程・順序",
           "type": "detail",
           "coverageCategories": [
             "detail"
@@ -378,7 +378,7 @@
         {
           "text": "Used paper is collected.",
           "ja": "使用済みの紙が回収されます。",
-          "grammar": "受動態",
+          "grammar": "受動態 / 過去分詞（名詞修飾）",
           "type": "gist",
           "coverageCategories": [
             "object",
@@ -389,7 +389,7 @@
         {
           "text": "The paper is sorted before pulping.",
           "ja": "紙はパルプ化の前に分別されます。",
-          "grammar": "現在形・過去形",
+          "grammar": "受動態 / 動名詞 / 工程・順序",
           "type": "detail",
           "coverageCategories": [
             "attribute",
@@ -400,7 +400,7 @@
         {
           "text": "The pulp is processed into new paper.",
           "ja": "パルプが新しい紙に加工されます。",
-          "grammar": "受動態",
+          "grammar": "受動態 / 前置詞",
           "type": "detail",
           "coverageCategories": [
             "detail"
@@ -410,7 +410,7 @@
         {
           "text": "Pulping takes place after sorting.",
           "ja": "パルプ化は分別後に行われます。",
-          "grammar": "現在形・過去形",
+          "grammar": "動名詞 / 工程・順序",
           "type": "detail",
           "coverageCategories": [
             "detail"
@@ -584,7 +584,7 @@
         {
           "text": "The pulp is processed into new paper.",
           "ja": "パルプが新しい紙に加工されます。",
-          "grammar": "受動態",
+          "grammar": "受動態 / 前置詞",
           "type": "gist",
           "coverageCategories": [
             "object",
@@ -595,7 +595,7 @@
         {
           "text": "The paper is sorted before pulping.",
           "ja": "紙はパルプ化の前に分別されます。",
-          "grammar": "現在形・過去形",
+          "grammar": "受動態 / 動名詞 / 工程・順序",
           "type": "detail",
           "coverageCategories": [
             "attribute",
@@ -606,7 +606,7 @@
         {
           "text": "Used paper is collected.",
           "ja": "使用済みの紙が回収されます。",
-          "grammar": "受動態",
+          "grammar": "受動態 / 過去分詞（名詞修飾）",
           "type": "detail",
           "coverageCategories": [
             "detail"
@@ -616,7 +616,7 @@
         {
           "text": "The sequence depicts the transformation of used paper into a new product.",
           "ja": "工程は使用済みの紙が新製品になる過程を示します。",
-          "grammar": "現在形・過去形",
+          "grammar": "過去分詞（名詞修飾） / 前置詞 / 工程・順序",
           "type": "detail",
           "coverageCategories": [
             "detail"

@@ -196,7 +196,7 @@
         {
           "text": "These maps show school campus changes.",
           "ja": "この図は学校敷地の変化を示しています。",
-          "grammar": "現在形・過去形",
+          "grammar": "現在形",
           "type": "gist",
           "coverageCategories": [
             "object",
@@ -207,7 +207,7 @@
         {
           "text": "The playground remains in the north-west.",
           "ja": "運動場は北西に残っています。",
-          "grammar": "現在形・過去形",
+          "grammar": "前置詞 / 位置・方角",
           "type": "detail",
           "coverageCategories": [
             "attribute",
@@ -218,7 +218,7 @@
         {
           "text": "The garden is replaced by a science lab.",
           "ja": "庭は理科室に置き換わっています。",
-          "grammar": "受動態",
+          "grammar": "受動態 / 変化・ビフォーアフター",
           "type": "detail",
           "coverageCategories": [
             "detail"
@@ -228,7 +228,7 @@
         {
           "text": "The classroom is on the right.",
           "ja": "教室は右側にあります。",
-          "grammar": "現在形・過去形",
+          "grammar": "前置詞 / 位置・方角",
           "type": "detail",
           "coverageCategories": [
             "detail"
@@ -426,7 +426,7 @@
         {
           "text": "The playground remains in the north-west.",
           "ja": "運動場は北西に残っています。",
-          "grammar": "現在形・過去形",
+          "grammar": "前置詞 / 位置・方角",
           "type": "gist",
           "coverageCategories": [
             "object",
@@ -437,7 +437,7 @@
         {
           "text": "The garden is replaced by a science lab.",
           "ja": "庭は理科室に置き換わっています。",
-          "grammar": "受動態",
+          "grammar": "受動態 / 変化・ビフォーアフター",
           "type": "detail",
           "coverageCategories": [
             "attribute",
@@ -448,7 +448,7 @@
         {
           "text": "A gym occupies the former storage site.",
           "ja": "以前の倉庫の場所に体育館が建っています。",
-          "grammar": "現在形・過去形",
+          "grammar": "位置・方角 / 変化・ビフォーアフター",
           "type": "detail",
           "coverageCategories": [
             "detail"
@@ -458,7 +458,17 @@
         {
           "text": "The science lab is in the south-west.",
           "ja": "理科室は南西にあります。",
-          "grammar": "現在形・過去形",
+          "grammar": "前置詞 / 位置・方角",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "There used to be a garden in the south-west.",
+          "ja": "南西には以前、庭がありました。",
+          "grammar": "used to（過去の習慣・状態） / There構文 / 位置・方角 / 前置詞 / 変化・ビフォーアフター",
           "type": "detail",
           "coverageCategories": [
             "detail"
@@ -656,7 +666,7 @@
         {
           "text": "A gym occupies the former storage site.",
           "ja": "以前の倉庫の場所に体育館が建っています。",
-          "grammar": "現在形・過去形",
+          "grammar": "位置・方角 / 変化・ビフォーアフター",
           "type": "gist",
           "coverageCategories": [
             "object",
@@ -667,7 +677,7 @@
         {
           "text": "The garden is replaced by a science lab.",
           "ja": "庭は理科室に置き換わっています。",
-          "grammar": "受動態",
+          "grammar": "受動態 / 変化・ビフォーアフター",
           "type": "detail",
           "coverageCategories": [
             "attribute",
@@ -678,7 +688,7 @@
         {
           "text": "The playground remains in the north-west.",
           "ja": "運動場は北西に残っています。",
-          "grammar": "現在形・過去形",
+          "grammar": "前置詞 / 位置・方角",
           "type": "detail",
           "coverageCategories": [
             "detail"
@@ -688,7 +698,17 @@
         {
           "text": "The two southern sites have been redeveloped while the northern facilities remain unchanged.",
           "ja": "北側の施設は変わらず、南側の2敷地は再開発されました。",
-          "grammar": "受動態",
+          "grammar": "受動態 / 現在完了形 / 接続詞・対比 / 位置・方角 / 変化・ビフォーアフター",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "There used to be a garden in the south-west.",
+          "ja": "南西には以前、庭がありました。",
+          "grammar": "used to（過去の習慣・状態） / There構文 / 位置・方角 / 前置詞 / 変化・ビフォーアフター",
           "type": "detail",
           "coverageCategories": [
             "detail"

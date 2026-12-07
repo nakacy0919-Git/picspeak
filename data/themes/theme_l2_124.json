@@ -196,7 +196,7 @@
         {
           "text": "These maps show seaside village changes.",
           "ja": "この図は海辺の村の変化を示しています。",
-          "grammar": "現在形・過去形",
+          "grammar": "現在形",
           "type": "gist",
           "coverageCategories": [
             "object",
@@ -207,7 +207,7 @@
         {
           "text": "The beach remains in the north-west.",
           "ja": "海岸は北西に残っています。",
-          "grammar": "現在形・過去形",
+          "grammar": "前置詞 / 位置・方角",
           "type": "detail",
           "coverageCategories": [
             "attribute",
@@ -218,7 +218,7 @@
         {
           "text": "The market is replaced by a museum.",
           "ja": "市場は博物館に置き換わっています。",
-          "grammar": "受動態",
+          "grammar": "受動態 / 変化・ビフォーアフター",
           "type": "detail",
           "coverageCategories": [
             "detail"
@@ -228,7 +228,7 @@
         {
           "text": "The hotel is on the right.",
           "ja": "ホテルは右側にあります。",
-          "grammar": "現在形・過去形",
+          "grammar": "前置詞 / 位置・方角",
           "type": "detail",
           "coverageCategories": [
             "detail"
@@ -426,7 +426,7 @@
         {
           "text": "The beach remains in the north-west.",
           "ja": "海岸は北西に残っています。",
-          "grammar": "現在形・過去形",
+          "grammar": "前置詞 / 位置・方角",
           "type": "gist",
           "coverageCategories": [
             "object",
@@ -437,7 +437,7 @@
         {
           "text": "The market is replaced by a museum.",
           "ja": "市場は博物館に置き換わっています。",
-          "grammar": "受動態",
+          "grammar": "受動態 / 変化・ビフォーアフター",
           "type": "detail",
           "coverageCategories": [
             "attribute",
@@ -448,7 +448,7 @@
         {
           "text": "A restaurant occupies the former field site.",
           "ja": "以前の空き地にレストランが建っています。",
-          "grammar": "現在形・過去形",
+          "grammar": "位置・方角 / 変化・ビフォーアフター",
           "type": "detail",
           "coverageCategories": [
             "detail"
@@ -458,7 +458,17 @@
         {
           "text": "The museum is in the south-west.",
           "ja": "博物館は南西にあります。",
-          "grammar": "現在形・過去形",
+          "grammar": "前置詞 / 位置・方角",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "There used to be a market in the south-west.",
+          "ja": "南西には以前、市場がありました。",
+          "grammar": "used to（過去の習慣・状態） / There構文 / 位置・方角 / 前置詞 / 変化・ビフォーアフター",
           "type": "detail",
           "coverageCategories": [
             "detail"
@@ -656,7 +666,7 @@
         {
           "text": "A restaurant occupies the former field site.",
           "ja": "以前の空き地にレストランが建っています。",
-          "grammar": "現在形・過去形",
+          "grammar": "位置・方角 / 変化・ビフォーアフター",
           "type": "gist",
           "coverageCategories": [
             "object",
@@ -667,7 +677,7 @@
         {
           "text": "The market is replaced by a museum.",
           "ja": "市場は博物館に置き換わっています。",
-          "grammar": "受動態",
+          "grammar": "受動態 / 変化・ビフォーアフター",
           "type": "detail",
           "coverageCategories": [
             "attribute",
@@ -678,7 +688,7 @@
         {
           "text": "The beach remains in the north-west.",
           "ja": "海岸は北西に残っています。",
-          "grammar": "現在形・過去形",
+          "grammar": "前置詞 / 位置・方角",
           "type": "detail",
           "coverageCategories": [
             "detail"
@@ -688,7 +698,17 @@
         {
           "text": "The former market and field have been converted into visitor facilities.",
           "ja": "以前の市場と空き地は訪問者向け施設に変わりました。",
-          "grammar": "受動態",
+          "grammar": "受動態 / 現在完了形 / 前置詞 / 変化・ビフォーアフター",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "There used to be a market in the south-west.",
+          "ja": "南西には以前、市場がありました。",
+          "grammar": "used to（過去の習慣・状態） / There構文 / 位置・方角 / 前置詞 / 変化・ビフォーアフター",
           "type": "detail",
           "coverageCategories": [
             "detail"
