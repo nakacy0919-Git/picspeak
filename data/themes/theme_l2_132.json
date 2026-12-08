@@ -1,0 +1,243 @@
+{
+  "id": "theme_l2_132",
+  "imageSrc": "assets/images/l2_132.webp",
+  "titleEn": "Butterfly Life Cycle",
+  "titleJa": "蝶の一生",
+  "category": "process",
+  "description": "蝶の一生の図を見て、全体の特徴と具体的な内容を英語で説明しましょう。",
+  "timeLimit": 60,
+  "scoringData": {
+    "elementary": {
+      "words": [
+        {
+          "text": "egg",
+          "ja": "卵",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "caterpillar",
+          "ja": "幼虫",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "chrysalis",
+          "ja": "さなぎ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "butterfly",
+          "ja": "蝶",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "stage",
+          "ja": "段階",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "first of all",
+          "ja": "まず",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "after that",
+          "ja": "その後",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in the final step",
+          "ja": "最後の工程では",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "This diagram shows butterfly life cycle.",
+          "ja": "この図は蝶の一生を示しています。",
+          "grammar": "現在形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "A caterpillar hatches from an egg.",
+          "ja": "卵から幼虫がかえります。",
+          "grammar": "現在形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "junior_high": {
+      "words": [
+        {
+          "text": "egg",
+          "ja": "卵",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "caterpillar",
+          "ja": "幼虫",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "chrysalis",
+          "ja": "さなぎ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "butterfly",
+          "ja": "蝶",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "stage",
+          "ja": "段階",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "first of all",
+          "ja": "まず",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "after that",
+          "ja": "その後",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in the final step",
+          "ja": "最後の工程では",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "This diagram shows butterfly life cycle.",
+          "ja": "この図は蝶の一生を示しています。",
+          "grammar": "現在形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The caterpillar becomes a chrysalis before emerging as a butterfly.",
+          "ja": "幼虫はさなぎになり、その後、蝶として羽化します。",
+          "grammar": "工程・順序",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "high_school": {
+      "words": [
+        {
+          "text": "egg",
+          "ja": "卵",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "caterpillar",
+          "ja": "幼虫",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "chrysalis",
+          "ja": "さなぎ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "butterfly",
+          "ja": "蝶",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "stage",
+          "ja": "段階",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "first of all",
+          "ja": "まず",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "after that",
+          "ja": "その後",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in the final step",
+          "ja": "最後の工程では",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "This diagram shows butterfly life cycle.",
+          "ja": "この図は蝶の一生を示しています。",
+          "grammar": "現在形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The arrows form a loop because adult butterflies lay eggs and begin the cycle again.",
+          "ja": "成虫が卵を産んで次の世代のサイクルが始まるので、矢印は輪になっています。",
+          "grammar": "現在形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    }
+  },
+  "pins": {}
+}

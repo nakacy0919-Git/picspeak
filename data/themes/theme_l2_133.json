@@ -1,0 +1,279 @@
+{
+  "id": "theme_l2_133",
+  "imageSrc": "assets/images/l2_133.webp",
+  "titleEn": "Digestive System",
+  "titleJa": "人体の消化器系",
+  "category": "diagram",
+  "description": "人体の消化器系の図を見て、全体の特徴と具体的な内容を英語で説明しましょう。",
+  "timeLimit": 60,
+  "scoringData": {
+    "elementary": {
+      "words": [
+        {
+          "text": "mouth",
+          "ja": "口",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "esophagus",
+          "ja": "食道",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "stomach",
+          "ja": "胃",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "liver",
+          "ja": "肝臓",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "small intestine",
+          "ja": "小腸",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "large intestine",
+          "ja": "大腸",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "nutrient",
+          "ja": "栄養素",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "this diagram shows",
+          "ja": "この図は〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "is connected to",
+          "ja": "〜につながっている",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "plays a role in",
+          "ja": "〜に役割を果たす",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "This diagram shows digestive system.",
+          "ja": "この図は人体の消化器系を示しています。",
+          "grammar": "現在形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Food enters the body through the mouth.",
+          "ja": "食べ物は口から体内に入ります。",
+          "grammar": "現在形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "junior_high": {
+      "words": [
+        {
+          "text": "mouth",
+          "ja": "口",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "esophagus",
+          "ja": "食道",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "stomach",
+          "ja": "胃",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "liver",
+          "ja": "肝臓",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "small intestine",
+          "ja": "小腸",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "large intestine",
+          "ja": "大腸",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "nutrient",
+          "ja": "栄養素",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "this diagram shows",
+          "ja": "この図は〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "is connected to",
+          "ja": "〜につながっている",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "plays a role in",
+          "ja": "〜に役割を果たす",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "This diagram shows digestive system.",
+          "ja": "この図は人体の消化器系を示しています。",
+          "grammar": "現在形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Food travels through the esophagus to the stomach.",
+          "ja": "食べ物は食道を通って胃に運ばれます。",
+          "grammar": "仕組み・移動経路",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "high_school": {
+      "words": [
+        {
+          "text": "mouth",
+          "ja": "口",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "esophagus",
+          "ja": "食道",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "stomach",
+          "ja": "胃",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "liver",
+          "ja": "肝臓",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "small intestine",
+          "ja": "小腸",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "large intestine",
+          "ja": "大腸",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "nutrient",
+          "ja": "栄養素",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "this diagram shows",
+          "ja": "この図は〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "is connected to",
+          "ja": "〜につながっている",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "plays a role in",
+          "ja": "〜に役割を果たす",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "This diagram shows digestive system.",
+          "ja": "この図は人体の消化器系を示しています。",
+          "grammar": "現在形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Most nutrients are absorbed in the small intestine.",
+          "ja": "栄養素の大部分は小腸で吸収されます。",
+          "grammar": "受動態",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    }
+  },
+  "pins": {}
+}

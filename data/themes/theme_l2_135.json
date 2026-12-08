@@ -1,0 +1,243 @@
+{
+  "id": "theme_l2_135",
+  "imageSrc": "assets/images/l2_135.webp",
+  "titleEn": "Separation of Powers",
+  "titleJa": "三権分立",
+  "category": "diagram",
+  "description": "三権分立の図を見て、全体の特徴と具体的な内容を英語で説明しましょう。",
+  "timeLimit": 60,
+  "scoringData": {
+    "elementary": {
+      "words": [
+        {
+          "text": "Diet",
+          "ja": "国会",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Cabinet",
+          "ja": "内閣",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Supreme Court",
+          "ja": "最高裁判所",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "law",
+          "ja": "法律",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "branch",
+          "ja": "部門",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "this diagram shows",
+          "ja": "この図は〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "is connected to",
+          "ja": "〜につながっている",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "plays a role in",
+          "ja": "〜に役割を果たす",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "This diagram shows separation of powers.",
+          "ja": "この図は三権分立を示しています。",
+          "grammar": "現在形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The Diet makes laws.",
+          "ja": "国会は法律を作ります。",
+          "grammar": "現在形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "junior_high": {
+      "words": [
+        {
+          "text": "Diet",
+          "ja": "国会",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Cabinet",
+          "ja": "内閣",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Supreme Court",
+          "ja": "最高裁判所",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "law",
+          "ja": "法律",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "branch",
+          "ja": "部門",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "this diagram shows",
+          "ja": "この図は〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "is connected to",
+          "ja": "〜につながっている",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "plays a role in",
+          "ja": "〜に役割を果たす",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "This diagram shows separation of powers.",
+          "ja": "この図は三権分立を示しています。",
+          "grammar": "現在形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The Cabinet carries out laws, and the courts interpret them.",
+          "ja": "内閣は法律を執行し、裁判所は法律を解釈します。",
+          "grammar": "仕組み・移動経路",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "high_school": {
+      "words": [
+        {
+          "text": "Diet",
+          "ja": "国会",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Cabinet",
+          "ja": "内閣",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "Supreme Court",
+          "ja": "最高裁判所",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "law",
+          "ja": "法律",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "branch",
+          "ja": "部門",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "this diagram shows",
+          "ja": "この図は〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "is connected to",
+          "ja": "〜につながっている",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "plays a role in",
+          "ja": "〜に役割を果たす",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "This diagram shows separation of powers.",
+          "ja": "この図は三権分立を示しています。",
+          "grammar": "現在形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The diagram illustrates how legislative, executive, and judicial powers are divided in Japan.",
+          "ja": "この図は日本で立法権、行政権、司法権がどのように分けられているかを示しています。",
+          "grammar": "受動態",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    }
+  },
+  "pins": {}
+}

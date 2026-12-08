@@ -1,0 +1,261 @@
+{
+  "id": "theme_l2_129",
+  "imageSrc": "assets/images/l2_129.webp",
+  "titleEn": "Hydropower",
+  "titleJa": "水力発電",
+  "category": "diagram",
+  "description": "水力発電の図を見て、全体の特徴と具体的な内容を英語で説明しましょう。",
+  "timeLimit": 60,
+  "scoringData": {
+    "elementary": {
+      "words": [
+        {
+          "text": "water",
+          "ja": "水",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "dam",
+          "ja": "ダム",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "reservoir",
+          "ja": "貯水池",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "intake",
+          "ja": "取水口",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "turbine",
+          "ja": "水車",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "generator",
+          "ja": "発電機",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "this diagram shows",
+          "ja": "この図は〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "is connected to",
+          "ja": "〜につながっている",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "plays a role in",
+          "ja": "〜に役割を果たす",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "This diagram shows hydropower.",
+          "ja": "この図は水力発電を示しています。",
+          "grammar": "現在形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Water flows down from the reservoir.",
+          "ja": "水は貯水池から下へ流れます。",
+          "grammar": "現在形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "junior_high": {
+      "words": [
+        {
+          "text": "water",
+          "ja": "水",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "dam",
+          "ja": "ダム",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "reservoir",
+          "ja": "貯水池",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "intake",
+          "ja": "取水口",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "turbine",
+          "ja": "水車",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "generator",
+          "ja": "発電機",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "this diagram shows",
+          "ja": "この図は〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "is connected to",
+          "ja": "〜につながっている",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "plays a role in",
+          "ja": "〜に役割を果たす",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "This diagram shows hydropower.",
+          "ja": "この図は水力発電を示しています。",
+          "grammar": "現在形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The moving water spins a turbine connected to a generator.",
+          "ja": "流れる水が発電機につながった水車を回します。",
+          "grammar": "仕組み・移動経路",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "high_school": {
+      "words": [
+        {
+          "text": "water",
+          "ja": "水",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "dam",
+          "ja": "ダム",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "reservoir",
+          "ja": "貯水池",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "intake",
+          "ja": "取水口",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "turbine",
+          "ja": "水車",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "generator",
+          "ja": "発電機",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "this diagram shows",
+          "ja": "この図は〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "is connected to",
+          "ja": "〜につながっている",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "plays a role in",
+          "ja": "〜に役割を果たす",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "This diagram shows hydropower.",
+          "ja": "この図は水力発電を示しています。",
+          "grammar": "現在形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Electricity is sent to homes through power lines.",
+          "ja": "電気は送電線を通って家庭に送られます。",
+          "grammar": "受動態",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    }
+  },
+  "pins": {}
+}

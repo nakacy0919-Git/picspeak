@@ -1,0 +1,261 @@
+{
+  "id": "theme_l2_131",
+  "imageSrc": "assets/images/l2_131.webp",
+  "titleEn": "School Organization",
+  "titleJa": "学校の組織",
+  "category": "diagram",
+  "description": "学校の組織の図を見て、全体の特徴と具体的な内容を英語で説明しましょう。",
+  "timeLimit": 60,
+  "scoringData": {
+    "elementary": {
+      "words": [
+        {
+          "text": "school",
+          "ja": "学校",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "principal",
+          "ja": "校長",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "vice principal",
+          "ja": "副校長",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "teacher",
+          "ja": "先生",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "student",
+          "ja": "生徒",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "student council",
+          "ja": "生徒会",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "this diagram shows",
+          "ja": "この図は〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "is connected to",
+          "ja": "〜につながっている",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "plays a role in",
+          "ja": "〜に役割を果たす",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "This diagram shows school organization.",
+          "ja": "この図は学校の組織を示しています。",
+          "grammar": "現在形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The principal is at the top of the chart.",
+          "ja": "校長は組織図の一番上にいます。",
+          "grammar": "現在形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "junior_high": {
+      "words": [
+        {
+          "text": "school",
+          "ja": "学校",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "principal",
+          "ja": "校長",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "vice principal",
+          "ja": "副校長",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "teacher",
+          "ja": "先生",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "student",
+          "ja": "生徒",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "student council",
+          "ja": "生徒会",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "this diagram shows",
+          "ja": "この図は〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "is connected to",
+          "ja": "〜につながっている",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "plays a role in",
+          "ja": "〜に役割を果たす",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "This diagram shows school organization.",
+          "ja": "この図は学校の組織を示しています。",
+          "grammar": "現在形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The vice principal appears directly below the principal.",
+          "ja": "副校長は校長のすぐ下に配置されています。",
+          "grammar": "仕組み・移動経路",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "high_school": {
+      "words": [
+        {
+          "text": "school",
+          "ja": "学校",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "principal",
+          "ja": "校長",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "vice principal",
+          "ja": "副校長",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "teacher",
+          "ja": "先生",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "student",
+          "ja": "生徒",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "student council",
+          "ja": "生徒会",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "this diagram shows",
+          "ja": "この図は〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "is connected to",
+          "ja": "〜につながっている",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "plays a role in",
+          "ja": "〜に役割を果たす",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "This diagram shows school organization.",
+          "ja": "この図は学校の組織を示しています。",
+          "grammar": "現在形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The chart shows both staff roles and student groups, including the student council.",
+          "ja": "この図は教職員の役職と、生徒会を含む生徒の組織を示しています。",
+          "grammar": "現在形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    }
+  },
+  "pins": {}
+}

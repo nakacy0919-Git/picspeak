@@ -1,0 +1,261 @@
+{
+  "id": "theme_l2_128",
+  "imageSrc": "assets/images/l2_128.webp",
+  "titleEn": "Wind Power",
+  "titleJa": "風力発電",
+  "category": "diagram",
+  "description": "風力発電の図を見て、全体の特徴と具体的な内容を英語で説明しましょう。",
+  "timeLimit": 60,
+  "scoringData": {
+    "elementary": {
+      "words": [
+        {
+          "text": "wind",
+          "ja": "風",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "blade",
+          "ja": "羽根",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "shaft",
+          "ja": "回転軸",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "gearbox",
+          "ja": "増速機",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "generator",
+          "ja": "発電機",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "power line",
+          "ja": "送電線",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "this diagram shows",
+          "ja": "この図は〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "is connected to",
+          "ja": "〜につながっている",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "plays a role in",
+          "ja": "〜に役割を果たす",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "This diagram shows wind power.",
+          "ja": "この図は風力発電を示しています。",
+          "grammar": "現在形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Wind turns the blades.",
+          "ja": "風が羽根を回します。",
+          "grammar": "現在形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "junior_high": {
+      "words": [
+        {
+          "text": "wind",
+          "ja": "風",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "blade",
+          "ja": "羽根",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "shaft",
+          "ja": "回転軸",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "gearbox",
+          "ja": "増速機",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "generator",
+          "ja": "発電機",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "power line",
+          "ja": "送電線",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "this diagram shows",
+          "ja": "この図は〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "is connected to",
+          "ja": "〜につながっている",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "plays a role in",
+          "ja": "〜に役割を果たす",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "This diagram shows wind power.",
+          "ja": "この図は風力発電を示しています。",
+          "grammar": "現在形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The shaft transfers rotation to the gearbox.",
+          "ja": "回転軸が増速機に回転を伝えます。",
+          "grammar": "仕組み・移動経路",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "high_school": {
+      "words": [
+        {
+          "text": "wind",
+          "ja": "風",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "blade",
+          "ja": "羽根",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "shaft",
+          "ja": "回転軸",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "gearbox",
+          "ja": "増速機",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "generator",
+          "ja": "発電機",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "power line",
+          "ja": "送電線",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "this diagram shows",
+          "ja": "この図は〜を示す",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "is connected to",
+          "ja": "〜につながっている",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "plays a role in",
+          "ja": "〜に役割を果たす",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "This diagram shows wind power.",
+          "ja": "この図は風力発電を示しています。",
+          "grammar": "現在形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The generator converts mechanical energy into electrical energy.",
+          "ja": "発電機は機械エネルギーを電気エネルギーに変換します。",
+          "grammar": "現在形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    }
+  },
+  "pins": {}
+}

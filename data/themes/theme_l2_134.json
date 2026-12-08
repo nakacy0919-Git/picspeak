@@ -1,0 +1,243 @@
+{
+  "id": "theme_l2_134",
+  "imageSrc": "assets/images/l2_134.webp",
+  "titleEn": "Car Manufacturing",
+  "titleJa": "自動車の製造工程",
+  "category": "process",
+  "description": "自動車の製造工程の図を見て、全体の特徴と具体的な内容を英語で説明しましょう。",
+  "timeLimit": 60,
+  "scoringData": {
+    "elementary": {
+      "words": [
+        {
+          "text": "stamping",
+          "ja": "プレス加工",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "assembly",
+          "ja": "組み立て",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "painting",
+          "ja": "塗装",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "inspection",
+          "ja": "検査",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "car body",
+          "ja": "車体",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "first of all",
+          "ja": "まず",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "after that",
+          "ja": "その後",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in the final step",
+          "ja": "最後の工程では",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "This diagram shows car manufacturing.",
+          "ja": "この図は自動車の製造工程を示しています。",
+          "grammar": "現在形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Workers put the car parts together.",
+          "ja": "作業員は車の部品を組み立てます。",
+          "grammar": "現在形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "junior_high": {
+      "words": [
+        {
+          "text": "stamping",
+          "ja": "プレス加工",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "assembly",
+          "ja": "組み立て",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "painting",
+          "ja": "塗装",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "inspection",
+          "ja": "検査",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "car body",
+          "ja": "車体",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "first of all",
+          "ja": "まず",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "after that",
+          "ja": "その後",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in the final step",
+          "ja": "最後の工程では",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "This diagram shows car manufacturing.",
+          "ja": "この図は自動車の製造工程を示しています。",
+          "grammar": "現在形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The body is painted before final assembly.",
+          "ja": "車体は最終組み立ての前に塗装されます。",
+          "grammar": "工程・順序",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "high_school": {
+      "words": [
+        {
+          "text": "stamping",
+          "ja": "プレス加工",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "assembly",
+          "ja": "組み立て",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "painting",
+          "ja": "塗装",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "inspection",
+          "ja": "検査",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "car body",
+          "ja": "車体",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "first of all",
+          "ja": "まず",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "after that",
+          "ja": "その後",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in the final step",
+          "ja": "最後の工程では",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "This diagram shows car manufacturing.",
+          "ja": "この図は自動車の製造工程を示しています。",
+          "grammar": "現在形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "After final assembly, the finished car is inspected for quality.",
+          "ja": "最終組み立ての後、完成した車の品質を検査します。",
+          "grammar": "受動態",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    }
+  },
+  "pins": {}
+}

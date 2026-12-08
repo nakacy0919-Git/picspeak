@@ -1,0 +1,243 @@
+{
+  "id": "theme_l2_130",
+  "imageSrc": "assets/images/l2_130.webp",
+  "titleEn": "Chocolate Production",
+  "titleJa": "チョコレートの製造工程",
+  "category": "process",
+  "description": "チョコレートの製造工程の図を見て、全体の特徴と具体的な内容を英語で説明しましょう。",
+  "timeLimit": 60,
+  "scoringData": {
+    "elementary": {
+      "words": [
+        {
+          "text": "cocoa pod",
+          "ja": "カカオの実",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "cocoa bean",
+          "ja": "カカオ豆",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "roast",
+          "ja": "焙煎する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "grind",
+          "ja": "すりつぶす",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "chocolate bar",
+          "ja": "板チョコレート",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "first of all",
+          "ja": "まず",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "after that",
+          "ja": "その後",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in the final step",
+          "ja": "最後の工程では",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "This diagram shows chocolate production.",
+          "ja": "この図はチョコレートの製造工程を示しています。",
+          "grammar": "現在形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Cocoa beans come from cocoa pods.",
+          "ja": "カカオ豆はカカオの実から取れます。",
+          "grammar": "現在形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "junior_high": {
+      "words": [
+        {
+          "text": "cocoa pod",
+          "ja": "カカオの実",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "cocoa bean",
+          "ja": "カカオ豆",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "roast",
+          "ja": "焙煎する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "grind",
+          "ja": "すりつぶす",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "chocolate bar",
+          "ja": "板チョコレート",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "first of all",
+          "ja": "まず",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "after that",
+          "ja": "その後",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in the final step",
+          "ja": "最後の工程では",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "This diagram shows chocolate production.",
+          "ja": "この図はチョコレートの製造工程を示しています。",
+          "grammar": "現在形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The beans are roasted and then ground.",
+          "ja": "豆は焙煎された後、すりつぶされます。",
+          "grammar": "工程・順序",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "high_school": {
+      "words": [
+        {
+          "text": "cocoa pod",
+          "ja": "カカオの実",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "cocoa bean",
+          "ja": "カカオ豆",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "roast",
+          "ja": "焙煎する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "grind",
+          "ja": "すりつぶす",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "chocolate bar",
+          "ja": "板チョコレート",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "first of all",
+          "ja": "まず",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "after that",
+          "ja": "その後",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in the final step",
+          "ja": "最後の工程では",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "This diagram shows chocolate production.",
+          "ja": "この図はチョコレートの製造工程を示しています。",
+          "grammar": "現在形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The diagram traces the process from cocoa pods to finished chocolate bars.",
+          "ja": "この図はカカオの実から板チョコレートができるまでの工程を示しています。",
+          "grammar": "現在形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    }
+  },
+  "pins": {}
+}

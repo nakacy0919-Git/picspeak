@@ -1,0 +1,261 @@
+{
+  "id": "theme_l2_137",
+  "imageSrc": "assets/images/l2_137.webp",
+  "titleEn": "Plastic Recycling",
+  "titleJa": "プラスチックのリサイクル",
+  "category": "process",
+  "description": "プラスチックのリサイクルの図を見て、全体の特徴と具体的な内容を英語で説明しましょう。",
+  "timeLimit": 60,
+  "scoringData": {
+    "elementary": {
+      "words": [
+        {
+          "text": "plastic",
+          "ja": "プラスチック",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "sort",
+          "ja": "分別する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "wash",
+          "ja": "洗う",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "shred",
+          "ja": "細かく砕く",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "melt",
+          "ja": "溶かす",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "pellet",
+          "ja": "ペレット",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "first of all",
+          "ja": "まず",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "after that",
+          "ja": "その後",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in the final step",
+          "ja": "最後の工程では",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "This diagram shows plastic recycling.",
+          "ja": "この図はプラスチックのリサイクルを示しています。",
+          "grammar": "現在形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "People collect and sort used plastic.",
+          "ja": "使用済みのプラスチックを回収し、分別します。",
+          "grammar": "現在形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "junior_high": {
+      "words": [
+        {
+          "text": "plastic",
+          "ja": "プラスチック",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "sort",
+          "ja": "分別する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "wash",
+          "ja": "洗う",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "shred",
+          "ja": "細かく砕く",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "melt",
+          "ja": "溶かす",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "pellet",
+          "ja": "ペレット",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "first of all",
+          "ja": "まず",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "after that",
+          "ja": "その後",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in the final step",
+          "ja": "最後の工程では",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "This diagram shows plastic recycling.",
+          "ja": "この図はプラスチックのリサイクルを示しています。",
+          "grammar": "現在形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The plastic is washed and shredded into small pieces.",
+          "ja": "プラスチックは洗浄され、細かく砕かれます。",
+          "grammar": "工程・順序",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "high_school": {
+      "words": [
+        {
+          "text": "plastic",
+          "ja": "プラスチック",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "sort",
+          "ja": "分別する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "wash",
+          "ja": "洗う",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "shred",
+          "ja": "細かく砕く",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "melt",
+          "ja": "溶かす",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "pellet",
+          "ja": "ペレット",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "first of all",
+          "ja": "まず",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "after that",
+          "ja": "その後",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in the final step",
+          "ja": "最後の工程では",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "This diagram shows plastic recycling.",
+          "ja": "この図はプラスチックのリサイクルを示しています。",
+          "grammar": "現在形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The pieces are melted and made into pellets that can be used to manufacture new products.",
+          "ja": "細かく砕いたプラスチックを溶かして、新しい製品の原料となるペレットを作ります。",
+          "grammar": "受動態",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    }
+  },
+  "pins": {}
+}

@@ -1,0 +1,279 @@
+{
+  "id": "theme_l2_136",
+  "imageSrc": "assets/images/l2_136.webp",
+  "titleEn": "Parcel Delivery",
+  "titleJa": "荷物が届くまで",
+  "category": "process",
+  "description": "荷物が届くまでの図を見て、全体の特徴と具体的な内容を英語で説明しましょう。",
+  "timeLimit": 60,
+  "scoringData": {
+    "elementary": {
+      "words": [
+        {
+          "text": "package",
+          "ja": "荷物",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "send",
+          "ja": "送る",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "collect",
+          "ja": "集荷する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "sort",
+          "ja": "仕分ける",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "transport",
+          "ja": "輸送する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "deliver",
+          "ja": "配達する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "receive",
+          "ja": "受け取る",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "first of all",
+          "ja": "まず",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "after that",
+          "ja": "その後",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in the final step",
+          "ja": "最後の工程では",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "This diagram shows parcel delivery.",
+          "ja": "この図は荷物が届くまでを示しています。",
+          "grammar": "現在形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "First, someone sends a package.",
+          "ja": "まず、送り主が荷物を送ります。",
+          "grammar": "現在形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "junior_high": {
+      "words": [
+        {
+          "text": "package",
+          "ja": "荷物",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "send",
+          "ja": "送る",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "collect",
+          "ja": "集荷する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "sort",
+          "ja": "仕分ける",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "transport",
+          "ja": "輸送する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "deliver",
+          "ja": "配達する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "receive",
+          "ja": "受け取る",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "first of all",
+          "ja": "まず",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "after that",
+          "ja": "その後",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in the final step",
+          "ja": "最後の工程では",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "This diagram shows parcel delivery.",
+          "ja": "この図は荷物が届くまでを示しています。",
+          "grammar": "現在形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The package is collected, sorted, and transported to the recipient’s area.",
+          "ja": "荷物は集荷・仕分けされ、受取人の地域まで輸送されます。",
+          "grammar": "工程・順序",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "high_school": {
+      "words": [
+        {
+          "text": "package",
+          "ja": "荷物",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "send",
+          "ja": "送る",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "collect",
+          "ja": "集荷する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "sort",
+          "ja": "仕分ける",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "transport",
+          "ja": "輸送する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "deliver",
+          "ja": "配達する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "receive",
+          "ja": "受け取る",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "first of all",
+          "ja": "まず",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "after that",
+          "ja": "その後",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in the final step",
+          "ja": "最後の工程では",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "This diagram shows parcel delivery.",
+          "ja": "この図は荷物が届くまでを示しています。",
+          "grammar": "現在形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "A local driver delivers the package to the recipient.",
+          "ja": "地域の配達員が荷物を受取人に届けます。",
+          "grammar": "現在形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    }
+  },
+  "pins": {}
+}
