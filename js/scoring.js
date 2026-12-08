@@ -44,18 +44,55 @@ window.getAggregatedData = function(theme, level) {
 
 // Target expression coverage; not pronunciation or grammar accuracy.
 window.picSpeakTokens = text => String(text||'').toLowerCase().replace(/[’]/g,"'").replace(/[^a-z0-9'\s]/g,' ').trim().split(/\s+/).filter(Boolean);
+// ASR often writes numbers as digits and percentages as a symbol. Normalize
+// only for target matching; retain the actual transcript and original word count.
+window.picSpeakMatchTokens = function(text) {
+  const units={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19};
+  const tens={twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
+  const value=String(text||'').normalize('NFKC').toLowerCase()
+    .replace(/\bper\s+cent\b/g,'percent').replace(/%/g,' percent ')
+    .replace(/(\d),(?=\d{3}(?:\D|$))/g,'$1')
+    .replace(/(\d+)\.(\d+)/g,'$1decimal$2');
+  const tokens=window.picSpeakTokens(value), out=[];
+  for(let i=0;i<tokens.length;i++){
+    const t=tokens[i];
+    if(Object.hasOwn(tens,t)){
+      let n=tens[t];if(Object.hasOwn(units,tokens[i+1])&&units[tokens[i+1]]>0&&units[tokens[i+1]]<10)n+=units[tokens[++i]];
+      out.push(String(n));
+    }else if(Object.hasOwn(units,t))out.push(String(units[t]));
+    else out.push(t);
+  }
+  return out;
+};
 window.picSpeakEscapeHTML = value => String(value??'').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 window.picSpeakWordEquivalent = function(expected, actual) {
   if(expected===actual)return true;
-  if(expected.length<3)return false;
-  const forms=new Set([expected+'s',expected+'es',expected+'ed',expected+'ing']);
-  if(expected.endsWith('e')){forms.add(expected+'d');forms.add(expected.slice(0,-1)+'ing');}
-  if(expected.endsWith('y'))forms.add(expected.slice(0,-1)+'ies');
-  if(/[aeiou][bcdfghjklmnpqrstvwxyz]$/.test(expected))forms.add(expected+expected.slice(-1)+'ing');
-  return forms.has(actual);
+  const groups=[
+    ['be','am','is','are','was','were','been','being'],['go','goes','went','gone','going'],
+    ['make','makes','made','making'],['take','takes','took','taken','taking'],
+    ['show','shows','showed','shown','showing'],['rise','rises','rose','risen','rising'],
+    ['fall','falls','fell','fallen','falling'],['grow','grows','grew','grown','growing'],
+    ['use','uses','used','using'],['have','has','had','having'],['do','does','did','done','doing'],
+    ['child','children'],['person','people'],['man','men'],['woman','women'],
+    ['foot','feet'],['tooth','teeth'],['mouse','mice'],['leaf','leaves'],
+    ['see','sees','saw','seen','seeing'],['run','runs','ran','running'],
+    ['get','gets','got','gotten','getting'],['give','gives','gave','given','giving'],
+    ['write','writes','wrote','written','writing'],['eat','eats','ate','eaten','eating'],
+    ['drink','drinks','drank','drunk','drinking'],['buy','buys','bought','buying']
+  ];
+  if(groups.some(g=>g.includes(expected)&&g.includes(actual)))return true;
+  const forms=(base,other)=>{
+    if(base.length<3)return false;
+    const f=new Set([base+'s',base+'es',base+'ed',base+'ing']);
+    if(base.endsWith('e')){f.add(base+'d');f.add(base.slice(0,-1)+'ing');}
+    if(/[^aeiou]y$/.test(base)){f.add(base.slice(0,-1)+'ies');f.add(base.slice(0,-1)+'ied');}
+    if(/[^aeiou][aeiou][bcdfgklmnprstz]$/.test(base)){f.add(base+base.slice(-1)+'ing');f.add(base+base.slice(-1)+'ed');}
+    return f.has(other);
+  };
+  return forms(expected,actual)||forms(actual,expected);
 };
 window.picSpeakMatchPhrase = function(target,transcript,allowInflections=false) {
-  const a=window.picSpeakTokens(target),b=window.picSpeakTokens(transcript);
+  const a=window.picSpeakMatchTokens(target),b=window.picSpeakMatchTokens(transcript);
   if(!a.length||a.length>b.length)return false;
   for(let i=0;i<=b.length-a.length;i++){
     if(a.every((w,j)=>allowInflections?window.picSpeakWordEquivalent(w,b[i+j]):w===b[i+j]))return true;
@@ -110,7 +147,7 @@ window.calculateScore = function(transcript, theme, selectedLevel) {
 
     // Use identical token normalization for the target and confirmed speech.
     // Stripping apostrophes only on the speech side caused false negatives.
-    const spokenWordsArray = window.picSpeakTokens(transcript);
+    const spokenWordsArray = transcript;
     const targetData = window.getAggregatedData(theme, selectedLevel);
 
     let newWords = [];

@@ -318,7 +318,7 @@
     // The onscreen speech box may have shown an unconfirmed interim hypothesis.
     const transcript = String(window.snapshotVerifiedTranscript ?? '').trim();
     const words = transcript
-      ? transcript.toLowerCase().replace(/[.,!?]/g,'').split(/\s+/).filter(Boolean).length
+      ? window.picSpeakTokens(transcript).length
       : 0;
     const measuredSeconds = Number(window.snapshotVerifiedSeconds) || window.appState.customTimeLimit || 30;
     const wpm = measuredSeconds > 0 ? Math.round(words / (measuredSeconds/60)) : 0;
