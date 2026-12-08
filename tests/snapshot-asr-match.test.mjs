@@ -20,3 +20,22 @@ assert.equal(w.flexibleMatch('bus','business','word'),false);
 assert.equal(w.flexibleMatch('by bus','bus by','chunk'),false);
 assert.equal(w.flexibleMatch('the chart shows','the chart show','sentence'),false);
 console.log('ASR digits, percent, exact order, inflection and live/final parity passed.');
+const exact = 'Less, BUS! The school-bus is popular.';
+for(const level of ['elementary','junior_high','high_school']){
+  const result=w.getSnapshotFinalResult(exact,t,level,60);
+  w.resetScore();
+  for(const word of ['less','bus']){
+    assert.ok(result.stats.clearedWords.some(x=>x.text===word));
+    assert.ok(!result.stats.missedWords.some(x=>x.text===word));
+    for(const c of Object.values(result.stats.categories)){
+      assert.ok(!c.missed.some(x=>x.text===word));
+    }
+  }
+  assert.equal(result.transcript,exact);
+}
+assert.equal(w.flexibleMatch('less','unless','word'),false);
+assert.equal(w.flexibleMatch('bus','business','word'),false);
+assert.equal(w.flexibleMatch('bus','The bus’s door','word'),true);
+assert.equal(w.flexibleMatch('less','“less”','word'),true);
+assert.equal(w.flexibleMatch('less than','less','chunk'),false);
+console.log('Final transcript: less and bus cleared in all three levels, even after live score reset.');

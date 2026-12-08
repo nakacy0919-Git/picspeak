@@ -49,6 +49,13 @@
     catch(e){const x=pending();x.push(payload);setPending(x);notice('送信に失敗したため、このタブに結果を一時保存しました。再送が必要です。',true);console.warn('PicSpeak attempt sync failed',e);}
   }
   function pictureResult(){
+    if(mode==='snapshot'){
+      const final=window.snapshotFinalResult;
+      if(!final || final.level!==level){notice('確定した達成率を取得できませんでした。',true);return null;}
+      return {score_raw:final.score,score_percent:final.completionRate,
+        completion_percent:final.completionRate,word_count:final.words,
+        wpm:final.wpm,duration_seconds:final.seconds};
+    }
     const words=num(document.getElementById('wordCountDisplay')?.textContent,10000)||0;
     const sec=num(window.timeElapsed,36000);
     const wpm=sec&&sec>0?round(Math.min(1000,words*60/sec)):null;

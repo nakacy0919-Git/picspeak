@@ -307,22 +307,15 @@
   }
 
   function renderNewResult() {
-    const stats = typeof window.getCompletionStats === 'function'
-      ? window.getCompletionStats(window.currentTheme,window.appState.selectedLevel)
-      : null;
+    const final = window.snapshotFinalResult || window.getSnapshotFinalResult?.(
+      window.snapshotVerifiedTranscript, window.currentTheme, window.appState.selectedLevel,
+      window.snapshotVerifiedSeconds || window.appState.customTimeLimit);
+    const stats = final?.stats;
     if (!stats?.categories) {
       if (typeof originalRender === 'function') originalRender();
       return;
     }
-    // The same final transcript is used for both scoring and feedback.
-    // The onscreen speech box may have shown an unconfirmed interim hypothesis.
-    const transcript = String(window.snapshotVerifiedTranscript ?? '').trim();
-    const words = transcript
-      ? window.picSpeakTokens(transcript).length
-      : 0;
-    const measuredSeconds = Number(window.snapshotVerifiedSeconds) || window.appState.customTimeLimit || 30;
-    const wpm = measuredSeconds > 0 ? Math.round(words / (measuredSeconds/60)) : 0;
-    const finalScore = Number(document.getElementById('scoreDisplay')?.textContent) || 0;
+    const {transcript, words, wpm, score: finalScore} = final;
     const view = document.getElementById('view-result');
     const container = document.getElementById('ranking-container');
     if (!view || !container) return;

@@ -43,7 +43,7 @@ window.getAggregatedData = function(theme, level) {
 };
 
 // Target expression coverage; not pronunciation or grammar accuracy.
-window.picSpeakTokens = text => String(text||'').toLowerCase().replace(/[’]/g,"'").replace(/[^a-z0-9'\s]/g,' ').trim().split(/\s+/).filter(Boolean);
+window.picSpeakTokens = text => String(text||'').toLowerCase().replace(/[‘’]/g,"'").replace(/[^a-z0-9'\s]/g,' ').trim().split(/\s+/).map(t=>t.replace(/^'+|'+$/g,'')).filter(Boolean);
 // ASR often writes numbers as digits and percentages as a symbol. Normalize
 // only for target matching; retain the actual transcript and original word count.
 window.picSpeakMatchTokens = function(text) {
@@ -67,6 +67,7 @@ window.picSpeakMatchTokens = function(text) {
 window.picSpeakEscapeHTML = value => String(value??'').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 window.picSpeakWordEquivalent = function(expected, actual) {
   if(expected===actual)return true;
+  if(actual===expected+"'s" || expected===actual+"'s")return true;
   const groups=[
     ['be','am','is','are','was','were','been','being'],['go','goes','went','gone','going'],
     ['make','makes','made','making'],['take','takes','took','taken','taking'],
@@ -322,4 +323,14 @@ window.getSnapshotScorePreview = function(transcript, theme, level) {
     const score = Math.floor(points * multiplier);
     const stats = window.getCompletionStats(theme,level,sets);
     return {score,completionRate:stats.completionRate,stats,sets};
+};
+
+// Final result is independent of mutable live scoring and DOM state.
+window.getSnapshotFinalResult = function(transcript, theme, level, seconds) {
+    const verified = String(transcript ?? '').trim();
+    const result = window.getSnapshotScorePreview(verified, theme, level);
+    const words = window.picSpeakTokens(verified).length;
+    const duration = Math.max(1, Number(seconds) || 30);
+    return { ...result, transcript: verified, words, seconds: duration,
+        wpm: Math.round(words * 60 / duration), level, themeId: String(theme?.id || '') };
 };

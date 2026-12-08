@@ -786,6 +786,7 @@ window.startGameWithTheme = async function(id,options={}) {
     window.__picSpeakHistorySaved = false;
     window.rawTranscriptForCounting = "";
     window.snapshotVerifiedTranscript = "";
+    window.snapshotFinalResult = null;
     window.snapshotVerifiedSeconds = 0;
     window.snapshotHasProvisionalSpeech = false;
     for (const id of ['snapshot-score-preview-badge','snapshot-coverage-preview-badge']) {
@@ -1029,17 +1030,13 @@ window.finishGameAndShowResult = async function() {
             window.snapshotVerifiedTranscript = verified;
             window.snapshotVerifiedSeconds = Math.max(1,
                 Number(window.timeElapsed) || Number(window.appState.customTimeLimit) || 30);
-            if (typeof window.resetScore === 'function') window.resetScore();
-            const rescored = verified && typeof window.calculateScore === 'function'
-                ? window.calculateScore(verified,window.currentTheme,window.appState.selectedLevel)
-                : null;
-            const finalStats = typeof window.getCompletionStats === 'function'
-                ? window.getCompletionStats(window.currentTheme,window.appState.selectedLevel) : null;
+            const final = window.getSnapshotFinalResult(verified, window.currentTheme,
+                window.appState.selectedLevel, window.snapshotVerifiedSeconds);
+            window.snapshotFinalResult = final;
+            const finalStats = final.stats;
             const scoreDisplay = document.getElementById('scoreDisplay');
-            if (scoreDisplay) scoreDisplay.textContent = String(rescored?.score || 0);
-            const words = typeof window.picSpeakTokens === 'function'
-                ? window.picSpeakTokens(verified).length
-                : verified.split(/\s+/).filter(Boolean).length;
+            if (scoreDisplay) scoreDisplay.textContent = String(final.score);
+            const words = final.words;
             const wordsDisplay = document.getElementById('wordCountDisplay');
             if (wordsDisplay) wordsDisplay.textContent = String(words);
             const liveCompletion = document.getElementById('live-completion-text');
