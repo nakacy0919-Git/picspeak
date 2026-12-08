@@ -471,7 +471,7 @@ window.finishSnapshotSpeech = function() {
         fallbackTimer = setTimeout(() => {
             try { recognition.abort(); } catch (error) {}
             settle();
-        }, 1200);
+        }, 2500);
         try {
             recognition.stop();
         } catch (error) {

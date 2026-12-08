@@ -56,10 +56,10 @@ window.picSpeakMatchTokens = function(text) {
   const tokens=window.picSpeakTokens(value), out=[];
   for(let i=0;i<tokens.length;i++){
     const t=tokens[i];
-    if(Object.hasOwn(tens,t)){
-      let n=tens[t];if(Object.hasOwn(units,tokens[i+1])&&units[tokens[i+1]]>0&&units[tokens[i+1]]<10)n+=units[tokens[++i]];
+    if(Object.prototype.hasOwnProperty.call(tens,t)){
+      let n=tens[t];if(Object.prototype.hasOwnProperty.call(units,tokens[i+1])&&units[tokens[i+1]]>0&&units[tokens[i+1]]<10)n+=units[tokens[++i]];
       out.push(String(n));
-    }else if(Object.hasOwn(units,t))out.push(String(units[t]));
+    }else if(Object.prototype.hasOwnProperty.call(units,t))out.push(String(units[t]));
     else out.push(t);
   }
   return out;
@@ -92,13 +92,22 @@ window.picSpeakWordEquivalent = function(expected, actual) {
   };
   return forms(expected,actual)||forms(actual,expected);
 };
+// Check literal token boundaries before ASR normalization, which can merge
+// adjacent number words (e.g. twenty five). Never use substring matching.
 window.picSpeakMatchPhrase = function(target,transcript,allowInflections=false) {
-  const a=window.picSpeakMatchTokens(target),b=window.picSpeakMatchTokens(transcript);
-  if(!a.length||a.length>b.length)return false;
-  for(let i=0;i<=b.length-a.length;i++){
-    if(a.every((w,j)=>allowInflections?window.picSpeakWordEquivalent(w,b[i+j]):w===b[i+j]))return true;
-  }
-  return false;
+  const contains=(a,b,inflect)=> {
+    if(!a.length||a.length>b.length)return false;
+    for(let i=0;i<=b.length-a.length;i++)
+      if(a.every((w,j)=>inflect?window.picSpeakWordEquivalent(w,b[i+j]):w===b[i+j]))return true;
+    return false;
+  };
+  const raw=text=>window.picSpeakTokens(String(text||'').normalize('NFKC'));
+  if(!/[0-9%]/.test(String(target)) && contains(raw(target),raw(transcript),false))return true;
+  const expand=text=>String(text||'').replace(/[‘’]/g,"'").replace(/\b(can't|won't|shan't|cannot)\b/gi,
+    w=>({ "can't":"can not","won't":"will not","shan't":"shall not","cannot":"can not"})[w.toLowerCase()])
+    .replace(/\b([a-z]+)n't\b/gi,'$1 not')
+    .replace(/\b([a-z]+)'(re|ve|ll|m)\b/gi,(_,a,b)=>a+' '+({re:'are',ve:'have',ll:'will',m:'am'})[b.toLowerCase()]);
+  return contains(window.picSpeakMatchTokens(expand(target)),window.picSpeakMatchTokens(expand(transcript)),allowInflections);
 };
 window.picSpeakKeywordHits = function(transcript, keywords) {
   const unique=[...new Set((Array.isArray(keywords)?keywords:[]).map(k=>String(k).trim().toLowerCase()).filter(Boolean))];
@@ -134,7 +143,8 @@ window.picSpeakPracticeMatchRate = function(target, transcript) {
 
 window.flexibleMatch = function(target,spokenWordsArray,itemType) {
   const transcript=Array.isArray(spokenWordsArray)?spokenWordsArray.join(' '):spokenWordsArray;
-  return window.picSpeakMatchPhrase(target,transcript,itemType==='word');
+  return window.picSpeakMatchPhrase(target,transcript,itemType==='word' ||
+      (itemType==='chunk' && window.picSpeakTokens(target).length===1));
 };
 
 window.calculateScore = function(transcript, theme, selectedLevel) {
@@ -238,9 +248,9 @@ window.getCompletionStats = function(theme, selectedLevel, overrideFoundSets = n
                 categoryStats[category].max += pts;
                 if (foundSet.has(item.text)) {
                     categoryStats[category].earned += pts;
-                    categoryStats[category].cleared.push(item);
+                    categoryStats[category].cleared.push({...item,targetKind:kind});
                 } else {
-                    categoryStats[category].missed.push(item);
+                    categoryStats[category].missed.push({...item,targetKind:kind});
                 }
             }
         });

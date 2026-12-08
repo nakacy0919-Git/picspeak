@@ -41,8 +41,9 @@
     const byText = new Map();
     for (const status of ['missed','cleared']) {
       for (const item of stat[status] || []) {
-        const key=String(item?.text || '').trim().toLowerCase();
-        if (!key) continue;
+        const text=String(item?.text || '').trim().toLowerCase();
+        if (!text) continue;
+        const key=(item.targetKind || '')+':'+text;
         // A verified match wins if the source accidentally lists an item twice.
         if (!byText.has(key) || status === 'cleared') byText.set(key,{item,status});
       }
@@ -57,6 +58,7 @@
   function getCategory(id) {
     return attempt?.stats?.categories?.[id] || {cleared:[],missed:[],matchRate:0};
   }
+  const kindLabel=item=>({words:'単語',chunks:'チャンク',sentences:'基本例文'})[item?.targetKind] || attempt?.kinds?.get(String(item?.text)) || '目標表現';
   function currentItems() {
     if (!attempt) return [];
     if (attempt.dialogMode==='goal') return getGoalPlan().entries;
@@ -68,8 +70,8 @@
         const statusOrder = {'missed':0,'cleared':1};
         const byStatus=statusOrder[a.status]-statusOrder[b.status];
         if (byStatus && attempt.status === 'all') return byStatus;
-        const aKind=priority[attempt.kinds?.get(String(a.item.text))] ?? 3;
-        const bKind=priority[attempt.kinds?.get(String(b.item.text))] ?? 3;
+        const aKind=priority[kindLabel(a.item)] ?? 3;
+        const bKind=priority[kindLabel(b.item)] ?? 3;
         return (aKind-bKind) || ((b.item.points||0)-(a.item.points||0)) ||
           String(a.item.text).localeCompare(String(b.item.text));
       });
@@ -88,7 +90,7 @@
     host.innerHTML = [
       {id:'all',label:'すべて',mark:'☰'},
       {id:'cleared',label:'言えた',mark:'✓'},
-      {id:'missed',label:'言えなかった',mark:'×'}
+      {id:'missed',label:'未確認',mark:'×'}
     ].map(tab=>'<button type="button" class="snapshot-status-tab" role="tab" '+
        'aria-selected="'+(attempt.status===tab.id)+'" data-status="'+tab.id+'">'+
        '<span class="snapshot-status-mark" aria-hidden="true">'+tab.mark+'</span>'+
@@ -155,7 +157,7 @@
       grid.innerHTML='<div class="snapshot-empty">'+
         (isGoal?'追加の目標表現はありません。':
          attempt.status==='cleared'?'この要素で確認できた表現はまだありません。':
-          attempt.status==='missed'?'この要素で言えなかった表現はありません 🎉':
+          attempt.status==='missed'?'この要素で未確認の表現はありません 🎉':
           'この要素の目標表現はありません。')+'</div>';
       return;
     }
@@ -165,8 +167,8 @@
       const japanese=String(item.ja || '');
       const isSaid=entry.status==='cleared';
       const practiced=attempt.practiced.has(english);
-      const kind=attempt.kinds?.get(english)||'目標表現';
-      const statusLabel=isSaid?'言えた':'まだ言えなかった';
+      const kind=kindLabel(item);
+      const statusLabel=isSaid?'言えた':'音声認識で未確認';
       return '<article class="snapshot-item-row" data-status="'+entry.status+'">'+
         '<span class="snapshot-item-mark" role="img" aria-label="'+statusLabel+'">'+
           (isSaid?'✓':'×')+'</span>'+
@@ -206,7 +208,7 @@
         const word=String(item?.text||'').trim(),normalized=word.toLowerCase();
         if (!word||seen.has(normalized)||seeds[key].has(word))continue;
         seen.add(normalized);
-        candidates.push({kind:key,item});
+        candidates.push({kind:key,item:{...item,targetKind:key}});
       }
     }
     const canSimulate=typeof window.getCompletionStats==='function'&&
@@ -430,7 +432,7 @@
         imageId:window.currentTheme?.id || window.tempSelectedThemeId || 'unknown',
         mode:window.appState.selectedMode,
         level:window.appState.selectedLevel,
-        score:Number(document.getElementById('scoreDisplay')?.textContent) || 0,
+        score:finalScore,
         completion:stats.completionRate || 0,
         words,wpm
       });
@@ -443,7 +445,7 @@
     const seen=new Set(),items=[];
     const categories=[attempt.category,...visibleCategories().map(c=>c.id).filter(id=>id!==attempt.category)];
     for(const id of categories)for(const entry of categoryEntries(id)){
-      if(entry.status!=='missed'||attempt.kinds.get(entry.item.text)!=='基本例文')continue;
+      if(entry.status!=='missed'||kindLabel(entry.item)!=='基本例文')continue;
       const k=key(entry.item);if(k&&!seen.has(k)){seen.add(k);items.push(entry.item);}
     }
     if(!seen.has(key(selected)))items.unshift(selected);
