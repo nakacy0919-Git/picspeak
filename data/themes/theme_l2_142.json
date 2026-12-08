@@ -1,0 +1,414 @@
+{
+  "id": "theme_l2_142",
+  "imageSrc": "assets/images/l2_142.webp",
+  "titleEn": "Station Area Development",
+  "titleJa": "駅周辺の開発",
+  "category": "map",
+  "description": "地図を比較し、変化した施設や位置、全体の特徴を英語で説明しましょう。",
+  "timeLimit": 60,
+  "scoringData": {
+    "elementary": {
+      "words": [
+        {
+          "text": "station",
+          "ja": "駅",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "land",
+          "ja": "土地",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "mall",
+          "ja": "商業施設",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "plaza",
+          "ja": "広場",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "park",
+          "ja": "公園",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "bus",
+          "ja": "バス",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "bike",
+          "ja": "自転車",
+          "type": "attribute",
+          "points": 10
+        },
+        {
+          "text": "future",
+          "ja": "未来",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "twenty years ago",
+          "ja": "20年前",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "empty land",
+          "ja": "空き地",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "now there is",
+          "ja": "今は〜がある",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in the future",
+          "ja": "将来",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "a new park",
+          "ja": "新しい公園",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "community center",
+          "ja": "地域交流センター",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Twenty years ago, there was empty land near the station.",
+          "ja": "20年前、駅の近くには空き地がありました。",
+          "grammar": "There構文・過去形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Now there is a shopping mall and a plaza.",
+          "ja": "今はショッピングモールと広場があります。",
+          "grammar": "There構文・現在形",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "In the future, there will be a community center and a park.",
+          "ja": "将来は地域交流センターと公園ができる予定です。",
+          "grammar": "There構文・未来形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "There will also be a bike lane and a bus.",
+          "ja": "自転車専用レーンとバスも見られる予定です。",
+          "grammar": "There構文・未来形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "junior_high": {
+      "words": [
+        {
+          "text": "development",
+          "ja": "開発",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "former",
+          "ja": "以前の",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "replace",
+          "ja": "置き換える",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "fountain",
+          "ja": "噴水",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "solar",
+          "ja": "太陽光の",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "panel",
+          "ja": "パネル",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "cycle",
+          "ja": "自転車で走る",
+          "type": "attribute",
+          "points": 10
+        },
+        {
+          "text": "remain",
+          "ja": "残る",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "used to be",
+          "ja": "以前は〜だった",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "was built",
+          "ja": "建てられた",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "will be replaced by",
+          "ja": "〜に置き換えられる予定",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "solar panels",
+          "ja": "太陽光パネル",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "bike lane",
+          "ja": "自転車専用レーン",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in five years",
+          "ja": "5年後",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "There used to be empty land in front of the station.",
+          "ja": "以前は駅前に空き地がありました。",
+          "grammar": "used to・There構文",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "A shopping mall and a plaza with a fountain were built on the site.",
+          "ja": "その敷地にショッピングモールと噴水のある広場が作られました。",
+          "grammar": "受動態",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The plan shows a community center with solar panels instead of the mall in five years.",
+          "ja": "計画では5年後にモールの代わりに太陽光パネル付きの地域交流センターが示されています。",
+          "grammar": "現在形・instead of",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The plaza will become a park, and a bike lane will be added.",
+          "ja": "広場は公園になり、自転車専用レーンが追加される予定です。",
+          "grammar": "未来形・未来の受動態",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "high_school": {
+      "words": [
+        {
+          "text": "redevelopment",
+          "ja": "再開発",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "proposed",
+          "ja": "提案された",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "sustainable",
+          "ja": "持続可能な",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "community",
+          "ja": "地域社会",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "facility",
+          "ja": "施設",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "renewable",
+          "ja": "再生可能な",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "pedestrian",
+          "ja": "歩行者",
+          "type": "attribute",
+          "points": 10
+        },
+        {
+          "text": "transport",
+          "ja": "交通",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "over time",
+          "ja": "時間の経過とともに",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "formerly occupied by",
+          "ja": "以前〜が占めていた",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "under the proposed plan",
+          "ja": "提案された計画では",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "will be converted into",
+          "ja": "〜に転用される予定",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "equipped with solar panels",
+          "ja": "太陽光パネルを備えた",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "public transport",
+          "ja": "公共交通",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "The three maps illustrate how the area around the station has developed and how it may change in the future.",
+          "ja": "3枚の地図は駅周辺がどのように開発され、将来どのように変わり得るかを示しています。",
+          "grammar": "間接疑問・現在完了形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The former empty land is now occupied by a shopping mall and a public plaza.",
+          "ja": "以前の空き地には現在ショッピングモールと公共広場があります。",
+          "grammar": "受動態",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Under the proposed plan, a community center equipped with solar panels will replace the mall.",
+          "ja": "提案された計画では太陽光パネルを備えた地域交流センターがモールに代わる予定です。",
+          "grammar": "未来形・過去分詞修飾",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The plaza will be converted into a park, and the addition of a bike lane suggests a greater emphasis on sustainable transport.",
+          "ja": "広場は公園に転用され、自転車専用レーンの追加は持続可能な交通をより重視する姿勢を示唆しています。",
+          "grammar": "未来受動態・現在形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    }
+  },
+  "pins": {}
+}

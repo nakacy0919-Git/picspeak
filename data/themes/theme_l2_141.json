@@ -1,0 +1,414 @@
+{
+  "id": "theme_l2_141",
+  "imageSrc": "assets/images/l2_141.webp",
+  "titleEn": "Airport Expansion",
+  "titleJa": "空港の拡張",
+  "category": "map",
+  "description": "地図を比較し、変化した施設や位置、全体の特徴を英語で説明しましょう。",
+  "timeLimit": 60,
+  "scoringData": {
+    "elementary": {
+      "words": [
+        {
+          "text": "airport",
+          "ja": "空港",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "plane",
+          "ja": "飛行機",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "terminal",
+          "ja": "ターミナル",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "bus",
+          "ja": "バス",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "runway",
+          "ja": "滑走路",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "car park",
+          "ja": "駐車場",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "big",
+          "ja": "大きい",
+          "type": "attribute",
+          "points": 10
+        },
+        {
+          "text": "new",
+          "ja": "新しい",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "ten years ago",
+          "ja": "10年前",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "a small terminal",
+          "ja": "小さなターミナル",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "more planes",
+          "ja": "より多くの飛行機",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "a bus terminal",
+          "ja": "バスターミナル",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "a bigger car park",
+          "ja": "より大きな駐車場",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "now there is",
+          "ja": "今は〜がある",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Ten years ago, the airport had a small terminal.",
+          "ja": "10年前、空港には小さなターミナルがありました。",
+          "grammar": "過去形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Now the terminal is much bigger, and there are more planes.",
+          "ja": "今はターミナルがずっと大きく、飛行機も増えています。",
+          "grammar": "比較級・There構文",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "There is a new bus terminal.",
+          "ja": "新しいバスターミナルがあります。",
+          "grammar": "There構文",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "There is also a bigger car park with several floors.",
+          "ja": "数階建てのより大きな駐車場もあります。",
+          "grammar": "There構文・比較級",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "junior_high": {
+      "words": [
+        {
+          "text": "expand",
+          "ja": "拡張する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "international",
+          "ja": "国際の",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "wing",
+          "ja": "棟",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "multi-storey",
+          "ja": "多層階の",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "parking",
+          "ja": "駐車",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "passenger",
+          "ja": "乗客",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "connect",
+          "ja": "つなぐ",
+          "type": "attribute",
+          "points": 10
+        },
+        {
+          "text": "bridge",
+          "ja": "橋",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "has been expanded",
+          "ja": "拡張された",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "international wing",
+          "ja": "国際線棟",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "multi-storey car park",
+          "ja": "立体駐車場",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "was added",
+          "ja": "追加された",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "was built",
+          "ja": "建てられた",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "connected to",
+          "ja": "〜につながった",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "The airport terminal has been expanded, and an international wing has been added.",
+          "ja": "空港のターミナルが拡張され、国際線棟が追加されました。",
+          "grammar": "現在完了受動態",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "There is more space for planes near the terminal.",
+          "ja": "ターミナル付近には飛行機用のスペースが増えています。",
+          "grammar": "There構文・比較",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The old car park was replaced by a multi-storey car park.",
+          "ja": "以前の駐車場は立体駐車場に置き換わりました。",
+          "grammar": "受動態",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "A new bus terminal was built near the airport entrance.",
+          "ja": "空港の入り口付近に新しいバスターミナルが建てられました。",
+          "grammar": "受動態",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "high_school": {
+      "words": [
+        {
+          "text": "expansion",
+          "ja": "拡張",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "capacity",
+          "ja": "収容能力",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "infrastructure",
+          "ja": "基盤施設",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "terminal",
+          "ja": "ターミナル",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "international",
+          "ja": "国際の",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "apron",
+          "ja": "駐機場",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "pedestrian",
+          "ja": "歩行者",
+          "type": "attribute",
+          "points": 10
+        },
+        {
+          "text": "access",
+          "ja": "アクセス",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "over the past decade",
+          "ja": "過去10年間に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "has undergone",
+          "ja": "〜を経験した",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "additional international wing",
+          "ja": "新たな国際線棟",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "multi-storey parking facility",
+          "ja": "立体駐車施設",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "covered walkway",
+          "ja": "屋根付き通路",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "public transport",
+          "ja": "公共交通",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "The airport has undergone substantial expansion over the past decade.",
+          "ja": "空港は過去10年間に大幅に拡張されました。",
+          "grammar": "現在完了形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The larger terminal includes an additional international wing and more space for aircraft on the apron.",
+          "ja": "拡張されたターミナルには国際線棟と、より広い駐機場があります。",
+          "grammar": "現在形・比較",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "A multi-storey parking facility is connected to the terminal by a covered walkway.",
+          "ja": "立体駐車施設は屋根付き通路でターミナルにつながっています。",
+          "grammar": "受動態",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The addition of a bus terminal improves access to the airport by public transport.",
+          "ja": "バスターミナルの追加によって公共交通での空港へのアクセスが改善されています。",
+          "grammar": "動名詞的名詞・現在形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    }
+  },
+  "pins": {}
+}

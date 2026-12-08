@@ -1,0 +1,414 @@
+{
+  "id": "theme_l2_139",
+  "imageSrc": "assets/images/l2_139.webp",
+  "titleEn": "Tourist Area Transformation",
+  "titleJa": "観光地の変化",
+  "category": "map",
+  "description": "地図を比較し、変化した施設や位置、全体の特徴を英語で説明しましょう。",
+  "timeLimit": 60,
+  "scoringData": {
+    "elementary": {
+      "words": [
+        {
+          "text": "lake",
+          "ja": "湖",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "mountain",
+          "ja": "山",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "road",
+          "ja": "道路",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "boat",
+          "ja": "船",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "shop",
+          "ja": "店",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "café",
+          "ja": "カフェ",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "parking",
+          "ja": "駐車場",
+          "type": "attribute",
+          "points": 10
+        },
+        {
+          "text": "bus",
+          "ja": "バス",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "five years ago",
+          "ja": "5年前",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "near the lake",
+          "ja": "湖の近く",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "now there is",
+          "ja": "今は〜がある",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "a wider road",
+          "ja": "より広い道路",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "new shops",
+          "ja": "新しい店",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "on the lake",
+          "ja": "湖上に",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Five years ago, there was a small visitor center near the lake.",
+          "ja": "5年前には湖の近くに小さな案内所がありました。",
+          "grammar": "There構文・過去形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Now there is a big tourist information center.",
+          "ja": "今は大きな観光案内所があります。",
+          "grammar": "There構文",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The road is wider, and the parking lot is paved.",
+          "ja": "道路は広くなり、駐車場は舗装されています。",
+          "grammar": "比較級・受動態",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "There are new shops and a boat on the lake.",
+          "ja": "新しい店があり、湖には船が浮かんでいます。",
+          "grammar": "There構文",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "junior_high": {
+      "words": [
+        {
+          "text": "visitor",
+          "ja": "訪問者",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "gravel",
+          "ja": "砂利",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "paved",
+          "ja": "舗装された",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "promenade",
+          "ja": "遊歩道",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "cycle",
+          "ja": "自転車で走る",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "lane",
+          "ja": "車線",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "replace",
+          "ja": "置き換える",
+          "type": "attribute",
+          "points": 10
+        },
+        {
+          "text": "tourist",
+          "ja": "観光客",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "was replaced by",
+          "ja": "〜に置き換えられた",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "has been paved",
+          "ja": "舗装された",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "bike lane",
+          "ja": "自転車専用レーン",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "along the lake",
+          "ja": "湖沿いに",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "new cafés and shops",
+          "ja": "新しいカフェや店",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "was widened",
+          "ja": "拡幅された",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "The old visitor center was replaced by a larger tourist information center.",
+          "ja": "古い案内所はより大きな観光案内所に置き換わりました。",
+          "grammar": "受動態・比較級",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The gravel parking lot has been paved.",
+          "ja": "砂利の駐車場は舗装されました。",
+          "grammar": "現在完了受動態",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The road was widened, and a bike lane was added.",
+          "ja": "道路は拡幅され、自転車専用レーンが追加されました。",
+          "grammar": "受動態",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "There is a new promenade along the lake, with new cafés and shops nearby.",
+          "ja": "湖沿いには新しい遊歩道があり、近くに新しいカフェや店があります。",
+          "grammar": "There構文・付帯状況",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "high_school": {
+      "words": [
+        {
+          "text": "transformation",
+          "ja": "変化",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "infrastructure",
+          "ja": "基盤施設",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "upgrade",
+          "ja": "改善する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "accessible",
+          "ja": "アクセスしやすい",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "pedestrian",
+          "ja": "歩行者",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "waterfront",
+          "ja": "水辺",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "accommodate",
+          "ja": "受け入れる",
+          "type": "attribute",
+          "points": 10
+        },
+        {
+          "text": "facility",
+          "ja": "施設",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "over the past five years",
+          "ja": "過去5年間に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "has been upgraded",
+          "ja": "改善された",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "has been replaced by",
+          "ja": "〜に置き換えられた",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "dedicated bike lane",
+          "ja": "専用自転車レーン",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "along the lakeshore",
+          "ja": "湖岸沿いに",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "more accessible",
+          "ja": "よりアクセスしやすい",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Over the past five years, the lakeside tourist area has been substantially upgraded.",
+          "ja": "過去5年間に湖畔の観光地は大幅に整備されました。",
+          "grammar": "現在完了受動態",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The old visitor center has been replaced by a modern information center, and the parking lot has been paved.",
+          "ja": "古い案内所は近代的な案内所に置き換わり、駐車場は舗装されました。",
+          "grammar": "現在完了受動態",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "A wider road with a dedicated bike lane now provides better access to the area.",
+          "ja": "自転車専用レーンのある広い道路によって、地域へのアクセスが改善されています。",
+          "grammar": "現在形・比較級",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "A new promenade along the lakeshore and additional cafés and shops make the area more attractive to visitors.",
+          "ja": "湖岸沿いの新しい遊歩道と増えたカフェや店が、観光地をより魅力的にしています。",
+          "grammar": "make O C",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    }
+  },
+  "pins": {}
+}

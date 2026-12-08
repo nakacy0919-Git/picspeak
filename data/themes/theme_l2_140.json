@@ -1,0 +1,414 @@
+{
+  "id": "theme_l2_140",
+  "imageSrc": "assets/images/l2_140.webp",
+  "titleEn": "Flood Safety Improvement",
+  "titleJa": "洪水対策",
+  "category": "map",
+  "description": "地図を比較し、変化した施設や位置、全体の特徴を英語で説明しましょう。",
+  "timeLimit": 60,
+  "scoringData": {
+    "elementary": {
+      "words": [
+        {
+          "text": "river",
+          "ja": "川",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "school",
+          "ja": "学校",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "house",
+          "ja": "家",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "bridge",
+          "ja": "橋",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "park",
+          "ja": "公園",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "shelter",
+          "ja": "避難所",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "wall",
+          "ja": "壁",
+          "type": "attribute",
+          "points": 10
+        },
+        {
+          "text": "safe",
+          "ja": "安全な",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "near the river",
+          "ja": "川の近く",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "there were",
+          "ja": "〜があった",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "there is",
+          "ja": "〜がある",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "higher walls",
+          "ja": "より高い壁",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "a new shelter",
+          "ja": "新しい避難所",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "safer now",
+          "ja": "今はより安全な",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "There were houses and low land near the river.",
+          "ja": "川の近くには家と低地がありました。",
+          "grammar": "There構文・過去形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Now there are higher walls along the river.",
+          "ja": "今は川沿いにより高い壁があります。",
+          "grammar": "There構文・比較級",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "There is a new park and a shelter.",
+          "ja": "新しい公園と避難所があります。",
+          "grammar": "There構文",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The school is still there, and the town is safer now.",
+          "ja": "学校は今もそこにあり、町は以前より安全です。",
+          "grammar": "現在形・比較級",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "junior_high": {
+      "words": [
+        {
+          "text": "flood",
+          "ja": "洪水",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "embankment",
+          "ja": "堤防",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "retention",
+          "ja": "貯留",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "protect",
+          "ja": "守る",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "reduce",
+          "ja": "減らす",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "lowland",
+          "ja": "低地",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "evacuation",
+          "ja": "避難",
+          "type": "attribute",
+          "points": 10
+        },
+        {
+          "text": "pond",
+          "ja": "池",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "were raised",
+          "ja": "高くされた",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "was turned into",
+          "ja": "〜に変えられた",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "flood park",
+          "ja": "洪水対策公園",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "was built",
+          "ja": "建てられた",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "near the school",
+          "ja": "学校の近く",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "reduce flood risk",
+          "ja": "洪水リスクを減らす",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "The embankments along the river were raised to reduce flood risk.",
+          "ja": "洪水リスクを減らすため川沿いの堤防が高くされました。",
+          "grammar": "受動態・不定詞",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The low land was turned into a flood park with a pond.",
+          "ja": "低地は池のある洪水対策公園に変わりました。",
+          "grammar": "受動態",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "A new shelter was built near the school.",
+          "ja": "学校の近くに新しい避難所が建てられました。",
+          "grammar": "受動態",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The school and the bridge remain in the same locations.",
+          "ja": "学校と橋は同じ場所に残っています。",
+          "grammar": "現在形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "high_school": {
+      "words": [
+        {
+          "text": "mitigate",
+          "ja": "軽減する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "reinforce",
+          "ja": "補強する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "embankment",
+          "ja": "堤防",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "retention",
+          "ja": "貯留",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "evacuation",
+          "ja": "避難",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "vulnerable",
+          "ja": "被害を受けやすい",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "residential",
+          "ja": "住宅の",
+          "type": "attribute",
+          "points": 10
+        },
+        {
+          "text": "risk",
+          "ja": "危険性",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "have been raised",
+          "ja": "高くされた",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "retention area",
+          "ja": "貯留区域",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "has been converted into",
+          "ja": "〜に転用された",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "evacuation shelter",
+          "ja": "避難所",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in the event of flooding",
+          "ja": "洪水発生時に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "reduce the risk",
+          "ja": "リスクを減らす",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "The maps illustrate measures designed to reduce the risk of flooding in a residential area.",
+          "ja": "地図は住宅地の洪水リスクを減らすための対策を示しています。",
+          "grammar": "過去分詞による修飾",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The river embankments have been raised to better protect nearby houses.",
+          "ja": "近隣の住宅をよりよく守るため堤防が高くされました。",
+          "grammar": "現在完了受動態",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The former low land has been converted into a flood park that serves as a retention area.",
+          "ja": "以前の低地は貯留区域として機能する洪水対策公園に転用されました。",
+          "grammar": "現在完了受動態・関係代名詞",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "A new evacuation shelter provides a place for residents to go in the event of flooding.",
+          "ja": "新しい避難所は洪水発生時に住民が避難する場所を提供します。",
+          "grammar": "不定詞・現在形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    }
+  },
+  "pins": {}
+}

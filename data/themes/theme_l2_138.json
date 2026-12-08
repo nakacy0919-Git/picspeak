@@ -1,0 +1,414 @@
+{
+  "id": "theme_l2_138",
+  "imageSrc": "assets/images/l2_138.webp",
+  "titleEn": "Town Center Redevelopment",
+  "titleJa": "街の中心部の再開発",
+  "category": "map",
+  "description": "地図を比較し、変化した施設や位置、全体の特徴を英語で説明しましょう。",
+  "timeLimit": 60,
+  "scoringData": {
+    "elementary": {
+      "words": [
+        {
+          "text": "park",
+          "ja": "公園",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "station",
+          "ja": "駅",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "river",
+          "ja": "川",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "road",
+          "ja": "道路",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "mall",
+          "ja": "商業施設",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "plaza",
+          "ja": "広場",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "car park",
+          "ja": "駐車場",
+          "type": "attribute",
+          "points": 10
+        },
+        {
+          "text": "wide",
+          "ja": "広い",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "ten years ago",
+          "ja": "10年前",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "there was",
+          "ja": "〜があった",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "there is",
+          "ja": "〜がある",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "next to",
+          "ja": "〜の隣",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "along the river",
+          "ja": "川沿いに",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "now there is",
+          "ja": "今は〜がある",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Ten years ago, there was a park and a car park.",
+          "ja": "10年前には公園と駐車場がありました。",
+          "grammar": "There構文・過去形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "Now there is a shopping mall and a plaza.",
+          "ja": "今はショッピングモールと広場があります。",
+          "grammar": "There構文・現在形",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The road is wider now.",
+          "ja": "今は道路がより広くなっています。",
+          "grammar": "比較級",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The station and the river are still there.",
+          "ja": "駅と川は今もそこにあります。",
+          "grammar": "現在形",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "junior_high": {
+      "words": [
+        {
+          "text": "replace",
+          "ja": "置き換える",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "remain",
+          "ja": "残る",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "fountain",
+          "ja": "噴水",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "path",
+          "ja": "小道",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "build",
+          "ja": "建てる",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "riverbank",
+          "ja": "川岸",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "shopping mall",
+          "ja": "ショッピングモール",
+          "type": "attribute",
+          "points": 10
+        },
+        {
+          "text": "widen",
+          "ja": "広げる",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "was replaced by",
+          "ja": "〜に置き換わった",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "was built",
+          "ja": "建てられた",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "was widened",
+          "ja": "拡幅された",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "along the river",
+          "ja": "川沿いに",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "in the same place",
+          "ja": "同じ場所に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "used to be",
+          "ja": "以前は〜だった",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "The park was replaced by a shopping mall.",
+          "ja": "公園はショッピングモールに置き換わりました。",
+          "grammar": "受動態",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "A plaza with a fountain was built where the car park used to be.",
+          "ja": "以前駐車場があった場所に噴水のある広場が作られました。",
+          "grammar": "受動態・関係副詞",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The road along the river was widened.",
+          "ja": "川沿いの道路は拡幅されました。",
+          "grammar": "受動態",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The station remains in the same place, and there is a new riverside path.",
+          "ja": "駅は同じ場所に残り、新しい川沿いの小道があります。",
+          "grammar": "現在形・There構文",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    },
+    "high_school": {
+      "words": [
+        {
+          "text": "redevelopment",
+          "ja": "再開発",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "transform",
+          "ja": "変える",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "pedestrian",
+          "ja": "歩行者",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "riverside",
+          "ja": "川沿いの",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "retain",
+          "ja": "維持する",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "commercial",
+          "ja": "商業の",
+          "type": "object",
+          "points": 10
+        },
+        {
+          "text": "facility",
+          "ja": "施設",
+          "type": "attribute",
+          "points": 10
+        },
+        {
+          "text": "public",
+          "ja": "公共の",
+          "type": "object",
+          "points": 10
+        }
+      ],
+      "chunks": [
+        {
+          "text": "has been replaced by",
+          "ja": "〜に置き換えられた",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "has been converted into",
+          "ja": "〜に転用された",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "has remained unchanged",
+          "ja": "変わらず残っている",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "along the riverbank",
+          "ja": "川岸に沿って",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "over the past decade",
+          "ja": "過去10年間に",
+          "type": "detail",
+          "points": 20
+        },
+        {
+          "text": "public space",
+          "ja": "公共空間",
+          "type": "detail",
+          "points": 20
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Over the past decade, the town center has undergone significant redevelopment.",
+          "ja": "過去10年間に街の中心部は大きく再開発されました。",
+          "grammar": "現在完了形",
+          "type": "gist",
+          "coverageCategories": [
+            "object",
+            "gist"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The former park has been replaced by a shopping mall, while the car park has been converted into a public plaza.",
+          "ja": "以前の公園はショッピングモールに、駐車場は公共広場に転用されました。",
+          "grammar": "現在完了受動態・対比",
+          "type": "detail",
+          "coverageCategories": [
+            "attribute",
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The road has been widened, and a pedestrian path has been added along the riverbank.",
+          "ja": "道路は拡幅され、川岸に歩行者用の道が追加されました。",
+          "grammar": "現在完了受動態",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        },
+        {
+          "text": "The station has remained unchanged despite the changes around it.",
+          "ja": "周囲の変化にもかかわらず駅は変わらず残っています。",
+          "grammar": "現在完了形・譲歩",
+          "type": "detail",
+          "coverageCategories": [
+            "detail"
+          ],
+          "points": 40
+        }
+      ]
+    }
+  },
+  "pins": {}
+}
