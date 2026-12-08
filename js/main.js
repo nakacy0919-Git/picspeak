@@ -1450,7 +1450,8 @@ window.togglePracticeRecording = function() {
         transcriptEl.parentNode.parentNode.appendChild(feedbackEl);
     }
 
-    const inline=()=>document.getElementById('practice-modal')?.classList.contains('snapshot-inline-practice');
+    const modelReading=()=>document.getElementById('practice-modal')?.classList.contains('ps-model-reading');
+    const inline=()=>modelReading()||document.getElementById('practice-modal')?.classList.contains('snapshot-inline-practice');
     if(window.practiceStopping)return;
     if (!window.practiceRec) {
         const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -1463,7 +1464,7 @@ window.togglePracticeRecording = function() {
         window.practiceRec.lang = 'en-US'; window.practiceRec.interimResults = true; window.practiceRec.continuous = !window.isIOS; 
         
         const rec=window.practiceRec;
-        let autoConfirm=false,confirmedText='';
+        let autoConfirm=false,confirmedText='',modelPrefix='';
         const exact=(a,b)=>{const x=window.picSpeakTokens(a),y=window.picSpeakTokens(b);return x.length>0&&x.length===y.length&&x.every((w,i)=>w===y[i]);};
         const confirmExact=()=>{
             if(autoConfirm||window.practiceStopping)return;
@@ -1480,8 +1481,8 @@ window.togglePracticeRecording = function() {
             })).filter(r => r.text);
             // Preserve spaces between recognition segments; no interim speech
             // is counted as an achieved target until confirmed as final.
-            const text = pieces.map(r => r.text).join(' ');
-            const finalText = pieces.filter(r => r.isFinal).map(r => r.text).join(' ');
+            const text = [modelPrefix,pieces.map(r => r.text).join(' ')].filter(Boolean).join(' ');
+            const finalText = [modelPrefix,pieces.filter(r => r.isFinal).map(r => r.text).join(' ')].filter(Boolean).join(' ');
             const target = window.appState.practiceTargetText || '';
             const rate = window.picSpeakPracticeMatchRate(target, text);
             const finalRate = window.picSpeakPracticeMatchRate(target, finalText);
@@ -1553,6 +1554,7 @@ window.togglePracticeRecording = function() {
                     if(inline())feedbackEl.textContent='';
                 }
             } else {
+                if(modelReading())modelPrefix=confirmedText;
                 try { rec.start(); } catch(e) {window.isPracticeRecording=false;window.practiceRec=null;window.updatePracticeAccuracy(null,'error');if(btn){btn.disabled=false;btn.textContent='RETRY';}if(feedbackEl){feedbackEl.classList.remove('hidden');feedbackEl.textContent='音声認識を再開できませんでした。再試行してください。';}}
             }
         };

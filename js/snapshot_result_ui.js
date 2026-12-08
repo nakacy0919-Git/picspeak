@@ -359,14 +359,14 @@
             '<span class="snapshot-level-pill">'+safe(levelLabel)+'モード</span>'+
           '</div>'+
           '<div class="snapshot-overview">'+
-            '<div class="snapshot-score"><div class="snapshot-score-caption">4要素の達成度</div>'+
+            '<div class="snapshot-score"><div class="snapshot-score-caption">総合達成率</div>'+
               '<div class="snapshot-score-value">'+completion+'<span>%</span></div>'+
               '<span class="snapshot-score-track" role="progressbar" aria-label="今回の達成度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+completion+'"><span style="width:'+completion+'%"></span></span>'+
             '</div>'+
-            '<button type="button" class="snapshot-goal-button" data-feedback-action="goal" aria-label="100％に向けた表現を見る">'+
+            '<button type="button" class="snapshot-goal-button" data-open-snapshot-models aria-label="100％モデルを見る">'+
               '<span class="snapshot-goal-icon" aria-hidden="true">🎯</span><span>'+
               (completion>=100?'100％達成':'あと'+(100-completion)+'％')+
-              '<small>'+(completion>=100?'今回の目標達成':'100％へのヒント')+'</small></span></button>'+
+              '<small>'+(completion>=100?'今回の目標達成':'100％モデルを見る')+'</small></span></button>'+
             '<div class="snapshot-stat"><span class="snapshot-stat-label">SCORE</span><span class="snapshot-stat-value">'+finalScore+'</span></div>'+
             '<div class="snapshot-stat"><span class="snapshot-stat-label">WORDS</span><span class="snapshot-stat-value">'+words+'</span></div>'+
             '<div class="snapshot-stat"><span class="snapshot-stat-label">WPM</span><span class="snapshot-stat-value">'+wpm+'</span></div>'+
@@ -374,6 +374,7 @@
               '<span>📝 発話を確認</span><small>'+safe(transcript||'タップして全文を見る')+'</small></button>'+
           '</div>'+
         '</div>'+
+        (stats.rubric?'<div class="ps-rubric-strip"><span>内容 '+Object.values(stats.rubric.content).reduce((a,b)=>a+b,0)+'/40</span>'+Object.entries(stats.rubric.language).map(([k,v])=>'<span>'+({vocabulary:'語彙',chunks:'チャンク',sentences:'英文構成',diversity:'多様性'}[k])+' '+v+'/'+({vocabulary:15,chunks:15,sentences:20,diversity:10}[k])+'</span>').join('')+'</div>':'')+
         '<section class="snapshot-category-panel" aria-label="4つの評価要素">'+
           '<div class="snapshot-category-guide"><strong>4つの評価要素</strong><span>評価要素を選んで表現を切り替える</span></div>'+
           '<div id="snapshot-category-tabs" class="snapshot-categories" role="group" aria-label="評価要素の詳細を開く"></div>'+

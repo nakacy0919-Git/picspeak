@@ -494,6 +494,7 @@
 </style>
     <link rel="stylesheet" href="css/home-world.css?v=20261203-glass-1">
     <link rel="stylesheet" href="css/mosaic-gallery.css?v=20261202-collection-1">
+<link rel="stylesheet" href="css/snapshot_models.css?v=1">
 </head>
 <body class="text-gray-900 bg-white overflow-hidden">
     <!-- ★ 追加①: 事前練習か本番かを選ぶポップアップ -->
@@ -574,7 +575,7 @@
         
         <div id="ps-pre-support-entry" hidden class="ps-pre-support-entry">
             <div><strong>Support Mode</strong><span>単語を話して、例文につなげる事前練習</span></div>
-            <button type="button" id="btn-pre-support">🎙 練習へ戻る</button>
+            <button type="button" data-open-snapshot-models>🎯 100%モデル</button><button type="button" id="btn-pre-support">🎙 練習へ戻る</button>
         </div>
         <!-- コンテンツエリア（左：画像、右：模範解答リスト） -->
         <div class="flex-1 flex flex-col lg:flex-row overflow-hidden w-full max-w-[1500px] mx-auto p-4 gap-4 md:p-6 md:gap-6">
@@ -885,7 +886,7 @@
                     </div>
                     <span id="ps-daily-play" hidden>DAILY</span><button type="button" id="ps-focus-toggle" class="hidden" aria-pressed="false" aria-label="Focus Mode：写真を拡大して発話に集中">◎ Focus</button>
                 </div>
-                <div id="ps-support-play-tools" hidden><span class="ps-practice-label">事前練習</span><button type="button" id="btn-support-expression-list">表現一覧</button><button type="button" id="btn-support-challenge">本番へ進む →</button></div>
+                <div id="ps-support-play-tools" hidden><span class="ps-practice-label">事前練習</span><button type="button" data-open-snapshot-models>🎯 100%モデル</button><button type="button" id="btn-support-expression-list">表現一覧</button><button type="button" id="btn-support-challenge">本番へ進む →</button></div>
                 <div id="ps-play-timer-home" class="flex items-center"><div id="ps-play-timer" class="flex items-center gap-2 md:gap-3 bg-gray-100 px-3 md:px-4 py-1.5 md:py-2 rounded-full border border-gray-200 shadow-inner">
                     <span class="text-xl md:text-2xl">⏱️</span>
                     <span id="timer-text" class="text-2xl md:text-3xl font-black text-gray-900 w-12 md:w-16 text-right">30s</span>
@@ -1344,7 +1345,7 @@
     
     <script src="js/speech.js?v=20261208-full-audit"></script>
     <script src="js/splash.js?v=20261203-smooth-1"></script>
-    <script src="js/scoring.js?v=20261208-full-audit"></script>
+    <script src="js/scoring.js?v=20261208-rubric-v2"></script>
     <script src="js/audio.js"></script>   
     <script src="js/storage.js?v=20261201-learning-analytics-1"></script> 
     <script src="js/ui.js"></script>   
@@ -1355,8 +1356,9 @@
     <script src="js/detective_game.js"></script>
     <script src="js/detective_result.js"></script>
     <script src="js/oralquest_game.js?v=20261201-support-launch-fix-1"></script>
-    <script src="js/main.js?v=20261208-final-transcript"></script>  
-    <script src="js/snapshot_result_ui.js?v=20261208-full-audit"></script>
+    <script src="js/main.js?v=20261208-rubric-v2"></script>  
+    <script src="js/snapshot_result_ui.js?v=20261208-rubric-v2"></script>
+<script src="js/snapshot_models.js?v=1"></script>
     <script src="js/grammar_filter.js?v=20261208-visual-grammar-2"></script>
 <script src="js/practice_fit.js?v=20261111-ipad-fit-1"></script>
 
@@ -1830,7 +1832,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&deadline)
 render();setPicture(false);
 })();
 </script>
-<script defer src="bridge/copeak-lms-bridge.js?v=20261208-final-transcript"></script>
+<script defer src="bridge/copeak-lms-bridge.js?v=20261208-rubric-v2"></script>
     <script src="share-qr.js?v=20261110-play-qr" defer></script>
 
 <div id="ps-practice-result" class="hidden" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="ps-pr-result-title">

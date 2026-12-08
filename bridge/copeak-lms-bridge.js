@@ -54,7 +54,7 @@
       if(!final || final.level!==level){notice('確定した達成率を取得できませんでした。',true);return null;}
       return {score_raw:final.score,score_percent:final.completionRate,
         completion_percent:final.completionRate,word_count:final.words,
-        wpm:final.wpm,duration_seconds:final.seconds};
+        wpm:final.wpm,duration_seconds:final.seconds,metrics:{rubric_version:final.rubric?.version||"legacy",rubric:final.rubric||null}};
     }
     const words=num(document.getElementById('wordCountDisplay')?.textContent,10000)||0;
     const sec=num(window.timeElapsed,36000);

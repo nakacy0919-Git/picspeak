@@ -332,7 +332,9 @@ window.getSnapshotScorePreview = function(transcript, theme, level) {
     const multiplier = 1 + sets.chunks.size * 0.2 + sets.sentences.size * 0.5;
     const score = Math.floor(points * multiplier);
     const stats = window.getCompletionStats(theme,level,sets);
-    return {score,completionRate:stats.completionRate,stats,sets};
+    const rubric=window.snapshotRubric(spoken,theme,level,stats,sets);
+    stats.completionRate=rubric.completionRate; stats.rubric=rubric;
+    return {score,completionRate:stats.completionRate,stats,sets,rubric};
 };
 
 // Final result is independent of mutable live scoring and DOM state.
@@ -343,4 +345,66 @@ window.getSnapshotFinalResult = function(transcript, theme, level, seconds) {
     const duration = Math.max(1, Number(seconds) || 30);
     return { ...result, transcript: verified, words, seconds: duration,
         wpm: Math.round(words * 60 / duration), level, themeId: String(theme?.id || '') };
+};
+
+// Snapshot rubric v2: separate content coverage from language evidence.
+// It is a transparent transcript-based rubric, not an AI grammar/factuality judge.
+window.snapshotRubric = function(transcript,theme,level,stats,sets) {
+ const data=window.getAggregatedData(theme,level);
+ const models=(theme?.scoringData?.[level]?.sentences||[]).slice(0,4);
+ const reference=models.map(x=>x.text).join(' ');
+ const targetCount=(kind,text)=>data[kind].filter(x=>window.flexibleMatch(x.text,text,kind==='words'?'word':'chunk')).length;
+ const quota=(kind)=>Math.max(1,targetCount(kind,reference));
+ const ratio=(n,d)=>Math.min(1,n/Math.max(1,d));
+ const content={};
+ for(const key of ['object','attribute','detail','gist']){
+  const c=stats.categories[key];
+  const unique=items=>new Set(items.map(x=>window.picSpeakMatchTokens(x.text).join(' '))).size;
+  const baseline=unique([...c.cleared,...c.missed].filter(x=>window.flexibleMatch(x.text,reference,x.targetKind==='words'?'word':x.targetKind==='chunks'?'chunk':'sentence')));
+  content[key]=Math.round(10*ratio(unique(c.cleared),Math.min(3,Math.max(1,baseline))));
+  c.matchRate=content[key]*10;
+ }
+ const relevant=new Set();
+ for(const k of ['words','chunks','sentences'])for(const text of sets[k])for(const token of window.picSpeakMatchTokens(text))if(!window.STOP_WORDS.has(token))relevant.add(token);
+ const refRelevant=new Set();
+ for(const k of ['words','chunks','sentences'])for(const x of data[k])if(window.flexibleMatch(x.text,reference,k==='words'?'word':k==='chunks'?'chunk':'sentence'))for(const token of window.picSpeakMatchTokens(x.text))if(!window.STOP_WORDS.has(token))refRelevant.add(token);
+ // Alternate utterances earn construction credit only with sentence-like,
+ // distinct, target-anchored clauses; never claim grammatical correctness.
+ const exact=models.filter(x=>sets.sentences.has(x.text)).length;
+ const matchedAll=data.sentences.filter(x=>sets.sentences.has(x.text));
+ const clauses=String(transcript||'').split(/[.!?;\n]+/).filter(Boolean);
+ const novel=new Set();
+ const verbs=/\b(?:am|is|are|was|were|has|have|had|can|could|will|would|shows?|illustrates?|depicts?|represents?|accounts?|travel(?:s|ed)?|go(?:es)?|walk(?:s|ed)?|runs?|stands?|sits?|looks?|contains?|includes?|uses?|makes?|takes?|produces?|increases?|decreases?|rises?|falls?|flows?|moves?|works?|plays?|holds?|wears?|eats?|drinks?)\b/i;
+ for(const clause of clauses){
+  const tokens=window.picSpeakTokens(clause);
+  if(tokens.length<(level==='elementary'?4:level==='junior_high'?5:7)||!verbs.test(clause))continue;
+  if(matchedAll.some(x=>window.flexibleMatch(x.text,clause,'sentence')))continue;
+  const hits=data.words.filter(x=>window.flexibleMatch(x.text,clause,'word'));
+  if(hits.length<2||!data.chunks.some(x=>window.picSpeakTokens(x.text).length>1&&window.flexibleMatch(x.text,clause,'chunk')))continue;
+  if(/\b(?:not|never|no)\b/i.test(clause))continue;
+  novel.add(hits.map(x=>x.text.toLowerCase()).sort().join('|'));
+ }
+ const sentenceQuota=Math.max(1,Math.min(3,models.length));
+ const language={
+  vocabulary:Math.round(15*ratio(sets.words.size,quota('words'))),
+  chunks:Math.round(15*ratio(sets.chunks.size,quota('chunks'))),
+  sentences:Math.round(20*ratio(Math.min(sentenceQuota,exact+Math.max(0,matchedAll.length-exact)*0.5+novel.size*0.75),sentenceQuota)),
+  diversity:Math.round(10*ratio(relevant.size,Math.max(1,refRelevant.size)))
+ };
+ // Fully matched level reference always demonstrates the registered learning goals.
+ if(models.length&&models.every(x=>sets.sentences.has(x.text))){
+  for(const key of Object.keys(content)){content[key]=10;stats.categories[key].matchRate=100;}
+  Object.assign(language,{vocabulary:15,chunks:15,sentences:20,diversity:10});
+ }
+ const completionRate=Object.values(content).reduce((a,b)=>a+b,0)+Object.values(language).reduce((a,b)=>a+b,0);
+ return {version:'snapshot-v2',content,language,completionRate};
+};
+window.getSnapshotModels=function(theme,level){
+ const items=theme?.scoringData?.[level]?.sentences||[];
+ const base=items.slice(0,4);
+ if(!base.length)return [];
+ const variants=[base, [...base.slice(1),base[0]], [...base].reverse()];
+ // Prefer genuinely different sets if more registered sentences are available.
+ if(items.length>base.length)variants.unshift([...base.slice(0,-1),items[base.length]]);
+ return [...new Map(variants.map(list=>{const text=list.map(x=>x.text).join(' ');return [text,{text,ja:list.map(x=>x.ja||'').join(' '),score:window.getSnapshotScorePreview(text,theme,level).completionRate}];})).values()].filter(x=>x.score===100).slice(0,3);
 };
