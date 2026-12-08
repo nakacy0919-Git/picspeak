@@ -17,3 +17,8 @@ click('[data-model-read]');const second=instance;click('[data-model-level]',{mod
 click('[data-model-index]',{modelIndex:'2'});assert.match(overlay.innerHTML,/high_school 3/);assert.equal(w.appState.selectedLevel,'elementary');
 click('[data-model-read]');const third=instance;click('[data-model-close]');assert.ok(third.aborted);
 console.log('Inline model recording, transcript, 100%, retry, switches, cancellation and level isolation passed.');
+assert.match(w.picSpeakModelHighlight('The bus travels quickly.','The bus walks quickly.'),/is-match">The<.*is-match">bus<.*is-unmatched">walks<.*is-match">quickly</);
+assert.match(w.picSpeakModelHighlight('school bus','school-bus'),/is-match">school<.*-.*is-match">bus</);
+assert.equal((w.picSpeakModelHighlight('bus','bus bus').match(/is-match"/g)||[]).length,1);
+assert.match(overlay.innerHTML,/上級編/);
+console.log('Ordered transcript highlighting, punctuation and repeated word checks passed.');
