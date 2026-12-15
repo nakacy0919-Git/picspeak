@@ -8,6 +8,14 @@ on:
       - 'tests/**'
       - '*.html'
       - '.github/workflows/public-media-checks.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'js/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - '*.html'
+      - '.github/workflows/public-media-checks.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,6 +34,8 @@ jobs:
           done
       - name: Test public media resolver
         run: node --test tests/public-media.test.cjs tests/public-lesson-cache.test.cjs
+      - name: Speech and scoring regression
+        run: node --test tests/picspeak-regression.test.mjs tests/oralquest-speech.test.mjs tests/snapshot-asr-match.test.mjs
       - name: Inventory public images without uploading
         run: node scripts/publish-public-media.mjs
       - name: Build Cloudflare Pages static output
