@@ -1,0 +1,6 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const mod={exports:{}};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../js/browser-compat-guide.js'),'utf8'),{module:mod});const {classify}=mod.exports;
+const ios='Mozilla/5.0 (iPad; CPU OS 18_0 like Mac OS X) AppleWebKit/605.1.15';
+test('normal browsers',()=>{for(const ua of [ios+' Version/18.0 Mobile Safari/604.1',ios+' CriOS/131 Mobile',ios+' EdgiOS/131 Mobile','Chrome/131 Safari/537.36 Edg/131'])assert.equal(classify({ua}).reason,null);});
+test('application UA markers and WebView',()=>{for(const ua of ['Line/14','MicrosoftTeams/1','MSTeams','LoiLoNote/4','GoogleClassroom/1','Instagram 123','Mozilla Android; wv) Chrome/100',ios+' Mobile/15E148'])assert.equal(classify({ua}).reason,'embedded',ua);});
+test('PWA and capabilities',()=>{assert.equal(classify({ua:'Mozilla Macintosh AppleWebKit/605.1',platform:'MacIntel',touch:5}).reason,'embedded');assert.equal(classify({ua:ios+' Mobile/15E148',standalone:true}).reason,null);assert.equal(classify({ua:'Chrome',speech:false}).reason,'unsupported');assert.equal(classify({ua:'Chrome',secure:false}).reason,'insecure');});
