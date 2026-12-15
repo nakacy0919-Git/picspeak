@@ -18,3 +18,6 @@ Pages build embeds SHA-256 of each allowlisted public JSON into the existing loa
 - Verify Safari iPad and Chrome PC microphone, scoring, updates, storage denial, and Classroom score delivery with a test account. Record peak and warm traffic before projecting 100k daily users. Never load-test production without authorization.
 
 No production traffic or actual recognition accuracy measured. Pages preview, not main, until tests and real-device smoke checks pass.
+
+## Existing regression blocker found by new PR CI
+Public media/cache tests passed 21/21. The legacy history privacy text assertion was updated to verify the actual, more explicit current notice. The expanded regression subsequently failed at `theme_l2_128/elementary`: all target sets populated, expected 100, actual 75. No scoring code or lesson content changed in this phase. Investigate whether the older test still matches the current rubric; do not weaken the score gate. The build and static checks run before the regression to obtain independent build evidence. Keep PR in draft until the discrepancy is resolved and all gates pass.
