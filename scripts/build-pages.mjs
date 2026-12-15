@@ -53,11 +53,11 @@ for(const entry of entries.filter(e=>e.path.endsWith('.html'))){
 if(entries.some(e=>e.bytes>25*1024*1024))throw Error('Generated asset exceeds Pages file limit');
 console.log('Versioned public lesson JSON files: '+Object.keys(versions).length);
 // Phase 9D: ensure changed speech/scoring scripts cannot remain stale on Pages.
-for(const name of ['js/speech.js','js/scoring.js']){
+for(const name of ['js/speech.js','js/scoring.js','bridge/copeak-lms-bridge.js']){
  const fingerprint=createHash('sha256').update(await readFile(resolve(out,name))).digest('hex');
  for(const entry of entries.filter(e=>e.path.endsWith('.html'))){
   const p=resolve(out,entry.path),html=await readFile(p,'utf8');
-  const updated=html.replace(/(\bsrc=["'](?:\.\/|\/)?js\/(?:speech|scoring)\.js)(?:\?[^"']*)?(["'])/g,(all,prefix,quote)=>prefix.endsWith(name)?prefix+'?v='+fingerprint+quote:all);
+  const updated=html.replace(/(\bsrc=["'](?:\.\/|\/)?(?:js\/(?:speech|scoring)\.js|bridge\/copeak-lms-bridge\.js))(?:\?[^"']*)?(["'])/g,(all,prefix,quote)=>prefix.endsWith(name)?prefix+'?v='+fingerprint+quote:all);
   if(updated!==html){await writeFile(p,updated);entry.bytes=Buffer.byteLength(updated);}
  }
 }
