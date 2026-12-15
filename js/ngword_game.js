@@ -23,7 +23,7 @@ class NgWordGame {
     async loadDictionary() {
         try {
             // キャッシュを防ぐためにタイムスタンプを付与
-            const response = await fetch('data/synonyms.json?t=' + new Date().getTime());
+            const response = await fetch('data/synonyms.json');
             if (response.ok) {
                 this.synonymDict = await response.json();
                 this.isDictLoaded = true;
