@@ -97,9 +97,9 @@ async function fetchStoryData() {
     if (!grid) return;
     grid.innerHTML = '<div class="col-span-full text-center text-gray-500 font-bold py-10">Loading Stories...</div>';
     try {
-        const response = await fetch('data/story_list.json?t=' + new Date().getTime());
+        const response = await fetch('data/story_list.json');
         const storyIds = await response.json();
-        const fetchPromises = storyIds.map(id => fetch(`data/stories/${id}.json?t=${new Date().getTime()}`).then(res => res.ok ? res.json() : null).catch(e => null));
+        const fetchPromises = storyIds.map(id => fetch(`data/stories/${id}.json`).then(res => res.ok ? res.json() : null).catch(e => null));
         const results = await Promise.all(fetchPromises);
         window.storyList = results.filter(data => data !== null);
         renderStoryGrid();
@@ -115,7 +115,7 @@ function renderStoryGrid() {
     window.storyList.forEach(story => {
         html += `<div class="cursor-pointer rounded-3xl overflow-hidden shadow-sm border border-gray-200 hover:border-blue-400 hover:shadow-xl transition-all relative transform hover:-translate-y-1 bg-white flex flex-col" onclick="window.openStoryModeSelect('${story.id}')">
             <div class="relative w-full aspect-video bg-gray-50 shrink-0 p-4">
-                <img src="${story.imageSrc}" onerror="this.src='assets/images/icon.png'" class="absolute inset-0 w-full h-full object-contain p-2">
+                <img src="${window.picSpeakMediaUrl(story.imageSrc)}" loading="lazy" decoding="async" onerror="this.src='assets/images/icon.png'" class="absolute inset-0 w-full h-full object-contain p-2">
             </div>
             <div class="p-4 text-center text-sm md:text-lg font-black text-gray-700 border-t border-gray-100 bg-white">${story.titleJa}</div>
         </div>`;
