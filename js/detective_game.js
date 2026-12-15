@@ -21,7 +21,7 @@ window.DetectiveGame = {
         const imgA = document.getElementById('prompt-image');
         const imgB = document.getElementById('prompt-image-b');
         if (imgA) {
-            imgA.src = data.imageSrc;
+            imgA.src = window.picSpeakMediaUrl(data.imageSrc);
             imgA.style = ''; 
             imgA.className = 'absolute inset-0 w-full h-full object-contain transition-all duration-300 blur-none';
             if (imgB) imgB.classList.add('hidden'); 
