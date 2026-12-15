@@ -46,8 +46,9 @@ jobs:
         run: |
           node --test tests/phase9f-capacity.test.mjs
           node scripts/phase9-capacity.mjs --check
+          node scripts/phase10-release.mjs
       - name: Phase 9D speech lifecycle and score parity
-        run: node --test tests/phase9d.test.cjs tests/phase10b-speech.test.cjs
+        run: node --test tests/phase9d.test.cjs tests/phase10b-speech.test.cjs tests/phase10d-handshake.test.cjs tests/phase10ef-release.test.mjs
       - name: Audit all registered Snapshot categories and current model scores
         run: node scripts/audit-snapshot-categories.mjs
       - name: Speech and scoring regression
@@ -68,6 +69,9 @@ jobs:
           ./node_modules/.bin/playwright install --with-deps chromium webkit
       - name: Run six-mode browser smoke tests against local Pages artifact
         run: node --test tests/phase10a-browser.test.cjs
+      - name: Measure six mode cold and repeated lesson traffic
+        if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
+        run: node scripts/phase10-traffic.cjs
       - name: Compile test-only responsive utility CSS
         id: layout_css
         if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}

@@ -45,7 +45,7 @@ test('finalization preserves final result and ignores late callbacks',async()=>{
  assert.deepEqual(f.results,[['final phrase','']]);assert.equal(f.w.isRecording,false);assert.equal(f.timers.size,0);
 });
 test('ORAL QUEST microphone start failure stops timer and restores retry controls',()=>{
- const els=new Map(),make=()=>({textContent:'',classList:{add(x){this[x]=true;},remove(x){this[x]=false;}}});
+ const els=new Map(),make=()=>({textContent:'',style:{},classList:{add(x){this[x]=true;},remove(x){this[x]=false;}}});
  const doc={getElementById(id){if(!els.has(id))els.set(id,make());return els.get(id);}};
  const w={startSpeech:()=>false,isRecording:false};const code=fs.readFileSync('js/oralquest_game.js','utf8');
  let intervals=0;

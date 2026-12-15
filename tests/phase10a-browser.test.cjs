@@ -77,34 +77,43 @@ test('story catalog and selected retelling lesson load',async()=>{
 test('picflash catalog and actual practice cards load',async()=>{
  const f=await fixture();try{
   await open(f.page,'/picflash');await f.page.waitForFunction(()=>window.CATEGORIES_DATA?.length>0&&document.querySelector('#pf-category-grid button'));
-  await f.page.evaluate(()=>{document.querySelector('.pf-mode-btn[data-mode="practice"]').click();document.querySelector('#pf-category-grid button').click();});
+  await f.page.evaluate(()=>{const en=document.querySelector('.pf-lang-cb[value="en-US"]');en.checked=true;en.dispatchEvent(new Event('change',{bubbles:true}));document.querySelector('.pf-mode-btn[data-mode="practice"]').click();document.querySelector('#pf-category-grid button').click();});
   await f.page.waitForFunction(()=>document.querySelector('#pf-practice-grid img')&&!document.getElementById('view-picflash-practice').classList.contains('hidden'));
   f.verify();
  }finally{await f.close();}
 });
-test('real Chromium IndexedDB and service worker: versioned JSON and image are reused',async()=>{
- const f=await fixture();try{
-  await open(f.page,'/play');await ready(f.page);
-  await f.page.waitForFunction(()=>navigator.serviceWorker.controller!==null,{},{timeout:30000});
+test('real Chromium IndexedDB and service worker reuse on isolated same-origin page',async()=>{
+ const context=await browser.newContext();try{
+  const page=await context.newPage();
+  // No network interception here: routing can disable the Chromium HTTP cache.
+  // A blank local 404 page has no analytics, CDN or competing image preloads.
+  await page.goto(server.base+'/phase10-cache-probe');
+  await page.addScriptTag({url:server.base+'/js/public-lesson-cache.js'});
+  await page.addScriptTag({url:server.base+'/js/public-media-config.js'});
+  await page.addScriptTag({url:server.base+'/js/public-media.js'});
+  await page.evaluate(()=>navigator.serviceWorker.register('/picspeak-media-sw.js',{scope:'/'}));
+  await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);
   const lesson='/data/themes/theme_l2_128.json';
-  await f.page.evaluate(async p=>window.picSpeakLoadPublicJson(p),lesson);
-  const before=server.count(lesson);assert.ok(before>=1);
-  await f.page.reload({waitUntil:'domcontentloaded'});await ready(f.page);
-  await f.page.evaluate(async p=>window.picSpeakLoadPublicJson(p),lesson);
-  assert.equal(server.count(lesson),before,'IndexedDB should survive reload');
-  const image=await f.page.evaluate(()=>{
-   const p=Object.keys(window.PICSPEAK_MEDIA_VERSIONS).find(x=>x.includes('/images/l2_128.webp'));
+  const before=server.count(lesson);
+  await page.evaluate(p=>window.picSpeakLoadPublicJson(p),lesson);
+  const cold=server.count(lesson);assert.equal(cold-before,1);
+  await page.reload();
+  await page.addScriptTag({url:server.base+'/js/public-lesson-cache.js'});
+  await page.addScriptTag({url:server.base+'/js/public-media-config.js'});
+  await page.addScriptTag({url:server.base+'/js/public-media.js'});
+  await page.evaluate(p=>window.picSpeakLoadPublicJson(p),lesson);
+  assert.equal(server.count(lesson),cold,'persistent lesson reuse');
+  const image=await page.evaluate(()=>{
+   const p=Object.keys(window.PICSPEAK_MEDIA_VERSIONS).find(x=>x.includes('/images/l2_128.webp'))||Object.keys(window.PICSPEAK_MEDIA_VERSIONS).find(x=>x.endsWith('.webp'));
    return {path:p,url:window.picSpeakMediaUrl(p)};
   });
   assert.ok(image.url.includes('?psv='));
-  await f.page.evaluate(async()=>{await caches.delete('picspeak-public-media-v1');});
-  const n=server.count(image.path);
-  await f.page.evaluate(async u=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw Error('media fetch failed');await r.arrayBuffer();},image.url);
-  await f.page.waitForFunction(async u=>Boolean(await (await caches.open('picspeak-public-media-v1')).match(u)),image.url);
-  const cold=server.count(image.path);assert.ok(cold>n);
-  await f.page.evaluate(async u=>{const r=await fetch(u,{cache:'no-cache'});await r.arrayBuffer();},image.url);
-  assert.equal(server.count(image.path),cold,'second image fetch should not reach origin');
-  console.log('Browser cache test: JSON reload and second image request caused zero extra origin requests.');
-  f.verify();
- }finally{await f.close();}
+  const first=server.count(image.path);
+  await page.evaluate(async u=>{const r=await fetch(u);if(!r.ok)throw Error('image fetch failed');await r.arrayBuffer();},image.url);
+  await page.waitForFunction(async u=>Boolean(await (await caches.open('picspeak-public-media-v1')).match(new URL(u,location.href).href)),image.url);
+  const second=server.count(image.path);assert.equal(second-first,1);
+  await page.evaluate(async u=>{const r=await fetch(u);await r.arrayBuffer();},image.url);
+  assert.equal(server.count(image.path),second,'second image request must not reach local origin');
+  console.log('CACHE_PROBE '+JSON.stringify({lessonCold:1,lessonWarm:0,imageCold:1,imageWarm:0}));
+ }finally{await context.close();}
 });

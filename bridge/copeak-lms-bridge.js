@@ -24,6 +24,8 @@
   if(!VALID_ID.test(assignment)||!parentOrigin||!/^https?:\/\/[^/]+$/.test(parentOrigin)||!expected[mode]||!(mode==='picflash'?[3,5,10,30,45,60]:[30,45,60]).includes(seconds)||![`/${expected[mode]}`,`/${expected[mode].replace(/\.html$/,'')}`].includes(location.pathname)){
     notice('課題リンクが無効です。Classroomから起動し直してください。',true);return;
   }
+  // An independently copied child URL cannot authenticate. Do not start a retry loop.
+  if(!window.opener){notice('Classroomを通常のブラウザで開き直し、課題を再起動してください。',true);return;}
   // Phase 9E: serialized, token-bound outbox. No background polling.
   function createAttemptOutbox({storage,key,tokenFor,send,online=()=>true,now=Date.now,onState=()=>{}}){
     const rows=new Map();let active=null,blockedUntil=0,permanent=false,storageFailed=false;
