@@ -62,16 +62,20 @@ jobs:
       - name: Build exact Pages artifact
         run: node scripts/build-pages.mjs
       - name: Install pinned browser test dependency
+        id: browser_install
         run: |
           npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1 tailwindcss@3.4.17
           ./node_modules/.bin/playwright install --with-deps chromium webkit
       - name: Run six-mode browser smoke tests against local Pages artifact
         run: node --test tests/phase10a-browser.test.cjs
       - name: Compile test-only responsive utility CSS
+        id: layout_css
+        if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
         run: |
           printf '@tailwind base;\n@tailwind components;\n@tailwind utilities;\n' > /tmp/picspeak-tailwind.css
           ./node_modules/.bin/tailwindcss -i /tmp/picspeak-tailwind.css -o /tmp/picspeak-layout.css --content './dist-pages/*.html,./dist-pages/js/*.js' --minify
       - name: Verify responsive controls and synthetic speech lifecycle
+        if: ${{ !cancelled() && steps.layout_css.outcome == 'success' }}
         env:
           PICSPEAK_LAYOUT_CSS: /tmp/picspeak-layout.css
         run: node --test tests/phase10b-browser.test.cjs

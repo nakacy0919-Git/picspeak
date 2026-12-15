@@ -30,7 +30,7 @@ test('missing start event times out and releases recognizer without restart',()=
  assert.deepEqual(f.failures,['start-timeout']);assert.equal(f.w.isRecording,false);assert.equal(f.instances[0].aborted,true);assert.equal(f.timers.size,0);
 });
 test('missing stop event releases microphone and restores UI once',()=>{
- const f=setup({neverStop:true});f.w.startSpeech();const late=f.instances[0].onend;f.w.stopSpeech();f.run(2500);
+ const f=setup({neverStop:true});f.w.startSpeech();const late=f.instances[0].onend;f.w.stopSpeech();f.w.stopSpeech();f.run(2500);
  assert.equal(f.instances[0].aborted,true);assert.equal(f.ends(),1);late();assert.equal(f.ends(),1);assert.equal(f.timers.size,0);
 });
 test('pause during iPad reconnect cancels timer and restores UI',()=>{

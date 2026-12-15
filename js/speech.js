@@ -537,6 +537,7 @@ window.stopSpeech = function() {
 
     const wasActive=window.isRecording||window.isSpeechStarting;
     const waiting=window.speechRestartTimer!==null;
+    if(!wasActive&&speechStopWatchdog!==null)return;
     clearSpeechStartWatchdog();clearSpeechStopWatchdog();
     window.cancelSpeechRestart();
     window.speechSessionId++;
