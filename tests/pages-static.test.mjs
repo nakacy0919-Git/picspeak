@@ -67,3 +67,25 @@ test('Pages embeds public content hashes and cache-busts loader HTML references'
    assert.ok(html.includes('js/public-lesson-cache.js?v='+loaderHash),name);
  }
 });
+
+test('Pages media worker is static, content-pinned and opt-in on learning pages',async()=>{
+ const {createHash}=await import('node:crypto');
+ const source=await readFile(join(out,'picspeak-media-sw.js'),'utf8');
+ const first=source.split('\n')[0];
+ const prefix='self.PICSPEAK_MEDIA_MANIFEST=';
+ assert.ok(first.startsWith(prefix));
+ const map=JSON.parse(first.slice(prefix.length,-1));
+ assert.ok(Object.keys(map).length>1000);
+ for(const [path,[hash,size]] of Object.entries(map)){
+  assert.match(path,/^\/assets\/(images\/|home\/main-hd\.)/);
+  const bytes=await readFile(join(out,path.slice(1)));
+  assert.equal(bytes.length,size);assert.ok(size<=512*1024);
+  assert.equal(hash,createHash('sha256').update(bytes).digest('hex'));
+ }
+ for(const page of ['play.html','story.html','picflash.html']){
+  const html=await readFile(join(out,page),'utf8');
+  assert.match(html,/src="\/js\/picspeak-media-register\.js\?v=[a-f0-9]{64}"/);
+  assert.match(html,/src="js\/public-media-config\.js\?v=[a-f0-9]{64}"/);
+ }
+ assert.match(await readFile(join(out,'_headers'),'utf8'),/\/picspeak-media-sw\.js\s+Cache-Control: no-cache/);
+});

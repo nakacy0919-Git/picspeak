@@ -39,3 +39,11 @@ test('image error retries the local path once and preserves existing handler for
   errorHandler(event);
   assert.equal(stops,1);
 });
+
+test('Pages-only hashes version local media, never external, private or unknown assets',()=>{
+ const window={PICSPEAK_PUBLIC_MEDIA:null,PICSPEAK_MEDIA_VERSIONS:{'/assets/images/301.webp':'a'.repeat(64),'/assets/home/main-hd.00.bin':'b'.repeat(64),'/private/student.png':'c'.repeat(64)}};
+ vm.runInNewContext(source,{window,URL});
+ assert.equal(window.picSpeakMediaUrl('assets/images/301.webp'),'assets/images/301.webp?psv='+'a'.repeat(64));
+ assert.equal(window.picSpeakMediaUrl('assets/home/main-hd.00.bin'),'assets/home/main-hd.00.bin?psv='+'b'.repeat(64));
+ for(const path of ['private/student.png','assets/images/302.webp','https://example.org/assets/images/301.webp','assets/images/301.webp?token=secret','assets/images/../private.png'])assert.equal(window.picSpeakMediaUrl(path),path);
+});
