@@ -62,3 +62,24 @@ test('expired content is not silently served during an outage',async()=>{
 test('oversized lesson does not fill the persistent cache',async()=>{
   const f=fixture();f.body(JSON.stringify({text:'a'.repeat(300000)}));await f.loader().load(url);assert.equal(f.disk.size,0);
 });
+
+test('public fetches are capped at four simultaneous requests',async()=>{
+  let active=0,peak=0;
+  const loader=createLoader({origin,storage:{get:async()=>null,put:async()=>{}},fetcher:async()=>{
+    active++;peak=Math.max(peak,active);await new Promise(r=>setTimeout(r,10));active--;
+    return {ok:true,text:async()=>'{}'};
+  }});
+  await Promise.all(Array.from({length:12},(_,i)=>loader.load('data/themes/t'+i+'.json')));
+  assert.equal(peak,4);
+});
+test('overload response pauses subsequent requests until Retry-After',async()=>{
+  let clock=1000,calls=0;
+  const loader=createLoader({origin,now:()=>clock,storage:{get:async()=>null,put:async()=>{}},fetcher:async()=>{
+    calls++;return calls===1?{ok:false,status:429,headers:{get:()=> '30'}}:{ok:true,text:async()=>'{}'};
+  }});
+  await assert.rejects(loader.load('data/themes/a.json'),e=>e.status===429);
+  await assert.rejects(loader.load('data/themes/b.json'),e=>e.status===429);
+  assert.equal(calls,1);
+  clock+=30001;
+  await loader.load('data/themes/b.json');assert.equal(calls,2);
+});
