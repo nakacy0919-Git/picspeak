@@ -110,9 +110,9 @@ window.OralQuestGame = {
             
             const targetData = this.getTargetData();
             if (targetData && targetData.imageSrc) {
-                document.getElementById('oq-s2-image').src = targetData.imageSrc;
+                document.getElementById('oq-s2-image').src = window.picSpeakMediaUrl(targetData.imageSrc);
             } else if (window.currentTheme && window.currentTheme.imageSrc) {
-                document.getElementById('oq-s2-image').src = window.currentTheme.imageSrc;
+                document.getElementById('oq-s2-image').src = window.picSpeakMediaUrl(window.currentTheme.imageSrc);
             }
         }
     },
@@ -157,7 +157,7 @@ window.OralQuestGame = {
     setupQA2: function() {
         const randomImgNum = Math.floor(Math.random() * 10) + 1;
         const imgEl = document.getElementById('oq-interviewer-img');
-        if (imgEl) imgEl.src = `assets/images/oralquest/interviewer_${randomImgNum}.webp`;
+        if (imgEl) imgEl.src = window.picSpeakMediaUrl(`assets/images/oralquest/interviewer_${randomImgNum}.webp`);
 
         const targetData = this.getTargetData();
         if (targetData && targetData.stage3 && targetData.stage3.questions) {
@@ -553,10 +553,10 @@ setTimeout(() => {
             if (window.appState && window.appState.selectedMode === 'oralquest') {
                 try {
                     // 1. まず専用フォルダを試す
-                    let res = await fetch(`data/oralquest/${id}.json?t=${new Date().getTime()}`);
+                    let res = await fetch(`data/oralquest/${id}.json`);
                     if (!res.ok) {
                         // 2. なければ共通テーマフォルダから引っ張る（フォールバック）
-                        res = await fetch(`data/themes/${id}.json?t=${new Date().getTime()}`);
+                        res = await fetch(`data/themes/${id}.json`);
                     }
                     if (!res.ok) throw new Error("Data not found");
                     
@@ -566,7 +566,7 @@ setTimeout(() => {
                     // UIリセット等の基本処理
                     const promptImage = document.getElementById('prompt-image');
                     if (promptImage && window.currentTheme.imageSrc) {
-                        promptImage.src = window.currentTheme.imageSrcA || window.currentTheme.imageSrc;
+                        promptImage.src = window.picSpeakMediaUrl(window.currentTheme.imageSrcA || window.currentTheme.imageSrc);
                         promptImage.style.filter = ''; promptImage.style.transform = '';
                         promptImage.classList.remove('blur-md', 'w-1/2'); 
                         promptImage.classList.add('w-full', 'blur-none');
