@@ -336,7 +336,7 @@ window.renderThemeGrid = async function() {
             <div class="theme-card cursor-pointer rounded-2xl md:rounded-3xl overflow-hidden shadow-sm border border-gray-100 hover:border-pink-300 hover:shadow-md transition-all relative transform hover:-translate-y-1 bg-white flex flex-col" data-id="${window.picSpeakEscapeHTML(item.id)}" data-category="${window.picSpeakEscapeHTML(category)}">
                 ${badgeHtml}
                 <div class="relative w-full aspect-video bg-gray-50 shrink-0 pointer-events-none overflow-hidden">
-                    <img src="${window.picSpeakEscapeHTML(item.data.imageSrc)}" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover transition-all duration-500 ${imageFilterClass}">
+                    <img src="${window.picSpeakEscapeHTML(window.picSpeakMediaUrl(item.data.imageSrc))}" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover transition-all duration-500 ${imageFilterClass}">
                 </div>
                 <div class="p-3 md:p-4 text-center border-t border-gray-50 flex-1 flex flex-col items-center justify-center leading-tight bg-white pointer-events-none">
                     <span class="text-sm md:text-base font-black text-gray-800 ${legacyTitleClamp} mb-0.5">${window.picSpeakEscapeHTML(titleEn)}</span>
@@ -484,7 +484,7 @@ window.startPrePracticeWithTheme = async function(id,options={}) {
 
     const preImg = document.getElementById('pre-practice-image');
     if(preImg) {
-        preImg.src = window.currentTheme.imageSrcA || window.currentTheme.imageSrc;
+        preImg.src = window.picSpeakMediaUrl(window.currentTheme.imageSrcA || window.currentTheme.imageSrc);
     }
 
     window.prePracticeCurrentType = 'words';
@@ -578,7 +578,7 @@ window.openClassroomMode = function() {
     if (window.currentTheme) {
         const imgEl = document.getElementById('classroom-image');
         if(imgEl) {
-            imgEl.src = window.currentTheme.imageSrcA || window.currentTheme.imageSrc;
+            imgEl.src = window.picSpeakMediaUrl(window.currentTheme.imageSrcA || window.currentTheme.imageSrc);
         }
         if(typeof window.renderClassroomList === 'function') {
             window.renderClassroomList();
@@ -747,7 +747,7 @@ window.startGameWithTheme = async function(id,options={}) {
     
     const promptImage = document.getElementById('prompt-image');
     if (window.currentTheme && window.currentTheme.imageSrc && promptImage) {
-        promptImage.src = window.currentTheme.imageSrcA || window.currentTheme.imageSrc;
+        promptImage.src = window.picSpeakMediaUrl(window.currentTheme.imageSrcA || window.currentTheme.imageSrc);
         
         if (window.appState.selectedMode === 'mosaic') {
             promptImage.classList.remove('blur-none', 'blur-md');
