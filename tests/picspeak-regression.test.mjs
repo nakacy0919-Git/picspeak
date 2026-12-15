@@ -37,7 +37,10 @@ assert.equal(checkFlash({targets:{'en-US':['school festival']}},'our school fest
 const game=read('js/game.js');
 assert.match(game,/const finishedTranscript = window\.rawTranscriptForCounting \|\| ""/);
 assert.match(game,/highlightGlobalText\(finishedTranscript\)/);
-assert.match(read('js/storage.js'),/同一端末・同一ブラウザ/);
+// The history UI now explains the same privacy boundary more explicitly.
+assert.match(read('js/storage.js'),/このブラウザに保存された最新200件/);
+assert.match(read('js/storage.js'),/共有端末では複数人の記録が混在します/);
+assert.match(read('js/storage.js'),/Classroomの正式な成績とは別です/);
 const storyHtml=read('story.html');
 assert.ok(storyHtml.indexOf('src="js/scoring.js"')<storyHtml.indexOf('src="js/story_scoring.js"'));
 for(const path of ['js/scoring.js','js/oralquest_game.js','js/story_scoring.js','js/picflash.js','js/speech.js','js/game.js','js/storage.js','bridge/copeak-lms-bridge.js'])
