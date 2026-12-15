@@ -208,7 +208,19 @@ window.OralQuestGame = {
         container.appendChild(pin);
     },
 
+    recoverRecording: function(errorCode) {
+        clearInterval(this.timerInterval);this.timerInterval=null;
+        document.getElementById('btn-oq-start')?.classList.remove('hidden');
+        document.getElementById('oq-recording-indicator')?.classList.add('hidden');
+        document.getElementById('btn-oq-next')?.classList.add('hidden');
+        document.getElementById('oq-s2-timer-container')?.classList.add('hidden');
+        const status=document.getElementById('oq-status-text');
+        if(status)status.textContent='Microphone Error: '+(errorCode||'start failed')+' — RETRY';
+    },
+
     startRecording: function() {
+        if(window.isRecording||window.isSpeechStarting)return false;
+        clearInterval(this.timerInterval);this.timerInterval=null;
         this.transcript = "";
         this.interimTranscript = "";
         this.timeElapsed = 0;
@@ -241,8 +253,10 @@ window.OralQuestGame = {
             if (q2TranscriptEl) q2TranscriptEl.textContent = "(Listening...)";
         }
 
-        if (typeof window.startSpeech === 'function') window.startSpeech();
-        
+        const started=typeof window.startSpeech==='function'&&window.startSpeech();
+        if(!started||!window.isRecording){
+            this.recoverRecording('start failed');return false;
+        }
         this.timerInterval = setInterval(() => { 
             this.timeElapsed++; 
             if (this.currentStage === 2) {
@@ -262,10 +276,11 @@ window.OralQuestGame = {
                 if (timeLeft <= 0) this.stopRecording();
             }
         }, 1000);
+        return true;
     },
 
     stopRecording: function() {
-        clearInterval(this.timerInterval);
+        clearInterval(this.timerInterval);this.timerInterval=null;
         if (typeof window.stopSpeech === 'function') window.stopSpeech();
         window.isRecording = false;
 

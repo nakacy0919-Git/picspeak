@@ -14,7 +14,7 @@
   const API_KEY='sb_publishable_X01jWRkXutwwxhFAud3VwA_UGAYw05l'; // public, NOT service_role
   const cacheKey='copeak-picspeak-pending-v1';
   const VALID_ID=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
-  let runCount=0, lastFinished=0, banner;
+  let runCount=0, lastFinished=0, banner, retryButton;
   const num=(v,max=100)=>{if(v==null||v==='')return null;const n=Number(v);return Number.isFinite(n)?Math.max(0,Math.min(max,n)):null;};
   const round=n=>n==null?null:Math.round(n*100)/100;
   function notice(message,error=false){
@@ -24,29 +24,104 @@
   if(!VALID_ID.test(assignment)||!parentOrigin||!/^https?:\/\/[^/]+$/.test(parentOrigin)||!expected[mode]||!(mode==='picflash'?[3,5,10,30,45,60]:[30,45,60]).includes(seconds)||![`/${expected[mode]}`,`/${expected[mode].replace(/\.html$/,'')}`].includes(location.pathname)){
     notice('課題リンクが無効です。Classroomから起動し直してください。',true);return;
   }
+  // An independently copied child URL cannot authenticate. Do not start a retry loop.
+  if(!window.opener){notice('Classroomを通常のブラウザで開き直し、課題を再起動してください。',true);return;}
+  // Phase 9E: serialized, token-bound outbox. No background polling.
+  function createAttemptOutbox({storage,key,tokenFor,send,online=()=>true,now=Date.now,onState=()=>{}}){
+    const rows=new Map();let active=null,blockedUntil=0,permanent=false,storageFailed=false;
+    const rowKey=p=>p.p_token+':'+p.p_run_id;
+    const valid=p=>p&&/^[a-f0-9]{64}$/.test(p.p_token||'')&&/^[a-f0-9-]{36}$/i.test(p.p_run_id||'');
+    let unreadable=false;
+    try{
+      const raw=storage.getItem(key);
+      if(raw!==null){const list=JSON.parse(raw);if(!Array.isArray(list)||list.some(p=>!valid(p)))throw Error('invalid outbox');for(const p of list)rows.set(rowKey(p),p);}
+    }catch{storageFailed=true;unreadable=true;}
+    function persist(){
+      if(unreadable)return;
+      try{if(rows.size)storage.setItem(key,JSON.stringify([...rows.values()]));else storage.removeItem(key);storageFailed=false;}
+      catch{storageFailed=true;}
+    }
+    function report(saved=0,status='idle'){
+      const token=tokenFor();
+      const pending=[...rows.values()].filter(p=>p.p_token===token).length;
+      const other=rows.size-pending;
+      try{onState({saved,pending,other,storageFailed,status,blockedUntil});}catch{}
+    }
+    function enqueue(payload){
+      if(!valid(payload)||payload.p_token!==tokenFor())throw Error('Invalid pending attempt');
+      const k=rowKey(payload);if(!rows.has(k)){rows.set(k,payload);persist();}
+      return drain();
+    }
+    function drain({manual=false}={}){
+      if(active)return active;
+      if(manual)permanent=false;
+      const token=tokenFor();
+      if(!token||!online()||permanent||now()<blockedUntil){report(0,!online()?'offline':permanent?'blocked':'cooldown');return Promise.resolve();}
+      let saved=0,status='idle';
+      const work=(async()=>{
+        for(;;){
+          if(!online()){status='offline';break;}
+          if(tokenFor()!==token){status='token-changed';break;}
+          const item=[...rows.values()].find(p=>p.p_token===token);
+          if(!item)break;
+          try{
+            await send(item);
+            rows.delete(rowKey(item));persist();saved++;
+          }catch(e){
+            const code=Number(e?.status)||0;
+            permanent=code>=400&&code<500&&![408,425,429].includes(code);
+            blockedUntil=now()+Math.max(5000,Math.min(300000,Number(e?.retryAfterMs)||15000));
+            status=permanent?'blocked':'retry';break;
+          }
+        }
+      })();
+      active=work.finally(()=>{active=null;report(saved,status);});
+      return active;
+    }
+    return {enqueue,drain,report};
+  }
   const uuid=()=>crypto.randomUUID();
   const wait=async(pred,tries=75)=>{for(let i=0;i<tries;i++){if(pred())return true;await new Promise(r=>setTimeout(r,200));}return false;};
   async function request(payload){
-    const res=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','apikey':API_KEY},body:JSON.stringify(payload),cache:'no-store',referrerPolicy:'no-referrer'});
-    if(!res.ok){const err=await res.text();throw Error('送信エラー HTTP '+res.status+' '+err.slice(0,160));}
-    return res.json();
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),15000);
+    try{
+      const res=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','apikey':API_KEY},body:JSON.stringify(payload),cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal});
+      if(!res.ok){
+        const error=Error('成績送信エラー HTTP '+res.status);error.status=res.status;
+        const header=res.headers.get('Retry-After');
+        if(header){const ms=/^\d+$/.test(header)?Number(header)*1000:Date.parse(header)-Date.now();if(Number.isFinite(ms))error.retryAfterMs=ms;}
+        throw error;
+      }
+      const value=await res.json();
+      if(value?.saved!==true||!VALID_ID.test(value.attempt_id||''))throw Error('成績保存の確認が取得できませんでした');
+      return value;
+    }finally{clearTimeout(timer);}
   }
-  function pending(){try{const x=JSON.parse(sessionStorage.getItem(cacheKey)||'[]');return Array.isArray(x)?x:[];}catch{return [];}}
-  function setPending(x){try{sessionStorage.setItem(cacheKey,JSON.stringify(x.slice(-10)));}catch{}}
-  async function retry(){const keep=[];for(const item of pending()){
-      if(item.p_token!==token){keep.push(item);continue;}
-      try{await request(item);}catch{keep.push(item);}
-    }setPending(keep);
-    if(keep.some(x=>x.p_token===token))notice('未送信の記録があります。通信環境を確認して再度この課題を開いてください。',true);
-  }
+  // Access to sessionStorage can itself throw in restricted browsers.
+  const storage={getItem:k=>window.sessionStorage.getItem(k),setItem:(k,v)=>window.sessionStorage.setItem(k,v),removeItem:k=>window.sessionStorage.removeItem(k)};
+  const outbox=createAttemptOutbox({storage,key:cacheKey,tokenFor:()=>token,send:request,online:()=>navigator.onLine!==false,onState:state=>{
+    if(state.saved){
+      runCount+=state.saved;
+      // Notify Classroom once per completed drain, not once per queued row.
+      try{window.opener?.postMessage({type:'copeak-picspeak-saved',assignment_id:assignment},parentOrigin);}catch{}
+    }
+    if(state.pending){
+      const hint=state.status==='blocked'?'認証期限や課題の状態を確認してください。':state.status==='offline'?'インターネット接続を確認してください。':'通信回復後に再送してください。';
+      notice('未送信の成績 '+state.pending+'件。'+hint+(state.storageFailed?' この端末では一時保存できません。タブを閉じないでください。':' タブを閉じずに再送してください。'),true);
+      retryButton=document.createElement('button');retryButton.type='button';retryButton.textContent='成績を再送';
+      retryButton.style.cssText='margin-left:8px;padding:5px 12px;border:1px solid white;border-radius:8px;background:white;color:#a51e38;font-weight:bold';
+      retryButton.addEventListener('click',()=>void outbox.drain({manual:true}));banner.append(retryButton);
+    }else if(state.other||state.storageFailed){
+      notice(state.other?'以前の認証で未送信の成績があります。新しい課題へ移し替えず、先生にご相談ください。':'端末の一時保存を利用できません。成績の保存結果をご確認ください。',true);
+    }else if(state.saved)notice('結果を保存しました（'+runCount+'回）。Classroomに戻ると成績を確認できます。');
+  }});
   async function save(result){
     const now=Date.now();if(now-lastFinished<1300)return;lastFinished=now;
     const payload={p_token:token,p_run_id:uuid(),p_score_raw:result.score_raw??null,p_score_percent:result.score_percent??null,
       p_completion_percent:result.completion_percent??null,p_wpm:result.wpm??null,
       p_word_count:result.word_count??null,p_duration_seconds:result.duration_seconds??null,p_metrics:result.metrics??{}};
-    runCount++;
-    try{await request(payload);notice('結果を保存しました（'+runCount+'回）。Classroomに戻ると成績を確認できます。');window.opener?.postMessage({type:'copeak-picspeak-saved',assignment_id:assignment},parentOrigin);}
-    catch(e){const x=pending();x.push(payload);setPending(x);notice('送信に失敗したため、このタブに結果を一時保存しました。再送が必要です。',true);console.warn('PicSpeak attempt sync failed',e);}
+    try{await outbox.enqueue(payload);}catch{notice('成績を一時保存できませんでした。タブを閉じず先生にご相談ください。',true);}
   }
   function pictureResult(){
     if(mode==='snapshot'){
@@ -126,7 +201,8 @@
     window[name]=function(...args){const out=original.apply(this,args);try{const result=toResult();if(result)void save(result);}catch(e){notice('結果の計測に失敗しました。',true);console.error(e);}return out;};
   }
   async function boot(){
-    await retry();notice('課題と連携中です。終了後、成績を自動で送信します。');
+    notice('課題と連携中です。終了後、成績を自動で送信します。');
+    void outbox.drain(); // Never delay lesson launch on a failed network request.
     if(mode==='story'){
       if(!await wait(()=>window.storyList?.some(x=>String(x.id)===content)))throw Error('ストーリー教材がありません。');
       wrap('finishStoryRetelling',storyResult);
@@ -195,6 +271,7 @@
   // The launch token is never included in the URL. Request it from the exact
   // Classroom tab that opened us, and validate the sender origin and window.
   let started=false, readyTimer;
+  window.addEventListener('online',()=>{if(started)void outbox.drain();});
   function askParent(){
     if(!window.opener){notice('Classroomとの接続がありません。Classroomから再度起動してください。',true);return;}
     window.opener.postMessage({type:'copeak-picspeak-ready',assignment_id:assignment},parentOrigin);

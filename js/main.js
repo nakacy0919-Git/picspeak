@@ -129,7 +129,11 @@ async function initApp() {
 // speech.js の recognition.onerror から呼ばれる
 // ==========================================
 window.handleSpeechFailure = function(errorCode) {
+    window.BrowserCompatibilityGuide?.onSpeechError(errorCode);
     window.isRecording = false;
+    if(window.appState?.selectedMode==='oralquest'){
+        window.OralQuestGame?.recoverRecording?.(errorCode);return;
+    }
 
     if (window.gameTimer) {
         clearInterval(window.gameTimer);
@@ -1930,7 +1934,6 @@ document.addEventListener('click', (e) => {
     if (btnOqStart) {
         if (typeof window.OralQuestGame !== 'undefined') {
             window.OralQuestGame.startRecording();
-            window.isRecording = true;
         }
     }
 

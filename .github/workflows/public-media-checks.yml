@@ -4,6 +4,16 @@ on:
     branches: [main]
     paths:
       - 'js/**'
+      - 'bridge/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - '*.html'
+      - '.github/workflows/public-media-checks.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'js/**'
+      - 'bridge/**'
       - 'scripts/**'
       - 'tests/**'
       - '*.html'
@@ -25,10 +35,51 @@ jobs:
             node --check "$file"
           done
       - name: Test public media resolver
-        run: node --test tests/public-media.test.cjs tests/public-lesson-cache.test.cjs
+        run: node --test tests/public-media.test.cjs tests/public-lesson-cache.test.cjs tests/pages-media-sw.test.cjs tests/phase9e-outbox.test.cjs
       - name: Inventory public images without uploading
         run: node scripts/publish-public-media.mjs
       - name: Build Cloudflare Pages static output
         run: node scripts/build-pages.mjs
       - name: Validate static artifact and clean lesson routes
         run: node --test tests/pages-static.test.mjs
+      - name: Static delivery budgets and offline capacity model
+        run: |
+          node --test tests/phase9f-capacity.test.mjs
+          node scripts/phase9-capacity.mjs --check
+          node scripts/phase10-release.mjs
+      - name: Phase 9D speech lifecycle and score parity
+        run: node --test tests/phase9d.test.cjs tests/phase10b-speech.test.cjs tests/phase10d-handshake.test.cjs tests/phase10ef-release.test.mjs
+      - name: Audit all registered Snapshot categories and current model scores
+        run: node scripts/audit-snapshot-categories.mjs
+      - name: Speech and scoring regression
+        run: node --test tests/picspeak-regression.test.mjs tests/oralquest-speech.test.mjs tests/snapshot-asr-match.test.mjs
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build exact Pages artifact
+        run: node scripts/build-pages.mjs
+      - name: Install pinned browser test dependency
+        id: browser_install
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1 tailwindcss@3.4.17
+          ./node_modules/.bin/playwright install --with-deps chromium webkit
+      - name: Run six-mode browser smoke tests against local Pages artifact
+        run: node --test tests/phase10a-browser.test.cjs
+      - name: Measure six mode cold and repeated lesson traffic
+        if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
+        run: node scripts/phase10-traffic.cjs
+      - name: Compile test-only responsive utility CSS
+        id: layout_css
+        if: ${{ !cancelled() && steps.browser_install.outcome == 'success' }}
+        run: |
+          printf '@tailwind base;\n@tailwind components;\n@tailwind utilities;\n' > /tmp/picspeak-tailwind.css
+          ./node_modules/.bin/tailwindcss -i /tmp/picspeak-tailwind.css -o /tmp/picspeak-layout.css --content './dist-pages/*.html,./dist-pages/js/*.js' --minify
+      - name: Verify responsive controls and synthetic speech lifecycle
+        if: ${{ !cancelled() && steps.layout_css.outcome == 'success' }}
+        env:
+          PICSPEAK_LAYOUT_CSS: /tmp/picspeak-layout.css
+        run: node --test tests/phase10b-browser.test.cjs

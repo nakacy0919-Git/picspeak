@@ -26,6 +26,23 @@ window.lastSpeechError = null;
 window.speechRestartTimer = null;
 window.speechSessionId = 0;
 window.speechRetryCount = 0;
+let speechStartWatchdog=null, speechStopWatchdog=null;
+function clearSpeechStartWatchdog(){if(speechStartWatchdog!==null){clearTimeout(speechStartWatchdog);speechStartWatchdog=null;}}
+function clearSpeechStopWatchdog(){if(speechStopWatchdog!==null){clearTimeout(speechStopWatchdog);speechStopWatchdog=null;}}
+function requestRecognitionStart(recognition){
+    window.isSpeechStarting=true;
+    clearSpeechStartWatchdog();
+    // The main picture modes have a recoverable microphone-error UI.
+    if(typeof window.handleSpeechFailure==='function'){
+        speechStartWatchdog=setTimeout(()=>{
+            speechStartWatchdog=null;
+            if(window.myRecognition!==recognition||!window.isSpeechStarting||!window.isRecording)return;
+            window.resetSpeechSession();
+            window.handleSpeechFailure('start-timeout');
+        },10000);
+    }
+    try{recognition.start();}catch(e){clearSpeechStartWatchdog();throw e;}
+}
 window.cancelSpeechRestart = function() {
     if (window.speechRestartTimer !== null) {
         clearTimeout(window.speechRestartTimer);
@@ -62,6 +79,7 @@ window.initSpeechRecognition = function(
 
 window.createNewRecognition = function() {
 
+    clearSpeechStartWatchdog();clearSpeechStopWatchdog();
     // 古いRecognitionを完全に停止
     if (window.myRecognition) {
         try {
@@ -89,6 +107,8 @@ window.createNewRecognition = function() {
     recognition.maxAlternatives = 1;
 
     window.myRecognition = recognition;
+    const deliveredFinals = new Set();
+    let lastInterim = null, ended = false;
 
 
     // ======================================
@@ -102,6 +122,7 @@ window.createNewRecognition = function() {
             '[SpeechRecognition] started'
         );
 
+        clearSpeechStartWatchdog();
         window.isSpeechStarting = false;
         window.lastSpeechError = null;
 
@@ -138,6 +159,10 @@ window.createNewRecognition = function() {
             const result = event.results[i];
 
             if (result.isFinal) {
+                // The API may replay a finalized result index. Preserve repeated
+                // words at distinct indices and across new recognition objects.
+                if (deliveredFinals.has(i)) continue;
+                deliveredFinals.add(i);
                 finalTranscript += (finalTranscript ? ' ' : '') +
                     String(result[0].transcript || '').trim();
             } else {
@@ -147,14 +172,10 @@ window.createNewRecognition = function() {
         }
 
         if (finalTranscript.trim()) window.speechRetryCount = 0;
-
-        console.log(
-            '[SpeechRecognition] result',
-            {
-                finalTranscript,
-                interimTranscript
-            }
-        );
+        // Identical interim-only events need no additional scoring or DOM updates.
+        // A changed/cleared interim or a newly finalized result still reaches the UI.
+        if (!finalTranscript.trim() && interimTranscript === lastInterim) return;
+        lastInterim = interimTranscript;
 
         if (
             typeof window.onResultGlobal ===
@@ -181,6 +202,7 @@ window.createNewRecognition = function() {
             event.message || ''
         );
 
+        clearSpeechStartWatchdog();
         window.lastSpeechError = event.error;
         window.isSpeechStarting = false;
 
@@ -243,7 +265,9 @@ window.createNewRecognition = function() {
     // ======================================
 
     recognition.onend = function() {
-        if(recognition!==window.myRecognition)return;
+        if(recognition!==window.myRecognition||ended)return;
+        ended=true;
+        clearSpeechStartWatchdog();clearSpeechStopWatchdog();
 
         console.log(
             '[SpeechRecognition] ended',
@@ -267,6 +291,7 @@ window.createNewRecognition = function() {
             !window.isRecording
         ) {
 
+            if (['not-allowed','service-not-allowed','audio-capture'].includes(window.lastSpeechError))return;
             if (
                 typeof window.onEndGlobal ===
                 'function'
@@ -320,8 +345,7 @@ window.createNewRecognition = function() {
 
             try {
                 window.createNewRecognition();
-                window.isSpeechStarting = true;
-                window.myRecognition.start();
+                requestRecognitionStart(window.myRecognition);
             } catch (error) {
                 console.error('[SpeechRecognition] restart failed', error);
                 window.stopSpeech();
@@ -388,13 +412,10 @@ window.startSpeech = function() {
      */
     window.isRecording = true;
 
-    window.createNewRecognition();
-
     try {
 
-        window.isSpeechStarting = true;
-
-        window.myRecognition.start();
+        window.createNewRecognition();
+        requestRecognitionStart(window.myRecognition);
 
         console.log(
             '[SpeechRecognition] start requested',
@@ -417,6 +438,8 @@ window.startSpeech = function() {
 
         window.isSpeechStarting = false;
         window.isRecording = false;
+        window.isForceStopped = true;
+        window.cancelSpeechRestart();
 
         return false;
     }
@@ -441,7 +464,7 @@ window.finishSnapshotSpeech = function() {
         return Promise.resolve();
     }
 
-    window.cancelSpeechRestart();
+    window.cancelSpeechRestart();clearSpeechStartWatchdog();clearSpeechStopWatchdog();
     const recognition = window.myRecognition;
     const pending = new Promise(resolve => {
         let done = false;
@@ -491,6 +514,7 @@ window.finishSnapshotSpeech = function() {
 
 // A new attempt must never inherit a microphone, pending finalization or restart.
 window.resetSpeechSession=function(){
+    clearSpeechStartWatchdog();clearSpeechStopWatchdog();
     window.cancelSpeechRestart();
     window.speechSessionId++;
     window.speechRetryCount=0;
@@ -511,6 +535,10 @@ window.resetSpeechSession=function(){
 };
 window.stopSpeech = function() {
 
+    const wasActive=window.isRecording||window.isSpeechStarting;
+    const waiting=window.speechRestartTimer!==null;
+    if(!wasActive&&speechStopWatchdog!==null)return;
+    clearSpeechStartWatchdog();clearSpeechStopWatchdog();
     window.cancelSpeechRestart();
     window.speechSessionId++;
     window.speechRetryCount = 0;
@@ -518,11 +546,28 @@ window.stopSpeech = function() {
     window.isRecording = false;
     window.isSpeechStarting = false;
 
+    if(waiting){
+        // The previous native recognition has already ended. There will not
+        // necessarily be another end event to restore the pause controls.
+        window.resetSpeechSession();
+        if(wasActive)window.onEndGlobal?.();
+        return;
+    }
     if (window.myRecognition) {
-
+        const recognition=window.myRecognition;
+        // Some mobile recognizers never emit onend after stop. Restore UI
+        // exactly once and release native microphone; no automatic restart.
+        if(wasActive){
+            speechStopWatchdog=setTimeout(()=>{
+                speechStopWatchdog=null;
+                if(window.myRecognition!==recognition||window.isRecording)return;
+                window.resetSpeechSession();
+                window.onEndGlobal?.();
+            },2500);
+        }
         try {
 
-            window.myRecognition.stop();
+            recognition.stop();
 
         } catch (e) {
 

@@ -28,6 +28,73 @@ for(const path of tracked){
  await mkdir(dirname(dst),{recursive:true});await copyFile(src,dst);
  entries.push({path,bytes:info.size});
 }
+// Pages-only lesson fingerprints: keep original URLs and Vercel source files unchanged.
+const lessonPath=/^data\/(?:theme_catalog|oralquest_list|mosaic_list|detective_list|story_list|synonyms|snapshot_grammar_index)\.json$|^data\/(?:themes|oralquest|mosaic|detective|stories|picflash)\/[A-Za-z0-9_-]+\.json$/;
+const digest=text=>createHash('sha256').update(text,'utf8').digest('hex');
+const versions={};
+for(const entry of entries){
+ if(lessonPath.test(entry.path)){
+   const text=(await readFile(resolve(out,entry.path),'utf8')).replace(/^\uFEFF/,'');
+   versions['/'+entry.path]=digest(text);
+ }
+}
+const loaderEntry=entries.find(e=>e.path==='js/public-lesson-cache.js');
+if(!loaderEntry)throw Error('Missing public lesson loader');
+const loaderPath=resolve(out,loaderEntry.path);
+const loader='globalThis.PICSPEAK_LESSON_VERSIONS='+JSON.stringify(versions)+';\n'+await readFile(loaderPath,'utf8');
+await writeFile(loaderPath,loader);
+loaderEntry.bytes=Buffer.byteLength(loader);
+const loaderVersion=digest(loader);
+for(const entry of entries.filter(e=>e.path.endsWith('.html'))){
+ const p=resolve(out,entry.path),html=await readFile(p,'utf8');
+ const updated=html.replace(/(\b(?:src)=["'](?:\.\/|\/)?js\/public-lesson-cache\.js)(?:\?[^"']*)?(["'])/g,(_,prefix,quote)=>prefix+'?v='+loaderVersion+quote);
+ if(updated!==html){await writeFile(p,updated);entry.bytes=Buffer.byteLength(updated);}
+}
+if(entries.some(e=>e.bytes>25*1024*1024))throw Error('Generated asset exceeds Pages file limit');
+console.log('Versioned public lesson JSON files: '+Object.keys(versions).length);
+// Phase 9D: ensure changed speech/scoring scripts cannot remain stale on Pages.
+for(const name of ['js/speech.js','js/scoring.js','js/main.js','js/oralquest_game.js','bridge/copeak-lms-bridge.js']){
+ const fingerprint=createHash('sha256').update(await readFile(resolve(out,name))).digest('hex');
+ for(const entry of entries.filter(e=>e.path.endsWith('.html'))){
+  const p=resolve(out,entry.path),html=await readFile(p,'utf8');
+  const updated=html.replace(/(\bsrc=["'](?:\.\/|\/)?(?:js\/(?:speech|scoring|main|oralquest_game)\.js|bridge\/copeak-lms-bridge\.js))(?:\?[^"']*)?(["'])/g,(all,prefix,quote)=>prefix.endsWith(name)?prefix+'?v='+fingerprint+quote:all);
+  if(updated!==html){await writeFile(p,updated);entry.bytes=Buffer.byteLength(updated);}
+ }
+}
+// Phase 9-C: opt-in versioned public media, on-demand client-side cache only.
+const mediaPath=/^assets\/(?:images\/[A-Za-z0-9_./-]+\.(?:webp|png|jpe?g|gif|avif|svg)|home\/main-hd\.\d{2}\.bin)$/i;
+const mediaManifest={};
+for(const entry of entries){
+ if(entry.bytes>0&&entry.bytes<=512*1024&&mediaPath.test(entry.path)){
+  mediaManifest['/'+entry.path]=[createHash('sha256').update(await readFile(resolve(out,entry.path))).digest('hex'),entry.bytes];
+ }
+}
+const configEntry=entries.find(e=>e.path==='js/public-media-config.js');
+const resolverEntry=entries.find(e=>e.path==='js/public-media.js');
+if(!configEntry||!resolverEntry)throw Error('Missing public media scripts');
+const configPath=resolve(out,configEntry.path);
+const map=Object.fromEntries(Object.entries(mediaManifest).map(([p,v])=>[p,v[0]]));
+const config=await readFile(configPath,'utf8')+'\nif(!new URLSearchParams(location.search).has("copeak_assignment")&&!new URLSearchParams(location.hash.slice(1)).has("copeak_assignment")){window.PICSPEAK_MEDIA_VERSIONS='+JSON.stringify(map)+';}\n';
+await writeFile(configPath,config);configEntry.bytes=Buffer.byteLength(config);
+const configHash=digest(config),resolverHash=createHash('sha256').update(await readFile(resolve(out,resolverEntry.path))).digest('hex');
+const workerPath='picspeak-media-sw.js',registerPath='js/picspeak-media-register.js';
+const worker='self.PICSPEAK_MEDIA_MANIFEST='+JSON.stringify(mediaManifest)+';\n'+await readFile(resolve(root,'scripts/pages-media-sw.js'),'utf8');
+const register=await readFile(resolve(root,'scripts/pages-media-register.js'),'utf8');
+for(const [path,content] of [[workerPath,worker],[registerPath,register]]){
+ await writeFile(resolve(out,path),content);entries.push({path,bytes:Buffer.byteLength(content)});
+}
+for(const entry of entries.filter(e=>e.path.endsWith('.html'))){
+ const p=resolve(out,entry.path),html=await readFile(p,'utf8');
+ let updated=html.replace(/(\bsrc=["'](?:\.\/|\/)?js\/public-media-config\.js)(?:\?[^"']*)?(["'])/g,(_,prefix,quote)=>prefix+'?v='+configHash+quote)
+ .replace(/(\bsrc=["'](?:\.\/|\/)?js\/public-media\.js)(?:\?[^"']*)?(["'])/g,(_,prefix,quote)=>prefix+'?v='+resolverHash+quote);
+ if(['play.html','story.html','picflash.html'].includes(entry.path)){
+  if(!/<\/body>/i.test(updated))throw Error('Missing body close: '+entry.path);
+  updated=updated.replace(/<\/body>/i,'<script src="/'+registerPath+'?v='+digest(register)+'" defer></script></body>');
+ }
+ if(updated!==html){await writeFile(p,updated);entry.bytes=Buffer.byteLength(updated);}
+}
+if(entries.some(e=>e.bytes>25*1024*1024))throw Error('Generated media asset exceeds Pages file limit');
+console.log('Versioned cacheable public media: '+Object.keys(mediaManifest).length);
 const paths=new Set(entries.map(e=>e.path));
 for(const path of ['index.html','play.html','story.html','picflash.html','bridge/copeak-lms-bridge.js','js/public-lesson-cache.js','js/public-media.js','data/theme_catalog.json']){
  if(!paths.has(path))throw Error('Required file missing: '+path);
@@ -49,6 +116,8 @@ const headers=`/*
   Cache-Control: public, max-age=300
 /bridge/*
   Cache-Control: public, max-age=300
+/picspeak-media-sw.js
+  Cache-Control: no-cache
 `;
 await writeFile(resolve(out,'_headers'),headers);
 if(!paths.has('404.html')){

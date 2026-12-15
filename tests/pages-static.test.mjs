@@ -48,3 +48,44 @@ test('Classroom launch bridge permits old and clean Pages routes, rejects wrong 
  }
  for(const route of ['/badplay.html','/nested/play.html','/story','/play/'])assert.equal(launch(route,'snapshot').messageListener,false,route);
 });
+
+test('Pages embeds public content hashes and cache-busts loader HTML references',async()=>{
+ const {createHash}=await import('node:crypto');
+ const source=await readFile(join(out,'js/public-lesson-cache.js'),'utf8');
+ const first=source.split('\n')[0];
+ assert.match(first,/^globalThis\.PICSPEAK_LESSON_VERSIONS=/);
+ const versions=JSON.parse(first.slice('globalThis.PICSPEAK_LESSON_VERSIONS='.length,-1));
+ assert.ok(Object.keys(versions).length>100);
+ for(const [path,hash] of Object.entries(versions)){
+   assert.match(path,/^\/data\/.*\.json$/);
+   const text=(await readFile(join(out,path.slice(1)),'utf8')).replace(/^\uFEFF/,'');
+   assert.equal(hash,createHash('sha256').update(text,'utf8').digest('hex'),path);
+ }
+ const loaderHash=createHash('sha256').update(source,'utf8').digest('hex');
+ for(const name of ['play.html','story.html','picflash.html']){
+   const html=await readFile(join(out,name),'utf8');
+   assert.ok(html.includes('js/public-lesson-cache.js?v='+loaderHash),name);
+ }
+});
+
+test('Pages media worker is static, content-pinned and opt-in on learning pages',async()=>{
+ const {createHash}=await import('node:crypto');
+ const source=await readFile(join(out,'picspeak-media-sw.js'),'utf8');
+ const first=source.split('\n')[0];
+ const prefix='self.PICSPEAK_MEDIA_MANIFEST=';
+ assert.ok(first.startsWith(prefix));
+ const map=JSON.parse(first.slice(prefix.length,-1));
+ assert.ok(Object.keys(map).length>1000);
+ for(const [path,[hash,size]] of Object.entries(map)){
+  assert.match(path,/^\/assets\/(images\/|home\/main-hd\.)/);
+  const bytes=await readFile(join(out,path.slice(1)));
+  assert.equal(bytes.length,size);assert.ok(size<=512*1024);
+  assert.equal(hash,createHash('sha256').update(bytes).digest('hex'));
+ }
+ for(const page of ['play.html','story.html','picflash.html']){
+  const html=await readFile(join(out,page),'utf8');
+  assert.match(html,/src="\/js\/picspeak-media-register\.js\?v=[a-f0-9]{64}"/);
+  assert.match(html,/src="js\/public-media-config\.js\?v=[a-f0-9]{64}"/);
+ }
+ assert.match(await readFile(join(out,'_headers'),'utf8'),/\/picspeak-media-sw\.js\s+Cache-Control: no-cache/);
+});

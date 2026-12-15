@@ -92,7 +92,25 @@ window.picSpeakWordEquivalent = function(expected, actual) {
   };
   return forms(expected,actual)||forms(actual,expected);
 };
-// Check literal token boundaries before ASR normalization, which can merge
+// Phase 9D: transient memoization only within a synchronous scoring operation.
+ // Never retain a student's transcript between calls/attempts or expose cached token arrays.
+ let psMatchScope=null;
+ function psWithMatchScope(fn){
+   return function(...args){
+     if(psMatchScope)return fn.apply(this,args);
+     psMatchScope={raw:new Map(),normalized:new Map()};
+     try{return fn.apply(this,args);}finally{psMatchScope=null;}
+   };
+ }
+ function psMatchMemo(kind,text,compute){
+   if(!psMatchScope||typeof text!=='string'||text.length>16384)return compute();
+   const map=psMatchScope[kind];
+   if(map.has(text))return map.get(text);
+   const result=compute();
+   if(map.size<512)map.set(text,result);
+   return result;
+ }
+ // Check literal token boundaries before ASR normalization, which can merge
 // adjacent number words (e.g. twenty five). Never use substring matching.
 window.picSpeakMatchPhrase = function(target,transcript,allowInflections=false) {
   const contains=(a,b,inflect)=> {
@@ -101,13 +119,14 @@ window.picSpeakMatchPhrase = function(target,transcript,allowInflections=false) 
       if(a.every((w,j)=>inflect?window.picSpeakWordEquivalent(w,b[i+j]):w===b[i+j]))return true;
     return false;
   };
-  const raw=text=>window.picSpeakTokens(String(text||'').normalize('NFKC'));
+  const raw=text=>psMatchMemo('raw',text,()=>window.picSpeakTokens(String(text||'').normalize('NFKC')));
   if(!/[0-9%]/.test(String(target)) && contains(raw(target),raw(transcript),false))return true;
   const expand=text=>String(text||'').replace(/[‘’]/g,"'").replace(/\b(can't|won't|shan't|cannot)\b/gi,
     w=>({ "can't":"can not","won't":"will not","shan't":"shall not","cannot":"can not"})[w.toLowerCase()])
     .replace(/\b([a-z]+)n't\b/gi,'$1 not')
     .replace(/\b([a-z]+)'(re|ve|ll|m)\b/gi,(_,a,b)=>a+' '+({re:'are',ve:'have',ll:'will',m:'am'})[b.toLowerCase()]);
-  return contains(window.picSpeakMatchTokens(expand(target)),window.picSpeakMatchTokens(expand(transcript)),allowInflections);
+  const normalized=text=>psMatchMemo('normalized',text,()=>window.picSpeakMatchTokens(expand(text)));
+  return contains(normalized(target),normalized(transcript),allowInflections);
 };
 window.picSpeakKeywordHits = function(transcript, keywords) {
   const unique=[...new Set((Array.isArray(keywords)?keywords:[]).map(k=>String(k).trim().toLowerCase()).filter(Boolean))];
@@ -408,3 +427,8 @@ window.getSnapshotModels=function(theme,level){
  if(items.length>base.length)variants.unshift([...base.slice(0,-1),items[base.length]]);
  return [...new Map(variants.map(list=>{const text=list.map(x=>x.text).join(' ');return [text,{text,ja:list.map(x=>x.ja||'').join(' '),score:window.getSnapshotScorePreview(text,theme,level).completionRate}];})).values()].filter(x=>x.score===100).slice(0,3);
 };
+
+// Wrap only synchronous scoring entry points; nested calls share the same temporary scope.
+for(const name of ['calculateScore','getCompletionStats','getSnapshotScorePreview','snapshotRubric','getSnapshotModels','picSpeakKeywordHits']){
+ window[name]=psWithMatchScope(window[name]);
+}
