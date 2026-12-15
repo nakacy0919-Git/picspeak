@@ -225,7 +225,7 @@ window.loadReadingScene = function(index) {
 
     const imgEl = document.getElementById('reading-image');
     if (imgEl) {
-        imgEl.src = scene.imageSrc;
+        imgEl.src = window.picSpeakMediaUrl(scene.imageSrc);
         imgEl.onerror = () => { imgEl.src = 'assets/images/icon.png'; };
     }
     
@@ -299,7 +299,7 @@ window.loadRetellingScene = function(index) {
     
     const imgEl = document.getElementById('retelling-image');
     if (imgEl) {
-        imgEl.src = scene.imageSrc;
+        imgEl.src = window.picSpeakMediaUrl(scene.imageSrc);
         
         // ★追加: アニメーションのリセットと再発動
         const imgContainer = imgEl.parentElement;
