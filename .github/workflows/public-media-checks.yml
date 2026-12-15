@@ -21,10 +21,10 @@ jobs:
       - name: Check modified JavaScript syntax
         run: |
           node --version
-          for file in js/public-media.js js/public-media-config.js js/home-world.js js/main.js js/story_main.js js/story_game.js js/story_theater.js js/picflash.js js/oralquest_game.js js/detective_game.js js/ngword_game.js scripts/publish-public-media.mjs; do
+          for file in js/public-lesson-cache.js js/public-media.js js/public-media-config.js js/home-world.js js/main.js js/story_main.js js/story_game.js js/story_theater.js js/picflash.js js/oralquest_game.js js/detective_game.js js/ngword_game.js scripts/publish-public-media.mjs; do
             node --check "$file"
           done
       - name: Test public media resolver
-        run: node --test tests/public-media.test.cjs
+        run: node --test tests/public-media.test.cjs tests/public-lesson-cache.test.cjs
       - name: Inventory public images without uploading
         run: node scripts/publish-public-media.mjs
