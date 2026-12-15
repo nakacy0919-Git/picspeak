@@ -74,7 +74,7 @@
       memory.delete(key);memory.set(key,entry);
       while(memory.size>MEMORY_LIMIT)memory.delete(memory.keys().next().value);
     };
-    async function download(url,bypass){
+    async function download(url){
       const response=await fetcher(url,{cache:'no-cache',credentials:'omit'});
       if(!response.ok){const err=Error('HTTP '+response.status+': '+url);err.status=response.status;throw err;}
       const text=await response.text();
@@ -88,19 +88,18 @@
       const pendingKey=key+(bypass?'|fresh':'');
       if(!pending.has(pendingKey)){
         const operation=(async()=>{
-          if(!bypass){
-            let entry=memory.get(key);
-            if(!fresh(entry,key)){
-              try{entry=await storage.get(key);}catch{entry=null;}
-            }
-            if(fresh(entry,key)){
-              try{JSON.parse(entry.text);remember(key,entry);return entry.text;}catch{}
-            }
+          // A Classroom launch bypasses prior persistent data, but reuses its own freshly fetched page data.
+          let entry=memory.get(pendingKey);
+          if(!bypass&&!fresh(entry,key)){
+            try{entry=await storage.get(key);}catch{entry=null;}
           }
-          const text=await download(key,bypass);
-          const entry={key,text,savedAt:now()};
+          if(fresh(entry,key)){
+            try{JSON.parse(entry.text);remember(pendingKey,entry);return entry.text;}catch{}
+          }
+          const text=await download(key);
+          entry={key,text,savedAt:now()};
           if(text.length*2<=MAX_BYTES){
-            remember(key,entry);
+            remember(pendingKey,entry);
             try{await storage.put(entry);}catch{}
           }
           return text;
