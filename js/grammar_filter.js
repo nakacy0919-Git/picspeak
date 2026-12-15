@@ -52,11 +52,7 @@
   async function ensureIndex() {
     if (loaded) return;
     if (!indexPromise) {
-      indexPromise = fetch('data/snapshot_grammar_index.json?v=20261208-visual-grammar-2')
-        .then(response => {
-          if (!response.ok) throw new Error('Grammar index HTTP ' + response.status);
-          return response.json();
-        })
+      indexPromise = window.picSpeakLoadPublicJson('data/snapshot_grammar_index.json?v=20261208-visual-grammar-2')
         .then(data => {
           if (!data || data.source !== 'data/themes/{id}.json:scoringData.{level}.sentences' || !Array.isArray(data.items)) {
             throw new Error('Unexpected grammar index format');
