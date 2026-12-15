@@ -19,3 +19,6 @@ for(const id of ids){
 }
 console.log(JSON.stringify({themes:ids.length,levels,legacyCategoryGaps:missing,finalModelFailures:badModels},null,2));
 assert.equal(badModels.length,0,'current final model rubric must reach 100');
+
+const expected=JSON.parse(fs.readFileSync('tests/fixtures/legacy-category-gaps.json','utf8')).legacyCategoryGaps;
+assert.deepEqual(missing,expected,'legacy coverage gap inventory changed; review data');

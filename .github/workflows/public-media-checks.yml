@@ -42,6 +42,10 @@ jobs:
         run: node scripts/build-pages.mjs
       - name: Validate static artifact and clean lesson routes
         run: node --test tests/pages-static.test.mjs
+      - name: Static delivery budgets and offline capacity model
+        run: |
+          node --test tests/phase9f-capacity.test.mjs
+          node scripts/phase9-capacity.mjs --check
       - name: Phase 9D speech lifecycle and score parity
         run: node --test tests/phase9d.test.cjs
       - name: Audit all registered Snapshot categories and current model scores
