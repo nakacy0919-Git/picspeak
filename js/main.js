@@ -36,36 +36,11 @@ window.picSpeakGridCache = new Map();
 let appDataReadyPromise = null;
 
 window.fetchJsonCached = async function(url, cacheKey = url) {
-    if (window.picSpeakJsonCache.has(cacheKey)) {
-        return window.picSpeakJsonCache.get(cacheKey);
-    }
-
-    const requestPromise = fetch(url)
-        .then(res => {
-            if (!res.ok) throw new Error(`HTTP ${res.status}: ${url}`);
-            return res.json();
-        })
-        .catch(error => {
-            window.picSpeakJsonCache.delete(cacheKey);
-            throw error;
-        });
-
-    window.picSpeakJsonCache.set(cacheKey, requestPromise);
-    return requestPromise;
+    return window.picSpeakLoadPublicJson(url);
 };
-
 window.getThemeDataCached = async function(id, folderPath = 'data/themes') {
-    const cacheKey = `${folderPath}/${id}`;
-
-    if (window.picSpeakThemeCache.has(cacheKey)) {
-        return window.picSpeakThemeCache.get(cacheKey);
-    }
-
-    const fetchedData = await window.fetchJsonCached(`${folderPath}/${id}.json`, cacheKey);
-    const themeData = Array.isArray(fetchedData) ? fetchedData[0] : fetchedData;
-
-    window.picSpeakThemeCache.set(cacheKey, themeData);
-    return themeData;
+    const fetchedData = await window.fetchJsonCached(`${folderPath}/${id}.json`);
+    return Array.isArray(fetchedData) ? fetchedData[0] : fetchedData;
 };
 
 // 練習モーダル用変数
