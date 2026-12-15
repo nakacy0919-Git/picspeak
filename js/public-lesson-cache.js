@@ -75,7 +75,7 @@
       while(memory.size>MEMORY_LIMIT)memory.delete(memory.keys().next().value);
     };
     async function download(url,bypass){
-      const response=await fetcher(url,bypass?{cache:'no-cache'}:undefined);
+      const response=await fetcher(url,{cache:'no-cache',credentials:'omit'});
       if(!response.ok){const err=Error('HTTP '+response.status+': '+url);err.status=response.status;throw err;}
       const text=await response.text();
       JSON.parse(text); // Never persist HTML error pages or malformed JSON.
@@ -116,10 +116,11 @@
   root.PicSpeakPublicLessonCache={createLoader,createStorage,keyFor};
   if(root.location&&root.fetch){
     let indexedDB=null;try{indexedDB=root.indexedDB;}catch{}
+    const classroomLaunch=new URLSearchParams(root.location.hash.slice(1)).has('copeak_assignment')||
+      new URLSearchParams(root.location.search).has('copeak_assignment');
     const loader=createLoader({origin:root.location.origin,fetcher:root.fetch.bind(root),storage:createStorage(indexedDB),
       // Classroom launches use fresh content rather than an older cached scoring model.
-      forceFresh:()=>new URLSearchParams(root.location.hash.slice(1)).has('copeak_assignment')||
-        new URLSearchParams(root.location.search).has('copeak_assignment')});
+      forceFresh:()=>classroomLaunch});
     root.picSpeakLoadPublicJson=loader.load;
   }
 })(typeof window==='undefined'?globalThis:window);
