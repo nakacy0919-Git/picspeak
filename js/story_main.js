@@ -97,9 +97,8 @@ async function fetchStoryData() {
     if (!grid) return;
     grid.innerHTML = '<div class="col-span-full text-center text-gray-500 font-bold py-10">Loading Stories...</div>';
     try {
-        const response = await fetch('data/story_list.json');
-        const storyIds = await response.json();
-        const fetchPromises = storyIds.map(id => fetch(`data/stories/${id}.json`).then(res => res.ok ? res.json() : null).catch(e => null));
+        const storyIds = await window.picSpeakLoadPublicJson('data/story_list.json');
+        const fetchPromises = storyIds.map(id => window.picSpeakLoadPublicJson(`data/stories/${id}.json`).catch(e => null));
         const results = await Promise.all(fetchPromises);
         window.storyList = results.filter(data => data !== null);
         renderStoryGrid();
