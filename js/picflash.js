@@ -387,9 +387,7 @@ async function startPfGame() {
     if (!pfState.category) return;
 
     try {
-        const res = await fetch(`data/picflash/${pfState.category}.json`);
-        if (!res.ok) throw new Error("データの読み込みに失敗");
-        const rawCards = await res.json();
+        const rawCards = await window.picSpeakLoadPublicJson(`data/picflash/${pfState.category}.json`);
         
         if (pfState.mode === 'practice') {
             pfState.cards = rawCards; 
@@ -856,9 +854,7 @@ function endPfGame() {
 
 async function initPicFlashCategories() {
     try {
-        const res = await fetch(`data/picflash/categories.json`);
-        if (!res.ok) throw new Error("categories.jsonが見つかりません");
-        window.CATEGORIES_DATA = await res.json();
+        window.CATEGORIES_DATA = await window.picSpeakLoadPublicJson('data/picflash/categories.json');
         
         const grid = document.getElementById('pf-category-grid');
         grid.innerHTML = '';
