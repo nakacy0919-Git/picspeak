@@ -2,7 +2,7 @@
 (function(root){
   'use strict';
   const DB='picspeak-public-lessons-v1', STORE='json', MAX_ROWS=96, MAX_BYTES=512*1024;
-  const TIMEOUT=1200, MEMORY_LIMIT=48;
+  const TIMEOUT=1200, MEMORY_LIMIT=48, VERSION_TTL=7*24*60*60*1000;
   const CATALOG=/^\/data\/(?:theme_catalog|oralquest_list|mosaic_list|detective_list|story_list|synonyms|snapshot_grammar_index)\.json$/;
   const DETAIL=/^\/data\/(?:themes|oralquest|mosaic|detective|stories|picflash)\/[A-Za-z0-9_-]+\.json$/;
   function keyFor(value,origin){
@@ -67,7 +67,7 @@
     }
     return {get,put};
   }
-  function createLoader({origin,fetcher,storage,now=Date.now,forceFresh=()=>false}){
+  function createLoader({origin,fetcher,storage,now=Date.now,forceFresh=()=>false,versions={},hashText=null}){
     const memory=new Map(),pending=new Map();
     const queue=[];let active=0,cooldownUntil=0;
     function drain(){
@@ -75,7 +75,7 @@
     }
     function schedule(task){return new Promise((resolve,reject)=>{queue.push({task,resolve,reject});drain();});}
     function cooldownError(){const e=Error('Server busy; please try again shortly.');e.status=429;return e;}
-    const fresh=(entry,key)=>entry&&typeof entry.text==='string'&&Number.isFinite(entry.savedAt)&&now()>=entry.savedAt&&now()-entry.savedAt<ttl(key);
+    const fresh=(entry,key,version)=>entry&&typeof entry.text==='string'&&Number.isFinite(entry.savedAt)&&now()>=entry.savedAt&&now()-entry.savedAt<(version?VERSION_TTL:ttl(key));
     const remember=(key,entry)=>{
       memory.delete(key);memory.set(key,entry);
       while(memory.size>MEMORY_LIMIT)memory.delete(memory.keys().next().value);
@@ -99,20 +99,28 @@
       const key=keyFor(url,origin);
       if(!key)throw Error('Not a public lesson JSON path');
       const bypass=forceFresh();
-      const pendingKey=key+(bypass?'|fresh':'');
+      // Only build-provided SHA-256 versions can extend cache lifetime. Never do so for Classroom.
+      const candidate=versions?.[key.split('?')[0]];
+      const version=!bypass&&typeof hashText==='function'&&typeof candidate==='string'&&/^[a-f0-9]{64}$/.test(candidate)?candidate:null;
+      const storageKey=version?key+'|sha256='+version:key;
+      const pendingKey=storageKey+(bypass?'|fresh':'');
       if(!pending.has(pendingKey)){
         const operation=(async()=>{
           // A Classroom launch bypasses prior persistent data, but reuses its own freshly fetched page data.
           let entry=memory.get(pendingKey);
-          if(!bypass&&!fresh(entry,key)){
-            try{entry=await storage.get(key);}catch{entry=null;}
+          if(!bypass&&!fresh(entry,key,version)){
+            try{entry=await storage.get(storageKey);}catch{entry=null;}
           }
-          if(fresh(entry,key)){
+          if(fresh(entry,key,version)){
             try{JSON.parse(entry.text);remember(pendingKey,entry);return entry.text;}catch{}
           }
           const text=await schedule(()=>download(key));
-          entry={key,text,savedAt:now()};
-          if(text.length*2<=MAX_BYTES){
+          entry={key:storageKey,text,savedAt:now()};
+          // A deploy may change while an older tab is open. Do not persist a response
+          // under the wrong content hash. Network data remains usable as before.
+          let verified=!version;
+          if(version){try{verified=(await hashText(text))===version;}catch{}}
+          if(verified&&text.length*2<=MAX_BYTES){
             remember(pendingKey,entry);
             try{await storage.put(entry);}catch{}
           }
@@ -133,7 +141,12 @@
       new URLSearchParams(root.location.search).has('copeak_assignment');
     const loader=createLoader({origin:root.location.origin,fetcher:root.fetch.bind(root),storage:createStorage(indexedDB),
       // Classroom launches use fresh content rather than an older cached scoring model.
-      forceFresh:()=>classroomLaunch});
+      forceFresh:()=>classroomLaunch,
+       versions:root.PICSPEAK_LESSON_VERSIONS||{},
+       hashText:root.crypto?.subtle&&root.TextEncoder?async text=>{
+         const digest=await root.crypto.subtle.digest('SHA-256',new root.TextEncoder().encode(text));
+         return Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,'0')).join('');
+       }:null});
     root.picSpeakLoadPublicJson=loader.load;
   }
 })(typeof window==='undefined'?globalThis:window);

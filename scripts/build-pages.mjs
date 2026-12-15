@@ -28,6 +28,30 @@ for(const path of tracked){
  await mkdir(dirname(dst),{recursive:true});await copyFile(src,dst);
  entries.push({path,bytes:info.size});
 }
+// Pages-only lesson fingerprints: keep original URLs and Vercel source files unchanged.
+const lessonPath=/^data\/(?:theme_catalog|oralquest_list|mosaic_list|detective_list|story_list|synonyms|snapshot_grammar_index)\.json$|^data\/(?:themes|oralquest|mosaic|detective|stories|picflash)\/[A-Za-z0-9_-]+\.json$/;
+const digest=text=>createHash('sha256').update(text,'utf8').digest('hex');
+const versions={};
+for(const entry of entries){
+ if(lessonPath.test(entry.path)){
+   const text=(await readFile(resolve(out,entry.path),'utf8')).replace(/^\uFEFF/,'');
+   versions['/'+entry.path]=digest(text);
+ }
+}
+const loaderEntry=entries.find(e=>e.path==='js/public-lesson-cache.js');
+if(!loaderEntry)throw Error('Missing public lesson loader');
+const loaderPath=resolve(out,loaderEntry.path);
+const loader='globalThis.PICSPEAK_LESSON_VERSIONS='+JSON.stringify(versions)+';\n'+await readFile(loaderPath,'utf8');
+await writeFile(loaderPath,loader);
+loaderEntry.bytes=Buffer.byteLength(loader);
+const loaderVersion=digest(loader);
+for(const entry of entries.filter(e=>e.path.endsWith('.html'))){
+ const p=resolve(out,entry.path),html=await readFile(p,'utf8');
+ const updated=html.replace(/(\b(?:src)=["'](?:\.\/|\/)?js\/public-lesson-cache\.js)(?:\?[^"']*)?(["'])/g,(_,prefix,quote)=>prefix+'?v='+loaderVersion+quote);
+ if(updated!==html){await writeFile(p,updated);entry.bytes=Buffer.byteLength(updated);}
+}
+if(entries.some(e=>e.bytes>25*1024*1024))throw Error('Generated asset exceeds Pages file limit');
+console.log('Versioned public lesson JSON files: '+Object.keys(versions).length);
 const paths=new Set(entries.map(e=>e.path));
 for(const path of ['index.html','play.html','story.html','picflash.html','bridge/copeak-lms-bridge.js','js/public-lesson-cache.js','js/public-media.js','data/theme_catalog.json']){
  if(!paths.has(path))throw Error('Required file missing: '+path);

@@ -48,3 +48,22 @@ test('Classroom launch bridge permits old and clean Pages routes, rejects wrong 
  }
  for(const route of ['/badplay.html','/nested/play.html','/story','/play/'])assert.equal(launch(route,'snapshot').messageListener,false,route);
 });
+
+test('Pages embeds public content hashes and cache-busts loader HTML references',async()=>{
+ const {createHash}=await import('node:crypto');
+ const source=await readFile(join(out,'js/public-lesson-cache.js'),'utf8');
+ const first=source.split('\n')[0];
+ assert.match(first,/^globalThis\.PICSPEAK_LESSON_VERSIONS=/);
+ const versions=JSON.parse(first.slice('globalThis.PICSPEAK_LESSON_VERSIONS='.length,-1));
+ assert.ok(Object.keys(versions).length>100);
+ for(const [path,hash] of Object.entries(versions)){
+   assert.match(path,/^\/data\/.*\.json$/);
+   const text=(await readFile(join(out,path.slice(1)),'utf8')).replace(/^\uFEFF/,'');
+   assert.equal(hash,createHash('sha256').update(text,'utf8').digest('hex'),path);
+ }
+ const loaderHash=createHash('sha256').update(source,'utf8').digest('hex');
+ for(const name of ['play.html','story.html','picflash.html']){
+   const html=await readFile(join(out,name),'utf8');
+   assert.ok(html.includes('js/public-lesson-cache.js?v='+loaderHash),name);
+ }
+});

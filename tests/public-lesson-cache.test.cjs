@@ -83,3 +83,44 @@ test('overload response pauses subsequent requests until Retry-After',async()=>{
   clock+=30001;
   await loader.load('data/themes/b.json');assert.equal(calls,2);
 });
+
+const {createHash}=require('node:crypto');
+const hashText=async text=>createHash('sha256').update(text).digest('hex');
+const versionOf=async text=>({'/data/themes/301.json':await hashText(text)});
+test('verified unchanged content survives the old TTL across pages',async()=>{
+  const f=fixture(),versions=await versionOf('{"words":["one","two"]}');
+  await f.loader({versions,hashText}).load(url);
+  f.advance(2*24*60*60*1000);
+  assert.equal((await f.loader({versions,hashText}).load(url)).words[0],'one');
+  assert.equal(f.calls(),1);
+});
+test('changed release version fetches the changed content immediately',async()=>{
+  const f=fixture();
+  await f.loader({versions:await versionOf('{"words":["one","two"]}'),hashText}).load(url);
+  const updated='{"words":["new"]}';f.body(updated);
+  assert.equal((await f.loader({versions:await versionOf(updated),hashText}).load(url)).words[0],'new');
+  assert.equal(f.calls(),2);
+});
+test('mismatched response is never stored under a release hash',async()=>{
+  const f=fixture(),versions=await versionOf('{"words":["old"]}');
+  const l=f.loader({versions,hashText});
+  assert.equal((await l.load(url)).words[0],'one');
+  assert.equal(f.disk.size,0);
+  await l.load(url);assert.equal(f.calls(),2);
+});
+test('Classroom does not reuse release-pinned disk cache',async()=>{
+  const f=fixture(),versions=await versionOf('{"words":["one","two"]}');
+  await f.loader({versions,hashText}).load(url);
+  f.body('{"words":["fresh"]}');
+  const l=f.loader({versions,hashText,forceFresh:()=>true});
+  assert.equal((await l.load(url)).words[0],'fresh');
+  assert.equal((await l.load(url)).words[0],'fresh');
+  assert.equal(f.calls(),2);
+});
+test('unavailable hashing preserves existing TTL; verified entries also have an upper bound',async()=>{
+  const f=fixture(),versions=await versionOf('{"words":["one","two"]}');
+  await f.loader({versions}).load(url);f.advance(1800001);
+  await f.loader({versions}).load(url);assert.equal(f.calls(),2);
+  await f.loader({versions,hashText}).load(url);f.advance(7*24*60*60*1000+1);
+  await f.loader({versions,hashText}).load(url);assert.equal(f.calls(),4);
+});
