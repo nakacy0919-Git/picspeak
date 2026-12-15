@@ -364,7 +364,7 @@ function renderPracticeGrid() {
         gridEl.innerHTML += `
             <div onclick="openPracticeModal(${cardIdx})" class="bg-white rounded-3xl shadow-sm border border-gray-200 overflow-hidden cursor-pointer transform hover:-translate-y-2 transition-all hover:shadow-lg hover:border-pink-300 group flex flex-col">
                 <div class="w-full aspect-[4/3] bg-gray-50 relative p-3 md:p-4 flex items-center justify-center shrink-0">
-                    <img src="assets/images/picflash/${fileName}" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500">
+                    <img src="${window.picSpeakMediaUrl(`assets/images/picflash/${fileName}`)}" loading="lazy" decoding="async" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500">
                 </div>
                 <div class="p-3 md:p-4 text-center bg-white border-t border-gray-100 flex-1 flex items-center justify-center flex-col">
                     <div class="text-[10px] text-gray-400 font-bold mb-1 flex items-center justify-center gap-1">${getFlagHtml(info.cc, "w-3 h-auto")} ${info.name}</div>
@@ -387,7 +387,7 @@ async function startPfGame() {
     if (!pfState.category) return;
 
     try {
-        const res = await fetch(`data/picflash/${pfState.category}.json?t=${new Date().getTime()}`);
+        const res = await fetch(`data/picflash/${pfState.category}.json`);
         if (!res.ok) throw new Error("データの読み込みに失敗");
         const rawCards = await res.json();
         
@@ -540,7 +540,7 @@ function loadPfCard(isNewImage) {
     document.getElementById('pf-card-count').innerText = (pfState.currentIndex + 1);
 
     const fileName = card.img.split('/').pop();
-    document.getElementById('pf-image').src = `assets/images/picflash/${fileName}`;
+    document.getElementById('pf-image').src = window.picSpeakMediaUrl(`assets/images/picflash/${fileName}`);
 
     document.getElementById('pf-overlay-correct').classList.add('hidden');
     document.getElementById('pf-overlay-skip').classList.add('hidden');
@@ -856,7 +856,7 @@ function endPfGame() {
 
 async function initPicFlashCategories() {
     try {
-        const res = await fetch(`data/picflash/categories.json?t=${new Date().getTime()}`);
+        const res = await fetch(`data/picflash/categories.json`);
         if (!res.ok) throw new Error("categories.jsonが見つかりません");
         window.CATEGORIES_DATA = await res.json();
         
@@ -917,7 +917,7 @@ window.openPracticeModal = function(cardIdx) {
         <div class="flex flex-col md:flex-row gap-4 md:gap-6 w-full items-start">
             <div class="w-full md:w-2/5 flex flex-col justify-center shrink-0 sticky top-0 z-10 bg-white pt-2 pb-2 md:pb-0 md:pt-0">
                 <div class="w-full aspect-[4/3] rounded-3xl overflow-hidden bg-gray-50 relative flex items-center justify-center p-4 border border-gray-100 shadow-inner">
-                    <img src="assets/images/picflash/${fileName}" class="w-full h-full object-contain drop-shadow-md">
+                    <img src="${window.picSpeakMediaUrl(`assets/images/picflash/${fileName}`)}" class="w-full h-full object-contain drop-shadow-md">
                 </div>
             </div>
             <div class="w-full md:w-3/5 flex flex-col gap-3 justify-start overflow-y-auto custom-scrollbar pr-2 pb-6" style="max-height: 65vh;">
