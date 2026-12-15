@@ -553,14 +553,13 @@ setTimeout(() => {
             if (window.appState && window.appState.selectedMode === 'oralquest') {
                 try {
                     // 1. まず専用フォルダを試す
-                    let res = await fetch(`data/oralquest/${id}.json`);
-                    if (!res.ok) {
-                        // 2. なければ共通テーマフォルダから引っ張る（フォールバック）
-                        res = await fetch(`data/themes/${id}.json`);
+                    let fetchedData;
+                    try {
+                        fetchedData = await window.picSpeakLoadPublicJson(`data/oralquest/${id}.json`);
+                    } catch (error) {
+                        if (error.status !== 404) throw error;
+                        fetchedData = await window.picSpeakLoadPublicJson(`data/themes/${id}.json`);
                     }
-                    if (!res.ok) throw new Error("Data not found");
-                    
-                    const fetchedData = await res.json();
                     window.currentTheme = Array.isArray(fetchedData) ? fetchedData[0] : fetchedData;
 
                     // UIリセット等の基本処理
