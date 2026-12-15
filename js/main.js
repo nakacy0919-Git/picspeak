@@ -130,6 +130,9 @@ async function initApp() {
 // ==========================================
 window.handleSpeechFailure = function(errorCode) {
     window.isRecording = false;
+    if(window.appState?.selectedMode==='oralquest'){
+        window.OralQuestGame?.recoverRecording?.(errorCode);return;
+    }
 
     if (window.gameTimer) {
         clearInterval(window.gameTimer);
@@ -1930,7 +1933,6 @@ document.addEventListener('click', (e) => {
     if (btnOqStart) {
         if (typeof window.OralQuestGame !== 'undefined') {
             window.OralQuestGame.startRecording();
-            window.isRecording = true;
         }
     }
 

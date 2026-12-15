@@ -47,13 +47,13 @@ jobs:
           node --test tests/phase9f-capacity.test.mjs
           node scripts/phase9-capacity.mjs --check
       - name: Phase 9D speech lifecycle and score parity
-        run: node --test tests/phase9d.test.cjs
+        run: node --test tests/phase9d.test.cjs tests/phase10b-speech.test.cjs
       - name: Audit all registered Snapshot categories and current model scores
         run: node scripts/audit-snapshot-categories.mjs
       - name: Speech and scoring regression
         run: node --test tests/picspeak-regression.test.mjs tests/oralquest-speech.test.mjs tests/snapshot-asr-match.test.mjs
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -63,7 +63,15 @@ jobs:
         run: node scripts/build-pages.mjs
       - name: Install pinned browser test dependency
         run: |
-          npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1
-          ./node_modules/.bin/playwright install --with-deps chromium
+          npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1 tailwindcss@3.4.17
+          ./node_modules/.bin/playwright install --with-deps chromium webkit
       - name: Run six-mode browser smoke tests against local Pages artifact
         run: node --test tests/phase10a-browser.test.cjs
+      - name: Compile test-only responsive utility CSS
+        run: |
+          printf '@tailwind base;\n@tailwind components;\n@tailwind utilities;\n' > /tmp/picspeak-tailwind.css
+          ./node_modules/.bin/tailwindcss -i /tmp/picspeak-tailwind.css -o /tmp/picspeak-layout.css --content './dist-pages/*.html,./dist-pages/js/*.js' --minify
+      - name: Verify responsive controls and synthetic speech lifecycle
+        env:
+          PICSPEAK_LAYOUT_CSS: /tmp/picspeak-layout.css
+        run: node --test tests/phase10b-browser.test.cjs
