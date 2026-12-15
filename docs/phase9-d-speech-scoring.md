@@ -1,0 +1,7 @@
+# Phase 9-D — speech lifecycle and scoring efficiency
+
+- Snapshot and other picture game recognizers using js/speech.js: suppress duplicate final result indices within a recognition object, repeated identical interim-only events, and repeated onend events. Repeated words at distinct indices and after restarts remain valid. Keep existing iOS behavior, retry backoff, timeout, final confirmation and permission handling. Constructor failure now restores stopped state. Do not log transcripts.
+- Exact matching, scoring and rubric logic unchanged. Per-synchronous-call tokenization memoization (two maps, 512 entries each, 16k characters per key max), discarded in finally. No persistent transcript data, no external request. Test cached vs uncached on registered themes and edge inputs.
+- Pages output fingerprints updated speech/scoring scripts for safe cache refresh. Vercel and DNS untouched.
+- Separate audit enumerates all missing legacy coverage categories and checks actual current final rubric model scores. Wind Power has no registered Attribute targets, explaining legacy 75 despite final rubric's model-reference override. Do not manufacture data or change rubric to satisfy old test. Existing full regression gate remains intact; review content and legacy contract separately before production.
+- Real iPad/PC recognition, latency and classroom noise measurements are still required. This patch cannot guarantee speech recognition accuracy or quantify actual provider requests.

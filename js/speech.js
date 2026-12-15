@@ -89,6 +89,8 @@ window.createNewRecognition = function() {
     recognition.maxAlternatives = 1;
 
     window.myRecognition = recognition;
+    const deliveredFinals = new Set();
+    let lastInterim = null, ended = false;
 
 
     // ======================================
@@ -138,6 +140,10 @@ window.createNewRecognition = function() {
             const result = event.results[i];
 
             if (result.isFinal) {
+                // The API may replay a finalized result index. Preserve repeated
+                // words at distinct indices and across new recognition objects.
+                if (deliveredFinals.has(i)) continue;
+                deliveredFinals.add(i);
                 finalTranscript += (finalTranscript ? ' ' : '') +
                     String(result[0].transcript || '').trim();
             } else {
@@ -147,14 +153,10 @@ window.createNewRecognition = function() {
         }
 
         if (finalTranscript.trim()) window.speechRetryCount = 0;
-
-        console.log(
-            '[SpeechRecognition] result',
-            {
-                finalTranscript,
-                interimTranscript
-            }
-        );
+        // Identical interim-only events need no additional scoring or DOM updates.
+        // A changed/cleared interim or a newly finalized result still reaches the UI.
+        if (!finalTranscript.trim() && interimTranscript === lastInterim) return;
+        lastInterim = interimTranscript;
 
         if (
             typeof window.onResultGlobal ===
@@ -243,7 +245,8 @@ window.createNewRecognition = function() {
     // ======================================
 
     recognition.onend = function() {
-        if(recognition!==window.myRecognition)return;
+        if(recognition!==window.myRecognition||ended)return;
+        ended=true;
 
         console.log(
             '[SpeechRecognition] ended',
@@ -388,10 +391,9 @@ window.startSpeech = function() {
      */
     window.isRecording = true;
 
-    window.createNewRecognition();
-
     try {
 
+        window.createNewRecognition();
         window.isSpeechStarting = true;
 
         window.myRecognition.start();
@@ -417,6 +419,8 @@ window.startSpeech = function() {
 
         window.isSpeechStarting = false;
         window.isRecording = false;
+        window.isForceStopped = true;
+        window.cancelSpeechRestart();
 
         return false;
     }

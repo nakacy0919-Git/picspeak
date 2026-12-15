@@ -52,6 +52,15 @@ for(const entry of entries.filter(e=>e.path.endsWith('.html'))){
 }
 if(entries.some(e=>e.bytes>25*1024*1024))throw Error('Generated asset exceeds Pages file limit');
 console.log('Versioned public lesson JSON files: '+Object.keys(versions).length);
+// Phase 9D: ensure changed speech/scoring scripts cannot remain stale on Pages.
+for(const name of ['js/speech.js','js/scoring.js']){
+ const fingerprint=createHash('sha256').update(await readFile(resolve(out,name))).digest('hex');
+ for(const entry of entries.filter(e=>e.path.endsWith('.html'))){
+  const p=resolve(out,entry.path),html=await readFile(p,'utf8');
+  const updated=html.replace(/(\bsrc=["'](?:\.\/|\/)?js\/(?:speech|scoring)\.js)(?:\?[^"']*)?(["'])/g,(all,prefix,quote)=>prefix.endsWith(name)?prefix+'?v='+fingerprint+quote:all);
+  if(updated!==html){await writeFile(p,updated);entry.bytes=Buffer.byteLength(updated);}
+ }
+}
 // Phase 9-C: opt-in versioned public media, on-demand client-side cache only.
 const mediaPath=/^assets\/(?:images\/[A-Za-z0-9_./-]+\.(?:webp|png|jpe?g|gif|avif|svg)|home\/main-hd\.\d{2}\.bin)$/i;
 const mediaManifest={};

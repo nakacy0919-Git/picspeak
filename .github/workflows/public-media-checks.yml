@@ -40,5 +40,9 @@ jobs:
         run: node scripts/build-pages.mjs
       - name: Validate static artifact and clean lesson routes
         run: node --test tests/pages-static.test.mjs
+      - name: Phase 9D speech lifecycle and score parity
+        run: node --test tests/phase9d.test.cjs
+      - name: Audit all registered Snapshot categories and current model scores
+        run: node scripts/audit-snapshot-categories.mjs
       - name: Speech and scoring regression
         run: node --test tests/picspeak-regression.test.mjs tests/oralquest-speech.test.mjs tests/snapshot-asr-match.test.mjs
