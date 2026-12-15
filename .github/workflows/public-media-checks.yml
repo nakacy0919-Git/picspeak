@@ -52,3 +52,18 @@ jobs:
         run: node scripts/audit-snapshot-categories.mjs
       - name: Speech and scoring regression
         run: node --test tests/picspeak-regression.test.mjs tests/oralquest-speech.test.mjs tests/snapshot-asr-match.test.mjs
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build exact Pages artifact
+        run: node scripts/build-pages.mjs
+      - name: Install pinned browser test dependency
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1
+          ./node_modules/.bin/playwright install --with-deps chromium
+      - name: Run six-mode browser smoke tests against local Pages artifact
+        run: node --test tests/phase10a-browser.test.cjs
