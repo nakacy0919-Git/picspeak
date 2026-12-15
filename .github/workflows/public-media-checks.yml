@@ -28,3 +28,7 @@ jobs:
         run: node --test tests/public-media.test.cjs tests/public-lesson-cache.test.cjs
       - name: Inventory public images without uploading
         run: node scripts/publish-public-media.mjs
+      - name: Build Cloudflare Pages static output
+        run: node scripts/build-pages.mjs
+      - name: Validate static artifact and clean lesson routes
+        run: node --test tests/pages-static.test.mjs
