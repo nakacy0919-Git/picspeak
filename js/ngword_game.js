@@ -22,13 +22,9 @@ class NgWordGame {
     // 辞書JSONをロードする
     async loadDictionary() {
         try {
-            // キャッシュを防ぐためにタイムスタンプを付与
-            const response = await fetch('data/synonyms.json');
-            if (response.ok) {
-                this.synonymDict = await response.json();
-                this.isDictLoaded = true;
-                console.log("[PicSpeak] Synonym dictionary loaded successfully.");
-            }
+            this.synonymDict = await window.picSpeakLoadPublicJson('data/synonyms.json');
+            this.isDictLoaded = true;
+            console.log("[PicSpeak] Synonym dictionary loaded successfully.");
         } catch (error) {
             console.error("[PicSpeak] Failed to load synonyms.json:", error);
         }
