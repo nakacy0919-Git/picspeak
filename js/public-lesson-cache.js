@@ -69,14 +69,28 @@
   }
   function createLoader({origin,fetcher,storage,now=Date.now,forceFresh=()=>false}){
     const memory=new Map(),pending=new Map();
+    const queue=[];let active=0,cooldownUntil=0;
+    function drain(){
+      while(active<4&&queue.length){const job=queue.shift();active++;Promise.resolve().then(job.task).then(job.resolve,job.reject).finally(()=>{active--;drain();});}
+    }
+    function schedule(task){return new Promise((resolve,reject)=>{queue.push({task,resolve,reject});drain();});}
+    function cooldownError(){const e=Error('Server busy; please try again shortly.');e.status=429;return e;}
     const fresh=(entry,key)=>entry&&typeof entry.text==='string'&&Number.isFinite(entry.savedAt)&&now()>=entry.savedAt&&now()-entry.savedAt<ttl(key);
     const remember=(key,entry)=>{
       memory.delete(key);memory.set(key,entry);
       while(memory.size>MEMORY_LIMIT)memory.delete(memory.keys().next().value);
     };
     async function download(url){
+      if(now()<cooldownUntil)throw cooldownError();
       const response=await fetcher(url,{cache:'no-cache',credentials:'omit'});
-      if(!response.ok){const err=Error('HTTP '+response.status+': '+url);err.status=response.status;throw err;}
+      if(!response.ok){
+        if(response.status===429||response.status===503){
+          const header=response.headers?.get?.('Retry-After');
+          const seconds=header&&/^\d+$/.test(header)?Number(header)*1000:Date.parse(header)-now();
+          cooldownUntil=Math.max(cooldownUntil,now()+Math.min(300000,Math.max(5000,Number.isFinite(seconds)?seconds:15000)));
+        }
+        const err=Error('HTTP '+response.status+': '+url);err.status=response.status;throw err;
+      }
       const text=await response.text();
       JSON.parse(text); // Never persist HTML error pages or malformed JSON.
       return text;
@@ -96,7 +110,7 @@
           if(fresh(entry,key)){
             try{JSON.parse(entry.text);remember(pendingKey,entry);return entry.text;}catch{}
           }
-          const text=await download(key);
+          const text=await schedule(()=>download(key));
           entry={key,text,savedAt:now()};
           if(text.length*2<=MAX_BYTES){
             remember(pendingKey,entry);
