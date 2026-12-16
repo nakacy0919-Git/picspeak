@@ -1,0 +1,38 @@
+name: Education portal audit
+on:
+  push:
+    branches: ['feat/adsense-phase5-6-library']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Static audit
+        run: node scripts/audit-education-portal.mjs
+      - name: Install browser testing tools
+        if: always()
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium webkit
+      - name: Build and test portal
+        if: always()
+        run: |
+          node scripts/build-pages.mjs
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory dist-pages &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          node scripts/audit-education-layout.mjs
+      - name: Save audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: education-portal-audit
+          path: audit-output/
+          if-no-files-found: warn
+          retention-days: 7
