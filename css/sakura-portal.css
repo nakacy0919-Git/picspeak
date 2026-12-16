@@ -50,3 +50,32 @@ html[lang=en] .sk-hero h1{font-family:Georgia,serif;font-size:clamp(27px,3.6vw,5
 }
 @media(max-width:560px){.sk-lesson-steps{grid-template-columns:1fr}.sk-header .site-qr-trigger{width:32px!important;height:32px!important;min-width:32px!important;flex-basis:32px!important}.sk-hero-copy>p{font-size:13px}}
 @media(min-width:900px) and (max-width:1200px){html[lang=en] .sk-topnav{display:none}.sk-header .site-qr-trigger{width:36px!important;height:36px!important;min-width:36px!important;flex-basis:36px!important}}
+
+/* Homepage logo atlas: one shared image request, no individually decoded full-size PNGs. */
+.sk-logo{display:block;flex:none;aspect-ratio:1;background-image:url("../assets/portal/app-logo-atlas-v1.svg");background-repeat:no-repeat;background-size:400% 400%}
+.sk-logo-0{background-position:0% 0%}
+.sk-logo-1{background-position:33.333333333333336% 0%}
+.sk-logo-2{background-position:66.66666666666667% 0%}
+.sk-logo-3{background-position:100% 0%}
+.sk-logo-4{background-position:0% 33.333333333333336%}
+.sk-logo-5{background-position:33.333333333333336% 33.333333333333336%}
+.sk-logo-6{background-position:66.66666666666667% 33.333333333333336%}
+.sk-logo-7{background-position:100% 33.333333333333336%}
+.sk-logo-8{background-position:0% 66.66666666666667%}
+.sk-logo-9{background-position:33.333333333333336% 66.66666666666667%}
+.sk-logo-10{background-position:66.66666666666667% 66.66666666666667%}
+.sk-logo-11{background-position:100% 66.66666666666667%}
+.sk-logo-12{background-position:0% 100%}
+.sk-logo-13{background-position:33.333333333333336% 100%}
+.sk-logo-14{background-position:66.66666666666667% 100%}
+.sk-brand .sk-logo{width:clamp(31px,3vw,43px);border-radius:50%}
+.sk-orb-badge .sk-logo{width:82%;height:82%;border-radius:50%}
+.sk-app-feature-copy .sk-logo{width:36px;height:36px;border-radius:10px;grid-row:1}
+.sk-app-mini .sk-logo{width:clamp(25px,3.8vh,41px);height:clamp(25px,3.8vh,41px);border-radius:7px}
+.sk-logo-loading .sk-home .sk-orb{visibility:hidden}
+.sk-logo-loading .sk-home .sk-logo{visibility:hidden}
+.sk-logo-loading .sk-home .sk-stage,.sk-logo-loading .sk-home .sk-orb-badge{animation-play-state:paused!important}
+.sk-home .sk-orb,.sk-home .sk-logo{transition:none}
+@media(min-width:900px) and (max-height:800px){.sk-app-feature-copy .sk-logo{width:30px;height:30px}}
+@media(max-width:560px){.sk-app-feature-copy .sk-logo{width:28px;height:28px}}
+@media(min-width:740px) and (max-width:899px) and (min-height:880px){.sk-app-feature-copy .sk-logo{width:25px;height:25px}.sk-app-mini .sk-logo{width:27px;height:27px}}
