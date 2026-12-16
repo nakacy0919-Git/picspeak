@@ -49,6 +49,8 @@
         .article-body li::before { content: "•"; position: absolute; left: 0; color: #3b82f6; font-weight: bold; font-size: 1.5rem; top: -0.2rem; }
         .highlight-card { background-color: #ffffff; border-left: 4px solid #1e40af; padding: 1.5rem; margin: 2rem 0; border-radius: 0 1rem 1rem 0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
     </style>
+    <link rel="stylesheet" href="/css/editorial-navigation.css">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://www.pic-speak-story.com/"},{"@type":"ListItem","position":2,"name":"教育ブログ","item":"https://www.pic-speak-story.com/blog.html"},{"@type":"ListItem","position":3,"name":"インド出身のグローバル人材に学ぶ —— 数学・STEM・「ジュガード」の背景","item":"https://www.pic-speak-story.com/article13.html"}]}</script>
 </head>
 <body class="text-gray-900 overflow-x-hidden flex flex-col min-h-screen">
 
@@ -57,12 +59,14 @@
 
     <header class="bg-white/90 backdrop-blur-md px-4 md:px-8 py-3 md:py-4 flex justify-between items-center shadow-sm sticky top-0 z-50 border-b border-gray-200">
         <div class="flex items-center gap-3">
-            <button onclick="window.location.href='blog.html'" class="w-10 h-10 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-full flex items-center justify-center transition-colors shadow-sm text-xl" title="ブログ一覧へ戻る">◀</button>
+            <a href="blog.html" aria-label="ブログ一覧へ戻る" class="w-10 h-10 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-full flex items-center justify-center transition-colors shadow-sm text-xl" title="ブログ一覧へ戻る">◀</a>
             <div class="text-2xl md:text-3xl font-black tracking-tighter text-transparent bg-clip-text bg-sns-gradient">PicSpeak</div>
         </div>
     </header>
 
     <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-8 md:py-12">
+        <nav class="ps-crumb" aria-label="パンくずリスト"><a href="/">ホーム</a><span aria-hidden="true">›</span><a href="/blog.html">教育ブログ</a><span aria-hidden="true">›</span><span aria-current="page">インド出身のグローバル人材に学ぶ —— 数学・STEM・「ジュガード」の背景</span></nav>
+
         
         <div class="bg-white rounded-t-3xl p-6 md:p-10 border-b border-gray-100 relative overflow-hidden shadow-sm">
             <div class="flex flex-wrap items-center gap-3 mb-4 relative z-10">
@@ -318,6 +322,17 @@
             </div>
 
         </div>
+    
+        <section class="ps-related" aria-labelledby="ps-related-heading">
+            <h2 id="ps-related-heading">関連記事 / Related reading</h2>
+            <p>同じテーマの授業実践・教育研究を読む。</p>
+            <ul>
+                <li><a href="/article14.html">探究学習の「落とし穴」とインドの「ジュガード」 —— 課題解決を考える</a></li>
+                <li><a href="/article11.html">なぜ私はインドネシア語を学ぶのか？—— 教育改革から考える未来の学校</a></li>
+                <li><a href="/article15.html">生成AI時代に探究学習はどう変わるか —— 情報処理から体験・対話へ</a></li>
+            </ul>
+            <a class="ps-all" href="/blog.html">教育ブログの記事一覧へ →</a>
+        </section>
     </main>
 
     <footer class="bg-white border-t border-gray-200 py-8 mt-auto text-center">
