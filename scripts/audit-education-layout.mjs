@@ -1,0 +1,11 @@
+import {chromium,webkit} from 'playwright';
+import {mkdir,writeFile} from 'node:fs/promises';
+const sizes=[['desktop',1920,1080],['laptop',1366,768],['ipad-landscape',1180,820],['ipad-portrait',820,1180],['mobile',390,844]];
+const pages=[['resources.html','.choices a'],['teaching.html','.tp-menu a'],['visual-learning.html','.vl-menu a'],['app-teaching-guide.html','.vl-menu a'],['about.html','.vl-menu a']];
+const failures=[],results=[];await mkdir('audit-output',{recursive:true});
+for(const [engine,driver] of [['chromium',chromium],['webkit',webkit]]){
+ const browser=await driver.launch({headless:true});
+ try{for(const [name,width,height] of sizes){const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1});await page.route('**/*',r=>{const u=new URL(r.request().url());return u.hostname==='127.0.0.1'?r.continue():r.abort()});let errors=[];page.on('pageerror',e=>errors.push(e.message));
+ for(const [file,selector] of pages){errors=[];try{await page.goto('http://127.0.0.1:4173/'+file,{waitUntil:'load'});const links=page.locator(selector),count=await links.count();if(!count)throw Error('no navigation links');for(let i=0;i<count;i++){await links.nth(i).click();const state=await page.evaluate(()=>{const root=document.documentElement;const panels=[...document.querySelectorAll('.sheet,.tp-panel,.vl-panel')].filter(p=>!p.hidden);return {width:root.scrollWidth,height:root.scrollHeight,viewportWidth:root.clientWidth,viewportHeight:root.clientHeight,visiblePanels:panels.length,missingImages:[...document.images].filter(i=>i.complete&&!i.naturalWidth).map(i=>i.getAttribute('src'))}});const row={engine,name,file,panel:i,...state};results.push(row);if(state.width>state.viewportWidth+2||name!=='mobile'&&state.height>state.viewportHeight+2||state.visiblePanels!==1||state.missingImages.length)failures.push(row);if(i===0)await page.screenshot({path:'audit-output/'+engine+'-'+name+'-'+file+'.png',fullPage:true});}if(errors.length)failures.push({engine,name,file,errors});}catch(e){failures.push({engine,name,file,error:String(e)})}}
+ await page.close();}}finally{await browser.close()}}
+await writeFile('audit-output/report.json',JSON.stringify({results,failures},null,2));console.log(JSON.stringify({checks:results.length,failures},null,2));if(failures.length)process.exitCode=1;
