@@ -54,18 +54,22 @@
         .highlight-card { background-color: #ffffff; border-left: 4px solid #ec4899; padding: 1.5rem; margin: 2rem 0; border-radius: 0 1rem 1rem 0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
         .link-text { color: #be185d; text-decoration: underline; font-weight: 700; }
     </style>
+    <link rel="stylesheet" href="/css/editorial-navigation.css">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://www.pic-speak-story.com/"},{"@type":"ListItem","position":2,"name":"教育ブログ","item":"https://www.pic-speak-story.com/blog.html"},{"@type":"ListItem","position":3,"name":"放送室から世界へ：マイケルが教えてくれた「言語を教える理由」","item":"https://www.pic-speak-story.com/article8.html"}]}</script>
 </head>
 
 <body class="text-gray-900 overflow-x-hidden flex flex-col min-h-screen">
 
     <header class="bg-white/90 backdrop-blur-md px-4 md:px-8 py-3 md:py-4 flex justify-between items-center shadow-sm sticky top-0 z-50 border-b border-gray-200">
         <div class="flex items-center gap-3">
-            <button onclick="window.location.href='blog.html'" class="w-10 h-10 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-full flex items-center justify-center transition-colors shadow-sm text-xl" title="ブログ一覧へ戻る">◀</button>
+            <a href="blog.html" aria-label="ブログ一覧へ戻る" class="w-10 h-10 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-full flex items-center justify-center transition-colors shadow-sm text-xl" title="ブログ一覧へ戻る">◀</a>
             <div class="text-2xl md:text-3xl font-black tracking-tighter text-transparent bg-clip-text bg-sns-gradient">PicSpeak</div>
         </div>
     </header>
 
     <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-8 md:py-12">
+        <nav class="ps-crumb" aria-label="パンくずリスト"><a href="/">ホーム</a><span aria-hidden="true">›</span><a href="/blog.html">教育ブログ</a><span aria-hidden="true">›</span><span aria-current="page">放送室から世界へ：マイケルが教えてくれた「言語を教える理由」</span></nav>
+
 
         <div class="bg-white rounded-t-3xl p-6 md:p-10 border-b border-gray-100 relative overflow-hidden shadow-sm">
             <div class="flex flex-wrap items-center gap-3 mb-4 relative z-10">
@@ -518,6 +522,17 @@
                 </div>
             </div>
         </div>
+    
+        <section class="ps-related" aria-labelledby="ps-related-heading">
+            <h2 id="ps-related-heading">関連記事 / Related reading</h2>
+            <p>同じテーマの授業実践・教育研究を読む。</p>
+            <ul>
+                <li><a href="/article3.html">世界と繋がる教室を。私が英語学習アプリを創り続ける理由</a></li>
+                <li><a href="/article6.html">JICAネパール研修で考えた「非常時のコミュニケーション」と言語の力</a></li>
+                <li><a href="/article10.html">教室の多言語をどう愛するか：多文化共生時代の言語ルール</a></li>
+            </ul>
+            <a class="ps-all" href="/blog.html">教育ブログの記事一覧へ →</a>
+        </section>
     </main>
 
     <footer class="bg-white border-t border-gray-200 py-8 mt-auto">

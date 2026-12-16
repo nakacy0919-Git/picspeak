@@ -1,0 +1,14 @@
+/* Editorial navigation only; independent of application UI and Tailwind runtime. */
+.ps-crumb {display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem .65rem;margin:0 0 1rem;color:#475569;font-size:.875rem;line-height:1.6}
+.ps-crumb a,.ps-related a {color:#1d4ed8;text-decoration:underline;text-underline-offset:.18em}
+.ps-crumb [aria-current] {color:#334155;overflow-wrap:anywhere}
+.ps-crumb a:focus-visible,.ps-related a:focus-visible,.ps-home-link:focus-visible {outline:3px solid #2563eb;outline-offset:4px;border-radius:4px}
+.ps-related {margin:1.75rem 0 0;padding:1.25rem;background:#fff;border:1px solid #dbe3ee;border-radius:1rem;color:#172554}
+.ps-related h2 {font-size:1.25rem;line-height:1.4;font-weight:800;margin:0 0 .5rem}
+.ps-related p {font-size:.925rem;line-height:1.65;color:#475569;margin:0 0 .85rem}
+.ps-related ul {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;list-style:none;margin:0;padding:0}
+.ps-related li {min-width:0}
+.ps-related li a {display:block;height:100%;padding:.85rem;border:1px solid #dbe3ee;border-radius:.75rem;background:#f8fafc;font-weight:700;font-size:.95rem;line-height:1.65;overflow-wrap:anywhere}
+.ps-related li a:hover {background:#eff6ff;border-color:#93c5fd}
+.ps-related .ps-all {display:inline-block;margin-top:1rem;font-weight:700}
+@media(max-width:640px){.ps-related ul{grid-template-columns:1fr}.ps-related{padding:1rem}}
