@@ -45,7 +45,7 @@
      card.style.zIndex=String(Math.round(4+6*(p.depth+1)));
    })
  }
- function canMove(){return !document.hidden&&!reduced.matches&&!paused}
+ function canMove(){return !document.hidden&&!reduced.matches&&!paused&&!document.documentElement.classList.contains('sk-motion-paused')&&!document.documentElement.classList.contains('sk-logo-loading')}
  function stop(){if(raf)cancelAnimationFrame(raf);raf=0;previous=0}
  function start(){if(!raf&&canMove())raf=requestAnimationFrame(tick)}
  function tick(t){raf=0;if(!canMove()){previous=0;return}
@@ -60,5 +60,6 @@
  const onMotion=()=>{if(reduced.matches)stop();else start()};
  if(reduced.addEventListener)reduced.addEventListener('change',onMotion);else reduced.addListener(onMotion);
  if('ResizeObserver'in window)new ResizeObserver(rebuild).observe(stage);else addEventListener('resize',rebuild,{passive:true});
+ new MutationObserver(()=>{if(canMove())start();else stop()}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
  rebuild();start();
 })();
