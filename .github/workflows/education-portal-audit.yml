@@ -11,6 +11,15 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Test combined main and feature code without deploying
+        if: github.ref_name != 'main'
+        run: |
+          git fetch origin main
+          echo "Integration base: $(git rev-parse FETCH_HEAD)"
+          git -c user.name='Education audit' -c user.email='audit@users.noreply.github.com' merge --no-commit --no-ff FETCH_HEAD
+          echo "Integrated tree: $(git write-tree)"
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -27,7 +36,12 @@ jobs:
           node scripts/build-pages.mjs
           python3 -m http.server 4173 --bind 127.0.0.1 --directory dist-pages &
           for i in {1..20}; do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          set +e
           node scripts/audit-education-layout.mjs
+          education_status=$?
+          node scripts/audit-integrated-home.mjs
+          home_status=$?
+          test "$education_status" -eq 0 && test "$home_status" -eq 0
       - name: Save audit evidence
         if: always()
         uses: actions/upload-artifact@v4
