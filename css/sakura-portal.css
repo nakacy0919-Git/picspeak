@@ -144,3 +144,82 @@ html[lang=en] .sk-hero h1{font-family:Georgia,serif;font-size:clamp(27px,3.6vw,5
 .sk-home .sk-lesson p{color:#4d626d}
 .sk-home .sk-lesson-steps li{background:#f1f6f4;border-color:#dce8e4}
 .sk-home .sk-lesson-steps strong,.sk-home .sk-lesson a{color:#286c72}
+
+
+/* Classroom orbit: real photography, live HTML links and lightweight vector light. */
+.sk-home{background:linear-gradient(145deg,#fbfaf7,#edf3f4 80%,#f1f2ef)}
+.sk-home .sk-hero{background:#f7f3e9;isolation:isolate;border-radius:0 0 24px 24px}
+.sk-hero-photo{position:absolute;z-index:-3;inset:0 0 0 auto;width:78%;height:100%;max-width:none;object-fit:cover;object-position:52% 73%;pointer-events:none}
+.sk-hero-wash{position:absolute;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(90deg,#f9f6ee 0%,#fbf9f4 22%,#faf7eee8 33%,#faf7eeaa 42%,#faf7ee26 56%,transparent 67%)}
+.sk-hero-ribbons{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.sk-home .sk-hero h1{color:#102f46}
+.sk-home .sk-hero h1 em{color:#087775}
+.sk-home .sk-eyebrow{color:#135a62;background:#e5efed;border-color:#cddfdf}
+.sk-home .sk-cta-main{background:linear-gradient(130deg,#146f77,#073a4c);border-color:#126674;box-shadow:0 5px 12px #14616a32}
+.sk-home .sk-cta-light{border-color:#6c9aa0;color:#104d59;box-shadow:0 4px 12px #284b5720}
+.sk-home .sk-universe{overflow:visible}
+.sk-home .sk-stage{animation:none;overflow:visible;container-type:size;isolation:isolate}
+.sk-orbit-graphic{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+.sk-orbit-sparks{animation:sk-sparkle-v2 3.8s ease-in-out infinite alternate;transform-origin:center;filter:drop-shadow(0 0 5px #fff5a9) drop-shadow(0 0 10px #fff)}
+.sk-tablet-halo{animation:sk-sparkle-v2 4.8s ease-in-out infinite alternate}
+@keyframes sk-sparkle-v2{from{opacity:.45}to{opacity:1}}
+.sk-home .sk-orb{inset:auto;left:var(--x);top:var(--y);width:min(10.5cqw,19cqh,65px);height:auto;aspect-ratio:1;transform:translate(-50%,-50%) scale(var(--depth,1));display:block;pointer-events:auto;z-index:var(--layer,2);will-change:transform}
+.sk-home .sk-orb-main{width:min(19cqw,33cqh,120px);z-index:15}
+.sk-home .sk-orb-badge{animation:none;border-radius:24%;background:linear-gradient(145deg,#fffffffa 6%,#eaf7fbf7 70%,#c3dce5fa);border:1px solid #ffffff;box-shadow:0 2px 0 #b0d2df,0 4px 0 #79a6b6,0 9px 14px #0c33494d,inset 0 1px 2px white,0 0 13px #c7fcff69;transform:rotate(-5deg);transition:transform .2s ease;overflow:hidden}
+.sk-home .sk-orb-badge .sk-logo{width:86%;height:86%;border-radius:10%;filter:drop-shadow(0 1px 1px #28495521)}
+.sk-home .sk-orb-main .sk-orb-badge{border-color:#fff8dc;box-shadow:0 3px 0 #b8dbe4,0 6px 0 #8baebb,0 12px 22px #0b35465c,0 0 20px #e3fcff,0 0 38px #65d5f4a3}
+.sk-home .sk-orb:hover,.sk-home .sk-orb:focus-within{z-index:40!important}
+.sk-home .sk-orb:hover .sk-orb-badge,.sk-home .sk-orb:focus-visible .sk-orb-badge{transform:rotate(0) scale(1.08)}
+.sk-home .sk-orb:focus-visible .sk-orb-badge{outline:3px solid #1e5d9c;outline-offset:3px}
+.sk-home .sk-logo{background-image:url("../assets/portal/app-logo-atlas-v2.webp")}
+.sk-home .sk-art{background-image:url("../assets/portal/editorial-photos-v2.webp");background-size:400% 300%;aspect-ratio:320/200;filter:none}
+.sk-home .sk-art-0{background-position:0 0}.sk-home .sk-art-1{background-position:33.3333% 0}.sk-home .sk-art-2{background-position:66.6667% 0}.sk-home .sk-art-3{background-position:100% 0}
+.sk-home .sk-art-4{background-position:0 50%}.sk-home .sk-art-5{background-position:33.3333% 50%}.sk-home .sk-art-6{background-position:66.6667% 50%}.sk-home .sk-art-7{background-position:100% 50%}
+.sk-home .sk-art-8{background-position:0 100%}.sk-home .sk-art-9{background-position:33.3333% 100%}.sk-home .sk-art-10{background-position:66.6667% 100%}
+.sk-home .sk-category>.sk-art,.sk-home .sk-app-feature>.sk-art{height:100%;width:83%;mask-image:none;-webkit-mask-image:none}
+.sk-home .sk-category:after,.sk-home .sk-app-feature:after{background:linear-gradient(90deg,var(--sk-bg) 0%,var(--sk-bg) 26%,transparent 100%);opacity:.91}
+.sk-home .sk-cat-copy,.sk-home .sk-app-feature-copy{ text-shadow:0 1px 5px #fff,0 0 9px #fff}
+.sk-home .sk-tone-6{--sk-bg:#e0edeb;--sk-ink:#0a5966}
+.sk-home .sk-thumbnail>span:last-child{box-shadow:0 1px 6px #233b4c20}
+.sk-motion-paused .sk-orbit-sparks,.sk-motion-paused .sk-tablet-halo{animation-play-state:paused}
+@media(min-width:900px) and (min-height:650px){
+ .sk-home .sk-home-main{grid-template-rows:minmax(265px,1.28fr) minmax(82px,.38fr) minmax(220px,1fr)}
+}
+@media(min-width:900px) and (max-height:740px){
+ .sk-home .sk-home-main{grid-template-rows:minmax(235px,1.2fr) minmax(76px,.36fr) minmax(220px,1fr)}
+}
+@media(max-width:899px){.sk-home .sk-hero-photo{width:80%;object-position:59% 73%}.sk-home .sk-hero-wash{background:linear-gradient(90deg,#faf7ee 0%,#faf7eef5 27%,#faf7eeaa 42%,transparent 65%)}}
+@media(max-width:560px){
+ .sk-home .sk-hero-photo{width:100%;height:50%;object-position:50% 65%;inset:auto 0 0}
+ .sk-home .sk-hero-wash{background:linear-gradient(180deg,#faf7ee 0%,#faf7ee 44%,#faf7eed9 51%,transparent 70%)}
+ .sk-hero-ribbons{opacity:.65}
+ .sk-home .sk-universe{height:235px}
+ .sk-home .sk-orb{width:min(11cqw,19cqh,60px)}
+ .sk-home .sk-orb-main{width:min(20cqw,34cqh,100px)}
+}
+
+/* Phase 4.5 polish: classroom light, dimensional app tiles and compact dashboard. */
+.sk-home .sk-hero-ribbons{animation:sk-ribbon-light 12s ease-in-out infinite alternate;transform-origin:70% 55%}
+@keyframes sk-ribbon-light{from{opacity:.78;transform:scale(1)}to{opacity:1;transform:scale(1.025)}}
+.sk-home .sk-orb-badge{animation:sk-tile-drift 7s ease-in-out infinite;transform-origin:center;backface-visibility:hidden}
+.sk-home .sk-orb:nth-of-type(3n) .sk-orb-badge{animation-delay:-2.3s}
+.sk-home .sk-orb:nth-of-type(3n + 1) .sk-orb-badge{animation-delay:-4.6s}
+@keyframes sk-tile-drift{0%,100%{transform:perspective(420px) rotateY(-7deg) rotateZ(-4deg)}50%{transform:perspective(420px) rotateY(8deg) rotateZ(3deg)}}
+.sk-home .sk-orb:hover .sk-orb-badge,.sk-home .sk-orb:focus-visible .sk-orb-badge{animation:none;transform:scale(1.08)}
+.sk-motion-paused .sk-hero-ribbons,.sk-motion-paused .sk-orb-badge{animation-play-state:paused!important}
+.sk-home .sk-cta-main{box-shadow:0 5px 14px #073a4c35,inset 0 1px 0 #ffffff55}
+.sk-home .sk-cta-light{background:linear-gradient(145deg,#fff,#f0f7f6)}
+.sk-home .sk-hero-photo{object-position:52% 68%}
+.sk-home .sk-category,.sk-home .sk-app-feature{border-color:#fff;box-shadow:0 3px 9px #20374d12}
+@media(min-width:900px) and (min-height:650px) and (max-height:760px){
+.sk-home .sk-home-main{grid-template-rows:minmax(0,1.22fr) minmax(0,.36fr) minmax(0,1.05fr);gap:7px;padding-bottom:5px}
+.sk-home .sk-hero-copy{padding-block:8px}
+.sk-home .sk-hero h1{font-size:clamp(27px,3.65vw,49px)}
+.sk-home .sk-panel{padding:6px;gap:5px}
+.sk-home .sk-thumbnail{min-height:42px}
+.sk-home .sk-app-feature{min-height:54px}
+.sk-home .sk-app-mini{min-height:37px}
+.sk-home .sk-app-mini .sk-logo{width:24px;height:24px}
+}
+@media(max-width:560px){.sk-home .sk-hero-photo{object-position:50% 65%}}
+@media(prefers-reduced-motion:reduce){.sk-home .sk-hero-ribbons,.sk-home .sk-orb-badge{animation:none!important}}
