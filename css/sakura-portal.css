@@ -223,3 +223,14 @@ html[lang=en] .sk-hero h1{font-family:Georgia,serif;font-size:clamp(27px,3.6vw,5
 }
 @media(max-width:560px){.sk-home .sk-hero-photo{object-position:50% 65%}}
 @media(prefers-reduced-motion:reduce){.sk-home .sk-hero-ribbons,.sk-home .sk-orb-badge{animation:none!important}}
+
+/* Integrated audit: keep English navigation within compact desktop widths.
+   The category cards and site search remain the full menu at tablet widths. */
+@media (min-width:1201px) and (max-width:1600px) {
+ html[lang=en] .sk-home .sk-header{padding-inline:clamp(12px,1.5vw,24px);gap:10px}
+ html[lang=en] .sk-home .sk-tagline{display:none}
+ html[lang=en] .sk-home .sk-brand strong{font-size:clamp(19px,1.6vw,23px)}
+ html[lang=en] .sk-home .sk-topnav{flex:1;min-width:0;gap:10px;font-size:clamp(10px,.9vw,12px);white-space:normal}
+ html[lang=en] .sk-home .sk-topnav a{white-space:normal;text-align:center;line-height:1.2}
+ html[lang=en] .sk-home .sk-controls{margin-left:0}
+}
