@@ -189,3 +189,11 @@
 @media(max-width:1100px){.portal-quicknav{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:767px){.portal-section-heading{align-items:flex-start;flex-direction:column}.portal-feature-grid,.portal-topic-links{grid-template-columns:1fr}.portal-feature-art{min-height:100px}.portal-quicknav{grid-template-columns:repeat(2,minmax(0,1fr))}.portal-author{grid-template-columns:1fr}.portal-author-mark{width:76px;height:76px;font-size:1.5rem}.portal-actions .portal-button{max-width:100%}.portal-feature-body{padding:1rem}.portal-quicknav>a{min-height:50px}.portal-section,.portal-app-section{scroll-margin-top:11rem}}
 @media(prefers-reduced-motion:reduce){.portal-renewal .animate-float,.portal-renewal .animate-aurora,.portal-renewal .bg-clip-text{animation:none!important}.portal-renewal .glass-card,.portal-feature,.portal-button{transition:none!important}.portal-renewal .glass-card:hover,.portal-feature:hover{transform:none}}
+
+/* Keep the full navigation reachable at tablet and smaller laptop widths. */
+@media(min-width:1024px) and (max-width:1279px){
+ .portal-renewal header>div>div>nav{display:none!important}
+ .portal-renewal header>nav{display:flex!important}
+}
+.portal-quicknav>a:focus-visible,.portal-topic-links>a:focus-visible,.portal-feature:focus-visible{outline-offset:2px}
+.portal-renewal .portal-app-section h3{overflow-wrap:anywhere}
