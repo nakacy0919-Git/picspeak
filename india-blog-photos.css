@@ -1,0 +1,17 @@
+/* Scoped editorial photo layouts for the India education features. */
+.india-article{width:min(calc(100% - 32px),1240px)!important;max-width:none!important}
+.india-article .article-body>div[id^="content-"]>p,.india-article .article-body>div[id^="content-"]>h3,.india-article .article-body>div[id^="content-"]>ul{max-width:78ch;margin-left:auto;margin-right:auto}
+.india-article .article-body>div[id^="content-"]>h3{display:block;margin-top:2.5rem}
+.india-photo-story{background:#f0f6f2;border:1px solid #d5e4dc;border-radius:22px;margin:2rem 0;padding:clamp(16px,3vw,32px);min-width:0}
+.india-photo-story .india-eyebrow{font-size:.78rem;letter-spacing:.13em;font-weight:800;color:#17614d;margin:0 0 .5rem}
+.india-photo-story h2{font-size:clamp(1.35rem,2.5vw,2rem);line-height:1.5;font-weight:900;color:#19372f;margin:0 0 .75rem}
+.india-photo-story>p{margin:0 0 1rem!important;color:#334e47;line-height:1.8}
+.india-photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,20px);margin:1.25rem 0}
+.india-photo-grid figure{margin:0;min-width:0;display:flex;flex-direction:column;background:white;border:1px solid #d9e5df;border-radius:12px;overflow:hidden}
+.india-photo-grid figure.india-wide{grid-column:1/-1}
+.india-photo-grid img{display:block;width:100%;height:auto;object-fit:contain;background:#e5eae6}
+.india-photo-grid figcaption{font-size:.88rem;line-height:1.6;color:#344b44;padding:12px 15px}
+.india-photo-story .india-credit{font-size:.8rem;color:#50645c;margin-bottom:0!important}
+.india-photo-story a{color:#17614d;font-weight:750;text-decoration:underline;text-underline-offset:3px}
+.ed-card .india-card-photo{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+@media(max-width:700px){.india-article{width:calc(100% - 22px)!important}.india-photo-story{padding:14px;border-radius:16px}.india-photo-grid{grid-template-columns:minmax(0,1fr)}.india-photo-grid figure.india-wide{grid-column:auto}.india-photo-grid figcaption{font-size:.8rem;padding:10px 12px}}
