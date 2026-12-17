@@ -4,3 +4,28 @@
 @media(max-width:700px){.pf-main{padding:12px}.pf-hero{grid-template-columns:1fr;border-radius:17px}.pf-hero-copy{padding:27px 20px}.pf-hero h1{font-size:44px}.pf-hero-photo{min-height:0;aspect-ratio:16/9}.pf-hero-photo img{object-position:center}.pf-tabs{position:relative;justify-content:flex-start;gap:6px;padding:12px 0}.pf-tabs a{font-size:12px;padding:7px 11px}.pf-facts{grid-template-columns:repeat(2,1fr);gap:8px}.pf-facts>div{padding:14px}.pf-timeline,.pf-two,.pf-feature{grid-template-columns:1fr}.pf-three{gap:8px}.pf-mini strong{font-size:12px;padding:8px}.pf-apps,.pf-publications,.pf-videos{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.pf-videos{padding:10px}.pf-video-group summary{font-size:16px;padding:12px}.pf-video strong{font-size:12px;padding:8px}.pf-apps a,.pf-publications a{padding:12px 28px 12px 12px}.pf-apps strong,.pf-publications strong{font-size:16px}.pf-contact .pf-btn{max-width:100%}.pf-feature>img{min-height:0;aspect-ratio:16/9}.pf-section{scroll-margin-top:15px}.pf-feature>div{padding:20px}}
 @media(max-width:350px){.pf-facts,.pf-apps,.pf-publications,.pf-videos,.pf-three{grid-template-columns:1fr}.pf-hero h1{font-size:37px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Illustrated career archive */
+.pf-timeline.pf-history{display:flex;flex-direction:column;gap:18px;position:relative}
+.pf-history .pf-era{display:grid;grid-template-columns:clamp(110px,15%,180px) minmax(0,1fr);align-items:start;gap:clamp(16px,3vw,38px);padding:clamp(18px,3vw,36px);border-radius:18px;box-shadow:0 7px 22px #152c360d}
+.pf-history .pf-era>time{font-size:clamp(23px,2.5vw,38px);line-height:1.22;letter-spacing:-.035em;padding:4px 0 10px;border-bottom:3px solid #c4dfda}
+.pf-era-content>h3{margin:0 0 8px;font-size:clamp(21px,2vw,29px);color:#153846}
+.pf-history-story{border-top:1px solid #dce5e0;padding-top:22px;margin-top:26px}
+.pf-history-story h4{font-size:clamp(18px,1.9vw,25px);line-height:1.45;margin:0 0 10px;color:#152f3b;font-weight:850}
+.pf-history-story>p{margin:0 0 16px;max-width:960px}
+.pf-history-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0;align-items:start}
+.pf-history-gallery.pf-gallery-single{grid-template-columns:minmax(0,680px)}
+.pf-history-gallery .pf-history-figure{padding:0;border:1px solid #d9e3de;border-radius:12px;background:#f6f9f7;overflow:hidden}
+.pf-history-figure img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:#e5ece9}
+.pf-history-figure.pf-portrait img{object-fit:contain;background:#e5ece9}
+.pf-history-figure.pf-press img{aspect-ratio:auto;max-height:290px;object-fit:contain;padding:8px}
+.pf-gallery-press{align-items:stretch}
+.pf-gallery-press .pf-press{display:flex;flex-direction:column;justify-content:space-between}
+.pf-history-figure figcaption{font-size:13px;line-height:1.55;color:#3f555c;font-weight:650;padding:11px 14px}
+.pf-history-insight{background:#e8f2ed;border-left:3px solid #367d73;padding:15px 18px;border-radius:0 10px 10px 0}
+.pf-history-insight strong{color:#1a5a54;display:block;font-size:14px;margin-bottom:5px}
+.pf-history-insight p{font-size:14px;line-height:1.8;margin:0}
+.pf-story-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.pf-story-link{display:inline-flex;align-items:center;min-height:44px;border:1px solid #b9d2cf;border-radius:8px;font-size:14px;font-weight:750;padding:9px 14px;color:#185864;background:#f6fbf9;line-height:1.4}
+.pf-story-link:hover,.pf-story-link:focus-visible{background:#d7eae6;color:#143d43}
+@media(max-width:900px){.pf-history .pf-era{grid-template-columns:100px minmax(0,1fr);gap:18px;padding:20px}}
+@media(max-width:700px){.pf-history .pf-era{grid-template-columns:1fr;gap:13px;padding:18px 14px}.pf-history .pf-era>time{width:fit-content;font-size:26px;border-bottom:2px solid #c4dfda;padding:0 0 5px}.pf-history-gallery{grid-template-columns:1fr;gap:12px}.pf-history-gallery.pf-gallery-single{grid-template-columns:1fr}.pf-history-figure img{aspect-ratio:auto;max-height:440px}.pf-history-figure.pf-portrait img{max-height:350px}.pf-history-insight{padding:12px 14px}.pf-story-link{font-size:13px}.pf-history-story{padding-top:18px;margin-top:20px}}
