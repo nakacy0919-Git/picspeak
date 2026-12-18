@@ -81,7 +81,7 @@ html.pf-viewer-open{overflow:hidden}
 .pf-main .pf-guest-layout .pf-history-gallery{grid-template-columns:minmax(0,1fr);margin:0}
 .pf-main .pf-guest-copy p{margin:0 0 14px}
 
-/* App shelf and publication gallery: real existing logos, actual covers and media. */
+/* App shelf and publication gallery: real existing logos, publication links and media. */
 .pf-app-shelf,.pf-publication-shelf{display:grid;gap:14px;margin:18px 0 26px}
 .pf-app-shelf{grid-template-columns:repeat(6,minmax(0,1fr))}
 .pf-app-card{display:flex;align-items:center;flex-direction:column;gap:8px;background:white;border:1px solid #dce5e1;border-radius:14px;padding:22px 10px 18px;text-align:center;color:#155866;box-shadow:0 4px 14px #203b4208}
@@ -145,3 +145,20 @@ html.pf-viewer-open{overflow:hidden}
 .pf-main .pf-guest-media .pf-history-figure img{aspect-ratio:16/9}
 .pf-main .pf-guest-media .pf-history-figure figcaption,.pf-main .pf-guest-media .pf-video strong{padding:12px;font-size:13px;line-height:1.55;flex:1;display:flex;align-items:center}
 @media(max-width:700px){.pf-main .pf-guest-media{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.pf-main .pf-guest-media .pf-history-figure figcaption,.pf-main .pf-guest-media .pf-video strong{font-size:11px;padding:8px}}
+
+/* Publication links use original subject symbols and type. */
+.pf-mark{background:#dff1ed;color:#165951;text-decoration:none}
+.pf-mark-pages{background:#e3edfb;color:#264f83}
+.pf-mark-pen{background:#fbefdb;color:#83471d}
+.pf-mark-globe{background:#eee9fa;color:#574388}
+.pf-mark>span{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-block:1px solid currentColor}
+.pf-mark svg{width:27%;max-width:44px;margin-bottom:4px}
+.pf-mark strong{font: bold clamp(16px,1.6vw,22px)/1.2 Georgia,serif}
+.pf-mark small{font:600 10px/1.5 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.pf-mark:hover strong,.pf-mark:focus-visible strong{text-decoration:underline;text-underline-offset:3px}
+.pf-mark:focus-visible{outline:3px solid currentColor;outline-offset:-4px}
+@media(max-width:365px){
+  .sk-header .sk-brand{min-width:0;flex:1 1 auto}
+  .sk-header .sk-brand strong{white-space:normal;line-height:1.08;font-size:15px;text-wrap:balance}
+  .sk-header .sk-controls{flex-shrink:0}
+}
