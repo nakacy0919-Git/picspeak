@@ -21,11 +21,11 @@
     cloneLanguageContent(card.querySelector('.tg-title'),title);
     cloneLanguageContent(card.querySelector('.tg-description'),description);
     appName.textContent=section.dataset.app;
-    dialog.style.setProperty('--tg-accent',section.dataset.app==='PicSpeak'?'#bd365f':'#126c99');
+    dialog.style.setProperty('--tg-accent',getComputedStyle(section).getPropertyValue('--tg-accent').trim() || '#183a5c');
     launch.href=section.dataset.launch;
     if(section.dataset.launch.startsWith('https:')){launch.target='_blank';launch.rel='noopener noreferrer'}else{launch.removeAttribute('target');launch.removeAttribute('rel')}
     prev.disabled=index===0;next.disabled=index===group.length-1;
-    count.textContent=(index+1)+' / '+group.length;
+    count.textContent=(index+1)+' / '+group.length; if(dialog.open) dialog.scrollTop=0;
   }
   document.querySelectorAll('.tg-feature-trigger').forEach(button=>button.addEventListener('click',()=>{
     const card=button.closest('.tg-feature');
