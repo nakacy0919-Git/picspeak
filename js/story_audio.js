@@ -6,13 +6,14 @@
 window.bestEnglishVoice = null;
 
 function loadBestVoice() {
+    if (!window.speechSynthesis) return;
     const voices = speechSynthesis.getVoices();
     if (voices.length === 0) return;
     window.bestEnglishVoice = voices.find(v => v.lang === 'en-US' && (v.name.includes('Google') || v.name.includes('Natural') || v.name.includes('Premium')))
                            || voices.find(v => v.lang === 'en-US' && v.name.includes('Siri'))
                            || voices.find(v => v.lang.startsWith('en'));
 }
-speechSynthesis.onvoiceschanged = loadBestVoice;
+if (window.speechSynthesis) speechSynthesis.onvoiceschanged = loadBestVoice;
 
 function playSyntheticSound(type) {
     if (!window.pssSettings || !window.pssSettings.effectsOn) return;
@@ -63,14 +64,14 @@ window.updateTTSButtonUI = function() {
     const btn = document.getElementById('btn-read-aloud');
     
     if (icon && btn && text) {
-        if (speechSynthesis.speaking && !speechSynthesis.paused) {
+        if (window.speechSynthesis?.speaking && !speechSynthesis.paused) {
             icon.textContent = '⏸'; 
             text.textContent = '一時停止';
             btn.classList.add('bg-indigo-200');
             btn.classList.remove('bg-indigo-50');
         } else {
             icon.textContent = '▶'; 
-            text.textContent = '本文を読み上げる';
+            text.textContent = 'お手本を聞く';
             btn.classList.remove('bg-indigo-200');
             btn.classList.add('bg-indigo-50');
         }
@@ -88,7 +89,7 @@ window.playCurrentTTS = function() {
 
     window.currentUtterance = new SpeechSynthesisUtterance(cleanText);
     window.currentUtterance.lang = 'en-US';
-    window.currentUtterance.rate = 0.75;
+    window.currentUtterance.rate = Number(document.getElementById('reading-rate').value);
     
     if (!window.bestEnglishVoice) loadBestVoice();
     if (window.bestEnglishVoice) {
@@ -103,6 +104,8 @@ window.playCurrentTTS = function() {
 document.addEventListener('DOMContentLoaded', () => {
     loadBestVoice();
     document.getElementById('btn-read-aloud')?.addEventListener('click', () => {
+        if (!window.speechSynthesis) return;
+        if (window.micState === 'listening') window.setMicState('paused');
         if (speechSynthesis.speaking) {
             speechSynthesis.paused ? speechSynthesis.resume() : speechSynthesis.pause();
         } else {

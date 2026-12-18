@@ -26,7 +26,7 @@ window.selectStoryMode = function(mode) {
     if(typeof resetSpeechSession==='function') resetSpeechSession();
     clearInterval(window.retellingTimer);
     window.setMicState('idle');
-    if (window.speechSynthesis) speechSynthesis.cancel();
+    window.speechSynthesis?.cancel();
     
     const nextBtn = document.getElementById('btn-next-retelling');
     if(nextBtn) nextBtn.classList.add('hidden');
@@ -125,11 +125,11 @@ document.addEventListener('click', (e) => {
     if (btnSupport) {
         window.isSupportMode = !window.isSupportMode;
         if (window.isSupportMode) {
-            btnSupport.innerHTML = '💡 サポートをOFFにする';
+            btnSupport.innerHTML = '語彙 ON';
             btnSupport.classList.remove('bg-gray-50', 'text-gray-700', 'border-gray-300');
             btnSupport.classList.add('bg-yellow-400', 'text-yellow-900', 'border-yellow-400', 'shadow-inner');
         } else {
-            btnSupport.innerHTML = '💡 サポートをONにする';
+            btnSupport.innerHTML = '語彙 OFF';
             btnSupport.classList.remove('bg-yellow-400', 'text-yellow-900', 'border-yellow-400', 'shadow-inner');
             btnSupport.classList.add('bg-gray-50', 'text-gray-700', 'border-gray-300');
             document.getElementById('word-support-popup')?.classList.add('hidden');
@@ -148,18 +148,20 @@ document.addEventListener('click', (e) => {
 
         // ★修正: 画面(Viewport)を基準にした絶対座標で配置（はみ出さない）
         const rect = targetWord.getBoundingClientRect();
-        const top = rect.top - 10; // 単語の少し上に配置
-        const left = rect.left + (rect.width / 2);
-        
-        popup.style.top = `${top}px`;
-        popup.style.left = `${left}px`;
         popup.classList.remove('hidden');
         popup.classList.add('flex');
+        popup.style.transform = 'none';
+        const left = rect.left + (rect.width - popup.offsetWidth) / 2;
+        const top = rect.top > popup.offsetHeight + 10 ? rect.top - popup.offsetHeight - 8 : rect.bottom + 8;
+        popup.style.left = Math.max(8, Math.min(left, innerWidth - popup.offsetWidth - 8)) + 'px';
+        popup.style.top = Math.max(8, Math.min(top, innerHeight - popup.offsetHeight - 8)) + 'px';
 
         const pronounceBtn = document.getElementById('btn-support-pronounce');
         if (pronounceBtn) {
             pronounceBtn.onclick = (event) => {
                 event.stopPropagation(); // 発音ボタンを押してもポップアップが閉じないようにする
+                if (!window.speechSynthesis) return;
+                if (window.micState === "listening") window.setMicState("paused");
                 speechSynthesis.cancel();
                 const u = new SpeechSynthesisUtterance(targetWord.textContent);
                 u.lang = 'en-US';
@@ -183,10 +185,19 @@ window.loadReadingScene = function(index) {
     const levelData = scene.levels ? scene.levels[level] : scene; 
     
     window.setMicState('idle');
-    speechSynthesis.cancel();
+    window.speechSynthesis?.cancel();
     if(typeof updateTTSButtonUI === 'function') updateTTSButtonUI();
     window.perfectedSentences.clear();
+    window.storyState.readingTranscripts[index] = '';
     
+    const story = window.storyState.currentStory;
+    document.getElementById('reading-title').textContent = 'Step 2　音読練習 · ' + story.titleJa;
+    document.getElementById('reading-prev').disabled = index === 0;
+    const progress = document.getElementById('reading-progress');
+    progress.max = story.scenes.length;
+    progress.value = index + 1;
+    document.getElementById('reading-copy').scrollTop = 0;
+    document.getElementById('pane-text').scrollTop = 0;
     const sceneBadge = document.getElementById('reading-scene-badge');
     if (sceneBadge) {
         sceneBadge.innerHTML = `Scene <span class="text-2xl text-blue-600 mx-1">${index + 1}</span> / ${window.storyState.currentStory.scenes.length} <span class="text-xs md:text-sm ml-3 px-3 py-1 bg-blue-100 rounded-lg text-blue-600 align-middle shadow-sm border border-blue-200">${window.levelMap[level]}</span>`;
@@ -195,7 +206,7 @@ window.loadReadingScene = function(index) {
     window.isSupportMode = false;
     const btnSupport = document.getElementById('btn-toggle-support');
     if (btnSupport) {
-        btnSupport.innerHTML = '💡 サポートをONにする';
+        btnSupport.innerHTML = '語彙 OFF';
         btnSupport.classList.remove('bg-yellow-400', 'text-yellow-900', 'shadow-inner');
         btnSupport.classList.add('bg-gray-50', 'text-gray-700', 'border-gray-300');
     }
@@ -226,7 +237,7 @@ window.loadReadingScene = function(index) {
     const imgEl = document.getElementById('reading-image');
     if (imgEl) {
         imgEl.src = window.picSpeakMediaUrl(scene.imageSrc);
-        imgEl.onerror = () => { imgEl.src = 'assets/images/icon.png'; };
+        imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = 'assets/images/icon.png'; };
     }
     
     const btnNext = document.getElementById('btn-next-scene');
@@ -237,7 +248,7 @@ window.loadReadingScene = function(index) {
             btnNext.classList.replace('hover:bg-blue-500', 'hover:bg-pink-400');
             btnNext.classList.replace('shadow-blue-200', 'shadow-pink-200');
         } else {
-            btnNext.innerHTML = 'NEXT ➔';
+            btnNext.innerHTML = '次のシーンへ ▶';
             btnNext.classList.replace('bg-pink-500', 'bg-blue-600');
             btnNext.classList.replace('hover:bg-pink-400', 'hover:bg-blue-500');
             btnNext.classList.replace('shadow-pink-200', 'shadow-blue-200');
@@ -245,9 +256,13 @@ window.loadReadingScene = function(index) {
     }
 };
 
+document.getElementById('reading-prev').addEventListener('click', () => {
+    if (window.storyState.currentSceneIndex > 0) window.loadReadingScene(--window.storyState.currentSceneIndex);
+});
+
 document.getElementById('btn-next-scene')?.addEventListener('click', () => {
     window.setMicState('idle');
-    speechSynthesis.cancel();
+    window.speechSynthesis?.cancel();
     if (window.storyState.currentSceneIndex < window.storyState.currentStory.scenes.length - 1) {
         window.storyState.currentSceneIndex++;
         window.loadReadingScene(window.storyState.currentSceneIndex);
@@ -282,7 +297,7 @@ window.setMicState = function(state) {
 };
 
 document.getElementById('btn-start-reading')?.addEventListener('click', () => {
-    speechSynthesis.cancel(); 
+    window.speechSynthesis?.cancel();
     if(typeof updateTTSButtonUI === 'function') updateTTSButtonUI();
     if (window.micState === 'idle' || window.micState === 'paused') window.setMicState('listening');
     else window.setMicState('paused');
@@ -320,7 +335,7 @@ window.loadRetellingScene = function(index) {
         overlay.classList.remove('hidden');
         const box = document.getElementById('retelling-transcript-box');
         if(box) box.textContent = "Press START to begin...";
-        window.perfectedSentences.clear(); 
+        window.perfectedSentences.clear();
     }
 };
 

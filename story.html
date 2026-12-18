@@ -29,7 +29,7 @@
         }
         .animate-scene-change { animation: sceneSlideIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
     </style>
-<link rel="stylesheet" href="css/story-theater.css?v=2">
+<link rel="stylesheet" href="css/story-theater.css?v=20261218-cinema-1">
 </head>
 <body class="bg-gray-100 text-gray-800 h-[100dvh] flex flex-col overflow-hidden relative">
 
@@ -56,55 +56,89 @@
             <div id="story-grid" class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 pb-20"></div>
         </div>
 
-        <section id="view-theater" class="hidden theater-view" aria-label="Story Theater">
-  <div class="theater-top"><div><small>STORY THEATER · STEP 1</small><h2 id="theater-title"></h2></div><div class="theater-top-actions"><span id="theater-progress"></span><button id="theater-full" type="button">⛶ 全画面</button><button id="theater-exit" type="button">✕ 一覧へ</button></div></div>
-  <div class="theater-layout">
-    <div class="theater-stage"><div class="theater-screen"><img id="theater-img" alt=""><div id="theater-caption" class="theater-caption" aria-live="polite"></div><span id="theater-page" class="theater-page"></span></div></div>
-    <aside class="theater-sidebar"><div class="theater-tabs" role="group" aria-label="学習サポート"><button data-theater-tab="text" aria-pressed="true">本文</button><button data-theater-tab="vocab" aria-pressed="false">語彙</button><button data-theater-tab="points" aria-pressed="false">要点</button></div><div id="theater-support" class="theater-support"></div></aside>
-  </div>
-  <div class="theater-controls"><button id="theater-prev">◀ 前へ</button><button id="theater-play" class="theater-gold">▶ 再生</button><button id="theater-replay">↻ 最初から</button><button id="theater-next">次へ ▶</button><button id="theater-auto" aria-pressed="false">自動再生 OFF</button><button id="theater-ja" aria-pressed="false">和訳 OFF</button><button id="theater-panel" aria-pressed="true">サポート ON</button><label class="theater-speed">速度 <select id="theater-rate"><option value=".65">0.65×</option><option value=".85" selected>0.85×</option><option value="1">1.0×</option><option value="1.15">1.15×</option></select></label><button id="theater-reading" class="theater-green">音読練習へ ▶</button></div>
-  <div id="theater-strip" class="theater-strip" aria-label="シーン一覧"></div><div id="theater-status" role="status" class="theater-status"></div>
-</section>
+        <section id="view-theater" class="hidden theater-view flex-col panel-off" aria-label="Story Theater">
+            <div class="theater-top">
+                <div class="theater-heading">
+                    <small>STORY THEATER <span>·</span> <span id="theater-title"></span></small>
+                    <h2>Step 1　本文を読む・聞く</h2>
+                </div>
+                <div class="theater-top-actions">
+                    <span id="theater-progress"></span>
+                    <button id="theater-full" type="button" aria-label="全画面" title="全画面" aria-pressed="false">⛶</button>
+                    <button id="theater-exit" type="button" aria-label="ストーリー一覧へ戻る" title="一覧へ戻る">✕</button>
+                </div>
+                <progress id="theater-track" aria-label="上映の進み具合" value="0" max="1"></progress>
+            </div>
+            <div class="theater-layout">
+                <div class="theater-stage">
+                    <div class="theater-screen">
+                        <img id="theater-img" alt="">
+                        <div id="theater-caption" class="theater-caption" aria-live="polite"></div>
+                        <span id="theater-page" class="theater-page"></span>
+                    </div>
+                </div>
+                <aside class="theater-sidebar" id="theater-sidebar">
+                    <div class="theater-tabs" role="group" aria-label="学習サポート">
+                        <button data-theater-tab="text" aria-pressed="true">本文</button>
+                        <button data-theater-tab="vocab" aria-pressed="false">語彙</button>
+                        <button data-theater-tab="points" aria-pressed="false">要点</button>
+                    </div>
+                    <div id="theater-support" class="theater-support"></div>
+                    <div id="theater-strip" class="theater-strip" aria-label="シーン一覧"></div>
+                </aside>
+            </div>
+            <div id="theater-status" role="status" class="theater-status"></div>
+            <div class="theater-controls">
+                <button id="theater-prev" aria-label="前へ" title="前へ">◀</button>
+                <button id="theater-next" aria-label="次へ" title="次へ">▶</button>
+                <button id="theater-play" class="theater-gold">▶ 再生</button>
+                <button id="theater-replay" title="このシーンの最初から再生">↻ このシーン</button>
+                <button id="theater-auto" aria-pressed="false">自動再生 OFF</button>
+                <button id="theater-ja" aria-pressed="false">和訳 OFF</button>
+                <button id="theater-panel" aria-controls="theater-sidebar" aria-pressed="false">サポート OFF</button>
+                <select id="theater-rate" aria-label="再生速度"><option value=".65">0.65×</option><option value=".85" selected>0.85×</option><option value="1">1.0×</option><option value="1.15">1.15×</option></select>
+                <button id="theater-reading" class="theater-green">音読練習へ ▶</button>
+            </div>
+        </section>
         <div id="view-reading" class="hidden flex-col h-full w-full relative">
-            <div class="flex flex-col md:flex-row flex-1 overflow-hidden min-h-0 p-1 md:p-3 gap-1 md:gap-3" id="reading-panes-container">
-                
+            <div class="reading-top">
+                <button id="reading-back-theater">◀ Theater</button>
+                <strong id="reading-title"></strong>
+                <button id="reading-exit">✕ 一覧へ</button>
+            </div>
+            <div class="reading-position"><div id="reading-scene-badge"></div><progress id="reading-progress" aria-label="音読の進み具合" value="0" max="1"></progress></div>
+            <div id="right-container">
+                <div id="reading-panes-container">
                 <div id="pane-image" class="flex flex-col relative shrink-0 bg-white rounded-2xl md:rounded-3xl shadow-sm border border-gray-200 overflow-hidden min-h-0" style="flex-basis: 35%;">
-                    <div id="reading-scene-badge" class="absolute top-2 left-2 md:top-4 md:left-4 z-10 bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-xl shadow-sm font-black text-blue-600 text-sm md:text-base border border-white/50"></div>
-                    <img id="reading-image" src="" class="w-full h-full object-contain bg-gray-50 p-2">
+                    <img id="reading-image" alt="音読する場面" class="w-full h-full object-contain bg-gray-50 p-2">
                 </div>
                 
                 <div id="resizer-1" class="flex justify-center items-center shrink-0 cursor-row-resize md:cursor-col-resize group w-full h-3 md:w-3 md:h-full z-10">
                     <div class="w-12 h-1 md:w-1.5 md:h-12 bg-gray-300 rounded-full group-hover:bg-blue-400 transition-colors"></div>
                 </div>
-
-                <div id="right-container" class="flex flex-col flex-1 overflow-hidden min-h-0 shrink-0 gap-1 md:gap-3">
-                    <div id="pane-text" class="flex flex-col bg-white p-3 md:p-5 shrink-0 rounded-2xl md:rounded-3xl shadow-sm border border-gray-200 relative min-h-0" style="flex-basis: 45%;">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 shrink-0 border-b border-gray-100 pb-3">
+                    <div id="pane-text" class="flex flex-col bg-white p-3 md:p-5 shrink-0 rounded-2xl md:rounded-3xl shadow-sm border border-gray-200 relative min-h-0">
+                        <div class="reading-tools flex flex-wrap items-center justify-between gap-2 mb-3 shrink-0 border-b border-gray-100 pb-3">
                             <div class="flex gap-2">
                                 <button id="btn-read-aloud" class="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-sm flex items-center gap-1 transition-colors border border-indigo-100">
-                                    <span id="tts-icon">▶</span> <span id="tts-text">本文を読み上げる</span>
+                                    <span id="tts-icon">▶</span> <span id="tts-text">お手本を聞く</span>
                                 </button>
                                 <button id="btn-toggle-ja" class="px-3 py-1.5 rounded-lg border border-gray-200 bg-white hover:bg-gray-50 text-gray-600 text-sm font-bold transition-colors">
                                     🇯🇵 訳を表示
                                 </button>
                                 <button id="btn-toggle-support" class="px-3 py-1.5 rounded-lg border border-gray-300 bg-gray-50 hover:bg-gray-100 text-gray-700 text-sm font-bold transition-colors flex items-center gap-1 shadow-sm">
-                                    💡 サポートをONにする
+                                    語彙 OFF
                                 </button>
                             </div>
+                            <select id="reading-rate" aria-label="音読のお手本の再生速度"><option value=".65">0.65×</option><option value=".75" selected>0.75×</option><option value=".85">0.85×</option><option value="1">1.0×</option><option value="1.15">1.15×</option></select>
                             <div class="flex items-center gap-1 bg-gray-50 px-2 py-1 rounded-full border border-gray-200">
                                 <span class="text-[10px] text-gray-500">A</span>
-                                <input type="range" id="font-slider-en" min="14" max="40" value="20" class="w-16 md:w-20 accent-blue-500">
+                                <input type="range" id="font-slider-en" aria-label="英文の文字サイズ" min="14" max="40" value="28" class="w-16 md:w-20 accent-blue-500">
                                 <span class="text-sm text-gray-600">A</span>
                             </div>
                         </div>
 
-                        <div class="flex-1 overflow-y-auto min-h-0 pr-1 relative">
-                            <div class="flex items-center gap-2 mb-2">
-                                <span class="w-2.5 h-2.5 rounded-full bg-indigo-500 inline-block shadow-sm"></span>
-                                <span class="text-sm font-black text-indigo-500 uppercase tracking-widest">Passage</span>
-                            </div>
-                            
-                            <div id="reading-text-content" class="font-medium leading-relaxed text-gray-800 transition-all" style="font-size: 20px;"></div>
+                        <div id="reading-copy" class="flex-1 overflow-y-auto min-h-0 pr-1 relative">
+                            <div id="reading-text-content" class="font-medium leading-relaxed text-gray-800 transition-all" style="font-size: 28px;"></div>
                             
                             <div id="ja-container" class="hidden mt-6 pt-4 border-t border-dashed border-gray-300">
                                 <div class="flex justify-between items-center mb-2">
@@ -114,7 +148,7 @@
                                     </div>
                                     <div class="flex items-center gap-1 bg-pink-50 px-2 py-0.5 rounded-full border border-pink-100">
                                         <span class="text-[10px] text-pink-500">A</span>
-                                        <input type="range" id="font-slider-ja" min="12" max="30" value="14" class="w-16 accent-pink-500">
+                                        <input type="range" id="font-slider-ja" aria-label="和訳の文字サイズ" min="12" max="30" value="14" class="w-16 accent-pink-500">
                                         <span class="text-sm text-pink-600">A</span>
                                     </div>
                                 </div>
@@ -123,6 +157,7 @@
                         </div>
                     </div>
 
+                </div>
                     <div id="resizer-2" class="h-3 w-full cursor-row-resize flex justify-center items-center shrink-0 group z-10">
                         <div class="w-12 h-1 bg-gray-300 rounded-full group-hover:bg-blue-400 transition-colors"></div>
                     </div>
@@ -136,7 +171,7 @@
                             <div class="flex items-center gap-3">
                                 <div class="flex items-center gap-1 bg-gray-50 px-2 py-1 rounded-full border border-gray-200">
                                     <span class="text-[10px] text-gray-500">A</span>
-                                    <input type="range" id="font-slider-transcript" min="14" max="40" value="18" class="w-16 md:w-20 accent-blue-500">
+                                    <input type="range" id="font-slider-transcript" aria-label="認識結果の文字サイズ" min="14" max="40" value="18" class="w-16 md:w-20 accent-blue-500">
                                     <span class="text-sm text-gray-600">A</span>
                                 </div>
                                 <div class="flex flex-col items-end">
@@ -149,10 +184,9 @@
                             下の「START」ボタンを押して、英語を読んでみましょう！
                         </div>
                     </div>
-                </div>
             </div>
-
-            <div class="p-3 md:p-4 bg-white border-t border-gray-200 flex justify-center shrink-0 z-10 shadow-[0_-10px_15px_-3px_rgba(0,0,0,0.05)]"><button id="reading-back-theater" class="px-3 py-2 rounded-xl font-bold text-gray-600">◀ Theater</button>
+            <div class="reading-controls">
+                <button id="reading-prev" class="rounded-xl font-bold">◀ 前へ</button>
                 <div class="flex gap-3 w-full max-w-2xl">
                     <button id="btn-start-reading" class="flex-1 px-4 py-3 md:py-4 rounded-2xl bg-red-500 hover:bg-red-400 text-white font-black text-lg md:text-xl shadow-md transition-all active:scale-95 flex justify-center items-center gap-2">
                         🎤 START
@@ -286,13 +320,13 @@
     <script src="js/public-media.js?v=20261215"></script>
     <script src="js/public-lesson-cache.js?v=20261215-overload-v1"></script>
     <script src="js/speech.js"></script>
-    <script src="js/story_ui.js"></script>
-    <script src="js/story_audio.js"></script>
-    <script src="js/story_game.js?v=20261215-public-media"></script>
+    <script src="js/story_ui.js?v=20261218-cinema-1"></script>
+    <script src="js/story_audio.js?v=20261218-cinema-1"></script>
+    <script src="js/story_game.js?v=20261218-cinema-1"></script>
     <script src="js/scoring.js"></script>
     <script src="js/story_scoring.js"></script> 
     <script src="js/story_main.js?v=20261215-idb-v1"></script>
-<script src="js/story_theater.js?v=20261215-public-media"></script>
+<script src="js/story_theater.js?v=20261218-cinema-1"></script>
 <script defer src="bridge/copeak-lms-bridge.js?v=20261215-pages-route"></script>
 </body>
 </html>

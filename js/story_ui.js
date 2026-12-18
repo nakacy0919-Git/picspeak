@@ -53,21 +53,21 @@ function initResizers() {
     const container = document.getElementById('reading-panes-container');
     const rightContainer = document.getElementById('right-container');
     const paneImage = document.getElementById('pane-image');
-    const paneText = document.getElementById('pane-text');
+    const horizontal = () => getComputedStyle(container).flexDirection === "row";
     const resizer1 = document.getElementById('resizer-1');
     const resizer2 = document.getElementById('resizer-2');
-    if (!container || !rightContainer || !paneImage || !paneText || !resizer1 || !resizer2) return;
+    if (!container || !rightContainer || !paneImage || !resizer1 || !resizer2) return;
 
-    const savedSizes = JSON.parse(localStorage.getItem('pss-pane-sizes-v4')) || { imgP: 35, textP: 45 };
+    const savedSizes = JSON.parse(localStorage.getItem('pss-pane-sizes-v5')) || { imgP: 35, textP: 72 };
     paneImage.style.flexBasis = `${savedSizes.imgP}%`;
-    paneText.style.flexBasis = `${savedSizes.textP}%`;
+    container.style.flexBasis = `${savedSizes.textP}%`;
 
     let isResizing = false; let currentResizer = null; let startPos = 0; let startBasisPrev = 0;
 
     const onStart = (e, resizer) => {
         isResizing = true; currentResizer = resizer;
         const isTouch = e.type.includes('touch');
-        const isPC = window.innerWidth >= 768; 
+        const isPC = horizontal();
         
         if (resizer.id === 'resizer-1') {
             if (isPC) {
@@ -81,7 +81,7 @@ function initResizers() {
             }
         } else {
             startPos = isTouch ? e.touches[0].clientY : e.clientY;
-            startBasisPrev = (paneText.getBoundingClientRect().height / rightContainer.getBoundingClientRect().height) * 100;
+            startBasisPrev = (container.getBoundingClientRect().height / rightContainer.getBoundingClientRect().height) * 100;
             document.body.style.cursor = 'row-resize';
         }
         e.preventDefault(); 
@@ -94,28 +94,28 @@ function initResizers() {
 
     const onMove = (e) => {
         if (!isResizing || !currentResizer) return;
-        const isPC = window.innerWidth >= 768; const isTouch = e.type.includes('touch');
+        const isPC = horizontal(); const isTouch = e.type.includes('touch');
         if (currentResizer.id === 'resizer-1') {
             const currentPos = isPC ? (isTouch ? e.touches[0].clientX : e.clientX) : (isTouch ? e.touches[0].clientY : e.clientY);
             const delta = currentPos - startPos;
             const containerSize = isPC ? container.getBoundingClientRect().width : container.getBoundingClientRect().height;
             const newBasis = startBasisPrev + (delta / containerSize) * 100;
-            if (newBasis > 10 && newBasis < 85) paneImage.style.flexBasis = `${newBasis}%`;
+            if (newBasis > 15 && newBasis < (isPC ? 55 : 40)) paneImage.style.flexBasis = `${newBasis}%`;
         } else {
             const currentY = isTouch ? e.touches[0].clientY : e.clientY;
             const deltaY = currentY - startPos;
             const newBasis = startBasisPrev + (deltaY / rightContainer.getBoundingClientRect().height) * 100;
-            if (newBasis > 15 && newBasis < 85) paneText.style.flexBasis = `${newBasis}%`;
+            if (newBasis > 15 && newBasis < 85) container.style.flexBasis = `${newBasis}%`;
         }
     };
 
     const onEnd = () => {
         if (isResizing) {
             isResizing = false; document.body.style.cursor = 'default';
-            const isPC = window.innerWidth >= 768;
+            const isPC = horizontal();
             const imgP = isPC ? (paneImage.getBoundingClientRect().width / container.getBoundingClientRect().width) * 100 : (paneImage.getBoundingClientRect().height / container.getBoundingClientRect().height) * 100;
-            const textP = (paneText.getBoundingClientRect().height / rightContainer.getBoundingClientRect().height) * 100;
-            localStorage.setItem('pss-pane-sizes-v4', JSON.stringify({ imgP, textP }));
+            const textP = (container.getBoundingClientRect().height / rightContainer.getBoundingClientRect().height) * 100;
+            localStorage.setItem('pss-pane-sizes-v5', JSON.stringify({ imgP, textP }));
         }
     };
 

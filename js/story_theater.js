@@ -16,24 +16,71 @@ function stop(){generation++;playing=false;if(window.speechSynthesis)speechSynth
 function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
 function setPressed(id,value,label){const n=$(id);n.setAttribute('aria-pressed',String(value));n.textContent=label+' '+(value?'ON':'OFF')}
 function strip(id,active,interactive){const root=$(id);root.replaceChildren();state().currentStory.scenes.forEach((s,i)=>{const n=el(interactive?'button':'div',undefined,'scene-thumb'+(i===active?' active':''));const image=el('img');image.src=window.picSpeakMediaUrl(s.imageSrc);image.alt='Scene '+(i+1);n.append(image,el('span','Scene '+(i+1)));if(interactive){n.type='button';n.setAttribute('aria-current',i===active?'step':'false');n.addEventListener('click',()=>{stop();load(i);if(auto)play()})}root.append(n)})}
-function support(){const root=$('theater-support'),d=data();root.replaceChildren();document.querySelectorAll('[data-theater-tab]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.theaterTab===tab)));
- if(tab==='text'){root.append(el('p',clean(d.readingText)));if(ja&&d.readingJa)root.append(el('p',d.readingJa,'ja'));}
+function support(){const root=$('theater-support'),d=data();root.replaceChildren();root.scrollTop=0;document.querySelectorAll('[data-theater-tab]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.theaterTab===tab)));
+ if(tab==='text'){root.append(el('p',clean(d.readingText)));if(ja&&d.readingJa)root.prepend(el('p',d.readingJa,'ja'));}
  else if(tab==='vocab'){for(const v of d.vocabulary||[]){const b=el('button',undefined,'vocab-item');b.type='button';b.append(el('b','🔊 '+v.word),el('span',v.meaning));b.addEventListener('click',()=>{stop();if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(v.word);u.lang='en-US';u.rate=Number($('theater-rate').value);if(window.bestEnglishVoice)u.voice=window.bestEnglishVoice;speechSynthesis.speak(u)});root.append(b)}if(!root.childElementCount)root.append(el('p','語彙データはありません。'));}
  else {for(const t of d.targets||[]){root.append(el('p',t.category+'：'+t.text));}if(!root.childElementCount)root.append(el('p','要点データはありません。'));}
 }
-function render(){const n=state().currentStory.scenes.length;$('theater-progress').textContent='Scene '+(scene+1)+' / '+n;$('theater-page').textContent=(page+1)+' / '+parts.length;$('theater-caption').textContent=parts[page];$('theater-prev').disabled=scene===0&&page===0;$('theater-next').disabled=scene===n-1&&page===parts.length-1;$('theater-status').textContent='';}
+function render(){
+  const n=state().currentStory.scenes.length;
+  $('theater-track').max=n;
+  $('theater-track').value=scene+(page+1)/parts.length;
+  $('theater-page').hidden=parts.length===1;
+  $('theater-caption').scrollTop=0;
+  $('theater-progress').textContent='Scene '+(scene+1)+' / '+n;$('theater-page').textContent=(page+1)+' / '+parts.length;$('theater-caption').textContent=parts[page];$('theater-prev').disabled=scene===0&&page===0;$('theater-next').disabled=scene===n-1&&page===parts.length-1;$('theater-status').textContent='';}
 function load(i,p=0){scene=i;state().currentSceneIndex=i;parts=splitText(clean(data().readingText));page=Math.min(p,parts.length-1);$('theater-img').src=window.picSpeakMediaUrl(state().currentStory.scenes[i].imageSrc);$('theater-img').alt=state().currentStory.titleJa+' Scene '+(i+1);strip('theater-strip',scene,true);support();render()}
 function move(dir){const next=page+dir;if(next>=0&&next<parts.length){page=next;render();return true}const i=scene+dir;if(i<0||i>=state().currentStory.scenes.length)return false;load(i);if(dir<0){page=parts.length-1;render()}return true}
-function play(){stop();if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){$('theater-status').textContent='音声読み上げ非対応です。本文は読めます。';return}const token=generation;const u=new SpeechSynthesisUtterance(parts[page]);u.lang='en-US';u.rate=Number($('theater-rate').value);if(window.bestEnglishVoice)u.voice=window.bestEnglishVoice;playing=true;$('theater-play').textContent='■ 停止';u.onend=()=>{if(token!==generation)return;playing=false;$('theater-play').textContent='▶ 再生';if(auto&&move(1))play();else if(auto){$('theater-status').textContent='上映終了！ 音読練習へ進みましょう。';}};u.onerror=e=>{if(token!==generation)return;playing=false;$('theater-play').textContent='▶ 再生';$('theater-status').textContent='読み上げを再度お試しください。'};speechSynthesis.speak(u)}
-window.openStoryTheater=()=>{stop();tab='text';ja=false;auto=false;setPressed('theater-ja',false,'和訳');setPressed('theater-auto',false,'自動再生');$('theater-title').textContent=state().currentStory.titleJa+' · '+window.levelMap[state().selectedLevel];showStoryView($('view-theater'));load(0)};
-function leave(){stop();window.retellAttempt=(window.retellAttempt||0)+1;window.retellAdvancing=false;clearInterval(window.retellingTimer);if(typeof resetSpeechSession==='function')resetSpeechSession();window.setMicState('idle');state().phase='select';showStoryView($('view-select'))}
-$('theater-exit').onclick=leave;$('theater-play').onclick=()=>playing?stop():play();$('theater-replay').onclick=()=>{stop();load(scene);play()};$('theater-prev').onclick=()=>{stop();if(move(-1)&&auto)play()};$('theater-next').onclick=()=>{stop();if(move(1)&&auto)play()};
-$('theater-auto').onclick=()=>{auto=!auto;setPressed('theater-auto',auto,'自動再生');if(auto&&!playing)play()};
-$('theater-ja').onclick=()=>{ja=!ja;setPressed('theater-ja',ja,'和訳');if(ja)tab='text';support();if(ja){$('view-theater').classList.remove('panel-off');setPressed('theater-panel',true,'サポート')}};
-$('theater-panel').onclick=()=>{const show=$('view-theater').classList.toggle('panel-off')===false;setPressed('theater-panel',show,'サポート')};
-$('theater-reading').onclick=()=>{stop();window.selectStoryMode('reading')};
-$('theater-full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else $('theater-status').textContent='ブラウザの全画面表示をご利用ください。'}catch(e){$('theater-status').textContent='全画面表示に対応していません。'}};
-document.querySelectorAll('[data-theater-tab]').forEach(n=>n.onclick=()=>{tab=n.dataset.theaterTab;support()});
+function play(){stop();if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){$('theater-status').textContent='音声読み上げ非対応です。本文は読めます。';return}const token=generation;const u=new SpeechSynthesisUtterance(parts[page]);u.lang='en-US';u.rate=Number($('theater-rate').value);if(window.bestEnglishVoice)u.voice=window.bestEnglishVoice;playing=true;$('theater-play').textContent='■ 停止';u.onend=()=>{if(token!==generation)return;playing=false;$('theater-play').textContent='▶ 再生';if(auto&&move(1))play();else if(auto){auto=false;setPressed('theater-auto',false,'自動再生');$('theater-status').textContent='上映終了！ 音読練習へ進みましょう。';}};u.onerror=e=>{if(token!==generation)return;playing=false;$('theater-play').textContent='▶ 再生';$('theater-status').textContent='読み上げを再度お試しください。'};speechSynthesis.speak(u)}
+function showPanel(show){
+  $('view-theater').classList.toggle('panel-off',!show);
+  setPressed('theater-panel',show,'サポート');
+  if(!show && ja){ja=false;setPressed('theater-ja',false,'和訳');support()}
+}
+window.openStoryTheater=()=>{
+  stop();tab='text';ja=false;auto=false;
+  showPanel(false);
+  setPressed('theater-ja',false,'和訳');
+  setPressed('theater-auto',false,'自動再生');
+  $('theater-title').textContent=state().currentStory.titleJa+' · '+window.levelMap[state().selectedLevel];
+  showStoryView($('view-theater'));
+  load(0);
+};
+function leave(){stop();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});window.retellAttempt=(window.retellAttempt||0)+1;window.retellAdvancing=false;clearInterval(window.retellingTimer);if(typeof resetSpeechSession==='function')resetSpeechSession();window.setMicState('idle');state().phase='select';showStoryView($('view-select'))}
+$('theater-exit').onclick=leave;$('theater-play').onclick=()=>{
+  if(!playing){play();return}
+  stop();auto=false;setPressed('theater-auto',false,'自動再生');
+};$('theater-replay').onclick=()=>{stop();load(scene);play()};$('theater-prev').onclick=()=>{stop();if(move(-1)&&auto)play()};$('theater-next').onclick=()=>{stop();if(move(1)&&auto)play()};
+$('theater-auto').onclick=()=>{auto=!auto;setPressed('theater-auto',auto,'自動再生');if(auto&&!playing)play();else if(!auto)stop()};
+$('theater-ja').onclick=()=>{
+  ja=!ja;
+  setPressed('theater-ja',ja,'和訳');
+  if(ja){tab='text';showPanel(true)}
+  support();
+};
+$('theater-panel').onclick=()=>showPanel($('view-theater').classList.contains('panel-off'));
+$('theater-reading').onclick=()=>{
+  stop();
+  $('reading-rate').value=$('theater-rate').value;
+  window.selectStoryMode('reading');
+};
+$('reading-exit').onclick=leave;
+document.addEventListener('fullscreenchange',()=>{
+  const active=!!document.fullscreenElement;
+  $('theater-full').setAttribute('aria-pressed',String(active));
+  $('theater-full').title=active?'全画面を解除':'全画面';
+});
+$('theater-full').onclick=async()=>{
+  try {
+    if(document.fullscreenElement)await document.exitFullscreen();
+    else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();
+    else $('theater-status').textContent='ブラウザの全画面表示をご利用ください。';
+  } catch { $('theater-status').textContent='全画面表示に対応していません。' }
+};
+document.querySelectorAll('[data-theater-tab]').forEach(n=>n.onclick=()=>{
+  tab=n.dataset.theaterTab;
+  if(tab!=='text'){ja=false;setPressed('theater-ja',false,'和訳')}
+  support();
+});
 function retellSupport(i){const root=$('retell-support');root.replaceChildren();root.hidden=!hints;if(!hints)return;const d=data(i);root.append(el('h4','Speaking Support'),el('p','First, … / Then, … / After that, … / Finally, …','cue'));for(const t of d.targets||[]){root.append(el('p',t.text));if(t.keywords?.length)root.append(el('p',t.keywords.slice(0,4).join(' · '),'cue'))}}
 $('reading-back-theater').onclick=()=>window.selectStoryMode('theater');
 const original=window.loadRetellingScene;
