@@ -51,11 +51,12 @@ function normalizeJapanese(str) {
     return res;
 }
 
-const STOP_WORDS = new Set([
-    'a', 'an', 'the', 'is', 'are', 'am', 'was', 'were', 
-    'in', 'on', 'at', 'to', 'of', 'and', 'it', 'he', 'she', 'they', 
-    'with', 'for', 'there', 'some'
-]);
+// HTML templates must never interpolate unchecked recognition or stored data.
+function pfEscape(value) {
+    return String(value ?? '').replace(/[&<>"']/g, ch => ({
+        '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+    }[ch]));
+}
 
 function getFlagHtml(cc, classes = "w-5 h-auto inline-block rounded-sm shadow-sm") {
     if (!cc || cc === "un") return "🌍"; 
@@ -127,201 +128,261 @@ function playPfSound(type) {
     }
 }
 
+function getPfTargets(card, lang) {
+    const values = card?.targets?.[lang] ?? (lang === 'en-US' ? card?.level1?.words : []);
+    return Array.isArray(values) ? values.map(w => typeof w === 'string' ? w : w?.text)
+        .filter(w => typeof w === 'string' && w.trim()) : [];
+}
+
 function getTargetWordForLang(card, langCode) {
-    let targetWord = card.targets && card.targets[langCode] ? card.targets[langCode][0] : "";
-    if (!targetWord && langCode === 'en-US' && card.level1) targetWord = card.level1.words[0];
-    return targetWord;
+    return getPfTargets(card, langCode)[0] || '';
+}
+
+// Vocabulary flashcards require a complete accepted answer, not a substring.
+// Preserve accents and internal punctuation distinctions; normalize width,
+// case, punctuation/spacing and Japanese script variants.
+function normalizePfAnswer(value, lang) {
+    let s = String(value ?? '').normalize('NFKC').toLowerCase()
+        .replace(/[’‘]/g, "'")
+        .replace(/[\p{P}\p{S}]+/gu, ' ').trim().replace(/\s+/gu, ' ');
+    if (lang === 'ja-JP') s = normalizeJapanese(s);
+    if (['ja-JP', 'zh-CN', 'th-TH', 'my-MM'].includes(lang)) s = s.replace(/\s+/gu, '');
+    return s;
 }
 
 function checkIsCorrect(card, transcript, targetLang) {
-    let targetWordsArray = [];
-    if (card.targets && card.targets[targetLang]) {
-        targetWordsArray = card.targets[targetLang];
-    } else if (targetLang === 'en-US' && card.level1 && card.level1.words) {
-        targetWordsArray = card.level1.words.map(w => w.text || w);
+    const spoken = normalizePfAnswer(transcript, targetLang);
+    if (!spoken) return false;
+    const candidates = new Set([spoken]);
+    if (targetLang === 'en-US') {
+        // Permit a single standard picture-description introduction and
+        // optional article, but never arbitrary surrounding words/negation.
+        const bare = spoken.replace(/^(?:it is|it s|this is|that is|these are|those are|i see) /, '');
+        candidates.add(bare);
+        candidates.add(bare.replace(/^(?:a|an|the) /, ''));
     }
-
-    if (!targetWordsArray || targetWordsArray.length === 0) return false;
-    
-    return targetWordsArray.some(targetPhrase => {
-        if (targetLang === 'ja-JP') {
-            // ★ 日本語判定：漢字もカタカナもひらがなに統一して比較
-            const transcriptNoSpace = normalizeJapanese(transcript.toLowerCase()).replace(/\s+/g, '');
-            const phraseNoSpace = normalizeJapanese(targetPhrase.toLowerCase()).replace(/\s+/g, '');
-            return transcriptNoSpace.includes(phraseNoSpace);
-        } else if (targetLang === 'zh-CN') {
-            const transcriptNoSpace = transcript.toLowerCase().replace(/\s+/g, '');
-            const phraseNoSpace = targetPhrase.toLowerCase().replace(/\s+/g, '');
-            return transcriptNoSpace.includes(phraseNoSpace);
-        } else {
-            // Require an accepted phrase in the spoken order, rather than accepting
-            // an unordered bag of 80% of its words. Alternatives remain supported.
-            const toTokens = value => String(value || '').toLocaleLowerCase().normalize('NFKC')
-                .replace(/[.,!?'"’“”\-:;]/g, ' ').trim().split(/\s+/).filter(Boolean);
-            const targetWords = toTokens(targetPhrase);
-            const spokenWords = toTokens(transcript);
-            return targetWords.length > 0 && spokenWords.some((_,i) =>
-                i+targetWords.length<=spokenWords.length &&
-                targetWords.every((word,j)=>word===spokenWords[i+j]));
-        }
+    return getPfTargets(card, targetLang).some(target => {
+        const answer = normalizePfAnswer(target, targetLang);
+        return answer && (candidates.has(answer) ||
+            (targetLang === 'en-US' && candidates.has(answer.replace(/^(?:a|an|the) /, ''))));
     });
 }
 
 const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
 let pfRec = null;
+let pfSpeechEpoch = 0;
+let pfRunEpoch = 0;
+let pfLoadEpoch = 0;
+let pfSpeechTimer = null;
+let pfStartWatchdog = null;
+let pfSpeechContext = null;
 
-if (SpeechRec) {
-    pfRec = new SpeechRec();
-    pfRec.interimResults = true;
-    pfRec.continuous = true;
-    pfRec.maxAlternatives = 3; 
-    
-    pfRec.onresult = (e) => {
-        if (pfState.isTransitioning || pfState.isSwitchingMic || pfState.hasAnswered) return;
+function stopPfRecognition() {
+    ++pfSpeechEpoch;
+    clearTimeout(pfSpeechTimer);
+    clearTimeout(pfStartWatchdog);
+    pfSpeechTimer = pfStartWatchdog = null;
+    pfSpeechContext = null;
+    const old = pfRec;
+    pfRec = null;
+    if (old) {
+        old.onresult = old.onend = old.onerror = old.onstart = null;
+        try { old.abort(); } catch (_) {}
+    }
+}
 
-        let transcripts = ['', '', ''];
-        for (let i = 0; i < e.results.length; ++i) {
-            transcripts[0] += e.results[i][0].transcript.toLowerCase() + ' ';
-            transcripts[1] += (e.results[i][1] ? e.results[i][1].transcript.toLowerCase() : e.results[i][0].transcript.toLowerCase()) + ' ';
-            transcripts[2] += (e.results[i][2] ? e.results[i][2].transcript.toLowerCase() : e.results[i][0].transcript.toLowerCase()) + ' ';
-        }
+function stopPfPractice() {
+    if (window.practiceTargetWords && window.practiceStatusId) {
+        const status = document.getElementById(window.practiceStatusId);
+        if (status) status.textContent = '';
+    }
+    window.practiceTargetWords = null;
+    stopPfRecognition();
+}
 
-        const mainTranscript = transcripts[0].trim();
-        if (mainTranscript) pfState.micRetryCount = 0;
+function cancelPfRun() {
+    ++pfRunEpoch;
+    ++pfLoadEpoch;
+    pfState.isPlaying = false;
+    clearInterval(pfState.timerId);
+    pfState.timerId = null;
+    stopPfPractice();
+    pfState.isSwitchingMic = pfState.isTransitioning = pfState.hasAnswered = false;
+    if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel();
+}
 
-        // --- 本番モード(Trial) の処理 ---
-        if (pfState.isPlaying && pfState.mode === 'trial') {
-            const statusTextEl = document.getElementById('pf-status-text');
-            if (statusTextEl) statusTextEl.innerText = mainTranscript || 'Listening...';
+function pfAfter(ms, callback) {
+    const run = pfRunEpoch;
+    setTimeout(() => {
+        if (run === pfRunEpoch && pfState.isPlaying) callback();
+    }, ms);
+}
 
-            if (/(^|\s)skip(\s|$)/i.test(mainTranscript) || mainTranscript.includes("スキップ")) {
-                handleSkip();
-                return;
+function pfContextActive(ctx) {
+    return ctx === pfSpeechContext && ctx.epoch === pfSpeechEpoch &&
+        (ctx.mode === 'trial' ? pfState.isPlaying && pfState.mode === 'trial' &&
+            ctx.cardIndex === pfState.currentIndex && ctx.langIndex === pfState.currentLangIndex &&
+            !pfState.hasAnswered && !pfState.isTransitioning
+            : pfState.mode === 'practice' && !!window.practiceTargetWords);
+}
+
+function pfStatus(ctx, message, transcript = '') {
+    const el = document.getElementById(ctx.mode === 'trial' ? 'pf-status-text' : ctx.statusId);
+    if (el) el.textContent = transcript ? [message, transcript].filter(Boolean).join(' ') : message;
+}
+
+function pfMicFailure(ctx, message) {
+    if (!pfContextActive(ctx)) return;
+    pfStatus(ctx, message);
+    pfState.micFatal = true;
+    if (ctx.mode === 'trial') {
+        cancelPfRun();
+        const overlay = document.getElementById('pf-start-overlay');
+        if (overlay) overlay.classList.remove('hidden');
+        const error = document.getElementById('pf-start-message');
+        if (error) error.textContent = message + ' STARTで最初から再開できます。';
+    } else {
+        stopPfPractice();
+        pfState.isSwitchingMic = false;
+    }
+}
+
+function retryPfRecognition(ctx) {
+    if (!pfContextActive(ctx)) return;
+    clearTimeout(pfStartWatchdog);
+    pfState.isSwitchingMic = true;
+    if (++ctx.retries > 8) {
+        pfMicFailure(ctx, '音声認識が繰り返し終了しました。マイクの権限・通信状況を確認してください。');
+        return;
+    }
+    pfStatus(ctx, 'マイク再接続中…');
+    const old = pfRec;
+    pfRec = null;
+    if (old) {
+        old.onresult = old.onend = old.onerror = old.onstart = null;
+        try { old.abort(); } catch (_) {}
+    }
+    clearTimeout(pfSpeechTimer);
+    pfSpeechTimer = setTimeout(() => openPfRecognition(ctx), Math.min(250 * 2 ** (ctx.retries - 1), 1800));
+}
+
+function openPfRecognition(ctx) {
+    if (!pfContextActive(ctx)) return;
+    let rec;
+    try {
+        rec = new SpeechRec();
+        pfRec = rec;
+        rec.lang = ctx.lang;
+        rec.interimResults = true;
+        rec.continuous = true;
+        // Only the recognizer's best final hypothesis can award a point.
+        rec.maxAlternatives = 1;
+        const active = () => pfRec === rec && pfContextActive(ctx);
+        const consumed = new Set();
+        rec.onstart = () => {
+            if (!active()) return;
+            clearTimeout(pfStartWatchdog);
+            pfState.isSwitchingMic = false;
+            if (ctx.mode === 'trial' && !ctx.started) {
+                ctx.started = true;
+                pfState.cardStartTime = Date.now();
+                if (!pfState.startTime) pfState.startTime = pfState.cardStartTime;
             }
-
-            const card = pfState.cards[pfState.currentIndex];
-            const currentLang = pfState.languages[pfState.currentLangIndex];
-
-            for (let t of transcripts) {
-                if (checkIsCorrect(card, t, currentLang)) {
-                    const completedLangIndex = pfState.currentLangIndex;
-                    pfState.currentLangIndex++;
-                    
-                    revealAllHints('step', completedLangIndex); 
-                    
-                    if (pfState.currentLangIndex >= pfState.languages.length) {
-                        handleCorrect();
-                    } else {
-                        pfState.hasAnswered = true;
-                        pfState.isTransitioning = true;
-                        playPfSound('stepCorrect');
-                        
-                        const checkAnimEl = document.getElementById('correct-answer-anim');
-                        if (checkAnimEl) {
-                            checkAnimEl.classList.remove('hidden');
-                            checkAnimEl.classList.add('animate-pop-check');
-                            setTimeout(() => {
-                                checkAnimEl.classList.remove('animate-pop-check');
-                                checkAnimEl.classList.add('hidden');
-                            }, 600); 
-                        }
-
-                        updateTrialLangUI();
-                        
-                        setTimeout(() => {
-                            updateHintUI();
-                            pfState.cardStartTime = Date.now(); 
-                            document.getElementById('pf-status-text').innerText = 'Ready...';
-                            
-                            pfState.isSwitchingMic = true;
-                            try { pfRec.abort(); } catch(err){}
-                            pfRec.lang = pfState.languages[pfState.currentLangIndex];
-                            
-                            setTimeout(() => { 
-                                pfState.isSwitchingMic = false;
-                                pfState.isTransitioning = false;
-                                pfState.hasAnswered = false; 
-                                if (pfState.isPlaying) {
-                                    try { pfRec.start(); } catch(err){} 
-                                }
-                            }, 400);
-                        }, 600); 
+            pfStatus(ctx, 'Listening… 🎙');
+        };
+        rec.onresult = e => {
+            if (!active() || pfState.isSwitchingMic) return;
+            for (let i = e.resultIndex ?? 0; i < e.results.length; i++) {
+                const result = e.results[i];
+                const transcript = String(result?.[0]?.transcript ?? '').trim();
+                if (!transcript || consumed.has(i)) continue;
+                pfStatus(ctx, result.isFinal ? '' : 'Listening…', transcript);
+                if (!result.isFinal) continue;
+                consumed.add(i);
+                ctx.retries = 0;
+                if (ctx.mode === 'trial' && pfState.timePerCard !== 'none' &&
+                    Date.now() - pfState.cardStartTime >= pfState.timePerCard * 1000) {
+                    handleSkip(); return;
+                }
+                const card = ctx.mode === 'trial' ? pfState.cards[ctx.cardIndex] : ctx.card;
+                if (checkIsCorrect(card, transcript, ctx.lang)) {
+                    if (ctx.mode === 'trial') acceptPfTrialAnswer();
+                    else {
+                        stopPfPractice();
+                        pfState.isSwitchingMic = false;
+                        pfStatus(ctx, '✨ Excellent!');
+                        playPfSound('practiceCorrect');
+                        if (typeof window.createConfetti === 'function') window.createConfetti();
                     }
-                    return; 
+                    return;
+                }
+                // A skip command must be the entire final utterance; an
+                // actual vocabulary answer always has priority.
+                if (ctx.mode === 'trial' && /^(?:skip|スキップ)[.!。！]?$/i.test(transcript)) {
+                    handleSkip(); return;
                 }
             }
-        } 
-        // --- 練習モード(Practice) の処理 ---
-        else if (pfState.mode === 'practice' && window.practiceTargetWords) {
-            const statusEl = document.getElementById(window.practiceStatusId);
-            let isMatch = false;
-            const mockCard = { targets: { [pfRec.lang]: window.practiceTargetWords } };
-            
-            for (let t of transcripts) {
-                if (checkIsCorrect(mockCard, t, pfRec.lang)) {
-                    isMatch = true;
-                    break;
-                }
+        };
+        rec.onerror = event => {
+            if (!active()) return;
+            if (['not-allowed','service-not-allowed','audio-capture','language-not-supported'].includes(event.error)) {
+                pfMicFailure(ctx, event.error === 'language-not-supported'
+                    ? 'このブラウザでは選択した言語の音声認識を利用できません。'
+                    : 'マイクを利用できません。サイトのマイク権限を確認してください。');
+            } else if (!['no-speech','aborted'].includes(event.error)) {
+                retryPfRecognition(ctx);
             }
+        };
+        rec.onend = () => { if (active()) retryPfRecognition(ctx); };
+        pfStartWatchdog = setTimeout(() => { if (active()) retryPfRecognition(ctx); }, 5000);
+        rec.start();
+    } catch (_) {
+        retryPfRecognition(ctx);
+    }
+}
 
-            if (isMatch) {
-                if(statusEl) statusEl.innerHTML = `<span class="text-green-500 font-black text-sm md:text-base">✨ Excellent!</span>`;
-                playPfSound('practiceCorrect');
-                if(typeof window.createConfetti === 'function') window.createConfetti();
-                window.practiceTargetWords = null; 
-                try { pfRec.stop(); } catch(err){}
-            } else {
-                if(statusEl && window.practiceTargetWords) {
-                    statusEl.innerHTML = `<span class="text-pink-500 animate-pulse">Listening...🎙</span><div class="text-gray-400 font-normal text-[10px] mt-1 w-full truncate max-w-[120px]">${mainTranscript}</div>`;
-                }
-            }
-        }
-    };
+function startPfRecognition(mode, lang, card, statusId, delay = 0) {
+    stopPfRecognition();
+    pfState.isSwitchingMic = true;
+    const ctx = { epoch: pfSpeechEpoch, mode, lang, card, statusId,
+        cardIndex: pfState.currentIndex, langIndex: pfState.currentLangIndex,
+        retries: 0, started: false };
+    pfSpeechContext = ctx;
+    pfStatus(ctx, 'マイク起動中…');
+    if (delay) pfSpeechTimer = setTimeout(() => openPfRecognition(ctx), delay);
+    else openPfRecognition(ctx);
+}
 
-    pfRec.onerror = event => {
-        if (['not-allowed','service-not-allowed','audio-capture'].includes(event.error)) {
-            pfState.micFatal = true;
-            pfState.isPlaying = false;
-            if (pfState.timerId) clearInterval(pfState.timerId);
-            const status = document.getElementById('pf-status-text');
-            if (status) status.textContent = 'マイクを利用できません。サイトのマイク権限を確認してください。';
-            const overlay = document.getElementById('pf-start-overlay');
-            if (overlay) overlay.classList.remove('hidden');
-        }
-    };
-    pfRec.onend = () => {
-        if (pfState.micFatal) return;
-        const isTrial = pfState.isPlaying && pfState.mode === 'trial' && !pfState.isSwitchingMic;
-        const isPractice = pfState.mode === 'practice' && !!window.practiceTargetWords && !pfState.isSwitchingMic;
-        if (!isTrial && !isPractice) return;
-        const attempt = ++pfState.micRetryCount;
-        if (attempt > 8) {
-            pfState.micFatal = true;
-            pfState.isPlaying = false;
-            if (pfState.timerId) clearInterval(pfState.timerId);
-            const message = '音声認識が繰り返し終了しました。マイクの権限と通信状況を確認し、再開してください。';
-            const status = document.getElementById('pf-status-text');
-            if (status) status.textContent = message;
-            if (isPractice) {
-                const practiceStatus = document.getElementById(window.practiceStatusId);
-                if (practiceStatus) practiceStatus.textContent = message;
-            } else {
-                document.getElementById('pf-start-overlay')?.classList.remove('hidden');
-            }
-            return;
-        }
-        setTimeout(() => {
-            if (pfState.micFatal || pfState.isSwitchingMic) return;
-            if ((pfState.isPlaying && pfState.mode === 'trial') ||
-                (pfState.mode === 'practice' && window.practiceTargetWords)) {
-                try { pfRec.start(); }
-                catch(e) { console.warn('PicFlash recognition restart failed',e); }
-            }
-        }, Math.min(250 * 2 ** (attempt - 1), 1800));
-    };
+function acceptPfTrialAnswer() {
+    const completedLangIndex = pfState.currentLangIndex;
+    stopPfRecognition();
+    pfState.currentLangIndex++;
+    revealAllHints('step', completedLangIndex);
+    if (pfState.currentLangIndex >= pfState.languages.length) {
+        handleCorrect();
+        return;
+    }
+    pfState.hasAnswered = pfState.isTransitioning = true;
+    playPfSound('stepCorrect');
+    const anim = document.getElementById('correct-answer-anim');
+    if (anim) {
+        anim.classList.remove('hidden');
+        anim.classList.add('animate-pop-check');
+        pfAfter(600, () => {
+            anim.classList.remove('animate-pop-check');
+            anim.classList.add('hidden');
+        });
+    }
+    updateTrialLangUI();
+    pfAfter(650, () => {
+        updateHintUI();
+        pfState.isTransitioning = pfState.hasAnswered = false;
+        startPfRecognition('trial', pfState.languages[pfState.currentLangIndex]);
+    });
 }
 
 function showPfView(viewId) {
+    if (viewId === 'view-picflash-select') { cancelPfRun(); document.getElementById('pf-practice-modal')?.classList.add('hidden'); }
     document.querySelectorAll('.app-container > div').forEach(el => {
         if(el.id !== 'pf-practice-modal') el.classList.add('hidden');
     });
@@ -346,6 +407,7 @@ function initLangCheckboxes() {
     document.querySelectorAll('.pf-lang-cb').forEach(cb => {
         cb.addEventListener('change', () => {
             const checked = Array.from(document.querySelectorAll('.pf-lang-cb:checked')).map(el => el.value);
+            ++pfLoadEpoch;
             pfState.languages = checked;
         });
     });
@@ -368,7 +430,7 @@ function renderPracticeGrid() {
                 </div>
                 <div class="p-3 md:p-4 text-center bg-white border-t border-gray-100 flex-1 flex items-center justify-center flex-col">
                     <div class="text-[10px] text-gray-400 font-bold mb-1 flex items-center justify-center gap-1">${getFlagHtml(info.cc, "w-3 h-auto")} ${info.name}</div>
-                    <div class="font-black text-gray-800 text-xl md:text-2xl lg:text-3xl break-words leading-tight w-full px-1 line-clamp-2">${targetWord}</div>
+                    <div class="font-black text-gray-800 text-xl md:text-2xl lg:text-3xl break-words leading-tight w-full px-1 line-clamp-2">${pfEscape(targetWord)}</div>
                 </div>
             </div>
         `;
@@ -386,15 +448,28 @@ async function startPfGame() {
 
     if (!pfState.category) return;
 
+    const loadEpoch = ++pfLoadEpoch;
+    const category = pfState.category;
+    const languages = [...pfState.languages];
+    const mode = pfState.mode;
     try {
-        const rawCards = await window.picSpeakLoadPublicJson(`data/picflash/${pfState.category}.json`);
+        const rawCards = await window.picSpeakLoadPublicJson(`data/picflash/${category}.json`);
+        if (loadEpoch !== pfLoadEpoch || mode !== pfState.mode || languages.join() !== pfState.languages.join()) return;
+        if (!Array.isArray(rawCards) || !rawCards.length || !rawCards.every(card =>
+            card?.img && languages.every(lang => getPfTargets(card, lang).length))) {
+            alert('選択した言語の問題データを読み込めません。'); return;
+        }
         
         if (pfState.mode === 'practice') {
             pfState.cards = rawCards; 
             renderPracticeGrid();
             showPfView('view-picflash-practice');
         } else {
-            const shuffled = rawCards.sort(() => Math.random() - 0.5);
+            const shuffled = [...rawCards];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
             let qCount = shuffled.length;
             if (pfState.questionCount !== 'ALL') {
                 qCount = Math.min(shuffled.length, parseInt(pfState.questionCount));
@@ -408,6 +483,10 @@ async function startPfGame() {
 }
 
 function startTrialMode() {
+    cancelPfRun();
+    pfState.micFatal = false;
+    pfState.startTime = 0;
+    document.getElementById('pf-start-message').textContent = '';
     pfState.currentIndex = 0;
     pfState.penalty = 0;
     pfState.correctCount=0;pfState.skippedCount=0;window.PicFlashLmsStats=null;
@@ -446,23 +525,24 @@ function startTrialMode() {
 }
 
 document.getElementById('btn-pf-real-start').addEventListener('click', () => {
-    if (!pfRec) {
-        const status = document.getElementById('pf-status-text');
-        if (status) status.textContent = 'このブラウザでは音声認識を使えません。対応するブラウザで開いてください。';
+    if (pfState.isPlaying) return;
+    if (!SpeechRec) {
+        document.getElementById('pf-start-message').textContent = 'このブラウザでは音声認識を使えません。対応するブラウザで開いてください。';
         return;
     }
+    if (pfState.micFatal) startTrialMode();
     document.getElementById('pf-start-overlay').classList.add('hidden');
     
     pfState.micFatal = false;
     pfState.micRetryCount = 0;
     pfState.isPlaying = true;
-    pfState.startTime = Date.now();
-    pfState.cardStartTime = Date.now();
+    pfState.startTime = 0;
+    pfState.cardStartTime = 0;
     
     if (pfState.timerId) clearInterval(pfState.timerId);
     
     pfState.timerId = setInterval(() => {
-        if (pfState.hasAnswered || pfState.isTransitioning) return;
+        if (!pfState.isPlaying || pfState.hasAnswered || pfState.isTransitioning || pfState.isSwitchingMic || !pfState.cardStartTime) return;
 
         const cardElapsed = (Date.now() - pfState.cardStartTime) / 1000;
 
@@ -500,23 +580,13 @@ document.getElementById('btn-pf-real-start').addEventListener('click', () => {
         }
     }, 50);
 
-    document.getElementById('pf-status-text').innerText = 'Listening...';
-    
     pfState.hasAnswered = false;
     pfState.isTransitioning = false;
-    pfState.isSwitchingMic = true;
-    try { pfRec.abort(); } catch(e){}
-    if (pfRec) pfRec.lang = pfState.languages[pfState.currentLangIndex];
-    setTimeout(() => {
-        pfState.isSwitchingMic = false;
-        if (pfState.isPlaying) {
-            try { pfRec.start(); } catch(e){}
-        }
-    }, 400);
+    startPfRecognition('trial', pfState.languages[pfState.currentLangIndex]);
 });
 
 function loadPfCard(isNewImage) {
-    if (pfState.isPlaying) pfState.cardStartTime = Date.now();
+    pfState.cardStartTime = 0;
     pfState.currentLangIndex = 0; 
 
     if (pfState.timePerCard !== 'none') {
@@ -540,6 +610,8 @@ function loadPfCard(isNewImage) {
     const fileName = card.img.split('/').pop();
     document.getElementById('pf-image').src = window.picSpeakMediaUrl(`assets/images/picflash/${fileName}`);
 
+    document.getElementById('correct-answer-anim')?.classList.add('hidden');
+    document.getElementById('pf-combo-anim')?.classList.add('hidden');
     document.getElementById('pf-overlay-correct').classList.add('hidden');
     document.getElementById('pf-overlay-skip').classList.add('hidden');
     document.getElementById('pf-card').classList.remove('scale-95');
@@ -598,7 +670,7 @@ function updateHintUI() {
             if (char === ' ') {
                 squaresContainer.innerHTML += `<div class="w-2 md:w-3"></div>`;
             } else {
-                squaresContainer.innerHTML += `<div id="hint-sq-${i}" data-char="${char}" class="w-6 h-8 md:w-8 md:h-10 bg-gray-100 rounded-lg shadow-inner flex items-center justify-center border border-gray-200 text-sm md:text-xl font-black text-pink-500 uppercase"></div>`;
+                squaresContainer.innerHTML += `<div id="hint-sq-${i}" data-char="${pfEscape(char)}" class="w-6 h-8 md:w-8 md:h-10 bg-gray-100 rounded-lg shadow-inner flex items-center justify-center border border-gray-200 text-sm md:text-xl font-black text-pink-500 uppercase"></div>`;
             }
         }
     }
@@ -607,7 +679,7 @@ function updateHintUI() {
 function revealHintChar(index) {
     const sq = document.getElementById(`hint-sq-${index}`);
     if (sq && sq.innerHTML === '') {
-        sq.innerHTML = sq.getAttribute('data-char');
+        sq.textContent = sq.getAttribute('data-char');
         sq.classList.add('hint-char-reveal');
         sq.classList.replace('bg-gray-100', 'bg-pink-50');
         sq.classList.replace('border-gray-200', 'border-pink-200');
@@ -622,12 +694,12 @@ function revealAllHints(status, targetIndex = null) {
     const currentLang = pfState.languages[targetLangIndex];
     const targetWord = getTargetWordForLang(card, currentLang);
     
-    let sqIndex = 0;
+    
     for (let i = 0; i < targetWord.length; i++) {
         if (targetWord[i] === ' ') continue;
-        const sq = document.getElementById(`hint-sq-${sqIndex}`);
+        const sq = document.getElementById(`hint-sq-${i}`);
         if (sq) {
-            sq.innerHTML = sq.getAttribute('data-char');
+            sq.textContent = sq.getAttribute('data-char');
             sq.classList.remove('bg-gray-100', 'border-gray-200', 'text-pink-500', 'bg-pink-50', 'border-pink-200');
             
             if (status === 'correct' || status === 'step') {
@@ -637,12 +709,13 @@ function revealAllHints(status, targetIndex = null) {
             }
             sq.classList.add('hint-char-reveal');
         }
-        sqIndex++;
     }
 }
 
 function handleCorrect() {
-    if (pfState.hasAnswered || pfState.isTransitioning) return;
+    if (!pfState.isPlaying || pfState.hasAnswered || pfState.isTransitioning ||
+        pfState.currentLangIndex !== pfState.languages.length) return;
+    stopPfRecognition();
     pfState.correctCount++;
     pfState.hasAnswered = true;
     pfState.isTransitioning = true;
@@ -681,32 +754,22 @@ function handleCorrect() {
     }
 
     playPfSound('correct');
-    setTimeout(() => {
+    pfAfter(1200, () => {
         pfState.currentIndex++;
         if (pfState.currentIndex >= pfState.cards.length) {
             pfState.isTransitioning = false;
             endPfGame();
-        } else { 
-            pfState.isSwitchingMic = true;
-            try { pfRec.abort(); } catch(e){} 
-            pfState.currentLangIndex = 0; 
-            if (pfRec) pfRec.lang = pfState.languages[0]; 
-            loadPfCard(true); 
-
-            setTimeout(() => { 
-                pfState.isSwitchingMic = false;
-                pfState.isTransitioning = false;
-                pfState.hasAnswered = false; 
-                if (pfState.isPlaying) {
-                    try { pfRec.start(); } catch(e){} 
-                }
-            }, 400); 
+        } else {
+            loadPfCard(true);
+            pfState.isTransitioning = pfState.hasAnswered = false;
+            startPfRecognition('trial', pfState.languages[0]);
         }
-    }, 1200); 
+    });
 }
 
 function handleSkip() {
-    if (pfState.hasAnswered || pfState.isTransitioning) return;
+    if (!pfState.isPlaying || pfState.hasAnswered || pfState.isTransitioning || !pfState.cardStartTime || !pfState.startTime) return;
+    stopPfRecognition();
     pfState.skippedCount++;
     pfState.hasAnswered = true;
     pfState.isTransitioning = true;
@@ -728,34 +791,23 @@ function handleSkip() {
         <span class="font-black text-2xl md:text-4xl text-white drop-shadow-lg text-red-500 tracking-widest mb-4">SKIP</span>
         <div class="bg-white px-6 py-3 rounded-2xl shadow-xl animate-pop flex flex-col items-center border-4 border-red-200">
             <span class="text-sm font-black text-red-400 mb-1">ANSWER</span>
-            <span class="text-3xl md:text-5xl font-black text-gray-800">${ans}</span>
+            <span class="text-3xl md:text-5xl font-black text-gray-800">${pfEscape(ans)}</span>
         </div>
     `;
     skipOverlay.classList.remove('hidden');
     revealAllHints('skip');
     
-    setTimeout(() => {
+    pfAfter(1500, () => {
         pfState.currentIndex++;
         if (pfState.currentIndex >= pfState.cards.length) {
             pfState.isTransitioning = false;
             endPfGame();
-        } else { 
-            pfState.isSwitchingMic = true;
-            try { pfRec.abort(); } catch(e){} 
-            pfState.currentLangIndex = 0; 
-            if (pfRec) pfRec.lang = pfState.languages[0]; 
-            loadPfCard(true); 
-            
-            setTimeout(() => { 
-                pfState.isSwitchingMic = false;
-                pfState.isTransitioning = false;
-                pfState.hasAnswered = false; 
-                if (pfState.isPlaying) {
-                    try { pfRec.start(); } catch(e){} 
-                }
-            }, 400); 
+        } else {
+            loadPfCard(true);
+            pfState.isTransitioning = pfState.hasAnswered = false;
+            startPfRecognition('trial', pfState.languages[0]);
         }
-    }, 1500); 
+    });
 }
 
 // ------------------------------------------
@@ -763,7 +815,13 @@ function handleSkip() {
 // ------------------------------------------
 function saveAndRenderHistory(finalTime) {
     const historyKey = 'picflash_history';
-    let history = JSON.parse(localStorage.getItem(historyKey) || '[]');
+    let history = [];
+    try {
+        const stored = JSON.parse(localStorage.getItem(historyKey) || '[]');
+        if (Array.isArray(stored)) history = stored.filter(r => r && typeof r.category === 'string' &&
+            typeof r.date === 'string' && typeof r.language === 'string' && Number.isFinite(Number(r.time)) &&
+            (r.count === 'ALL' || Number.isInteger(r.count)));
+    } catch (_) { /* storage unavailable or malformed */ }
     
     const catObj = window.CATEGORIES_DATA.find(c => c.id === pfState.category);
     const catName = catObj ? catObj.title : pfState.category;
@@ -792,7 +850,7 @@ function saveAndRenderHistory(finalTime) {
     
     history.unshift(newRecord); 
     if(history.length > 15) history = history.slice(0, 15);
-    localStorage.setItem(historyKey, JSON.stringify(history));
+    try { localStorage.setItem(historyKey, JSON.stringify(history)); } catch (_) {}
     
     const listEl = document.getElementById('pf-history-list');
     listEl.innerHTML = '';
@@ -811,13 +869,13 @@ function saveAndRenderHistory(finalTime) {
             <div class="flex justify-between items-center py-3 border-b border-gray-100 last:border-0 ${bgClass}">
                 <div class="flex flex-col">
                     <span class="text-sm md:text-base font-bold text-gray-700 flex items-center gap-1.5">
-                        ${rec.category} 
+                        ${pfEscape(rec.category)} 
                         <span class="flex gap-0.5 ml-1">${langBadges}</span>
-                        <span class="text-xs text-gray-400 bg-white px-2 py-0.5 rounded-full border border-gray-200 ml-1">${countStr}</span>
+                        <span class="text-xs text-gray-400 bg-white px-2 py-0.5 rounded-full border border-gray-200 ml-1">${pfEscape(countStr)}</span>
                     </span>
-                    <span class="text-xs text-gray-400 mt-1">${rec.date}</span>
+                    <span class="text-xs text-gray-400 mt-1">${pfEscape(rec.date)}</span>
                 </div>
-                <div class="font-black text-xl md:text-2xl text-pink-500 tabular-nums">${rec.time}<span class="text-sm text-pink-300 ml-0.5">s</span></div>
+                <div class="font-black text-xl md:text-2xl text-pink-500 tabular-nums">${pfEscape(rec.time)}<span class="text-sm text-pink-300 ml-0.5">s</span></div>
             </div>
         `;
     });
@@ -828,7 +886,7 @@ function saveAndRenderHistory(finalTime) {
 function endPfGame() {
     pfState.isPlaying = false;
     clearInterval(pfState.timerId);
-    try { pfRec.abort(); } catch(e){}
+    stopPfRecognition();
     
     const finalTime = (Date.now() - pfState.startTime) / 1000 + pfState.penalty;
     document.getElementById('pf-final-time').innerText = finalTime.toFixed(2);
@@ -862,7 +920,7 @@ async function initPicFlashCategories() {
         window.CATEGORIES_DATA.forEach(cat => {
             const btn = document.createElement('button');
             btn.className = "pf-cat-btn bg-white text-gray-700 p-4 md:p-6 rounded-3xl shadow-sm border-4 border-transparent hover:border-pink-300 transition-all flex flex-col items-center gap-2";
-            btn.innerHTML = `<span class="text-4xl md:text-5xl mb-1">${cat.icon}</span><span class="font-black capitalize text-base md:text-lg">${cat.title}</span>`;
+            btn.innerHTML = `<span class="text-4xl md:text-5xl mb-1">${pfEscape(cat.icon)}</span><span class="font-black capitalize text-base md:text-lg">${pfEscape(cat.title)}</span>`;
             
             btn.onclick = () => {
                 pfState.category = cat.id;
@@ -878,6 +936,7 @@ async function initPicFlashCategories() {
 // ------------------------------------------
 window.openPracticeModal = function(cardIdx) {
     const card = pfState.cards[cardIdx];
+    if (!card) return;
     const contentEl = document.getElementById('pf-practice-modal-content');
     const fileName = card.img.split('/').pop();
 
@@ -891,7 +950,7 @@ window.openPracticeModal = function(cardIdx) {
             <div class="p-3 md:p-4 rounded-2xl bg-white border border-gray-200 relative overflow-hidden shadow-sm flex flex-col justify-between shrink-0">
                 <div>
                     <div class="text-xs md:text-sm font-bold text-gray-500 mb-1 flex items-center gap-2">${getFlagHtml(info.cc, "w-4 h-auto")} ${info.name}</div>
-                    <div class="text-2xl md:text-3xl font-black text-gray-800 mb-3 leading-tight">${targetWord}</div>
+                    <div class="text-2xl md:text-3xl font-black text-gray-800 mb-3 leading-tight">${pfEscape(targetWord)}</div>
                 </div>
                 <div class="flex items-center justify-between mt-auto pt-3 border-t border-gray-100">
                     <div class="flex gap-2 relative z-10 shrink-0">
@@ -923,19 +982,22 @@ window.openPracticeModal = function(cardIdx) {
     `;
     
     contentEl.innerHTML = html;
-    window.practiceTargetWords = null;
+    stopPfPractice();
     document.getElementById('pf-practice-modal').classList.remove('hidden');
 }
 
 window.closePracticeModal = function() {
     document.getElementById('pf-practice-modal').classList.add('hidden');
-    if (pfRec) { try { pfRec.abort(); } catch(e){} }
-    window.practiceTargetWords = null;
+    stopPfPractice();
+    if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel();
 }
 
 window.playPfTTS = function(cardIdx, lang) {
+    stopPfPractice();
+    if (typeof speechSynthesis === 'undefined') return;
     speechSynthesis.cancel();
     const card = pfState.cards[cardIdx];
+    if (!card) return;
     let textToSpeak = getTargetWordForLang(card, lang) || "???";
     
     const u = new SpeechSynthesisUtterance(textToSpeak);
@@ -971,26 +1033,17 @@ window.playPfTTS = function(cardIdx, lang) {
 };
 
 window.startPracticeRec = function(cardIdx, lang, statusId) {
-    pfState.micFatal = false;
-    pfState.micRetryCount = 0;
-    if (!pfRec) return alert("音声認識に非対応のブラウザです");
+    if (!SpeechRec) return alert('音声認識に非対応のブラウザです');
+    if (pfState.mode !== 'practice' || document.getElementById('pf-practice-modal').classList.contains('hidden')) return;
     const card = pfState.cards[cardIdx];
-    
-    let targets = card.targets && card.targets[lang] ? card.targets[lang] : [];
-    if (targets.length === 0 && lang === 'en-US' && card.level1) targets = card.level1.words.map(w => w.text || w);
-    
-    window.practiceTargetWords = targets; 
+    const targets = getPfTargets(card, lang);
+    if (!targets.length) return;
+    stopPfPractice();
+    if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel();
+    pfState.micFatal = false;
+    window.practiceTargetWords = targets;
     window.practiceStatusId = statusId;
-    
-    pfState.isSwitchingMic = true;
-    try { pfRec.abort(); } catch(e) {}
-    pfRec.lang = lang; 
-    
-    document.getElementById(statusId).innerHTML = `<span class="text-pink-500 animate-pulse">Listening...🎙</span>`;
-    setTimeout(() => { 
-        pfState.isSwitchingMic = false;
-        try { pfRec.start(); } catch(e) {} 
-    }, 100);
+    startPfRecognition('practice', lang, card, statusId);
 };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -999,6 +1052,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.pf-mode-btn').forEach(btn => {
         btn.addEventListener('click', (e) => {
             const target = e.currentTarget;
+            ++pfLoadEpoch;
             pfState.mode = target.getAttribute('data-mode');
             
             document.querySelectorAll('.pf-mode-btn').forEach(b => b.classList.remove('bg-gradient-to-br', 'from-pink-100', 'to-white', 'border-pink-300'));
@@ -1046,9 +1100,6 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('btn-pf-skip').addEventListener('click', handleSkip);
     
     document.getElementById('btn-pf-quit').addEventListener('click', () => {
-        pfState.isPlaying = false;
-        clearInterval(pfState.timerId);
-        try { pfRec.abort(); } catch(e){}
         showPfView('view-picflash-select');
     });
 });
@@ -1065,11 +1116,7 @@ document.addEventListener('click', (e) => {
         e.stopImmediatePropagation();
         
         // 録音等の動作を安全に停止
-        if (typeof pfState !== 'undefined' && pfState.isPlaying) {
-            pfState.isPlaying = false;
-            if (pfState.timerId) clearInterval(pfState.timerId);
-            try { if (typeof pfRec !== 'undefined' && pfRec) pfRec.abort(); } catch(err){}
-        }
+        cancelPfRun();
         if (window.isRecording && typeof window.stopSpeech === 'function') {
             window.stopSpeech();
         }
