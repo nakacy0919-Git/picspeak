@@ -625,5 +625,16 @@
             });
         }
     </script>
+<script>
+    // Open the requested lesson in the matching language before scrolling.
+    function openLessonFragment() {
+        const id = location.hash.slice(1);
+        if (id !== 'phase4-en' && id !== 'phase4-ja') return;
+        switchLang(id.slice(-2));
+        requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
+    }
+    window.addEventListener('hashchange', openLessonFragment);
+    openLessonFragment();
+    </script>
 </body>
 </html>
