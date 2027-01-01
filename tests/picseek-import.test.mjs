@@ -259,3 +259,77 @@ test('four new scenes retain 30 original recording boundaries and distinct pictu
   }
  }
 });
+
+test('duel presents mirrored player controls, scores, and an unambiguous shared timer',()=>{
+ const {run,nodes,flush}=harness();
+ run("setConfig('play','duel');setConfig('stage','school');setConfig('mode','reading');startGame()");
+ assert.match(html,/css\/picseek-duel\.css/);
+ for(const id of ['duelSfx1','duelSfx2','duelExit1','duelExit2','score1','score2','duelClock','duelClock2']){
+  assert.match(html,new RegExp('id="'+id+'"'));
+ }
+ assert.equal(nodes.get('duelClock').textContent,'30s');
+ assert.equal(nodes.get('duelClock2').textContent,'30s');
+ assert.equal(nodes.get('score1').textContent,'0');
+ assert.equal(nodes.get('score2').textContent,'0');
+ run("showDuelClock(4)");
+ assert.equal(nodes.get('duelClock').textContent,'04s');
+ assert.equal(nodes.get('duelClock2').textContent,'04s');
+ assert.equal(nodes.get('duelTimer1').classList.contains('urgent'),true);
+ assert.equal(nodes.get('duelTimer2').classList.contains('urgent'),true);
+ run("let [x1,y1,x2,y2]=mission().box;answerImage(boards.p1,(x1+x2)/2,(y1+y2)/2);answerImage(boards.p2,(x1+x2)/2,(y1+y2)/2)");
+ assert.equal(nodes.get('score1').textContent,'2');
+ assert.equal(nodes.get('score2').textContent,'1');
+ flush(520);
+ assert.equal(nodes.get('clockLabel1').textContent,'REVIEW');
+ assert.equal(nodes.get('clockLabel2').textContent,'REVIEW');
+ assert.equal(run('boards.p1.listen.disabled'),true);
+ run("reviewNext(boards.p1);reviewNext(boards.p2)");
+ assert.equal(nodes.get('duelClock').textContent,'30s');
+ assert.equal(nodes.get('duelClock2').textContent,'30s');
+ assert.equal(nodes.get('round1').textContent,'02/10');
+ assert.equal(nodes.get('round2').textContent,'02/10');
+ assert.equal(run('boards.p1.listen.disabled'),false);
+ run("$('duelSfx1').onclick()");
+ assert.equal(nodes.get('duelSfx1')['aria-pressed'],'true');
+ assert.equal(nodes.get('duelSfx2')['aria-pressed'],'true');
+ run("$('duelSfx2').onclick()");
+ assert.equal(nodes.get('duelSfx1')['aria-pressed'],'false');
+ assert.equal(nodes.get('duelSfx2')['aria-pressed'],'false');
+ run("$('duelExit1').onclick()");
+ assert.equal(run('game.phase'),'setup');
+ run("startGame();$('duelExit2').onclick()");
+ assert.equal(run('game.phase'),'setup');
+});
+
+test('round replay dock preserves full picture in letterbox space and reserves footer when needed',()=>{
+ const {run}=harness();
+ // Large landscape tablet, picture already width-limited: use bottom gutter.
+ assert.equal(run('duelDockExpanded(812,560,W/H,1,64,34)'),false);
+ // Height-limited image with enough horizontal letterbox: use side gutter.
+ assert.equal(run('duelDockExpanded(790,350,W/H,1,64,34)'),false);
+ // Nearly exact 16:9 stage, or zoomed image: avoid any picture overlap.
+ assert.equal(run('duelDockExpanded(790,444,W/H,1,64,34)'),true);
+ assert.equal(run('duelDockExpanded(812,560,W/H,1.5,64,34)'),true);
+ assert.equal(run('duelDockExpanded(390,219,W/H,1,54,30)'),true);
+ const css=read('css/picseek-duel.css').toString();
+ assert.match(css,/border-radius: 50%/);
+ assert.match(css,/rotate\(90deg\)/);
+ assert.match(css,/rotate\(-90deg\)/);
+ assert.match(css,/rotate\(180deg\)/);
+ assert.match(css,/\.gameFoot\.dock-expanded/);
+});
+
+test('both player replay buttons control one recording without duplicate playback',async()=>{
+ const {run,players,settle}=harness(true);
+ run("setConfig('play','duel');setConfig('stage','school');setConfig('mode','listening');startGame()");
+ await settle();
+ assert.equal(players.length,1);
+ assert.equal(run("boards.p1.listen.querySelector('span').textContent"),'Replay');
+ assert.equal(run("boards.p2.listen.querySelector('span').textContent"),'Replay');
+ run('boards.p1.listen.onclick()');await settle();
+ assert.equal(players.length,2);assert.ok(players[0].stopped);
+ run('boards.p2.listen.onclick()');await settle();
+ assert.equal(players.length,3);assert.ok(players[1].stopped);
+ assert.equal(run('boards.p1.listen.dataset.voiceSource'),'recorded');
+ assert.equal(run('boards.p2.listen.dataset.voiceSource'),'recorded');
+});
