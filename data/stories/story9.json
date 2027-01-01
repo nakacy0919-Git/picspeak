@@ -1,0 +1,842 @@
+{
+  "id": "story9",
+  "titleEn": "The Secret Key",
+  "titleJa": "秘密の鍵",
+  "genre": "adventure",
+  "characterContinuity": "Tom: a boy with tousled dark brown hair, blue hoodie, tan trousers and red sneakers. Antique brass key, old dark wooden box, green notebook, blue garden shed and handmade miniature town.",
+  "imageSrc": "assets/images/story/story9_scene1.webp",
+  "scenes": [
+    {
+      "sceneIndex": 1,
+      "imageSrc": "assets/images/story/story9_scene1.webp",
+      "levels": {
+        "elementary": {
+          "readingText": "Tom visits his grandfather's house. He opens an old wooden box in the study. Inside, he finds a small gold-colored key. He holds it up. What does the key open?",
+          "readingJa": "トムは祖父の家を訪れます。書斎で古い木箱を開けます。中には小さな金色の鍵があります。トムは鍵を持ち上げます。この鍵は何を開けるのでしょうか？",
+          "vocabulary": [
+            {
+              "word": "visit",
+              "meaning": "訪れる"
+            },
+            {
+              "word": "grandfather",
+              "meaning": "祖父"
+            },
+            {
+              "word": "study",
+              "meaning": "書斎"
+            },
+            {
+              "word": "wooden box",
+              "meaning": "木箱"
+            },
+            {
+              "word": "inside",
+              "meaning": "中に"
+            },
+            {
+              "word": "key",
+              "meaning": "鍵"
+            },
+            {
+              "word": "hold up",
+              "meaning": "持ち上げる"
+            },
+            {
+              "word": "open",
+              "meaning": "開ける"
+            }
+          ],
+          "targets": [
+            {
+              "category": "Context (状況)",
+              "text": "祖父の家で木箱を開ける",
+              "keywords": [
+                "grandfather",
+                "wooden box",
+                "open"
+              ]
+            },
+            {
+              "category": "Action / Outcome (行動・結果)",
+              "text": "金色の鍵を見つける",
+              "keywords": [
+                "find",
+                "key",
+                "gold-colored"
+              ]
+            }
+          ],
+          "retellingModel": "Tom opens an old box at his grandfather's house. He finds a gold-colored key.",
+          "retellingJa": "トムは祖父の家で古い箱を開け、金色の鍵を見つけます。",
+          "grammarFocus": [
+            "現在形の三人称単数",
+            "Whatで始まる疑問文"
+          ]
+        },
+        "junior_high": {
+          "readingText": "One sunny afternoon, Tom was visiting his grandfather's house. In the study, he noticed a dark wooden box. When he opened it, he found a small brass key inside. He held it up to the light and looked at it carefully. He had never seen this key before. He wondered what it could open and decided to find out.",
+          "readingJa": "ある晴れた午後、トムは祖父の家を訪れていました。書斎で黒っぽい木箱に気がつきました。開けると、中から小さな真ちゅうの鍵が出てきました。光にかざし、注意深く見ました。こんな鍵は以前に見たことがありませんでした。何を開けるのだろうと思い、確かめることにしました。",
+          "vocabulary": [
+            {
+              "word": "notice",
+              "meaning": "気づく"
+            },
+            {
+              "word": "wooden",
+              "meaning": "木製の"
+            },
+            {
+              "word": "brass",
+              "meaning": "真ちゅうの"
+            },
+            {
+              "word": "hold up",
+              "meaning": "かざす"
+            },
+            {
+              "word": "carefully",
+              "meaning": "注意深く"
+            },
+            {
+              "word": "before",
+              "meaning": "以前に"
+            },
+            {
+              "word": "wonder",
+              "meaning": "〜だろうと思う"
+            },
+            {
+              "word": "find out",
+              "meaning": "確かめる"
+            }
+          ],
+          "targets": [
+            {
+              "category": "Context (状況)",
+              "text": "書斎で古い木箱を見つける",
+              "keywords": [
+                "study",
+                "wooden box",
+                "notice"
+              ]
+            },
+            {
+              "category": "Action / Outcome (行動・結果)",
+              "text": "鍵を見つけ、何を開けるか調べようとする",
+              "keywords": [
+                "brass key",
+                "wonder",
+                "find out"
+              ]
+            }
+          ],
+          "retellingModel": "Tom noticed an old wooden box in his grandfather's study. He found a brass key inside and held it up to the light. He wanted to know what it opened.",
+          "retellingJa": "トムは祖父の書斎で古い木箱に気づきました。中の真ちゅうの鍵を見つけて光にかざしました。何を開けるのか知りたくなりました。",
+          "grammarFocus": [
+            "when節と過去形",
+            "間接疑問（what it could open）"
+          ]
+        },
+        "high_school": {
+          "readingText": "While visiting his grandfather's house one afternoon, Tom noticed a small wooden box in the study. Its surface was worn, and it looked as though it had not been opened for a long time. Curious about what might be inside, Tom lifted the lid and discovered an old brass key. He examined its unusual shape and held it up to the sunlight. He could not remember ever seeing a lock that matched it. His grandfather enjoyed making and collecting things, so Tom wondered whether the key belonged to something special. He decided to investigate rather than put it back.",
+          "readingJa": "ある午後、祖父の家を訪れていたトムは、書斎で小さな木箱に気がついた。表面はすり減っており、長い間開けられていないように見えた。中身に興味を持ったトムがふたを持ち上げると、古い真ちゅうの鍵が見つかった。彼は珍しい形を観察し、日光にかざした。それに合う錠を見た記憶はなかった。物を作ったり集めたりするのが好きだった祖父のことを思い、何か特別なものの鍵ではないかと考えた。元に戻すのではなく、調べてみることにした。",
+          "vocabulary": [
+            {
+              "word": "surface",
+              "meaning": "表面"
+            },
+            {
+              "word": "worn",
+              "meaning": "使い古された"
+            },
+            {
+              "word": "as though",
+              "meaning": "まるで〜のように"
+            },
+            {
+              "word": "lift the lid",
+              "meaning": "ふたを持ち上げる"
+            },
+            {
+              "word": "discover",
+              "meaning": "発見する"
+            },
+            {
+              "word": "examine",
+              "meaning": "観察する"
+            },
+            {
+              "word": "match",
+              "meaning": "合う"
+            },
+            {
+              "word": "investigate",
+              "meaning": "調べる"
+            },
+            {
+              "word": "rather than",
+              "meaning": "〜するのではなく"
+            },
+            {
+              "word": "collect",
+              "meaning": "集める"
+            }
+          ],
+          "targets": [
+            {
+              "category": "Context (状況)",
+              "text": "古びた木箱を開け、珍しい真ちゅうの鍵を発見する",
+              "keywords": [
+                "wooden box",
+                "brass key",
+                "discover"
+              ]
+            },
+            {
+              "category": "Action / Outcome (行動・結果)",
+              "text": "祖父の趣味を思い出し、鍵の用途を調べようとする",
+              "keywords": [
+                "grandfather",
+                "special",
+                "investigate"
+              ]
+            }
+          ],
+          "retellingModel": "Tom came across a worn wooden box in his grandfather's study. Inside it, he discovered an old brass key. Its unusual shape made him curious about its purpose. Rather than put it back, he decided to investigate.",
+          "retellingJa": "トムは祖父の書斎で古びた木箱に出会い、中から古い真ちゅうの鍵を発見しました。珍しい形から用途に興味を持ち、元に戻さず調べることにしました。",
+          "grammarFocus": [
+            "分詞構文（While visiting ...）",
+            "仮定的な様子（as though）"
+          ]
+        }
+      }
+    },
+    {
+      "sceneIndex": 2,
+      "imageSrc": "assets/images/story/story9_scene2.webp",
+      "levels": {
+        "elementary": {
+          "readingText": "Tom tries the key in a door. It does not fit. He looks at another door. That door does not open, either. Tom is puzzled. He still wants to know the secret.",
+          "readingJa": "トムは扉で鍵を試します。鍵は合いません。別の扉を見ます。その扉も開きません。トムは困惑します。それでも秘密を知りたいと思います。",
+          "vocabulary": [
+            {
+              "word": "try",
+              "meaning": "試す"
+            },
+            {
+              "word": "door",
+              "meaning": "扉"
+            },
+            {
+              "word": "fit",
+              "meaning": "合う"
+            },
+            {
+              "word": "another",
+              "meaning": "別の"
+            },
+            {
+              "word": "either",
+              "meaning": "〜も（否定文）"
+            },
+            {
+              "word": "puzzled",
+              "meaning": "困惑した"
+            },
+            {
+              "word": "secret",
+              "meaning": "秘密"
+            },
+            {
+              "word": "still",
+              "meaning": "まだ"
+            }
+          ],
+          "targets": [
+            {
+              "category": "Context (状況)",
+              "text": "いくつかの扉で鍵を試す",
+              "keywords": [
+                "try",
+                "door",
+                "key"
+              ]
+            },
+            {
+              "category": "Action / Outcome (行動・結果)",
+              "text": "鍵が合わず困惑する",
+              "keywords": [
+                "not fit",
+                "not open",
+                "puzzled"
+              ]
+            }
+          ],
+          "retellingModel": "Tom tries the key in the doors of the house. It does not fit, so he is puzzled.",
+          "retellingJa": "トムは家の扉で鍵を試します。合わないので困惑します。",
+          "grammarFocus": [
+            "does notによる否定",
+            "either（否定文の「〜も」）"
+          ]
+        },
+        "junior_high": {
+          "readingText": "Tom walked into the hallway and tried the key in an old wooden door. It did not fit the lock. He tried another door, but that one would not open either. He began to think that the key might not be for a door inside the house. Although he was disappointed, he did not want to give up. He went back to the study to look for another clue.",
+          "readingJa": "トムは廊下へ行き、古い木の扉で鍵を試しました。鍵は錠に合いませんでした。別の扉も試しましたが、それも開きませんでした。家の中の扉の鍵ではないかもしれないと思い始めました。がっかりしましたが、諦めたくありませんでした。別の手がかりを探すため、書斎に戻りました。",
+          "vocabulary": [
+            {
+              "word": "hallway",
+              "meaning": "廊下"
+            },
+            {
+              "word": "lock",
+              "meaning": "錠"
+            },
+            {
+              "word": "fit",
+              "meaning": "合う"
+            },
+            {
+              "word": "either",
+              "meaning": "〜も（否定文）"
+            },
+            {
+              "word": "might",
+              "meaning": "〜かもしれない"
+            },
+            {
+              "word": "although",
+              "meaning": "〜だけれども"
+            },
+            {
+              "word": "disappointed",
+              "meaning": "がっかりした"
+            },
+            {
+              "word": "give up",
+              "meaning": "諦める"
+            },
+            {
+              "word": "clue",
+              "meaning": "手がかり"
+            }
+          ],
+          "targets": [
+            {
+              "category": "Context (状況)",
+              "text": "廊下の扉で鍵を試すが開かない",
+              "keywords": [
+                "hallway",
+                "lock",
+                "not fit"
+              ]
+            },
+            {
+              "category": "Action / Outcome (行動・結果)",
+              "text": "諦めず別の手がかりを探す",
+              "keywords": [
+                "give up",
+                "study",
+                "clue"
+              ]
+            }
+          ],
+          "retellingModel": "Tom tried the key in two doors, but neither one opened. He thought it might belong somewhere else. He returned to the study to search for another clue.",
+          "retellingJa": "トムは二つの扉で鍵を試しましたが、どちらも開きませんでした。別の場所の鍵かもしれないと思い、手がかりを探しに書斎に戻りました。",
+          "grammarFocus": [
+            "mightによる可能性",
+            "althoughによる譲歩"
+          ]
+        },
+        "high_school": {
+          "readingText": "Tom began his search in the hallway, where several old wooden doors stood close together. He carefully placed the brass key in the first lock, but it did not fit. He tested another door and had no more success. The key was clearly different from the keys that opened ordinary rooms in the house. For a moment, he felt frustrated because he had expected the search to be easy. However, he realized that trying doors at random was not an effective way to solve the mystery. Instead of forcing any lock, he returned to the study, hoping to find a more useful clue.",
+          "readingJa": "トムは古い木の扉がいくつか並んでいる廊下から探し始めた。最初の錠に真ちゅうの鍵をそっと入れようとしたが、合わなかった。別の扉も試したが、うまくいかなかった。その鍵は家の普通の部屋を開ける鍵とは明らかに違っていた。簡単に見つかると思っていたため、一瞬いら立ちを感じた。しかし、やみくもに扉を試すことは謎を解く効果的な方法ではないと気づいた。力任せに錠を開けようとせず、もっと役に立つ手がかりを求めて書斎に戻った。",
+          "vocabulary": [
+            {
+              "word": "stand close together",
+              "meaning": "近くに並ぶ"
+            },
+            {
+              "word": "test",
+              "meaning": "試す"
+            },
+            {
+              "word": "ordinary",
+              "meaning": "普通の"
+            },
+            {
+              "word": "frustrated",
+              "meaning": "いら立った"
+            },
+            {
+              "word": "expect",
+              "meaning": "予想する"
+            },
+            {
+              "word": "at random",
+              "meaning": "やみくもに"
+            },
+            {
+              "word": "effective",
+              "meaning": "効果的な"
+            },
+            {
+              "word": "solve",
+              "meaning": "解決する"
+            },
+            {
+              "word": "mystery",
+              "meaning": "謎"
+            },
+            {
+              "word": "instead of",
+              "meaning": "〜する代わりに"
+            }
+          ],
+          "targets": [
+            {
+              "category": "Context (状況)",
+              "text": "複数の錠を試しても鍵が合わない",
+              "keywords": [
+                "lock",
+                "key",
+                "not fit"
+              ]
+            },
+            {
+              "category": "Action / Outcome (行動・結果)",
+              "text": "やみくもに試すのをやめ、手がかりを探す",
+              "keywords": [
+                "frustrated",
+                "clue",
+                "study"
+              ]
+            }
+          ],
+          "retellingModel": "Tom tested the brass key in several doors, but it did not fit. He felt frustrated when his first approach failed. He realized that random guesses would not solve the mystery, so he returned to the study to find a clue.",
+          "retellingJa": "トムはいくつかの扉で真ちゅうの鍵を試しましたが、合いませんでした。最初の方法が失敗していら立ちました。やみくもな推測では解決できないと気づき、手がかりを探しに書斎へ戻りました。",
+          "grammarFocus": [
+            "過去完了（had expected）",
+            "instead of + 動名詞"
+          ]
+        }
+      }
+    },
+    {
+      "sceneIndex": 3,
+      "imageSrc": "assets/images/story/story9_scene3.webp",
+      "levels": {
+        "elementary": {
+          "readingText": "Tom finds his grandfather's green notebook. There is a picture of a small shed in it. He goes into the garden. The blue shed looks like the picture. Tom smiles and tries the key.",
+          "readingJa": "トムは祖父の緑色のノートを見つけます。中には小さな物置の絵があります。庭に出ます。青い物置は絵とそっくりです。トムは笑顔になり、鍵を試します。",
+          "vocabulary": [
+            {
+              "word": "notebook",
+              "meaning": "ノート"
+            },
+            {
+              "word": "picture",
+              "meaning": "絵"
+            },
+            {
+              "word": "shed",
+              "meaning": "物置"
+            },
+            {
+              "word": "garden",
+              "meaning": "庭"
+            },
+            {
+              "word": "look like",
+              "meaning": "〜に似ている"
+            },
+            {
+              "word": "smile",
+              "meaning": "ほほ笑む"
+            },
+            {
+              "word": "try",
+              "meaning": "試す"
+            },
+            {
+              "word": "blue",
+              "meaning": "青い"
+            }
+          ],
+          "targets": [
+            {
+              "category": "Context (状況)",
+              "text": "ノートの物置の絵を発見する",
+              "keywords": [
+                "notebook",
+                "picture",
+                "shed"
+              ]
+            },
+            {
+              "category": "Action / Outcome (行動・結果)",
+              "text": "庭の物置と絵を見比べ、鍵を試す",
+              "keywords": [
+                "garden",
+                "blue shed",
+                "key"
+              ]
+            }
+          ],
+          "retellingModel": "Tom finds a picture of a shed in his grandfather's notebook. He goes to the blue shed in the garden and tries the key.",
+          "retellingJa": "トムは祖父のノートで物置の絵を見つけ、庭の青い物置へ行って鍵を試します。",
+          "grammarFocus": [
+            "There is ...",
+            "look like ..."
+          ]
+        },
+        "junior_high": {
+          "readingText": "Back in the study, Tom found his grandfather's old green notebook. One page showed a detailed drawing of a small wooden shed. Tom remembered seeing a blue shed in the garden. He took the notebook outside and compared the drawing with the real building. The roof and the door looked the same. He smiled, walked up to the shed and carefully put the key into its lock.",
+          "readingJa": "書斎に戻ったトムは祖父の古い緑色のノートを見つけました。あるページには小さな木の物置の詳しい絵が描かれていました。トムは庭で青い物置を見たことを思い出しました。ノートを外へ持ち出して、絵と実際の建物を見比べました。屋根も扉も同じように見えました。笑顔になり物置に近づき、注意深く鍵を錠に入れました。",
+          "vocabulary": [
+            {
+              "word": "page",
+              "meaning": "ページ"
+            },
+            {
+              "word": "detailed",
+              "meaning": "詳しい"
+            },
+            {
+              "word": "drawing",
+              "meaning": "絵"
+            },
+            {
+              "word": "remember",
+              "meaning": "思い出す"
+            },
+            {
+              "word": "compare A with B",
+              "meaning": "AとBを比較する"
+            },
+            {
+              "word": "real",
+              "meaning": "実際の"
+            },
+            {
+              "word": "roof",
+              "meaning": "屋根"
+            },
+            {
+              "word": "walk up to",
+              "meaning": "〜に近づく"
+            },
+            {
+              "word": "lock",
+              "meaning": "錠"
+            }
+          ],
+          "targets": [
+            {
+              "category": "Context (状況)",
+              "text": "祖父のノートに物置の絵を見つける",
+              "keywords": [
+                "notebook",
+                "drawing",
+                "shed"
+              ]
+            },
+            {
+              "category": "Action / Outcome (行動・結果)",
+              "text": "庭で実物と比較し、鍵を使う",
+              "keywords": [
+                "garden",
+                "compare",
+                "key"
+              ]
+            }
+          ],
+          "retellingModel": "Tom found a drawing of a shed in an old notebook. He compared it with the blue shed in the garden and saw that they matched. Then he put the key into the lock.",
+          "retellingJa": "トムは古いノートに物置の絵を見つけました。庭の青い物置と見比べて一致することを確かめ、鍵を錠に入れました。",
+          "grammarFocus": [
+            "compare A with B",
+            "過去形＋時系列"
+          ]
+        },
+        "high_school": {
+          "readingText": "Back in the study, Tom began looking through his grandfather's old green notebook, which contained sketches of things his grandfather had made or planned. A drawing of a small wooden shed caught his attention. He remembered passing a blue shed at the far end of the garden earlier that day. Carrying both the notebook and the key, he went outside and compared the sketch with the building in front of him. The shape of the roof and the position of the door matched the drawing. This was the first convincing clue he had found. Feeling hopeful, Tom approached the shed and gently tried the key.",
+          "readingJa": "書斎に戻ったトムは、祖父が作ったり計画したりした物のスケッチが収められた、古い緑色のノートを調べ始めた。小さな木の物置の絵が目に留まった。その日の早い時間に庭の奥の青い物置のそばを通ったことを思い出した。ノートと鍵の両方を持って外へ行き、スケッチと目の前の建物を見比べた。屋根の形と扉の位置が絵と一致していた。これが初めて見つけた説得力のある手がかりだった。期待を抱き、物置に近づいてそっと鍵を試した。",
+          "vocabulary": [
+            {
+              "word": "look through",
+              "meaning": "目を通す"
+            },
+            {
+              "word": "contain",
+              "meaning": "含む"
+            },
+            {
+              "word": "sketch",
+              "meaning": "スケッチ"
+            },
+            {
+              "word": "catch one's attention",
+              "meaning": "注意を引く"
+            },
+            {
+              "word": "at the far end",
+              "meaning": "奥に"
+            },
+            {
+              "word": "position",
+              "meaning": "位置"
+            },
+            {
+              "word": "match",
+              "meaning": "一致する"
+            },
+            {
+              "word": "convincing",
+              "meaning": "説得力のある"
+            },
+            {
+              "word": "hopeful",
+              "meaning": "期待して"
+            },
+            {
+              "word": "approach",
+              "meaning": "近づく"
+            }
+          ],
+          "targets": [
+            {
+              "category": "Context (状況)",
+              "text": "緑色のノートに物置のスケッチを発見する",
+              "keywords": [
+                "notebook",
+                "sketch",
+                "shed"
+              ]
+            },
+            {
+              "category": "Action / Outcome (行動・結果)",
+              "text": "絵と実物が一致し、確かな手がかりとして鍵を試す",
+              "keywords": [
+                "compare",
+                "match",
+                "key"
+              ]
+            }
+          ],
+          "retellingModel": "While looking through his grandfather's notebook, Tom noticed a sketch of a wooden shed. He took it into the garden and compared it with the actual building. The roof and door matched, which gave him a convincing clue. He approached the shed and tried the key.",
+          "retellingJa": "トムは祖父のノートを調べる中で木の物置のスケッチに気づきました。庭へ持って行き、実物と比較しました。屋根と扉が一致し、確かな手がかりを得て鍵を試しました。",
+          "grammarFocus": [
+            "関係代名詞which",
+            "分詞構文（Carrying ...）"
+          ]
+        }
+      }
+    },
+    {
+      "sceneIndex": 4,
+      "imageSrc": "assets/images/story/story9_scene4.webp",
+      "levels": {
+        "elementary": {
+          "readingText": "The key opens the shed! Inside, Tom sees a little town on a workbench. There are tiny houses, trees and a toy train. His grandfather made them. Tom is very happy.",
+          "readingJa": "鍵で物置が開きます！中でトムは作業台の上の小さな町を見ます。小さな家や木、おもちゃの電車があります。祖父が作ったのです。トムはとても幸せです。",
+          "vocabulary": [
+            {
+              "word": "open",
+              "meaning": "開ける"
+            },
+            {
+              "word": "inside",
+              "meaning": "中に"
+            },
+            {
+              "word": "town",
+              "meaning": "町"
+            },
+            {
+              "word": "workbench",
+              "meaning": "作業台"
+            },
+            {
+              "word": "tiny",
+              "meaning": "とても小さな"
+            },
+            {
+              "word": "toy train",
+              "meaning": "おもちゃの電車"
+            },
+            {
+              "word": "make",
+              "meaning": "作る"
+            },
+            {
+              "word": "happy",
+              "meaning": "幸せな"
+            }
+          ],
+          "targets": [
+            {
+              "category": "Context (状況)",
+              "text": "物置が開く",
+              "keywords": [
+                "key",
+                "open",
+                "shed"
+              ]
+            },
+            {
+              "category": "Action / Outcome (行動・結果)",
+              "text": "祖父が作った模型の町を見つける",
+              "keywords": [
+                "tiny houses",
+                "toy train",
+                "grandfather"
+              ]
+            }
+          ],
+          "retellingModel": "The key opens the shed. Tom finds a little town with houses and a train that his grandfather made.",
+          "retellingJa": "鍵で物置が開きます。トムは祖父が作った家と電車のある小さな町を見つけます。",
+          "grammarFocus": [
+            "There are ...",
+            "現在形と過去形"
+          ]
+        },
+        "junior_high": {
+          "readingText": "The key turned, and the door opened. Tom stepped into the shed and saw a wonderful miniature town on a wooden workbench. There were tiny houses, trees, roads and a red toy train. He realized that his grandfather had made the whole town by hand. He looked at every little detail with a smile. The secret key had helped him discover something precious about his grandfather.",
+          "readingJa": "鍵が回り、扉が開きました。トムが物置に足を踏み入れると、木の作業台の上にすてきな模型の町がありました。小さな家、木、道路、赤いおもちゃの電車がありました。祖父が町全体を手作業で作ったのだと気づきました。笑顔で細部の一つ一つを眺めました。秘密の鍵は祖父について大切なものを発見させてくれたのです。",
+          "vocabulary": [
+            {
+              "word": "turn",
+              "meaning": "回る"
+            },
+            {
+              "word": "step into",
+              "meaning": "〜に足を踏み入れる"
+            },
+            {
+              "word": "miniature",
+              "meaning": "小型の模型の"
+            },
+            {
+              "word": "workbench",
+              "meaning": "作業台"
+            },
+            {
+              "word": "whole",
+              "meaning": "全体の"
+            },
+            {
+              "word": "by hand",
+              "meaning": "手作業で"
+            },
+            {
+              "word": "detail",
+              "meaning": "細部"
+            },
+            {
+              "word": "precious",
+              "meaning": "大切な"
+            }
+          ],
+          "targets": [
+            {
+              "category": "Context (状況)",
+              "text": "鍵が回って物置が開く",
+              "keywords": [
+                "key",
+                "turn",
+                "open"
+              ]
+            },
+            {
+              "category": "Action / Outcome (行動・結果)",
+              "text": "手作りの模型の町と祖父の思い出を発見する",
+              "keywords": [
+                "miniature town",
+                "by hand",
+                "grandfather"
+              ]
+            }
+          ],
+          "retellingModel": "The key opened the shed, where Tom found a miniature town. It had tiny houses, trees and a red toy train. He was delighted to discover what his grandfather had made.",
+          "retellingJa": "鍵で物置が開き、トムは模型の町を見つけました。小さな家や木、赤い電車がありました。祖父が作ったものを発見できて大喜びしました。",
+          "grammarFocus": [
+            "過去完了（had made）",
+            "by hand"
+          ]
+        },
+        "high_school": {
+          "readingText": "To Tom's delight, the key turned smoothly, and the shed door opened. Sunlight fell across a wooden workbench where a beautifully detailed miniature town stood. Small houses lined narrow roads, tiny trees filled the gardens, and a red toy train stood on a miniature railway track. Tom recognized the patience and care that must have gone into his grandfather's work. He had expected to discover a hidden object, but what he found was much more meaningful. The key had led him to a reminder of his grandfather's creativity. As he admired the model, Tom felt grateful that he had followed his curiosity and taken the time to solve the mystery.",
+          "readingJa": "嬉しいことに鍵はすんなり回り、物置の扉が開いた。日光が木の作業台に差し込み、その上には細部まで美しい模型の町があった。小さな家が細い道沿いに並び、庭には小さな木が植えられ、赤いおもちゃの電車が模型の線路に置かれていた。祖父の作品に込められた忍耐と丁寧さに気づいた。隠された物を発見するつもりだったが、発見したものはさらに意味深かった。鍵は祖父の創造性を思い出させるものへ導いてくれたのだ。模型を眺めながら、好奇心に従い時間をかけて謎を解いたことをありがたく感じた。",
+          "vocabulary": [
+            {
+              "word": "to one's delight",
+              "meaning": "嬉しいことに"
+            },
+            {
+              "word": "smoothly",
+              "meaning": "滑らかに"
+            },
+            {
+              "word": "detailed",
+              "meaning": "細部まで精巧な"
+            },
+            {
+              "word": "line",
+              "meaning": "〜沿いに並ぶ"
+            },
+            {
+              "word": "railway track",
+              "meaning": "線路"
+            },
+            {
+              "word": "patience",
+              "meaning": "忍耐"
+            },
+            {
+              "word": "go into",
+              "meaning": "〜に注がれる"
+            },
+            {
+              "word": "meaningful",
+              "meaning": "意義深い"
+            },
+            {
+              "word": "creativity",
+              "meaning": "創造性"
+            },
+            {
+              "word": "grateful",
+              "meaning": "感謝している"
+            }
+          ],
+          "targets": [
+            {
+              "category": "Context (状況)",
+              "text": "物置で細部まで作られた模型の町を発見する",
+              "keywords": [
+                "shed",
+                "miniature town",
+                "workbench"
+              ]
+            },
+            {
+              "category": "Action / Outcome (行動・結果)",
+              "text": "祖父の創造性と丁寧さに気づき、好奇心に感謝する",
+              "keywords": [
+                "grandfather",
+                "creativity",
+                "curiosity"
+              ]
+            }
+          ],
+          "retellingModel": "The key finally opened the garden shed. Inside, Tom discovered a carefully crafted miniature town with houses, trees and a toy train. The model showed his grandfather's patience and creativity. He was grateful that curiosity had led him to something so meaningful.",
+          "retellingJa": "鍵がついに庭の物置を開けました。中には家や木、おもちゃの電車のある丁寧に作られた模型の町がありました。模型から祖父の忍耐と創造性を感じ、好奇心に導かれたことをありがたく思いました。",
+          "grammarFocus": [
+            "関係副詞where",
+            "関係代名詞what"
+          ]
+        }
+      }
+    }
+  ]
+}
