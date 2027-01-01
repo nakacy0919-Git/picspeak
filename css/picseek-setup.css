@@ -25,7 +25,7 @@
 #setup .setupGallery .galleryHeading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px}
 #setup .setupGallery .galleryHeading .setupLabel{font-size:17px;margin:0}
 #setup .galleryCount{color:#638096;font-size:12px;white-space:nowrap}
-#setup .stageChoices{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#setup .stageChoices{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 #setup .stageCard{border:2px solid #dce6ed;border-radius:15px;background:white;box-shadow:0 3px 7px #2547620c;transition:border-color .16s,box-shadow .16s;position:relative}
 #setup .stageCard[aria-pressed=true]{border-color:var(--setup-accent);box-shadow:0 0 0 3px #d0f1f1}
 #setup .stageCard:hover{border-color:var(--setup-accent)}
@@ -83,8 +83,10 @@
  #setup .setupStart{min-width:110px;padding:9px 10px;font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){#setup .stageCard{transition:none}}
-body[data-theme=sports]{--ink:#244534;--muted:#5d785f;--accent:#27884d;--accent2:#de9d38;--surface:#f4fbef;--frame:#d4e8cb;--soft:#e6f5df;--paper:#fff7df}
-body[data-theme=station]{--ink:#24435d;--muted:#5b7588;--accent:#1d7da8;--accent2:#d49d43;--surface:#f2f8fd;--frame:#cfe4ef;--soft:#e6f2fa;--paper:#fff8e1}
+body[data-theme=school]{--ink:#244534;--muted:#5d785f;--accent:#27884d;--accent2:#de9d38;--surface:#f4fbef;--frame:#d4e8cb;--soft:#e6f5df;--paper:#fff7df}
+body[data-theme=space]{--ink:#263b58;--muted:#526f91;--accent:#4569b7;--accent2:#d9a13c;--surface:#f0f6ff;--frame:#ccdbf2;--soft:#e1eafe;--paper:#fff7dc}
+body[data-theme=museum]{--ink:#513b57;--muted:#795f80;--accent:#9557ab;--accent2:#cf9245;--surface:#fcf6ff;--frame:#e2d2ed;--soft:#ede3f5;--paper:#fff5e5}
+body[data-theme=harbor]{--ink:#24435d;--muted:#5b7588;--accent:#1d7da8;--accent2:#d49d43;--surface:#f2f8fd;--frame:#cfe4ef;--soft:#e6f2fa;--paper:#fff8e1}
 .cropImage::before{content:'';position:absolute;left:var(--answer-x);top:var(--answer-y);width:var(--answer-w);height:var(--answer-h);border:2px solid #20d989;border-radius:14px;box-shadow:0 0 0 2px #fff9,0 0 8px #0b673c77;pointer-events:none}
 #setup .levelOptions{grid-template-columns:1fr;gap:5px}
 #setup .levelChoice{min-height:40px;display:flex;flex-direction:row;justify-content:space-between;padding:7px 10px;gap:6px}

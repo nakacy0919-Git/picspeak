@@ -16,8 +16,8 @@ test('standalone PicSeek inline game script parses', () => {
   assert.ok(existsSync(new URL('../assets/picspeaklogo.png', import.meta.url)));
 });
 
-test('all 46 missions have valid answer rectangles, source images, thumbnails, and grammar explanations', () => {
-  assert.deepEqual(stages.map(s => [s.id, s.missions.length]), [['park',10],['beach',8],['market',8],['sports',10],['station',10]]);
+test('all 66 missions have valid answer rectangles, source images, thumbnails, and grammar explanations', () => {
+  assert.deepEqual(stages.map(s => [s.id, s.missions.length]), [['park',10],['beach',8],['market',8],['space',10],['museum',10],['school',10],['harbor',10]]);
   const [width,height] = dimensions;
   for (const stage of stages) {
     assert.equal(stage.src, 'assets/picseek/' + stage.file);
@@ -83,7 +83,7 @@ function harness(withAudio=false){
   return {run,window,spoken,nodes,players,contexts,requests,settle:()=>new Promise(resolve=>setImmediate(resolve)),defer(){let resolve;pendingFetch=new Promise(r=>resolve=r);return ()=>{pendingFetch=null;resolve({ok:true,arrayBuffer:async()=>new ArrayBuffer(1)})}},fail(){failFetch=true},flush(ms){for(const [id,t] of [...timers])if(t.ms===ms&&timers.has(id)){timers.delete(id);t.fn()}}};
 }
 
-test('all five Solo games score correct targets, reject off-target taps, show grammar and finish',()=>{
+test('all seven Solo games score correct targets, reject off-target taps, show grammar and finish',()=>{
   for(const stage of stages){
     const {run,flush}=harness();
     run(`setConfig('stage','${stage.id}'); startGame()`);
@@ -141,11 +141,11 @@ test('coordinate conversion handles every supported rotation',()=>{
   }
 });
 
-test('selection page provides all five picture choices, clear play and challenge fields, selected summary and start',()=>{
+test('selection page provides all seven picture choices, clear play and challenge fields, selected summary and start',()=>{
   const {run,nodes}=harness();
-  assert.equal(nodes.get('stageChoices').children.length,5);
-  run("setConfig('stage','station');setConfig('play','duel');setConfig('mode','listening')");
-  assert.match(nodes.get('selectedStage').textContent,/Railway Station/);
+  assert.equal(nodes.get('stageChoices').children.length,7);
+  run("setConfig('stage','space');setConfig('play','duel');setConfig('mode','listening')");
+  assert.match(nodes.get('selectedStage').textContent,/Space Station/);
   assert.match(nodes.get('setupSummary').textContent,/10 missions · Listening · 2 Players/);
   assert.match(html,/class="setupChoices"/);
   assert.match(html,/class="setupGallery"/);
@@ -154,10 +154,10 @@ test('selection page provides all five picture choices, clear play and challenge
   assert.match(read('css/picseek-setup.css').toString(),/max-width:550px/);
 });
 
-test('three levels retain every original answer box and all 78 prompts',()=>{
+test('three levels retain every original answer box and all 198 prompts',()=>{
   const {run}=harness();
   let count=0;
-  for(const stage of stages.slice(0,3)){
+  for(const stage of stages){
     for(const level of ['beginner','intermediate','advanced']){
       run(`setConfig('stage','${stage.id}');setConfig('level','${level}');startGame()`);
       for(const [i,base] of stage.missions.entries()){
@@ -171,11 +171,11 @@ test('three levels retain every original answer box and all 78 prompts',()=>{
       run('exitGame()');
     }
   }
-  assert.equal(count,78);
-  run("setConfig('stage','sports');setConfig('level','advanced');startGame()");
-  assert.equal(run('game.level'),'beginner');
+  assert.equal(count,198);
+  run("setConfig('stage','harbor');setConfig('level','advanced');startGame()");
+  assert.equal(run('game.level'),'advanced');
 });
-test('nine complete recording packs contain 78 ordered audio segments',()=>{
+test('21 complete recording packs contain 198 ordered audio segments',()=>{
  const {run}=harness();
  const packs=JSON.parse(run('JSON.stringify(VOICE_PACKS)'));
  let count=0;
@@ -192,11 +192,12 @@ test('nine complete recording packs contain 78 ordered audio segments',()=>{
      }
    }
  }
- assert.equal(count,78);
+ assert.equal(count,198);
+ assert.equal(Object.values(packs).flatMap(Object.values).length,21);
  assert.equal(packs.beach.intermediate.segments.length,8);
 });
-test('all 78 recorded missions advance in solo with correct offsets, speed, and no overlapping playback',async()=>{
- for(const stage of stages.slice(0,3))for(const level of ['beginner','intermediate','advanced']){
+test('all 198 recorded missions advance in solo with correct offsets, speed, and no overlapping playback',async()=>{
+ for(const stage of stages)for(const level of ['beginner','intermediate','advanced']){
   const {run,players,spoken,requests,contexts,settle,flush}=harness(true);
   run(`setConfig('stage','${stage.id}');setConfig('level','${level}');setConfig('mode','listening');startGame()`);
   const segments=JSON.parse(run('JSON.stringify(VOICE_PACKS[game.stage.id][game.level].segments)'));
@@ -237,4 +238,24 @@ test('a pending recording never plays the previous question after skipping or le
  assert.equal(players.length,1);assert.equal(players[0].args[1],run('VOICE_PACKS.park.beginner.segments[1][0]'));assert.equal(requests.length,1);
  run('exitGame()');assert.equal(players[0].stopped,true);
  const done=defer();run("setConfig('stage','beach');startGame();exitGame()");done();await settle();assert.equal(players.length,1);
+});
+
+test('four new scenes retain 30 original recording boundaries and distinct picture answer centers',()=>{
+ const manifest=JSON.parse(read('docs/picseek/new-scene-audio-boundaries.json'));
+ const {run}=harness();const packs=JSON.parse(run('JSON.stringify(VOICE_PACKS)'));
+ for(const scene of stages.slice(3)){
+  const original=manifest[scene.id];assert.equal(original.boundaries.length,31);
+  assert.equal(original.boundaries[0],0);assert.ok(Math.abs(original.boundaries.at(-1)-original.originalDuration)<.002);
+  for(const [i,level] of ['beginner','intermediate','advanced'].entries()){
+   const segs=packs[scene.id][level].segments;
+   for(const [j,[a,b]] of segs.entries()){
+    const expected=original.boundaries[i*10+j+1]-original.boundaries[i*10+j];
+    assert.ok(Math.abs(b-a-expected)<.003);
+   }
+  }
+  for(const [i,mission] of scene.missions.entries()){
+   const [x1,y1,x2,y2]=mission.box,cx=(x1+x2)/2,cy=(y1+y2)/2;
+   for(const [j,other] of scene.missions.entries())if(i!==j){const [a,b,c,d]=other.box;assert.ok(!(cx>=a&&cx<=c&&cy>=b&&cy<=d),scene.id+' overlapping answer centers '+i+'/'+j)}
+  }
+ }
 });
