@@ -16,14 +16,17 @@ test('standalone PicSeek inline game script parses', () => {
   assert.ok(existsSync(new URL('../assets/picspeaklogo.png', import.meta.url)));
 });
 
-test('all original 26 missions have valid answer rectangles and grammar explanations', () => {
-  assert.deepEqual(stages.map(s => [s.id, s.missions.length]), [['park',10],['beach',8],['market',8]]);
+test('all 46 missions have valid answer rectangles, source images, thumbnails, and grammar explanations', () => {
+  assert.deepEqual(stages.map(s => [s.id, s.missions.length]), [['park',10],['beach',8],['market',8],['sports',10],['station',10]]);
   const [width,height] = dimensions;
   for (const stage of stages) {
     assert.equal(stage.src, 'assets/picseek/' + stage.file);
     const image = read(stage.src);
     assert.equal(image.toString('ascii',0,4),'RIFF');
     assert.equal(image.toString('ascii',8,12),'WEBP');
+    const thumbnail=read('assets/picseek/thumbs/'+stage.file);
+    assert.equal(thumbnail.toString('ascii',8,12),'WEBP');
+    assert.ok(thumbnail.length<image.length);
     for (const mission of stage.missions) {
       assert.ok(mission.text.includes(mission.focus), mission.text);
       assert.ok(mission.title && mission.explanation && mission.pattern, mission.text);
@@ -70,11 +73,12 @@ function harness(){
   return {run,window,spoken,nodes,flush(ms){for(const [id,t] of [...timers])if(t.ms===ms&&timers.has(id)){timers.delete(id);t.fn()}}};
 }
 
-test('all three Solo games score correct targets, reject off-target taps, show grammar and finish',()=>{
+test('all five Solo games score correct targets, reject off-target taps, show grammar and finish',()=>{
   for(const stage of stages){
     const {run,flush}=harness();
     run(`setConfig('stage','${stage.id}'); startGame()`);
     assert.equal(run('total()'),stage.missions.length);
+    assert.equal(run('game.stage.src'),stage.src);
     assert.equal(run('answerImage(boards.solo,-1,-1)'),false);
     for(const [i,m] of stage.missions.entries()){
       const [x1,y1,x2,y2]=m.box;
@@ -83,6 +87,9 @@ test('all three Solo games score correct targets, reject off-target taps, show g
       flush(520);
       assert.equal(run('game.phase'),'review');
       assert.equal(run("boards.solo.review.querySelector('.grammarTitle').textContent"),m.title);
+      assert.ok(run("boards.solo.review.querySelector('.cropImage').style.backgroundImage").includes(stage.src));
+      const crop=JSON.parse(run('JSON.stringify(cropFor(mission().cropBox||mission().box))'));
+      assert.ok(crop[0]>=0 && crop[1]>=0 && crop[0]+crop[2]<=dimensions[0]+0.01 && crop[1]+crop[3]<=dimensions[1]+0.01);
       run('reviewNext(boards.solo)');
     }
     assert.equal(run('game.phase'),'finished');
@@ -122,4 +129,17 @@ test('coordinate conversion handles every supported rotation',()=>{
   for(const [rotation,x,y] of cases){
     assert.equal(run(`JSON.stringify(normalizedPoint({left:0,top:0,right:800,bottom:600,width:800,height:600},${rotation},${x},${y}))`),'[0.25,0.25]');
   }
+});
+
+test('selection page provides all five picture choices, clear play and challenge fields, selected summary and start',()=>{
+  const {run,nodes}=harness();
+  assert.equal(nodes.get('stageChoices').children.length,5);
+  run("setConfig('stage','station');setConfig('play','duel');setConfig('mode','listening')");
+  assert.match(nodes.get('selectedStage').textContent,/Railway Station/);
+  assert.match(nodes.get('setupSummary').textContent,/10 missions · Listening · 2 Players/);
+  assert.match(html,/class="setupChoices"/);
+  assert.match(html,/class="setupGallery"/);
+  assert.match(html,/css\/picseek-setup\.css/);
+  assert.match(read('css/picseek-setup.css').toString(),/grid-template-columns:minmax\(240px,300px\)/);
+  assert.match(read('css/picseek-setup.css').toString(),/max-width:550px/);
 });
