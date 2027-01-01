@@ -460,12 +460,20 @@
       "id": "story9",
       "number": 9,
       "phase": 1,
-      "status": "planned",
+      "status": "images_ready",
       "production": {
-        "script": "pending",
-        "images": "pending",
-        "qa": "pending"
-      }
+        "script": "ready",
+        "images": "ready",
+        "qa": "content_and_assets_checked_app_preview_pending",
+        "audio": "awaiting_user_audio"
+      },
+      "source": "data/stories/story9.json",
+      "productionNotes": [
+        "Four scene illustrations share a character and prop continuity sheet.",
+        "Three level scripts, Japanese translations, vocabulary, retelling targets and models prepared.",
+        "Audio manifest prepared; no prerecorded audio files linked.",
+        "Proposed for review on a feature branch; not yet published."
+      ]
     },
     {
       "genre": "mystery",
@@ -496,12 +504,20 @@
       "id": "story10",
       "number": 10,
       "phase": 1,
-      "status": "planned",
+      "status": "images_ready",
       "production": {
-        "script": "pending",
-        "images": "pending",
-        "qa": "pending"
-      }
+        "script": "ready",
+        "images": "ready",
+        "qa": "content_and_assets_checked_app_preview_pending",
+        "audio": "awaiting_user_audio"
+      },
+      "source": "data/stories/story10.json",
+      "productionNotes": [
+        "Four scene illustrations share a character and prop continuity sheet.",
+        "Three level scripts, Japanese translations, vocabulary, retelling targets and models prepared.",
+        "Audio manifest prepared; no prerecorded audio files linked.",
+        "Proposed for review on a feature branch; not yet published."
+      ]
     },
     {
       "genre": "comedy",

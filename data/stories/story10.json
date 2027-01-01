@@ -1,0 +1,840 @@
+{
+  "id": "story10",
+  "titleEn": "The Missing Clock",
+  "titleJa": "消えた教室の時計",
+  "genre": "mystery",
+  "characterContinuity": "Aoi: shoulder-length black hair, yellow hair clip, cream cardigan and navy skirt. Ren: short black hair, green cardigan and navy trousers. Mr. Sato: rectangular glasses and gray blazer. Classroom with green chalkboard; round white clock with blue rim, cardboard box with repair tag.",
+  "imageSrc": "assets/images/story/story10_scene1.webp",
+  "scenes": [
+    {
+      "sceneIndex": 1,
+      "imageSrc": "assets/images/story/story10_scene1.webp",
+      "levels": {
+        "elementary": {
+          "readingText": "Aoi comes to class in the morning. She looks at the wall. The classroom clock is gone! Ren looks up, too. There is only a round mark above the board. They are surprised.",
+          "readingJa": "朝、アオイは教室に来ます。壁を見ます。教室の時計がなくなっています！レンも見上げます。黒板の上には丸い跡だけが残っています。二人は驚きます。",
+          "vocabulary": [
+            {
+              "word": "come to class",
+              "meaning": "教室に来る"
+            },
+            {
+              "word": "morning",
+              "meaning": "朝"
+            },
+            {
+              "word": "wall",
+              "meaning": "壁"
+            },
+            {
+              "word": "clock",
+              "meaning": "時計"
+            },
+            {
+              "word": "gone",
+              "meaning": "なくなった"
+            },
+            {
+              "word": "look up",
+              "meaning": "見上げる"
+            },
+            {
+              "word": "mark",
+              "meaning": "跡"
+            },
+            {
+              "word": "surprised",
+              "meaning": "驚いた"
+            }
+          ],
+          "targets": [
+            {
+              "category": "Context (状況)",
+              "text": "朝、教室の時計がないことに気づく",
+              "keywords": [
+                "morning",
+                "classroom",
+                "clock",
+                "gone"
+              ]
+            },
+            {
+              "category": "Action / Outcome (行動・結果)",
+              "text": "丸い跡を見て驚く",
+              "keywords": [
+                "round mark",
+                "board",
+                "surprised"
+              ]
+            }
+          ],
+          "retellingModel": "Aoi and Ren look up at the classroom wall. The clock is gone, and they are surprised.",
+          "retellingJa": "アオイとレンが教室の壁を見上げると、時計がなくなっていて驚きます。",
+          "grammarFocus": [
+            "be gone",
+            "There is ..."
+          ]
+        },
+        "junior_high": {
+          "readingText": "One morning, Aoi arrived in her classroom and looked up to check the time. To her surprise, the clock above the chalkboard was missing. Only a round mark was left on the wall. She called her friend Ren, who looked up at the same spot. Neither of them knew why the clock had disappeared. They wondered what had happened before they arrived.",
+          "readingJa": "ある朝、アオイは教室に着き、時刻を確かめようと見上げました。驚いたことに、黒板の上の時計がなくなっていました。壁には丸い跡だけが残っていました。友人のレンを呼ぶと、レンも同じ場所を見上げました。なぜ時計がなくなったのか、二人とも分かりませんでした。到着する前に何が起きたのかと考えました。",
+          "vocabulary": [
+            {
+              "word": "arrive",
+              "meaning": "到着する"
+            },
+            {
+              "word": "check the time",
+              "meaning": "時刻を確認する"
+            },
+            {
+              "word": "to one's surprise",
+              "meaning": "驚いたことに"
+            },
+            {
+              "word": "chalkboard",
+              "meaning": "黒板"
+            },
+            {
+              "word": "missing",
+              "meaning": "見当たらない"
+            },
+            {
+              "word": "spot",
+              "meaning": "場所"
+            },
+            {
+              "word": "neither",
+              "meaning": "どちらも〜ない"
+            },
+            {
+              "word": "disappear",
+              "meaning": "姿を消す"
+            }
+          ],
+          "targets": [
+            {
+              "category": "Context (状況)",
+              "text": "時刻を見ようとしたアオイが時計の消失に気づく",
+              "keywords": [
+                "check the time",
+                "clock",
+                "missing"
+              ]
+            },
+            {
+              "category": "Action / Outcome (行動・結果)",
+              "text": "レンも見上げ、原因が分からない",
+              "keywords": [
+                "Ren",
+                "round mark",
+                "wonder"
+              ]
+            }
+          ],
+          "retellingModel": "Aoi looked up to check the time, but the classroom clock was missing. She showed Ren the round mark on the wall. They wondered what had happened to it.",
+          "retellingJa": "アオイは時刻を確認しようと見上げましたが、時計はありませんでした。レンに壁の丸い跡を見せ、何が起きたのかと考えました。",
+          "grammarFocus": [
+            "to one’s surprise",
+            "過去完了（had disappeared）"
+          ]
+        },
+        "high_school": {
+          "readingText": "When Aoi arrived at school one morning, she glanced up at the wall above the chalkboard to check the time, just as she did every day. Something looked different. The familiar blue-rimmed clock was no longer hanging there, and only a circular mark remained on the wall. Aoi pointed it out to her classmate Ren, who was equally surprised. Since neither of them had been in the classroom earlier that morning, they had no idea what had happened. The missing clock seemed like a small mystery, but Aoi was determined to find an explanation before making any assumptions.",
+          "readingJa": "ある朝学校に着いたアオイは、毎日そうするように時刻を確認しようと黒板の上の壁をちらりと見た。何かがいつもと違った。見慣れた青い縁の時計が壁からなくなり、丸い跡だけが残っていた。アオイがクラスメートのレンに知らせると、レンも同じように驚いた。その朝もっと早い時間に教室にいたわけではないので、二人には何が起きたのか全く分からなかった。時計が消えたのは小さな謎のように思えたが、アオイは思い込みで判断する前に理由を確かめようと決めた。",
+          "vocabulary": [
+            {
+              "word": "glance up",
+              "meaning": "ちらりと見上げる"
+            },
+            {
+              "word": "familiar",
+              "meaning": "見慣れた"
+            },
+            {
+              "word": "blue-rimmed",
+              "meaning": "青い縁の"
+            },
+            {
+              "word": "circular",
+              "meaning": "円形の"
+            },
+            {
+              "word": "remain",
+              "meaning": "残る"
+            },
+            {
+              "word": "point out",
+              "meaning": "指摘する"
+            },
+            {
+              "word": "equally",
+              "meaning": "同じように"
+            },
+            {
+              "word": "determined",
+              "meaning": "決意した"
+            },
+            {
+              "word": "explanation",
+              "meaning": "説明"
+            },
+            {
+              "word": "assumption",
+              "meaning": "思い込み"
+            }
+          ],
+          "targets": [
+            {
+              "category": "Context (状況)",
+              "text": "普段のように時刻を見ようとして時計がないことに気づく",
+              "keywords": [
+                "check the time",
+                "clock",
+                "circular mark"
+              ]
+            },
+            {
+              "category": "Action / Outcome (行動・結果)",
+              "text": "レンと一緒に驚き、思い込みを避けて理由を探す",
+              "keywords": [
+                "Ren",
+                "surprised",
+                "explanation"
+              ]
+            }
+          ],
+          "retellingModel": "Aoi glanced at the wall to check the time and noticed that the familiar clock was missing. Only a circular mark remained. Ren was equally surprised when she pointed it out. Aoi wanted to find an explanation before jumping to a conclusion.",
+          "retellingJa": "アオイは時刻を見ようとして見慣れた時計がないことに気づきました。丸い跡だけが残っていました。レンも驚きました。アオイは結論を急がず理由を確かめようとしました。",
+          "grammarFocus": [
+            "just as ...",
+            "間接疑問（what had happened）"
+          ]
+        }
+      }
+    },
+    {
+      "sceneIndex": 2,
+      "imageSrc": "assets/images/story/story10_scene2.webp",
+      "levels": {
+        "elementary": {
+          "readingText": "Ren points at the empty wall. Maybe someone took the clock, he says. Aoi thinks for a moment. She does not know if that is true. Let's find out first, she says.",
+          "readingJa": "レンは何もない壁を指します。「誰かが時計を持って行ったのかも」と言います。アオイは少し考えます。それが本当かは分かりません。「まず確かめよう」と言います。",
+          "vocabulary": [
+            {
+              "word": "point at",
+              "meaning": "〜を指す"
+            },
+            {
+              "word": "empty",
+              "meaning": "何もない"
+            },
+            {
+              "word": "maybe",
+              "meaning": "もしかすると"
+            },
+            {
+              "word": "take",
+              "meaning": "持って行く"
+            },
+            {
+              "word": "for a moment",
+              "meaning": "少しの間"
+            },
+            {
+              "word": "true",
+              "meaning": "本当の"
+            },
+            {
+              "word": "find out",
+              "meaning": "確かめる"
+            },
+            {
+              "word": "first",
+              "meaning": "まず"
+            }
+          ],
+          "targets": [
+            {
+              "category": "Context (状況)",
+              "text": "レンが誰かが持って行ったかもしれないと言う",
+              "keywords": [
+                "Ren",
+                "maybe",
+                "took",
+                "clock"
+              ]
+            },
+            {
+              "category": "Action / Outcome (行動・結果)",
+              "text": "アオイはまず確かめようと言う",
+              "keywords": [
+                "Aoi",
+                "true",
+                "find out"
+              ]
+            }
+          ],
+          "retellingModel": "Ren thinks someone took the clock. Aoi says they should find out what happened first.",
+          "retellingJa": "レンは誰かが時計を持って行ったと思います。アオイはまず何が起きたのか確かめようと言います。",
+          "grammarFocus": [
+            "maybeによる推測",
+            "Let’s ..."
+          ]
+        },
+        "junior_high": {
+          "readingText": "Ren pointed at the empty place on the wall and suggested that someone might have taken the clock without permission. Aoi understood his concern, but she was not sure that his guess was right. There could be many other reasons why it was missing. She suggested that they look for clues before saying anything to their classmates. Ren agreed, and they decided to find out the truth together.",
+          "readingJa": "レンは壁の何もない場所を指し、誰かが許可なく時計を持って行ったのかもしれないと言いました。アオイはレンの心配を理解しましたが、その推測が正しいかは分かりませんでした。時計がなくなった理由はほかにもいろいろ考えられます。クラスメートに何かを言う前に手がかりを探そうと提案しました。レンは同意し、二人で真相を確かめることにしました。",
+          "vocabulary": [
+            {
+              "word": "suggest",
+              "meaning": "提案する"
+            },
+            {
+              "word": "without permission",
+              "meaning": "許可なく"
+            },
+            {
+              "word": "concern",
+              "meaning": "心配"
+            },
+            {
+              "word": "guess",
+              "meaning": "推測"
+            },
+            {
+              "word": "reason",
+              "meaning": "理由"
+            },
+            {
+              "word": "clue",
+              "meaning": "手がかり"
+            },
+            {
+              "word": "agree",
+              "meaning": "同意する"
+            },
+            {
+              "word": "truth",
+              "meaning": "真実"
+            }
+          ],
+          "targets": [
+            {
+              "category": "Context (状況)",
+              "text": "レンが無断で時計を持って行った人がいるかもしれないと疑う",
+              "keywords": [
+                "Ren",
+                "without permission",
+                "guess"
+              ]
+            },
+            {
+              "category": "Action / Outcome (行動・結果)",
+              "text": "アオイが他の理由も考え、手がかりを探そうと提案する",
+              "keywords": [
+                "reason",
+                "clue",
+                "truth"
+              ]
+            }
+          ],
+          "retellingModel": "Ren wondered whether someone had taken the clock without permission. Aoi said there could be another explanation. They agreed to look for clues before telling anyone.",
+          "retellingJa": "レンは誰かが無断で時計を持って行ったのかもしれないと考えました。アオイは別の理由もあり得ると言い、二人は人に話す前に手がかりを探すことにしました。",
+          "grammarFocus": [
+            "might have + 過去分詞",
+            "suggest that ..."
+          ]
+        },
+        "high_school": {
+          "readingText": "As more students arrived, Ren became increasingly curious about the missing clock. He suggested that someone might have removed it without permission and wondered whether they should tell their classmates. Aoi paused before responding. Although his explanation was possible, nothing they had seen actually supported it. She pointed out that the clock could have been moved for an entirely different reason. If they spread a guess as if it were a fact, they might cause unnecessary confusion or unfairly blame someone. Ren saw her point. Instead, they agreed to look for evidence and ask their teacher when they had the opportunity.",
+          "readingJa": "生徒が次々と到着するにつれ、レンは消えた時計がますます気になった。誰かが無断で外したのかもしれないと言い、クラスメートに知らせた方がよいかと考えた。アオイは答える前に少し考えた。その説明はあり得たものの、二人が見たことは実際には何一つそれを裏付けていなかった。時計は全く別の理由で移動された可能性もあると指摘した。推測を事実のように広めれば、不必要な混乱を招いたり、誰かを不当に責めたりするかもしれない。レンはその意見を理解した。そこで二人は証拠を探し、機会があれば先生に尋ねることにした。",
+          "vocabulary": [
+            {
+              "word": "increasingly",
+              "meaning": "ますます"
+            },
+            {
+              "word": "remove",
+              "meaning": "取り外す"
+            },
+            {
+              "word": "without permission",
+              "meaning": "許可なく"
+            },
+            {
+              "word": "support",
+              "meaning": "裏付ける"
+            },
+            {
+              "word": "entirely",
+              "meaning": "全く"
+            },
+            {
+              "word": "as if",
+              "meaning": "まるで〜のように"
+            },
+            {
+              "word": "unnecessary",
+              "meaning": "不必要な"
+            },
+            {
+              "word": "unfairly",
+              "meaning": "不当に"
+            },
+            {
+              "word": "evidence",
+              "meaning": "証拠"
+            },
+            {
+              "word": "opportunity",
+              "meaning": "機会"
+            }
+          ],
+          "targets": [
+            {
+              "category": "Context (状況)",
+              "text": "レンが無断で取り外された可能性を考える",
+              "keywords": [
+                "Ren",
+                "removed",
+                "permission"
+              ]
+            },
+            {
+              "category": "Action / Outcome (行動・結果)",
+              "text": "アオイが推測と事実を区別し、証拠を探す",
+              "keywords": [
+                "guess",
+                "fact",
+                "evidence"
+              ]
+            }
+          ],
+          "retellingModel": "Ren suspected that someone might have removed the clock without permission. Aoi reminded him that they had no evidence for that assumption. Spreading a guess could lead to unfair blame. They agreed to investigate and ask the teacher.",
+          "retellingJa": "レンは誰かが無断で時計を外したのかもしれないと疑いました。アオイは根拠がなく、推測を広めると不当な非難につながると伝えました。二人は調べて先生に尋ねることにしました。",
+          "grammarFocus": [
+            "as if + 過去形",
+            "仮定的な条件文（If ... might ...）"
+          ]
+        }
+      }
+    },
+    {
+      "sceneIndex": 3,
+      "imageSrc": "assets/images/story/story10_scene3.webp",
+      "levels": {
+        "elementary": {
+          "readingText": "Aoi and Ren find a box on the teacher's desk. A tag has a picture of a tool. There is a note beside the box. The note is about the clock. Aoi smiles.",
+          "readingJa": "アオイとレンは先生の机の上に箱を見つけます。札には工具の絵があります。箱の横にはメモがあります。メモは時計についてです。アオイは笑顔になります。",
+          "vocabulary": [
+            {
+              "word": "box",
+              "meaning": "箱"
+            },
+            {
+              "word": "desk",
+              "meaning": "机"
+            },
+            {
+              "word": "tag",
+              "meaning": "札"
+            },
+            {
+              "word": "tool",
+              "meaning": "工具"
+            },
+            {
+              "word": "note",
+              "meaning": "メモ"
+            },
+            {
+              "word": "beside",
+              "meaning": "〜の横に"
+            },
+            {
+              "word": "about",
+              "meaning": "〜について"
+            },
+            {
+              "word": "smile",
+              "meaning": "笑顔になる"
+            }
+          ],
+          "targets": [
+            {
+              "category": "Context (状況)",
+              "text": "先生の机に箱と工具の絵の札を見つける",
+              "keywords": [
+                "box",
+                "tag",
+                "tool"
+              ]
+            },
+            {
+              "category": "Action / Outcome (行動・結果)",
+              "text": "時計についてのメモに気づく",
+              "keywords": [
+                "note",
+                "clock",
+                "desk"
+              ]
+            }
+          ],
+          "retellingModel": "Aoi and Ren see a box with a repair tag. A note beside it is about the clock.",
+          "retellingJa": "アオイとレンは修理の札がついた箱を見つけます。横には時計についてのメモがあります。",
+          "grammarFocus": [
+            "There is ...",
+            "前置詞beside"
+          ]
+        },
+        "junior_high": {
+          "readingText": "Near the teacher's desk, Aoi noticed a cardboard box with a small tag attached to it. The tag showed a picture of a tool. A note beside the box mentioned the classroom clock and a problem with it. She pointed to the tag, and Ren leaned forward to look. The two students began to think that the missing clock might simply be waiting to be repaired.",
+          "readingJa": "先生の机の近くで、アオイは小さな札のついた段ボール箱に気づきました。札には工具の絵がありました。箱の横のメモには、教室の時計とその不具合について書かれていました。アオイが札を指すと、レンは身を乗り出して見ました。二人は消えた時計は単に修理を待っているだけかもしれないと思い始めました。",
+          "vocabulary": [
+            {
+              "word": "cardboard box",
+              "meaning": "段ボール箱"
+            },
+            {
+              "word": "attach",
+              "meaning": "取り付ける"
+            },
+            {
+              "word": "tag",
+              "meaning": "札"
+            },
+            {
+              "word": "tool",
+              "meaning": "工具"
+            },
+            {
+              "word": "mention",
+              "meaning": "〜について述べる"
+            },
+            {
+              "word": "problem",
+              "meaning": "不具合"
+            },
+            {
+              "word": "lean forward",
+              "meaning": "身を乗り出す"
+            },
+            {
+              "word": "repair",
+              "meaning": "修理する"
+            }
+          ],
+          "targets": [
+            {
+              "category": "Context (状況)",
+              "text": "先生の机で工具の札がついた箱を見つける",
+              "keywords": [
+                "cardboard box",
+                "tag",
+                "tool"
+              ]
+            },
+            {
+              "category": "Action / Outcome (行動・結果)",
+              "text": "メモから時計の修理の可能性に気づく",
+              "keywords": [
+                "note",
+                "clock",
+                "repair"
+              ]
+            }
+          ],
+          "retellingModel": "Aoi found a cardboard box with a tag showing a tool. A note next to it mentioned a problem with the clock. She and Ren began to think it was being repaired.",
+          "retellingJa": "アオイは工具の絵の札がついた段ボール箱を見つけました。隣のメモには時計の不具合について書かれていました。二人は修理中かもしれないと考え始めました。",
+          "grammarFocus": [
+            "with + 名詞 + 過去分詞",
+            "might be + 過去分詞"
+          ]
+        },
+        "high_school": {
+          "readingText": "While looking around the classroom, Aoi and Ren noticed a cardboard box on the teacher's desk. A small tag was attached to it, and its picture of a tool immediately caught Aoi's attention. Next to the box was a note which mentioned a problem with the classroom clock. Although the students did not open the box, these two clues offered a much more reasonable explanation than Ren's earlier guess. Aoi suggested that the clock might have been taken down for maintenance. Ren nodded, realizing that a missing object does not necessarily mean that someone has done something wrong. They decided to ask Mr. Sato to confirm their idea.",
+          "readingJa": "教室を見回すうちに、アオイとレンは先生の机の上の段ボール箱に気づいた。小さな札がついていて、工具の絵がすぐにアオイの注意を引いた。箱の横には教室の時計の不具合について書かれたメモがあった。二人は箱を開けなかったが、この二つの手がかりはレンの先ほどの推測よりもずっと合理的な説明を示していた。アオイは点検・修理のために時計が取り外されたのかもしれないと言った。レンはうなずき、物がなくなったからといって必ずしも誰かが悪いことをしたことにはならないと気づいた。二人は考えを確かめるため佐藤先生に尋ねることにした。",
+          "vocabulary": [
+            {
+              "word": "look around",
+              "meaning": "見回す"
+            },
+            {
+              "word": "attached",
+              "meaning": "取り付けられた"
+            },
+            {
+              "word": "catch one's attention",
+              "meaning": "注意を引く"
+            },
+            {
+              "word": "reasonable",
+              "meaning": "合理的な"
+            },
+            {
+              "word": "take down",
+              "meaning": "取り外す"
+            },
+            {
+              "word": "maintenance",
+              "meaning": "点検・整備"
+            },
+            {
+              "word": "necessarily",
+              "meaning": "必ずしも"
+            },
+            {
+              "word": "confirm",
+              "meaning": "確認する"
+            },
+            {
+              "word": "clue",
+              "meaning": "手がかり"
+            }
+          ],
+          "targets": [
+            {
+              "category": "Context (状況)",
+              "text": "箱の札とメモという二つの手がかりを見つける",
+              "keywords": [
+                "box",
+                "tag",
+                "note"
+              ]
+            },
+            {
+              "category": "Action / Outcome (行動・結果)",
+              "text": "修理・点検の可能性を考え、先生に確認することにする",
+              "keywords": [
+                "maintenance",
+                "clock",
+                "confirm"
+              ]
+            }
+          ],
+          "retellingModel": "Aoi and Ren noticed a repair tag and a note beside a box on the teacher's desk. The clues suggested that the clock had been removed for maintenance. Ren realized that his original assumption might have been wrong. They decided to ask Mr. Sato to confirm their idea.",
+          "retellingJa": "二人は先生の机の上の箱のそばに修理の札とメモを見つけました。手がかりは点検のために時計が外された可能性を示していました。レンは最初の思い込みが違っていたかもしれないと気づき、佐藤先生に確認することにしました。",
+          "grammarFocus": [
+            "関係代名詞which",
+            "might have been + 過去分詞"
+          ]
+        }
+      }
+    },
+    {
+      "sceneIndex": 4,
+      "imageSrc": "assets/images/story/story10_scene4.webp",
+      "levels": {
+        "elementary": {
+          "readingText": "Mr. Sato shows them the clock. It stopped yesterday, he explains. He took it down to fix it. Aoi and Ren smile. Nobody took it without permission. They are happy to know the truth.",
+          "readingJa": "佐藤先生は二人に時計を見せます。「昨日止まったんだ」と説明します。修理するために時計を外したのです。アオイとレンは笑顔になります。無断で持って行った人はいませんでした。真相を知って嬉しくなります。",
+          "vocabulary": [
+            {
+              "word": "show",
+              "meaning": "見せる"
+            },
+            {
+              "word": "stop",
+              "meaning": "止まる"
+            },
+            {
+              "word": "yesterday",
+              "meaning": "昨日"
+            },
+            {
+              "word": "explain",
+              "meaning": "説明する"
+            },
+            {
+              "word": "take down",
+              "meaning": "取り外す"
+            },
+            {
+              "word": "fix",
+              "meaning": "修理する"
+            },
+            {
+              "word": "without permission",
+              "meaning": "許可なく"
+            },
+            {
+              "word": "truth",
+              "meaning": "真実"
+            }
+          ],
+          "targets": [
+            {
+              "category": "Context (状況)",
+              "text": "佐藤先生が止まった時計を見せ、修理のために外したと説明する",
+              "keywords": [
+                "Mr Sato",
+                "stopped",
+                "fix"
+              ]
+            },
+            {
+              "category": "Action / Outcome (行動・結果)",
+              "text": "盗まれたのではないと分かり安心する",
+              "keywords": [
+                "smile",
+                "truth",
+                "clock"
+              ]
+            }
+          ],
+          "retellingModel": "Mr. Sato shows the clock and says he took it down to fix it. Aoi and Ren are happy to know the truth.",
+          "retellingJa": "佐藤先生は時計を見せ、修理のために取り外したと説明します。アオイとレンは真相を知って嬉しくなります。",
+          "grammarFocus": [
+            "過去形（stopped / took）",
+            "Nobody ...による否定"
+          ]
+        },
+        "junior_high": {
+          "readingText": "When Mr. Sato came to his desk, the students politely asked him about the clock. He smiled, took the clock out of the box and showed it to them. He explained that it had stopped working the day before, so he had taken it down to repair it. Aoi and Ren were relieved. Ren thanked Aoi for reminding him to check the facts before making a guess.",
+          "readingJa": "佐藤先生が机に来ると、二人は丁寧に時計について尋ねました。先生はほほ笑み、時計を箱から取り出して見せました。前日に時計が動かなくなったので、修理するために外したのだと説明しました。アオイとレンは安心しました。レンは推測する前に事実を確かめるよう気づかせてくれたアオイに感謝しました。",
+          "vocabulary": [
+            {
+              "word": "politely",
+              "meaning": "丁寧に"
+            },
+            {
+              "word": "take out",
+              "meaning": "取り出す"
+            },
+            {
+              "word": "stop working",
+              "meaning": "動かなくなる"
+            },
+            {
+              "word": "the day before",
+              "meaning": "前日"
+            },
+            {
+              "word": "take down",
+              "meaning": "取り外す"
+            },
+            {
+              "word": "repair",
+              "meaning": "修理する"
+            },
+            {
+              "word": "relieved",
+              "meaning": "安心した"
+            },
+            {
+              "word": "remind",
+              "meaning": "思い出させる"
+            },
+            {
+              "word": "fact",
+              "meaning": "事実"
+            }
+          ],
+          "targets": [
+            {
+              "category": "Context (状況)",
+              "text": "先生が時計を見せ、修理のため外したと説明する",
+              "keywords": [
+                "Mr Sato",
+                "stopped working",
+                "repair"
+              ]
+            },
+            {
+              "category": "Action / Outcome (行動・結果)",
+              "text": "二人が安心し、レンが事実確認の大切さを学ぶ",
+              "keywords": [
+                "relieved",
+                "facts",
+                "thank"
+              ]
+            }
+          ],
+          "retellingModel": "Mr. Sato showed the students the clock and explained that it had stopped working. He had removed it to repair it. Ren was relieved and learned to check the facts first.",
+          "retellingJa": "佐藤先生は生徒に時計を見せ、動かなくなったので修理のために取り外したと説明しました。レンは安心し、まず事実を確かめることを学びました。",
+          "grammarFocus": [
+            "explain that ...",
+            "過去完了（had stopped）"
+          ]
+        },
+        "high_school": {
+          "readingText": "When Mr. Sato returned to his desk, Aoi and Ren politely asked him about the missing clock. With a reassuring smile, he lifted the familiar blue-rimmed clock from the box and explained that it had stopped working the previous day. He had simply taken it down to inspect and repair it before putting it back on the wall. The mystery was solved, and both students felt relieved. Ren admitted that he had been too quick to assume someone had taken it without permission. He thanked Aoi for encouraging him to look for evidence instead. From that day on, he tried to distinguish what he knew from what he merely guessed.",
+          "readingJa": "佐藤先生が机に戻ると、アオイとレンは消えた時計について丁寧に尋ねた。先生は安心させるようにほほ笑み、見慣れた青い縁の時計を箱から持ち上げ、前日に動かなくなったのだと説明した。壁に戻す前に点検して修理するため、取り外しただけだった。謎は解け、二人は安心した。レンは誰かが無断で持って行ったと早合点したことを認めた。代わりに証拠を探すよう促してくれたアオイに感謝した。その日からレンは、自分が知っていることと単なる推測を区別しようとした。",
+          "vocabulary": [
+            {
+              "word": "reassuring",
+              "meaning": "安心させるような"
+            },
+            {
+              "word": "previous day",
+              "meaning": "前日"
+            },
+            {
+              "word": "inspect",
+              "meaning": "点検する"
+            },
+            {
+              "word": "repair",
+              "meaning": "修理する"
+            },
+            {
+              "word": "put back",
+              "meaning": "元に戻す"
+            },
+            {
+              "word": "mystery",
+              "meaning": "謎"
+            },
+            {
+              "word": "admit",
+              "meaning": "認める"
+            },
+            {
+              "word": "be too quick to",
+              "meaning": "すぐ〜しすぎる"
+            },
+            {
+              "word": "encourage",
+              "meaning": "促す"
+            },
+            {
+              "word": "distinguish A from B",
+              "meaning": "AとBを区別する"
+            },
+            {
+              "word": "merely",
+              "meaning": "単に"
+            }
+          ],
+          "targets": [
+            {
+              "category": "Context (状況)",
+              "text": "先生が時計が止まって修理のため取り外したと説明する",
+              "keywords": [
+                "clock",
+                "stopped working",
+                "repair"
+              ]
+            },
+            {
+              "category": "Action / Outcome (行動・結果)",
+              "text": "レンが思い込みを認め、事実と推測を区別することを学ぶ",
+              "keywords": [
+                "assume",
+                "evidence",
+                "distinguish"
+              ]
+            }
+          ],
+          "retellingModel": "Mr. Sato explained that the clock had stopped working, so he had removed it for inspection and repair. The students were relieved that nothing had been stolen. Ren admitted that he had jumped to a conclusion without evidence. He learned to distinguish facts from guesses.",
+          "retellingJa": "佐藤先生は時計が止まったため点検と修理のために取り外したと説明しました。二人は何も盗まれていないと分かって安心しました。レンは証拠なしに結論を急いだことを認め、事実と推測を区別することを学びました。",
+          "grammarFocus": [
+            "過去完了（had stopped）",
+            "distinguish A from B"
+          ]
+        }
+      }
+    }
+  ]
+}
