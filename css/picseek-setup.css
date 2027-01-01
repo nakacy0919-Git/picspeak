@@ -86,3 +86,19 @@
 body[data-theme=sports]{--ink:#244534;--muted:#5d785f;--accent:#27884d;--accent2:#de9d38;--surface:#f4fbef;--frame:#d4e8cb;--soft:#e6f5df;--paper:#fff7df}
 body[data-theme=station]{--ink:#24435d;--muted:#5b7588;--accent:#1d7da8;--accent2:#d49d43;--surface:#f2f8fd;--frame:#cfe4ef;--soft:#e6f2fa;--paper:#fff8e1}
 .cropImage::before{content:'';position:absolute;left:var(--answer-x);top:var(--answer-y);width:var(--answer-w);height:var(--answer-h);border:2px solid #20d989;border-radius:14px;box-shadow:0 0 0 2px #fff9,0 0 8px #0b673c77;pointer-events:none}
+#setup .levelOptions{grid-template-columns:1fr;gap:5px}
+#setup .levelChoice{min-height:40px;display:flex;flex-direction:row;justify-content:space-between;padding:7px 10px;gap:6px}
+#setup .levelChoice strong{font-size:13px}
+#setup .levelChoice small{font-size:11px;margin:0}
+#setup .levelChoice[aria-pressed=true]::after{content:'✓';margin-left:0}
+#setup .levelHint{font-size:10px;color:#607c8c;margin:7px 0 0;line-height:1.3}
+body[data-level=advanced] .questText{font-size:clamp(13px,1.55vw,22px);line-height:1.3;overflow-wrap:break-word}
+body[data-level=advanced] .duel .questText{font-size:clamp(11px,1.15vw,17px);line-height:1.25}
+body[data-level=advanced] .review .sentence{font-size:clamp(13px,1.6vw,19px);line-height:1.35}
+@media(max-width:850px){
+ #setup .levelSection{grid-column:1/-1}
+ #setup .levelOptions{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #setup .levelChoice{flex-direction:column;min-height:48px;text-align:center;justify-content:center}
+ #setup .levelChoice strong{font-size:clamp(10px,2.5vw,13px)}
+ #setup .levelChoice[aria-pressed=true]::after{display:none}
+}

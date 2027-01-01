@@ -48,7 +48,7 @@ test('approved home placement adds a separate PicSeek preview button', () => {
   assert.ok(existsSync(new URL('../docs/picseek/play-layout-proposal.patch', import.meta.url)));
 });
 
-function harness(){
+function harness(withAudio=false){
   const nodes=new Map(), timers=new Map(), spoken=[]; let seq=0;
   class Element {
     constructor(){
@@ -65,12 +65,14 @@ function harness(){
   const body=new Element();
   const document={body,getElementById(id){if(!nodes.has(id))nodes.set(id,new Element());return nodes.get(id)},createElement(){return new Element()},createTextNode(t){return {textContent:t}},querySelectorAll(){return []}};
   const window={innerWidth:1024,innerHeight:768,addEventListener(){},speechSynthesis:{cancel(){},getVoices(){return []},speak(u){spoken.push(u.text);u.onstart?.();u.onend?.()}}};
+  const players=[];
+  class AudioMock{constructor(){this.currentTime=0;this.paused=true;this.muted=false;this.seeking=false;players.push(this)}play(){this.paused=false;this.onplaying?.();return Promise.resolve()}pause(){this.paused=true}}
   const {createContext,runInContext}=vm;
-  const ctx=createContext({document,window,console,SpeechSynthesisUtterance:class{constructor(text){this.text=text}},setTimeout(fn,ms){timers.set(++seq,{fn,ms});return seq},clearTimeout(id){timers.delete(id)},setInterval(){return 0}});
+  const ctx=createContext({document,window,console,...(withAudio?{Audio:AudioMock}:{}),SpeechSynthesisUtterance:class{constructor(text){this.text=text}},setTimeout(fn,ms){timers.set(++seq,{fn,ms});return seq},clearTimeout(id){timers.delete(id)},setInterval(){return 0}});
   runInContext(script,ctx);
   const run=s=>runInContext(s,ctx);
   run('game.sound=false');
-  return {run,window,spoken,nodes,flush(ms){for(const [id,t] of [...timers])if(t.ms===ms&&timers.has(id)){timers.delete(id);t.fn()}}};
+  return {run,window,spoken,nodes,players,flush(ms){for(const [id,t] of [...timers])if(t.ms===ms&&timers.has(id)){timers.delete(id);t.fn()}}};
 }
 
 test('all five Solo games score correct targets, reject off-target taps, show grammar and finish',()=>{
@@ -142,4 +144,67 @@ test('selection page provides all five picture choices, clear play and challenge
   assert.match(html,/css\/picseek-setup\.css/);
   assert.match(read('css/picseek-setup.css').toString(),/grid-template-columns:minmax\(240px,300px\)/);
   assert.match(read('css/picseek-setup.css').toString(),/max-width:550px/);
+});
+
+test('three levels retain every original answer box and all 78 prompts',()=>{
+  const {run}=harness();
+  let count=0;
+  for(const stage of stages.slice(0,3)){
+    for(const level of ['beginner','intermediate','advanced']){
+      run(`setConfig('stage','${stage.id}');setConfig('level','${level}');startGame()`);
+      for(const [i,base] of stage.missions.entries()){
+        run('game.round='+i);
+        const actual=JSON.parse(run('JSON.stringify(mission())'));
+        assert.deepEqual(actual.box,base.box);
+        assert.equal(actual.text===base.text,level==='beginner');
+        assert.ok(actual.text.length>0);
+        count++;
+      }
+      run('exitGame()');
+    }
+  }
+  assert.equal(count,78);
+  run("setConfig('stage','sports');setConfig('level','advanced');startGame()");
+  assert.equal(run('game.level'),'beginner');
+});
+test('eight complete recording packs contain 70 ordered audio segments; duplicate beach intermediate uses TTS',()=>{
+ const {run}=harness();
+ const packs=JSON.parse(run('JSON.stringify(VOICE_PACKS)'));
+ let count=0;
+ for(const [id,levels] of Object.entries(packs)){
+   for(const [level,p] of Object.entries(levels)){
+     const stage=stages.find(s=>s.id===id);
+     assert.equal(p.segments.length,stage.missions.length);
+     assert.ok(existsSync(new URL('../'+p.src,import.meta.url)));
+     assert.ok(read(p.src).length>20000);
+     for(const [i,[a,b]] of p.segments.entries()){
+       assert.ok(b>a&&a>=0);
+       assert.equal(a,i?p.segments[i-1][1]:0);
+       count++;
+     }
+   }
+ }
+ assert.equal(count,70);
+ assert.equal(packs.beach.intermediate,undefined);
+});
+test('recorded audio plays only the chosen mission, reuses the player and stops before the next; fallback is the right text',()=>{
+ const {run,players,spoken}=harness(true);
+ run("setConfig('stage','park');setConfig('level','advanced');setConfig('mode','listening');startGame()");
+ assert.equal(players.length,1);
+ assert.match(players[0].src,/festival_park_advanced\.mp3$/);
+ assert.equal(spoken.length,0);
+ const end=run('VOICE_PACKS.park.advanced.segments[0][1]');
+ players[0].currentTime=end;players[0].ontimeupdate();
+ assert.equal(players[0].paused,true);
+ run('game.round=1;startRound()');
+ assert.equal(players.length,1);
+ assert.equal(players[0].currentTime,end);
+ run('exitGame()');
+ assert.equal(players[0].paused,true);
+ run("setConfig('stage','beach');setConfig('level','intermediate');startGame()");
+ assert.equal(spoken.at(-1),run('LEVEL_TEXTS.beach.intermediate[0]'));
+ run('exitGame()');
+ run("setConfig('stage','market');setConfig('level','beginner');startGame()");
+ players[0].onerror();
+ assert.equal(spoken.at(-1),run('mission().text'));
 });
