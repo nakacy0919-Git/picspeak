@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import vm, { Script } from 'node:vm';
-import { execFileSync } from 'node:child_process';
 
 const read = name => readFileSync(new URL('../' + name, import.meta.url));
 const html = read('picseek.html').toString();
@@ -36,10 +35,14 @@ test('all original 26 missions have valid answer rectangles and grammar explanat
   }
 });
 
-test('home placement proposal is preserved for later layout review and not applied', () => {
-  assert.doesNotMatch(read('play.html').toString(), /ps-picseek-card|href="picseek\.html"/);
-  const root = new URL('../',import.meta.url);
-  assert.doesNotThrow(() => execFileSync('git', ['apply','--check','docs/picseek/play-layout-proposal.patch'], { cwd: root }));
+test('approved home placement adds a separate PicSeek preview button', () => {
+  const home=read('play.html').toString();
+  assert.match(home, /class="grid ps-seven-grid/);
+  const button=home.match(/<button[^>]*id="ps-picseek-open"[^>]*>[\s\S]*?<\/button>/)[0];
+  assert.doesNotMatch(button, /\bmode-btn\b|data-mode=/);
+  assert.match(button, /assets\/home\/picseek\.webp/);
+  assert.match(read('picseek.html').toString(), /class="picseek-locked" data-picseek-page/);
+  assert.ok(existsSync(new URL('../docs/picseek/play-layout-proposal.patch', import.meta.url)));
 });
 
 function harness(){

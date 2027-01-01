@@ -1,0 +1,20 @@
+/* Development PIN gate, deliberately not server-side authentication. */
+html.picseek-locked .screen,html.picseek-locked #notice{display:none!important}
+html.picseek-locked body{background:linear-gradient(135deg,#c7f9ef,#e5f6ff)!important}
+#picseek-preview-gate{position:fixed;inset:0;margin:auto;width:min(92vw,420px);max-width:420px;max-height:90dvh;overflow:auto;padding:0;border:1px solid #f0ffff;border-radius:25px;background:#fff;color:#17484d;box-shadow:0 20px 80px #16444c55;font-family:system-ui,-apple-system,sans-serif;z-index:9999}
+#picseek-preview-gate:not([open]){display:none!important}
+#picseek-preview-gate::backdrop{background:#143d5888;backdrop-filter:blur(7px)}
+#picseek-preview-gate .ps-gate-shell{padding:22px 24px;text-align:center}
+#picseek-preview-gate .ps-gate-art{width:112px;height:84px;object-fit:contain;margin:auto;display:block}
+#picseek-preview-gate h2{margin:5px 0 3px;font-weight:950;font-size:28px;line-height:1.2;letter-spacing:.02em;color:#007d89}
+#picseek-preview-gate .ps-gate-copy{margin:8px 0 18px;font-size:13px;line-height:1.6;color:#546b72}
+#picseek-preview-gate label{display:block;margin-bottom:6px;font-weight:800;font-size:13px;text-align:left}
+#picseek-preview-gate input{display:block;width:100%;min-height:50px;margin:0;box-sizing:border-box;border:2px solid #c4e5e5;border-radius:13px;font-size:24px;font-weight:750;letter-spacing:.4em;text-align:center;padding:9px 12px;background:#f7fcfc;color:#164e55;outline:none}
+#picseek-preview-gate input:focus{border-color:#0d9488;box-shadow:0 0 0 3px #60d5c83a}
+#picseek-preview-gate input[aria-invalid=true]{border-color:#e15a55}
+#picseek-preview-gate .ps-gate-error{min-height:20px;margin:7px 0;font-size:12px;color:#cc3535;text-align:left;font-weight:700}
+#picseek-preview-gate .ps-gate-actions{display:grid;grid-template-columns:1fr 1.5fr;gap:10px;margin-top:8px}
+#picseek-preview-gate button{min-height:45px;border-radius:12px;padding:9px 10px;font-size:14px;font-weight:850;cursor:pointer}
+#picseek-preview-gate .ps-gate-cancel{background:#edf3f5;color:#435e69;border:1px solid #d4e2e6}
+#picseek-preview-gate .ps-gate-enter{background:linear-gradient(135deg,#007f8a,#18b4ae);border:1px solid #008890;color:#fff;box-shadow:0 3px 9px #1a8b8b32}
+#picseek-preview-gate button:focus-visible{outline:3px solid #eab308;outline-offset:2px}

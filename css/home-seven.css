@@ -1,0 +1,78 @@
+/* Seven-mode PicSpeak home, approved 2027-01-01. Keep all content and actions live. */
+#view-start .ps-world-main{padding-top:clamp(64px,9vh,96px);padding-bottom:12px}
+#view-start .ps-world-hero{min-height:clamp(164px,23vh,221px);padding:8px 0 16px;margin-bottom:8px}
+#view-start .ps-world-menu{padding:clamp(13px,1.65vw,23px)!important;margin-bottom:12px!important}
+#view-start #mode-question{margin-bottom:clamp(10px,1.2vw,17px);letter-spacing:.02em}
+#view-start #step-mode>.ps-seven-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(9px,1vw,16px)}
+#view-start #step-mode>.ps-seven-grid>button:nth-child(-n+3){grid-column:span 4}
+#view-start #step-mode>.ps-seven-grid>button:nth-child(n+4){grid-column:span 3}
+#view-start #step-mode>.ps-seven-grid>button{min-height:clamp(104px,14vh,142px)}
+#view-start #step-mode>.ps-seven-grid>button:nth-child(n+4){padding:12px 36% 12px 5%!important}
+#view-start #step-mode>.ps-seven-grid>button:nth-child(n+4)>span:first-of-type{font-size:clamp(15px,1.55vw,24px)!important;letter-spacing:-.018em!important}
+#view-start #step-mode>.ps-seven-grid>button>span:nth-of-type(2){font-size:clamp(11px,1vw,15px)!important;line-height:1.4!important}
+#view-start #step-mode .ps-mode-detail{font-size:10px!important;white-space:normal}
+#view-start #step-mode .ps-picseek-card{--from:#008e9b;--to:#52e0df;--ink:#fff}
+#view-start #step-mode .ps-picseek-card .ps-picseek-accent{color:#ffe277}
+#view-start #step-mode .ps-picseek-card .ps-preview-lock{position:absolute;right:7px;top:6px;z-index:3;border:1px solid #ffffffb0;border-radius:99px;color:#075b63;background:#f0fffff2;padding:3px 7px;font-weight:900;font-size:9px;line-height:1.15;white-space:nowrap;text-shadow:none}
+#view-start #step-mode .ps-picseek-card .ps-world-mode-art{width:39%;height:90%;right:1.5%}
+#view-start #step-mode .ps-picseek-card>span:nth-of-type(2){max-width:100%}
+#view-start .ps-home-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;padding:9px 11px;gap:10px!important;margin-bottom:8px;border:1px solid #fffc;background:linear-gradient(135deg,#ffffffed,#fff9e5e8);box-shadow:0 5px 18px #203c6138;border-radius:20px;backdrop-filter:blur(6px)}
+#view-start .ps-home-actions .ps-quick{display:flex;min-width:0;margin:0;padding:0;border:0;background:transparent!important;box-shadow:none;backdrop-filter:none}
+#view-start .ps-home-actions .ps-quick[hidden],#view-start .ps-home-actions>button[hidden]{display:none!important}
+#view-start .ps-home-actions .ps-home-action{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:45px;width:100%;padding:8px 9px;border-radius:13px;border:1px solid var(--action-border,#d7e7eb);background:linear-gradient(140deg,#fff,var(--action-bg,#effcfd));box-shadow:0 2px 5px #2a3d5530;color:var(--action-ink,#12606d);font-weight:900;font-size:clamp(11px,1.1vw,15px);line-height:1.18;text-align:center;letter-spacing:.005em;cursor:pointer}
+#view-start .ps-home-actions #ps-quick-start{--action-ink:#be185d;--action-bg:#ffe7f3;--action-border:#f8bfdb;color:var(--action-ink);background:linear-gradient(140deg,#fff,var(--action-bg));box-shadow:0 2px 5px #2a3d5530}
+#view-start .ps-home-actions .ps-daily-action{--action-ink:#b45309;--action-bg:#fff2ce;--action-border:#f6d695}
+#view-start .ps-home-actions .ps-weekly-action{--action-ink:#6d28d9;--action-bg:#f3e9ff;--action-border:#dfcdfa}
+#view-start .ps-home-actions .ps-record-action{--action-ink:#0e7490;--action-bg:#e8faff;--action-border:#b8dce5}
+#view-start .ps-home-actions .ps-action-icon{font-size:clamp(15px,1.45vw,22px);line-height:1;flex:none}
+#view-start .ps-home-actions .ps-home-action:hover{filter:brightness(.97);transform:translateY(-1px)}
+#view-start .ps-home-actions .ps-home-action:focus-visible{outline:3px solid #0f766e;outline-offset:2px}
+#view-start .ps-history-resume{display:flex;flex-wrap:wrap;align-items:center;gap:5px 14px;border:1px solid #f5d4e4;background:#fff6fa;padding:9px 12px;border-radius:12px;margin-bottom:8px;flex-shrink:0}
+#view-start .ps-history-resume strong{font-size:12px;color:#9d174d}
+#view-start .ps-history-resume #ps-quick-status{font-size:12px}
+#view-start .ps-history-overview{margin-bottom:12px;flex-shrink:0}
+#view-start .ps-history-overview .ps-progress-content{max-width:none}
+#view-start #history-modal{position:fixed;inset:0}
+#view-start #history-modal>div{max-height:90dvh;min-height:0}
+#view-start #history-list{min-height:0}
+#view-start #ps-challenge-dialog{position:fixed;inset:0;margin:auto;width:min(94vw,680px);max-width:680px;max-height:88dvh;overflow:auto;padding:0;border:1px solid #d8e6ee;border-radius:22px;background:#fff;color:#18334b;box-shadow:0 18px 65px #142d5480}
+#view-start #ps-challenge-dialog::backdrop{background:#142d547a;backdrop-filter:blur(5px)}
+#view-start #ps-challenge-dialog:not([open]),#view-start #ps-challenge-dialog [hidden]{display:none!important}
+#view-start .ps-challenge-shell{padding:18px}
+#view-start .ps-challenge-shell>header{display:flex;gap:14px;align-items:center;justify-content:space-between;margin-bottom:14px}
+#view-start .ps-challenge-shell h2{font-size:clamp(17px,3vw,23px);font-weight:900}
+#view-start #ps-challenge-close{width:40px;height:40px;border:1px solid #dfe8ef;border-radius:11px;background:#f5f8fc;font-size:18px;font-weight:800}
+@media(min-width:900px) and (max-height:750px){
+ #view-start .ps-world-main{padding-top:54px}
+ #view-start .ps-world-hero{min-height:145px;padding:3px 0 10px}
+ #view-start #step-mode>.ps-seven-grid>button{min-height:clamp(84px,15vh,106px)}
+ #view-start .ps-world-menu{padding:12px 16px!important}
+}
+@media(min-width:900px) and (max-width:1100px){
+ #view-start #step-mode>.ps-seven-grid>button:nth-child(n+4)>span:first-of-type{font-size:clamp(14px,1.58vw,18px)!important}
+ #view-start #step-mode>.ps-seven-grid>button:nth-child(n+4)>span:nth-of-type(2){font-size:11px!important}
+ #view-start #step-mode>.ps-seven-grid>button:nth-child(n+4){padding-right:32%!important}
+ #view-start #step-mode>.ps-seven-grid>button:nth-child(n+4) .ps-world-mode-art{width:32%}
+}
+@media(max-width:899px){
+ #view-start .ps-world-main{padding-top:clamp(100px,14vh,132px);padding-inline:12px}
+ #view-start .ps-world-hero{min-height:clamp(132px,19vh,190px);margin-bottom:8px}
+ #view-start #step-mode>.ps-seven-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #view-start #step-mode>.ps-seven-grid>button:nth-child(n){grid-column:span 1;min-height:clamp(90px,12vh,112px);padding:9px 35% 9px 5%!important;border-radius:16px!important}
+ #view-start #step-mode>.ps-seven-grid>button:last-child{grid-column:1/-1}
+ #view-start #step-mode>.ps-seven-grid>button:nth-child(n)>span:first-of-type{font-size:clamp(15px,2.6vw,23px)!important;white-space:normal;margin-bottom:5px!important}
+ #view-start #step-mode>.ps-seven-grid>button:nth-child(n)>span:nth-of-type(2){font-size:clamp(10px,1.65vw,13px)!important}
+ #view-start #step-mode>.ps-seven-grid>button:last-child .ps-world-mode-art{width:30%}
+ #view-start .ps-home-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px!important;padding:8px;border-radius:16px}
+ #view-start .ps-challenge-shell{padding:12px}
+}
+@media(max-width:430px){
+ #view-start .ps-world-main{padding-top:116px}
+ #view-start #step-mode>.ps-seven-grid>button:nth-child(n){min-height:86px;padding:8px 32% 8px 5%!important}
+ #view-start #step-mode>.ps-seven-grid>button:nth-child(n)>span:first-of-type{font-size:clamp(13px,3.45vw,17px)!important}
+ #view-start #step-mode>.ps-seven-grid>button:nth-child(n)>span:nth-of-type(2){font-size:10px!important}
+ #view-start .ps-home-actions .ps-home-action{font-size:11px;gap:5px}
+ #view-start .ps-history-overview{padding:8px}
+}
+#view-start #step-mode .ps-picseek-card>span:first-of-type{font-weight:950}
+#view-start #step-mode .ps-picseek-card>span:nth-of-type(2){font-weight:800}

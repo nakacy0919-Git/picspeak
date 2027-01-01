@@ -492,8 +492,10 @@
 #view-play:not(.ps-keyword-support) #btn-start-turn,#view-play:not(.ps-keyword-support) #recording-indicator{width:85%;max-width:680px;margin-inline:auto;box-sizing:border-box}
 @media(max-width:767px){#view-play:not(.ps-keyword-support) #btn-start-turn,#view-play:not(.ps-keyword-support) #recording-indicator{width:90%}}
 </style>
-    <link rel="stylesheet" href="css/home-world.css?v=20261203-glass-1">
+    <link rel="stylesheet" href="css/home-world.css?v=20270101-picseek">
     <link rel="stylesheet" href="css/mosaic-gallery.css?v=20261202-collection-1">
+    <link rel="stylesheet" href="css/home-seven.css?v=20270101-picseek">
+    <link rel="stylesheet" href="css/picseek-gate.css?v=20270101">
 <link rel="stylesheet" href="css/snapshot_models.css?v=3">
 </head>
 <body class="text-gray-900 bg-white overflow-hidden">
@@ -717,6 +719,7 @@
             <div id="history-modal" class="absolute inset-0 z-50 bg-black/60 backdrop-blur-md flex flex-col items-center justify-center hidden">
                 <div class="bg-white p-6 md:p-8 rounded-3xl shadow-2xl w-11/12 max-w-3xl border border-gray-100 flex flex-col max-h-[80vh]">
                     <h3 class="text-2xl font-black mb-4 text-gray-900 border-b pb-3 text-center">📊 Learning Logs</h3>
+                    <div class="ps-history-resume"><strong>前回の SNAPSHOT</strong><span id="ps-quick-status" role="status" aria-live="polite">SNAPSHOTの写真を選ぶ</span></div><div class="ps-home-footer ps-history-overview"><button id="ps-passport-open" type="button" hidden>✦ Passport <span id="ps-passport-mini">0/9</span></button><section class="ps-progress-home" id="ps-progress-home" aria-label="学習経験値" hidden><span class="ps-progress-level" id="ps-progress-level">LV 1</span><div class="ps-progress-content"><div class="ps-progress-line"><span id="ps-progress-xp">0 XP</span><span id="ps-progress-next">次のレベルまで 100 XP</span></div><div class="ps-xp-track" role="progressbar" id="ps-progress-track" aria-label="次のレベルへの進捗" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div><small id="ps-progress-note">この端末の学習経験値・SNAPSHOT</small></div></section></div>
                     <div id="history-list" class="flex-1 overflow-y-auto space-y-4 mb-6 pr-3"></div>
                     <button id="btn-close-history" class="w-full sns-btn bg-gray-900 text-white font-black text-xl py-4 transition-all tracking-widest shrink-0">CLOSE</button>
                 </div>
@@ -777,54 +780,63 @@
                 
                 <div class="ps-world-menu sns-card p-5 md:p-6 lg:p-8 w-full max-w-[95%] md:max-w-2xl lg:max-w-7xl shrink-0 bg-white/95 backdrop-blur-sm shadow-xl rounded-[2rem] md:rounded-[3rem] mb-4 md:mb-5">
                     <div id="step-mode" class="mb-5 md:mb-8 relative transition-all duration-500">
-                        <h2 id="mode-question" class="text-base md:text-lg lg:text-xl font-black text-gray-900 mb-4 tracking-wider text-center transition-opacity duration-300">どちらのGameで遊びますか？</h2>
-                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-5">
+                        <h2 id="mode-question" class="text-base md:text-lg lg:text-xl font-black text-gray-900 mb-4 tracking-wider text-center transition-opacity duration-300">どのゲームで遊びますか？</h2>
+                        <div class="grid ps-seven-grid gap-3 md:gap-5">
                             
                             <button class="mode-btn btn-stitch bg-blue-300 py-4 md:py-5 rounded-3xl flex flex-col items-center justify-center transition-all duration-300 hover:brightness-110 opacity-80 scale-100" data-mode="snapshot"><img class="ps-world-mode-art" src="assets/home/snapshot.png" alt="" aria-hidden="true" decoding="async" draggable="false">
                                 <span class="text-xl md:text-2xl lg:text-3xl font-black uppercase tracking-wider leading-none mt-1 mb-2 text-white drop-shadow-md z-10">SNAPSHOT</span>
-                                <span class="text-xs md:text-sm font-bold text-blue-800 z-10">1枚の写真をとことん説明する<br><span class="text-[11px] md:text-xs">（話す快適さを実感！）</span></span>
+                                <span class="text-xs md:text-sm font-bold text-blue-800 z-10">写真を英語で説明</span>
                             </button>
                             
                             <button class="mode-btn btn-stitch bg-emerald-300 py-4 md:py-5 rounded-3xl flex flex-col items-center justify-center transition-all duration-300 hover:brightness-110 opacity-80 scale-100" data-mode="story"><img class="ps-world-mode-art" src="assets/home/story.png" alt="" aria-hidden="true" decoding="async" draggable="false">
                                 <span class="text-xl md:text-2xl lg:text-3xl font-black uppercase tracking-wider leading-none mt-1 mb-2 text-white drop-shadow-md z-10">STORY</span>
-                                <span class="text-xs md:text-sm font-bold text-emerald-800 z-10">4枚の写真を順番に説明する<br><span class="text-[11px] md:text-xs">（音読＆リテリング練習！）</span></span>
+                                <span class="text-xs md:text-sm font-bold text-emerald-800 z-10">音読・リテリング</span>
                             </button>
 
                             <button class="mode-btn btn-stitch bg-purple-300 py-4 md:py-5 rounded-3xl flex flex-col items-center justify-center transition-all duration-300 hover:brightness-110 opacity-80 scale-100" onclick="window.location.href='picflash.html'"><img class="ps-world-mode-art" src="assets/home/pic_flash.png" alt="" aria-hidden="true" decoding="async" draggable="false">
                                 <span class="text-xl md:text-2xl lg:text-3xl font-black uppercase tracking-wider leading-none mt-1 mb-2 text-white drop-shadow-md z-10">PIC FLASH</span>
-                                <span class="text-xs md:text-sm font-bold text-purple-800 z-10">声でめくる瞬間英単語<br><span class="text-[11px] md:text-xs">（英語の瞬発力を鍛える！）</span></span>
+                                <span class="text-xs md:text-sm font-bold text-purple-800 z-10">瞬間英単語</span>
                             </button>
 
                             <!-- ORAL QUEST ボタン -->
                             <button class="mode-btn btn-stitch bg-yellow-400 py-4 md:py-5 rounded-3xl flex flex-col items-center justify-center transition-all duration-300 hover:brightness-110 opacity-80 scale-100 relative" data-mode="oralquest"><img class="ps-world-mode-art" src="assets/home/oral_quest.png" alt="" aria-hidden="true" decoding="async" draggable="false">
-                                <div class="absolute -top-3 -right-2 md:-top-4 md:-right-3 bg-green-600 text-white border-2 border-white text-[11px] md:text-sm font-black px-3 py-1 rounded-full shadow-lg transform rotate-12 z-20">NEW!</div>
                                 <span class="text-xl md:text-2xl lg:text-3xl font-black uppercase tracking-wider leading-none mt-1 mb-2 text-white drop-shadow-md z-10">ORAL QUEST</span>
-                                <span class="text-xs md:text-sm font-bold text-yellow-900 z-10">検定面接形式の模擬練習<br><span class="text-[11px] md:text-xs">3級・準2級・準2級プラス</span></span>
+                                <span class="text-xs md:text-sm font-bold text-yellow-900 z-10">英検面接練習<br><span class="ps-mode-detail">3級〜準2級プラス</span></span>
                             </button>
 
                             <button class="mode-btn btn-stitch bg-pink-300 py-4 md:py-5 rounded-3xl flex flex-col items-center justify-center transition-all duration-300 hover:brightness-110 opacity-80 scale-100" data-mode="mosaic"><img class="ps-world-mode-art" src="assets/home/mosaic.png" alt="" aria-hidden="true" decoding="async" draggable="false">
                                <span class="text-xl md:text-2xl lg:text-3xl font-black uppercase tracking-wider leading-none mt-1 mb-2 text-white drop-shadow-md z-10">MOSAIC</span>
-                               <span class="text-xs md:text-sm font-bold text-pink-800 z-10">話した分だけモザイクが晴れる<br><span class="text-[11px] md:text-xs">（圧倒的な発話量を引き出す！）</span></span>
+                               <span class="text-xs md:text-sm font-bold text-pink-800 z-10">話して絵を完成</span>
                             </button>
 
                             <button class="mode-btn btn-stitch bg-blue-300 py-4 md:py-5 rounded-3xl flex flex-col items-center justify-center transition-all duration-300 hover:brightness-110 opacity-80 scale-100 relative" data-mode="detective"><img class="ps-world-mode-art" src="assets/home/detective.png" alt="" aria-hidden="true" decoding="async" draggable="false">
                                 <span class="text-xl md:text-2xl lg:text-3xl font-black uppercase tracking-wider leading-none mt-1 mb-2 text-white drop-shadow-md z-10">DETECTIVE</span>
-                                <span class="text-xs md:text-sm font-bold text-blue-800 z-10">2枚の絵の間違いを<br>英語で指摘せよ！<span class="text-[11px] md:text-xs">（主語＋動詞の特訓）</span></span>
+                                <span class="text-xs md:text-sm font-bold text-blue-800 z-10">違いを英語で発見</span>
+                            </button>
+                            <button type="button" id="ps-picseek-open" class="ps-picseek-card btn-stitch flex flex-col relative" aria-label="PicSeek — 英文を読んで・聞いて絵の中を探そう（開発中・パスワードが必要）" aria-haspopup="dialog">
+                                <img class="ps-world-mode-art" src="assets/home/picseek.webp" alt="" aria-hidden="true" decoding="async" draggable="false">
+                                <span>PIC<span class="ps-picseek-accent">SEEK</span></span>
+                                <span>英文を読んで・聞いて<br>絵の中を探そう</span>
+                                <span class="ps-preview-lock" aria-hidden="true">🔒 開発中</span>
                             </button>
                         </div>
                       </div>
                     
                 </div>
-                <section class="ps-extra-learning w-full max-w-[95%] md:max-w-2xl lg:max-w-7xl shrink-0" aria-label="追加学習機能">
-                  <div class="ps-quick"><button type="button" id="ps-quick-start">QUICK START　→</button><span id="ps-quick-status" role="status" aria-live="polite">SNAPSHOTの写真を選ぶ</span></div>
-                  <section class="ps-daily" id="ps-daily-card" aria-label="デイリーチャレンジ" hidden>
+                <section class="ps-extra-learning ps-home-actions w-full shrink-0" aria-label="追加学習機能">
+                    <div class="ps-quick"><button type="button" id="ps-quick-start" class="ps-home-action"><span class="ps-action-icon" aria-hidden="true">➜</span><span>QUICK START</span></button></div>
+                    <button type="button" id="ps-daily-open" class="ps-home-action ps-daily-action" aria-haspopup="dialog"><span class="ps-action-icon" aria-hidden="true">✦</span><span>DAILY CHALLENGE</span></button>
+                    <button type="button" id="ps-weekly-open" class="ps-home-action ps-weekly-action" aria-haspopup="dialog"><span class="ps-action-icon" aria-hidden="true">🏆</span><span>WEEKLY CHALLENGE</span></button>
+                    <button type="button" id="ps-record-open" class="ps-home-action ps-record-action"><span class="ps-action-icon" aria-hidden="true">📖</span><span>学習記録</span></button>
+                </section>
+                <dialog id="ps-challenge-dialog" aria-labelledby="ps-challenge-dialog-title">
+                    <div class="ps-challenge-shell"><header><h2 id="ps-challenge-dialog-title">CHALLENGE</h2><button type="button" id="ps-challenge-close" aria-label="閉じる">✕</button></header>
+                    <div id="ps-daily-detail" hidden><section class="ps-daily" id="ps-daily-card" aria-label="デイリーチャレンジ" hidden>
   <div class="ps-daily-icon" aria-hidden="true">✦</div><div class="ps-daily-copy"><strong>DAILY CHALLENGE</strong><span id="ps-daily-info" role="status" aria-live="polite">今日の写真を準備中…</span><span id="ps-daily-streak"></span></div>
   <div class="ps-daily-controls"><select id="ps-daily-level" aria-label="デイリーチャレンジのレベル"><option value="elementary">小学生</option><option value="junior_high">中学生</option><option value="high_school">高校生</option></select><button id="ps-daily-start" type="button" disabled>挑戦する →</button></div>
-</section>
-<section id="ps-weekly-card" class="ps-weekly" aria-label="ウィークリーチャレンジ" hidden><div class="ps-weekly-icon" aria-hidden="true">✧</div><div class="ps-weekly-copy"><strong>WEEKLY CHALLENGE · <span id="ps-weekly-title">今週のミッション</span></strong><span id="ps-weekly-rule"></span><div class="ps-weekly-track" id="ps-weekly-track" role="progressbar" aria-label="今週の目標達成率" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div><span id="ps-weekly-status" role="status" aria-live="polite"></span></div><div class="ps-weekly-actions"><button type="button" id="ps-weekly-start">挑戦する →</button><button type="button" id="ps-weekly-history-toggle" aria-expanded="false" aria-controls="ps-weekly-history">過去の達成</button></div><div id="ps-weekly-history" hidden></div></section>
-
-                  <div class="ps-home-footer"><button id="ps-passport-open" type="button" hidden>✦ Passport <span id="ps-passport-mini">0/9</span></button><section class="ps-progress-home" id="ps-progress-home" aria-label="学習経験値" hidden><span class="ps-progress-level" id="ps-progress-level">LV 1</span><div class="ps-progress-content"><div class="ps-progress-line"><span id="ps-progress-xp">0 XP</span><span id="ps-progress-next">次のレベルまで 100 XP</span></div><div class="ps-xp-track" role="progressbar" id="ps-progress-track" aria-label="次のレベルへの進捗" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div><small id="ps-progress-note">この端末の学習経験値・SNAPSHOT</small></div></section><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" onclick="document.getElementById('btn-open-tutorial').click()">使い方</button><button type="button" onclick="document.getElementById('btn-open-history').click()">学習履歴</button></div></div>
-                </section>
+</section></div>
+                    <div id="ps-weekly-detail" hidden><section id="ps-weekly-card" class="ps-weekly" aria-label="ウィークリーチャレンジ" hidden><div class="ps-weekly-icon" aria-hidden="true">✧</div><div class="ps-weekly-copy"><strong>WEEKLY CHALLENGE · <span id="ps-weekly-title">今週のミッション</span></strong><span id="ps-weekly-rule"></span><div class="ps-weekly-track" id="ps-weekly-track" role="progressbar" aria-label="今週の目標達成率" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div><span id="ps-weekly-status" role="status" aria-live="polite"></span></div><div class="ps-weekly-actions"><button type="button" id="ps-weekly-start">挑戦する →</button><button type="button" id="ps-weekly-history-toggle" aria-expanded="false" aria-controls="ps-weekly-history">過去の達成</button></div><div id="ps-weekly-history" hidden></div></section></div></div>
+                </dialog>
             </div>
         </div>
 
@@ -1384,8 +1396,9 @@
  function updateQuick(){
    quick.closest('.ps-quick').hidden=assigned();
    const p=read();
-   quick.textContent=p?'QUICK START　→':'SNAPSHOTを始める　→';
+   quick.setAttribute('aria-label',p?'前回のSNAPSHOTを再開する':'SNAPSHOTの写真を選ぶ');
    status.textContent=p?levels[p.level]+'・'+p.seconds+'秒｜前回の写真（端末内）':'初めての写真を選んで練習';
+   quick.title=status.textContent;
  }
  function setFocus(on){
    play.classList.toggle('ps-focused',on);
@@ -1506,6 +1519,7 @@ button.addEventListener('click',async()=>{
  if(busy||assigned())return;
  const d=day(),theme=todayTheme(d),level=select.value;
  if(!theme||!levels.includes(level))return;
+ window.PicSpeakHomeTools?.closeChallenge();
  busy=true;button.disabled=true;
  let failed=false;
  const mode=document.querySelector('#view-start .mode-btn[data-mode="snapshot"]');
@@ -1674,7 +1688,7 @@ function paint(save=true){
  return a;
 }
 toggle.addEventListener('click',()=>{history.hidden=!history.hidden;toggle.setAttribute('aria-expanded',String(!history.hidden));});
-start.addEventListener('click',()=>{if(assigned())return;const m=missionFor(monday(day()));if(m.id==='daily'){const c=$('ps-daily-card');c?.scrollIntoView({block:'center'});$('ps-daily-start')?.focus();}else document.querySelector('#view-start .mode-btn[data-mode="snapshot"]')?.click();});
+start.addEventListener('click',()=>{if(assigned())return;const m=missionFor(monday(day()));if(m.id==='daily'){window.PicSpeakHomeTools?.openChallenge('daily');$('ps-daily-start')?.focus();}else{window.PicSpeakHomeTools?.closeChallenge();document.querySelector('#view-start .mode-btn[data-mode="snapshot"]')?.click();}});
 document.addEventListener('picspeak:snapshot-result',e=>{
  if(assigned()||e.detail?.mode!=='snapshot'||!Number.isFinite(e.detail.words)||e.detail.words<=0)return;
  const a=paint();
@@ -1846,5 +1860,7 @@ render();setPicture(false);
  </section>
 </div>
     <script src="js/home-world.js?v=20261215-public-media" defer></script>
+    <script src="js/home-seven.js?v=20270101" defer></script>
+    <script src="js/picseek-gate.js?v=20270101" defer></script>
 </body>
 </html>
