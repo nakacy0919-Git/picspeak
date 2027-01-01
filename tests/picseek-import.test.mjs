@@ -65,14 +65,22 @@ function harness(withAudio=false){
   const body=new Element();
   const document={body,getElementById(id){if(!nodes.has(id))nodes.set(id,new Element());return nodes.get(id)},createElement(){return new Element()},createTextNode(t){return {textContent:t}},querySelectorAll(){return []}};
   const window={innerWidth:1024,innerHeight:768,addEventListener(){},speechSynthesis:{cancel(){},getVoices(){return []},speak(u){spoken.push(u.text);u.onstart?.();u.onend?.()}}};
-  const players=[];
-  class AudioMock{constructor(){this.currentTime=0;this.paused=true;this.muted=false;this.seeking=false;players.push(this)}play(){this.paused=false;this.onplaying?.();return Promise.resolve()}pause(){this.paused=true}}
+  const players=[], contexts=[], requests=[];
+  let pendingFetch=null, failFetch=false;
+  class ContextMock{
+    constructor(){this.state='suspended';this.destination={};contexts.push(this)}
+    resume(){this.state='running';return Promise.resolve()}
+    decodeAudioData(){return Promise.resolve({duration:300})}
+    createBufferSource(){const source={playbackRate:{value:1},connect(){},disconnect(){},start(...args){this.args=args;this.started=true},stop(){this.stopped=true}};players.push(source);return source}
+  }
+  const fetchMock=src=>{requests.push(src);if(failFetch)return Promise.reject(new Error('Network'));if(pendingFetch)return pendingFetch;return Promise.resolve({ok:true,arrayBuffer:async()=>new ArrayBuffer(1)})};
+  if(withAudio)window.AudioContext=ContextMock;
   const {createContext,runInContext}=vm;
-  const ctx=createContext({document,window,console,...(withAudio?{Audio:AudioMock}:{}),SpeechSynthesisUtterance:class{constructor(text){this.text=text}},setTimeout(fn,ms){timers.set(++seq,{fn,ms});return seq},clearTimeout(id){timers.delete(id)},setInterval(){return 0}});
+  const ctx=createContext({document,window,console,...(withAudio?{fetch:fetchMock}:{}),SpeechSynthesisUtterance:class{constructor(text){this.text=text}},setTimeout(fn,ms){timers.set(++seq,{fn,ms});return seq},clearTimeout(id){timers.delete(id)},setInterval(){return 0}});
   runInContext(script,ctx);
   const run=s=>runInContext(s,ctx);
   run('game.sound=false');
-  return {run,window,spoken,nodes,players,flush(ms){for(const [id,t] of [...timers])if(t.ms===ms&&timers.has(id)){timers.delete(id);t.fn()}}};
+  return {run,window,spoken,nodes,players,contexts,requests,settle:()=>new Promise(resolve=>setImmediate(resolve)),defer(){let resolve;pendingFetch=new Promise(r=>resolve=r);return ()=>{pendingFetch=null;resolve({ok:true,arrayBuffer:async()=>new ArrayBuffer(1)})}},fail(){failFetch=true},flush(ms){for(const [id,t] of [...timers])if(t.ms===ms&&timers.has(id)){timers.delete(id);t.fn()}}};
 }
 
 test('all five Solo games score correct targets, reject off-target taps, show grammar and finish',()=>{
@@ -187,27 +195,46 @@ test('nine complete recording packs contain 78 ordered audio segments',()=>{
  assert.equal(count,78);
  assert.equal(packs.beach.intermediate.segments.length,8);
 });
-test('recorded audio plays only the chosen mission, reuses the player and stops before the next; fallback is the right text',()=>{
- const {run,players,spoken}=harness(true);
- run("setConfig('stage','park');setConfig('level','advanced');setConfig('mode','listening');startGame()");
- assert.equal(players.length,1);
- assert.match(players[0].src,/festival_park_advanced\.mp3$/);
- assert.equal(spoken.length,0);
- const end=run('VOICE_PACKS.park.advanced.segments[0][1]');
- players[0].currentTime=end;players[0].ontimeupdate();
- assert.equal(players[0].paused,true);
- run('game.round=1;startRound()');
- assert.equal(players.length,1);
- assert.equal(players[0].currentTime,end);
- run('exitGame()');
- assert.equal(players[0].paused,true);
- run("setConfig('stage','beach');setConfig('level','intermediate');startGame()");
- assert.match(players[0].src,/sunny_beach_intermediate\.mp3$/);
- assert.equal(spoken.length,0);
- players[0].onerror();
- assert.equal(spoken.at(-1),run('LEVEL_TEXTS.beach.intermediate[0]'));
- run('exitGame()');
- run("setConfig('stage','market');setConfig('level','beginner');startGame()");
- players[0].onerror();
- assert.equal(spoken.at(-1),run('mission().text'));
+test('all 78 recorded missions advance in solo with correct offsets, speed, and no overlapping playback',async()=>{
+ for(const stage of stages.slice(0,3))for(const level of ['beginner','intermediate','advanced']){
+  const {run,players,spoken,requests,contexts,settle,flush}=harness(true);
+  run(`setConfig('stage','${stage.id}');setConfig('level','${level}');setConfig('mode','listening');startGame()`);
+  const segments=JSON.parse(run('JSON.stringify(VOICE_PACKS[game.stage.id][game.level].segments)'));
+  for(const [i,[start,end]] of segments.entries()){
+   await settle();assert.equal(players.length,i+1);
+   const player=players[i];assert.deepEqual(player.args,[0,start,end-start]);
+   assert.equal(run('game.speaking'),true);
+   assert.equal(player.playbackRate.value,1);
+   if(i%2===0){
+    // Correct -> grammar review -> Next.
+    run('answerImage(boards.solo,(mission().box[0]+mission().box[2])/2,(mission().box[1]+mission().box[3])/2)');
+    assert.equal(player.stopped,true);flush(520);run('reviewNext(boards.solo)');
+   }else{run('skipBoard(boards.solo)');assert.equal(player.stopped,true);flush(220)}
+  }
+  assert.equal(run('game.phase'),'finished');assert.equal(requests.length,1);assert.equal(contexts.length,1);assert.equal(spoken.length,0);
+ }
+});
+test('recorded playback: replay, end, duel Ready, playback speed, new scene and fallback',async()=>{
+ const {run,players,spoken,requests,contexts,settle,flush,fail}=harness(true);
+ run("setConfig('stage','park');setConfig('level','advanced');setConfig('mode','listening');setConfig('play','duel');startGame()");
+ await settle();assert.equal(players.length,1);
+ const oldEnd=players[0].onended;
+ run('game.rate=.8;speakMission()');await settle();assert.equal(players.length,2);assert.ok(players[0].stopped);assert.equal(players[1].playbackRate.value,.8);
+ oldEnd();assert.equal(run('game.speaking'),true);players[1].onended();assert.equal(run('game.speaking'),false);
+ run('skipBoard(boards.p1);skipBoard(boards.p2)');flush(300);
+ run('reviewNext(boards.p1)');await settle();assert.equal(players.length,2);
+ run('reviewNext(boards.p2)');await settle();assert.equal(players.length,3);assert.equal(players[2].args[1],run('VOICE_PACKS.park.advanced.segments[1][0]'));
+ run('exitGame()');assert.ok(players[2].stopped);
+ run("setConfig('stage','beach');setConfig('level','intermediate');startGame()");await settle();
+ assert.match(requests.at(-1),/sunny_beach_intermediate\.mp3$/);assert.equal(players.length,4);assert.equal(contexts.length,1);
+ run('exitGame()');fail();run("setConfig('stage','market');setConfig('level','beginner');startGame()");await settle();assert.equal(spoken.at(-1),run('mission().text'));
+});
+test('a pending recording never plays the previous question after skipping or leaving',async()=>{
+ const {run,players,requests,settle,flush,defer}=harness(true);
+ const complete=defer();
+ run("setConfig('mode','listening');startGame();skipBoard(boards.solo)");flush(220);
+ complete();await settle();
+ assert.equal(players.length,1);assert.equal(players[0].args[1],run('VOICE_PACKS.park.beginner.segments[1][0]'));assert.equal(requests.length,1);
+ run('exitGame()');assert.equal(players[0].stopped,true);
+ const done=defer();run("setConfig('stage','beach');startGame();exitGame()");done();await settle();assert.equal(players.length,1);
 });
