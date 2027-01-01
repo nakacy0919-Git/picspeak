@@ -167,7 +167,7 @@ test('three levels retain every original answer box and all 78 prompts',()=>{
   run("setConfig('stage','sports');setConfig('level','advanced');startGame()");
   assert.equal(run('game.level'),'beginner');
 });
-test('eight complete recording packs contain 70 ordered audio segments; duplicate beach intermediate uses TTS',()=>{
+test('nine complete recording packs contain 78 ordered audio segments',()=>{
  const {run}=harness();
  const packs=JSON.parse(run('JSON.stringify(VOICE_PACKS)'));
  let count=0;
@@ -184,8 +184,8 @@ test('eight complete recording packs contain 70 ordered audio segments; duplicat
      }
    }
  }
- assert.equal(count,70);
- assert.equal(packs.beach.intermediate,undefined);
+ assert.equal(count,78);
+ assert.equal(packs.beach.intermediate.segments.length,8);
 });
 test('recorded audio plays only the chosen mission, reuses the player and stops before the next; fallback is the right text',()=>{
  const {run,players,spoken}=harness(true);
@@ -202,6 +202,9 @@ test('recorded audio plays only the chosen mission, reuses the player and stops 
  run('exitGame()');
  assert.equal(players[0].paused,true);
  run("setConfig('stage','beach');setConfig('level','intermediate');startGame()");
+ assert.match(players[0].src,/sunny_beach_intermediate\.mp3$/);
+ assert.equal(spoken.length,0);
+ players[0].onerror();
  assert.equal(spoken.at(-1),run('LEVEL_TEXTS.beach.intermediate[0]'));
  run('exitGame()');
  run("setConfig('stage','market');setConfig('level','beginner');startGame()");
