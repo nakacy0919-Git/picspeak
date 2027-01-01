@@ -1,0 +1,122 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import vm, { Script } from 'node:vm';
+import { execFileSync } from 'node:child_process';
+
+const read = name => readFileSync(new URL('../' + name, import.meta.url));
+const html = read('picseek.html').toString();
+const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+const stages = JSON.parse(script.match(/const STAGES=(\[.*?\]),\s*W=/s)[1]);
+const dimensions = /W=(\d+),H=(\d+)/.exec(script).slice(1).map(Number);
+
+test('standalone PicSeek inline game script parses', () => {
+  assert.doesNotThrow(() => new Script(script));
+  assert.match(html, /href="play.html"/);
+  assert.match(html, /name="robots" content="noindex"/);
+  assert.ok(existsSync(new URL('../assets/picspeaklogo.png', import.meta.url)));
+});
+
+test('all original 26 missions have valid answer rectangles and grammar explanations', () => {
+  assert.deepEqual(stages.map(s => [s.id, s.missions.length]), [['park',10],['beach',8],['market',8]]);
+  const [width,height] = dimensions;
+  for (const stage of stages) {
+    assert.equal(stage.src, 'assets/picseek/' + stage.file);
+    const image = read(stage.src);
+    assert.equal(image.toString('ascii',0,4),'RIFF');
+    assert.equal(image.toString('ascii',8,12),'WEBP');
+    for (const mission of stage.missions) {
+      assert.ok(mission.text.includes(mission.focus), mission.text);
+      assert.ok(mission.title && mission.explanation && mission.pattern, mission.text);
+      for (const box of [mission.box, mission.cropBox].filter(Boolean)) {
+        const [x1,y1,x2,y2] = box;
+        assert.ok(x1 >= 0 && y1 >= 0 && x2 > x1 && y2 > y1 && x2 <= width && y2 <= height, mission.text);
+      }
+    }
+  }
+});
+
+test('home placement proposal is preserved for later layout review and not applied', () => {
+  assert.doesNotMatch(read('play.html').toString(), /ps-picseek-card|href="picseek\.html"/);
+  const root = new URL('../',import.meta.url);
+  assert.doesNotThrow(() => execFileSync('git', ['apply','--check','docs/picseek/play-layout-proposal.patch'], { cwd: root }));
+});
+
+function harness(){
+  const nodes=new Map(), timers=new Map(), spoken=[]; let seq=0;
+  class Element {
+    constructor(){
+      this.dataset={}; this.style={setProperty(k,v){this[k]=v}};
+      this.children=[]; this.selectors=new Map(); this.textContent='';
+      this.clientWidth=800; this.clientHeight=600;
+      const cls=new Set(); this.classList={add:(...a)=>a.forEach(x=>cls.add(x)),remove:(...a)=>a.forEach(x=>cls.delete(x)),toggle:(x,force)=>{const on=force??!cls.has(x);on?cls.add(x):cls.delete(x);return on},contains:x=>cls.has(x)};
+    }
+    querySelector(s){if(!this.selectors.has(s))this.selectors.set(s,new Element());return this.selectors.get(s)}
+    addEventListener(){} setAttribute(k,v){this[k]=v} remove(){}
+    append(...items){this.children.push(...items)} replaceChildren(...items){this.children=[...items]}
+    getBoundingClientRect(){return {left:0,top:0,right:800,bottom:600,width:800,height:600}}
+  }
+  const body=new Element();
+  const document={body,getElementById(id){if(!nodes.has(id))nodes.set(id,new Element());return nodes.get(id)},createElement(){return new Element()},createTextNode(t){return {textContent:t}},querySelectorAll(){return []}};
+  const window={innerWidth:1024,innerHeight:768,addEventListener(){},speechSynthesis:{cancel(){},getVoices(){return []},speak(u){spoken.push(u.text);u.onstart?.();u.onend?.()}}};
+  const {createContext,runInContext}=vm;
+  const ctx=createContext({document,window,console,SpeechSynthesisUtterance:class{constructor(text){this.text=text}},setTimeout(fn,ms){timers.set(++seq,{fn,ms});return seq},clearTimeout(id){timers.delete(id)},setInterval(){return 0}});
+  runInContext(script,ctx);
+  const run=s=>runInContext(s,ctx);
+  run('game.sound=false');
+  return {run,window,spoken,nodes,flush(ms){for(const [id,t] of [...timers])if(t.ms===ms&&timers.has(id)){timers.delete(id);t.fn()}}};
+}
+
+test('all three Solo games score correct targets, reject off-target taps, show grammar and finish',()=>{
+  for(const stage of stages){
+    const {run,flush}=harness();
+    run(`setConfig('stage','${stage.id}'); startGame()`);
+    assert.equal(run('total()'),stage.missions.length);
+    assert.equal(run('answerImage(boards.solo,-1,-1)'),false);
+    for(const [i,m] of stage.missions.entries()){
+      const [x1,y1,x2,y2]=m.box;
+      assert.equal(run(`answerImage(boards.solo,${(x1+x2)/2},${(y1+y2)/2})`),true);
+      assert.equal(run('boards.solo.score'),i+1);
+      flush(520);
+      assert.equal(run('game.phase'),'review');
+      assert.equal(run("boards.solo.review.querySelector('.grammarTitle').textContent"),m.title);
+      run('reviewNext(boards.solo)');
+    }
+    assert.equal(run('game.phase'),'finished');
+  }
+});
+
+test('duel scores first and second separately, requires both Ready and handles timeouts',()=>{
+  const {run,flush,window}=harness();
+  run("setConfig('play','duel');startGame()");
+  assert.equal(run('boards.p1.rotation'),90); assert.equal(run('boards.p2.rotation'),-90);
+  window.innerWidth=768;window.innerHeight=1024;run('layoutDuel()');
+  assert.equal(run('boards.p1.rotation'),180);assert.equal(run('boards.p2.rotation'),0);
+  run('const [a,b,c,d]=mission().box; answerImage(boards.p1,(a+c)/2,(b+d)/2);answerImage(boards.p2,(a+c)/2,(b+d)/2)');
+  assert.equal(run('boards.p1.score'),2);assert.equal(run('boards.p2.score'),1);
+  flush(520);assert.equal(run('game.phase'),'review');
+  run('reviewNext(boards.p1)');assert.equal(run('game.round'),0);
+  run('reviewNext(boards.p2)');assert.equal(run('game.round'),1);
+  run('expireRound()');assert.equal(run('game.phase'),'review');assert.equal(run('boards.p1.timeout'),1);assert.equal(run('boards.p2.timeout'),1);
+});
+
+test('listening uses a shared utterance, configuration locks and skip advances',()=>{
+  const {run,flush,spoken}=harness();
+  run("setConfig('mode','listening');setConfig('play','duel');startGame()");
+  assert.equal(spoken.length,1);
+  run("setConfig('mode','reading');setConfig('play','solo');speakMission()");
+  assert.equal(run('game.mode'),'listening');assert.equal(run('game.play'),'duel');
+  assert.equal(spoken.length,2);
+  run('skipBoard(boards.p1);skipBoard(boards.p2)');flush(300);
+  assert.equal(run('game.phase'),'review');assert.equal(run('boards.p1.skipped'),1);assert.equal(run('boards.p2.skipped'),1);
+  run("exitGame();setConfig('play','solo');startGame();skipBoard(boards.solo)");flush(220);
+  assert.equal(run('game.round'),1);assert.equal(run('boards.solo.skipped'),1);
+});
+
+test('coordinate conversion handles every supported rotation',()=>{
+  const {run}=harness();
+  const cases=[[0,200,150],[90,600,150],[-90,200,450],[180,600,450]];
+  for(const [rotation,x,y] of cases){
+    assert.equal(run(`JSON.stringify(normalizedPoint({left:0,top:0,right:800,bottom:600,width:800,height:600},${rotation},${x},${y}))`),'[0.25,0.25]');
+  }
+});

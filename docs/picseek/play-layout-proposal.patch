@@ -1,0 +1,34 @@
+--- a/play.html
++++ b/play.html
+@@ -495,7 +495,17 @@
+     <link rel="stylesheet" href="css/home-world.css?v=20261203-glass-1">
+     <link rel="stylesheet" href="css/mosaic-gallery.css?v=20261202-collection-1">
+ <link rel="stylesheet" href="css/snapshot_models.css?v=3">
+-</head>
++<style id="picseek-home-style">
++#view-start #step-mode .ps-picseek-card{position:relative;min-width:0;min-height:clamp(104px,14vh,142px);padding:14px 36% 14px 5%!important;justify-content:center;align-items:flex-start;text-align:left;opacity:1;border:1px solid #ffffffd9!important;background:#079a91!important;border-radius:20px!important;box-shadow:0 4px 11px #435c8e29,inset 0 1px 0 #fffc!important;isolation:isolate;text-decoration:none;transition:transform .2s,filter .2s;}
++#view-start #step-mode .ps-picseek-card::after{border:1px solid #ffffff75!important;inset:3px!important;border-radius:17px!important;z-index:-1}
++#view-start #step-mode .ps-picseek-card>span{color:#fff!important;z-index:2;position:relative;text-shadow:0 1px 3px #193552a0}
++#view-start #step-mode .ps-picseek-card>span:first-of-type{font-size:clamp(16px,1.65vw,29px)!important;line-height:1.03!important;margin:0 0 7px!important;white-space:nowrap}
++#view-start #step-mode .ps-picseek-card>span:nth-of-type(2){font-size:clamp(10px,.89vw,14px)!important;line-height:1.5!important;max-width:100%}
++#view-start #step-mode .ps-picseek-card .ps-world-mode-art{width:32%;height:70%;object-fit:cover;border-radius:13px;border:1px solid #ffffffb0}
++#view-start #step-mode .ps-picseek-card:hover{transform:translateY(-3px);filter:brightness(1.06)}
++#view-start #step-mode .ps-picseek-card:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px #047b77!important}
++@media(min-width:1280px){#view-start #step-mode>.grid{grid-template-columns:repeat(4,minmax(0,1fr));}}
++</style></head>
+ <body class="text-gray-900 bg-white overflow-hidden">
+     <!-- ★ 追加①: 事前練習か本番かを選ぶポップアップ -->
+     <div id="mode-select-modal" class="fixed inset-0 z-[90] bg-black/60 backdrop-blur-md flex flex-col items-center justify-center hidden fade-in">
+@@ -802,6 +812,12 @@
+                                 <span class="text-xs md:text-sm font-bold text-yellow-900 z-10">検定面接形式の模擬練習<br><span class="text-[11px] md:text-xs">3級・準2級・準2級プラス</span></span>
+                             </button>
+ 
++                            <!-- PicSeek: picture hunt and grammar practice (draft integration) -->
++                            <a href="picseek.html" class="ps-picseek-card btn-stitch bg-teal-400 py-4 md:py-5 rounded-3xl flex flex-col items-center justify-center relative" aria-label="PicSeek — Reading and Listening"><img class="ps-world-mode-art" src="assets/picseek/festival.webp" alt="" aria-hidden="true" decoding="async" draggable="false">
++                                <span class="text-xl md:text-2xl lg:text-3xl font-black uppercase tracking-wider leading-none mt-1 mb-2 text-white drop-shadow-md z-10">PICSEEK</span>
++                                <span class="text-xs md:text-sm font-bold text-teal-900 z-10">英文を読んで・聞いて絵の中を探そう！<br><span class="text-[11px] md:text-xs">（読解・リスニング・文法）</span></span>
++                            </a>
++
+                             <button class="mode-btn btn-stitch bg-pink-300 py-4 md:py-5 rounded-3xl flex flex-col items-center justify-center transition-all duration-300 hover:brightness-110 opacity-80 scale-100" data-mode="mosaic"><img class="ps-world-mode-art" src="assets/home/mosaic.png" alt="" aria-hidden="true" decoding="async" draggable="false">
+                                <span class="text-xl md:text-2xl lg:text-3xl font-black uppercase tracking-wider leading-none mt-1 mb-2 text-white drop-shadow-md z-10">MOSAIC</span>
+                                <span class="text-xs md:text-sm font-bold text-pink-800 z-10">話した分だけモザイクが晴れる<br><span class="text-[11px] md:text-xs">（圧倒的な発話量を引き出す！）</span></span>
