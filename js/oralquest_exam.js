@@ -130,7 +130,7 @@ const $=id=>document.getElementById(id);
 let master, grade='3', lesson, steps=[], index=0, answers=[], recognition=null, active=false, finalText='', interim='', clock=null, run=0, interviewer=1, followupUsed=false, priorText='';
 let screen='lobby', galleryPage=0, search='', phase='ready', nextBranch=null, reportPage=0, reportTab='answer';
 let micModeOverride=null;
-let stopReviewAudio=null;
+let stopReviewAudio=null, cardObserver=null;
 export function preferredMicMode(nav,override){return isAppleMobile(nav)?'natural':override||'normal'}
 function micMode(){return preferredMicMode(navigator,micModeOverride)}
 // iOS 27 WebKit bug 321436: cutting recognition can poison subsequent sessions.
@@ -156,6 +156,7 @@ function speak(text){
     const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.88;window.speechSynthesis.speak(u);
 }
 function lobby(){
+    cardObserver?.disconnect();cardObserver=null;
     stopAudio();
     screen='lobby';$('app').className='lobby';
     $('app').innerHTML='<aside class="lobby-sidebar"><section class="hero"><div><span class="eyebrow">SPEAKING PRACTICE</span><h1>Oral Quest.</h1><span class="count">検定対策・オリジナル問題</span></div></section>'+
@@ -196,6 +197,76 @@ function start(l){
     lesson=l;steps=buildSteps(l);index=0;answers=[];interviewer=1+Math.floor(Math.random()*10);
     render();
 }
+// One photographic card is shared by every grade and stage. All content remains
+// live DOM text / existing lesson imagery rather than being baked into the photo.
+const heldCardAsset='assets/images/oralquest/held-exam-card.webp';
+export function materialMarkup(step,title){
+    if(!step.text&&!step.image)return '';
+    const content=step.text
+        ? '<div class="held-copy"><h3 class="held-title">'+esc(title)+'</h3><p class="passage">'+esc(step.text)+'</p></div>'
+        : '<div class="held-visual"><div class="image-frame"><img class="picture" src="'+esc(step.image)+'" alt="問題イラスト">'+(step.question?.highlight_regions||[]).map(r=>{const [x,y,x2,y2]=r.bounds_pct||[];return [x,y,x2,y2].every(Number.isFinite)?'<span class="highlight" hidden data-bounds="'+[x,y,x2,y2].join(',')+'"></span>':''}).join('')+'</div></div>';
+    const zoom=step.image?'＋ イラスト拡大':'＋ カード拡大';
+    return '<div class="held-card-slot"><div class="held-card"><img class="held-card-photo" src="'+heldCardAsset+'" alt="" aria-hidden="true" draggable="false">'+content+'</div><button class="secondary image-zoom held-zoom" id="zoom-image"'+(step.image?'':' hidden')+'>'+zoom+'</button></div>'+
+        (step.opening?'<p class="muted card-opening">Begin with: <strong>'+esc(step.opening)+'</strong></p>':'');
+}
+function formatTimer(seconds){
+    const n=Math.max(0,Math.ceil(seconds));
+    return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+}
+function fitQuestionPrompt(){
+    const p=$('prompt');if(!p||!p.closest('.question-room'))return;
+    p.style.fontSize='';
+    const max=Math.floor(parseFloat(getComputedStyle(p).fontSize));
+    if(!max)return;
+    const narrow=p.clientWidth<540, short=window.innerHeight<500;
+    const lines=narrow?3:2, minimum=short?14:narrow?16:22;
+    for(let size=max;size>=Math.min(max,minimum);size--){
+        p.style.fontSize=size+'px';
+        if(p.scrollHeight<=Math.ceil(parseFloat(getComputedStyle(p).lineHeight)*lines)+2)break;
+    }
+}
+function fitHeldCard(){
+    const slot=document.querySelector('.held-card-slot'), frame=slot?.querySelector('.held-card');
+    if(!slot||!frame)return;
+    // Preserve the exact same 1600:667 photograph: the frame grows in preparation
+    // and naturally becomes smaller when the transcript or longer question needs room.
+    const width=Math.min(slot.clientWidth,slot.clientHeight*1600/667);
+    frame.style.width=Math.max(0,Math.floor(width))+'px';
+    const copy=frame.querySelector('.held-copy');
+    if(copy&&copy.clientHeight>0){
+        const max=Math.min(40,Math.max(14,Math.floor(copy.clientWidth/22)));
+        const min=14;
+        let size=max;
+        for(;size>=min;size--){
+            copy.style.setProperty('--card-font',size+'px');
+            if(copy.scrollHeight<=copy.clientHeight+1)break;
+        }
+        const zoom=$('zoom-image');
+        if(zoom)zoom.hidden=size>=17&&copy.scrollHeight<=copy.clientHeight+1;
+    }
+    fitHighlights();
+}
+function fitExamLayout(){fitQuestionPrompt();fitHeldCard()}
+function bindCardLayout(){
+    cardObserver?.disconnect();cardObserver=null;
+    fitExamLayout();
+    const slot=document.querySelector('.held-card-slot');
+    if(slot&&typeof ResizeObserver!=='undefined'){
+        cardObserver=new ResizeObserver(()=>fitHeldCard());
+        cardObserver.observe(slot);
+    }
+}
+function bindMaterialZoom(step){
+    const zoom=$('zoom-image');
+    if(!zoom)return;
+    const strip=step.image&&lesson.panel_count>=3;
+    const heading=step.image?(strip?'左右にスクロールして各コマを確認':'問題イラスト'):'カードの英文';
+    const body=step.image?'<div class="picture-scroll '+(strip?'strip-scroll':'single-picture')+'"><img src="'+esc(step.image)+'" alt="問題イラスト（拡大）"></div>':
+        '<div class="paper-expanded"><h3>'+esc(lesson.title_en)+'</h3><p>'+esc(step.text)+'</p></div>';
+    $('app').insertAdjacentHTML('beforeend','<dialog id="picture-dialog" aria-label="'+heading+'"><div class="picture-dialog-bar"><small>'+heading+'</small><button class="secondary" id="close-picture">閉じる</button></div>'+body+'</dialog>');
+    zoom.onclick=()=>$('picture-dialog').showModal();
+    $('close-picture').onclick=()=>$('picture-dialog').close();
+}
 function render(){
     stopAudio();finalText='';interim='';priorText='';followupUsed=false;
     screen='exam';phase='ready';nextBranch=null;$('app').className='exam';
@@ -203,26 +274,20 @@ function render(){
     const label=grades.find(g=>g[0]===lesson.grade)[1];
     $('app').innerHTML='<div class="examtop"><button class="secondary" id="quit">‹ 終了</button><strong>'+esc(label)+' · '+esc(lesson.title_en)+'</strong><span class="count">'+(index+1)+' / '+steps.length+'</span></div><div class="progress"><i style="width:'+((index+1)/steps.length*100)+'%"></i></div>'+
     '<div class="room"><aside class="interviewer"><img src="assets/images/oralquest/interviewer_'+interviewer+'.webp" alt="面接官"><div class="info"><span class="live">● INTERVIEW ROOM</span><strong>Virtual Examiner</strong><span class="muted">音声で質問します</span></div></aside>'+
-    '<section class="card"><div class="question-head"><div><span class="eyebrow">'+(prep?'PREPARE':'SPEAK ENGLISH')+'</span><h2>'+esc(s.title)+'</h2></div>'+(s.seconds?'<span class="timer" id="timer">'+s.seconds+'s</span>':'')+'</div><p id="prompt" class="prompt">'+esc(s.prompt)+'</p><div class="question-material">'+
-    (s.text?'<div class="passage">'+esc(s.text)+'</div>':'')+
-    (s.image?'<div class="image-frame"><img class="picture" src="'+esc(s.image)+'" alt="問題イラスト">'+(s.question?.highlight_regions||[]).map(r=>{const [x,y,x2,y2]=r.bounds_pct||[];return [x,y,x2,y2].every(Number.isFinite)?'<span class="highlight" hidden data-bounds="'+[x,y,x2,y2].join(',')+'"></span>':''}).join('')+'</div>':'')+
-    (s.opening?'<p class="muted">Begin with: <strong>'+esc(s.opening)+'</strong></p>':'')+
+    '<section class="card"><div class="question-head"><div><span class="eyebrow">'+(prep?'PREPARE':'SPEAK ENGLISH')+'</span><h2>'+esc(s.title)+'</h2></div>'+(s.seconds?'<span class="timer" id="timer">'+formatTimer(s.seconds)+'</span>':'')+'</div><p id="prompt" class="prompt">'+esc(s.prompt)+'</p><div class="question-material">'+
+    materialMarkup(s,lesson.title_en)+
     '</div>'+
     (prep?'':'<div class="recognition"><div class="recognition-head"><span>LIVE TRANSCRIPT / 文字起こし</span><span id="status" class="status">回答開始を押してください</span></div><div id="transcript" class="transcript" aria-label="音声認識結果" role="status">音声認識結果がここに表示されます。</div></div>')+
-    '<div class="actions exam-actions"><button id="listen" class="secondary" aria-label="質問を聞く">🔊 <span>質問</span></button>'+(prep?'':'<button id="reset-mic" class="secondary" hidden>マイク再接続</button><button id="skip-answer" class="secondary" hidden>未回答で進む</button><button id="continue-answer" class="secondary" hidden>続けて回答</button>')+'<button id="control" class="primary">'+(prep?'準備完了 →':'🎙 START')+'</button></div></section></div>';
+    '<div class="actions exam-actions"><button id="listen" class="secondary" aria-label="質問を聞く">🔊 <span>質問</span></button>'+(prep?'':'<button id="reset-mic" class="secondary" hidden>マイク再接続</button><button id="skip-answer" class="secondary" hidden>未回答で進む</button><button id="continue-answer" class="secondary" hidden>続けて回答</button>')+'<button id="control" class="primary">'+(prep?'準備完了 →':'🎙 回答する')+'</button></div></section></div>';
     const room=document.querySelector('.room');
-    room.classList.add(s.image?'picture-room':s.text?'reading-room':'conversation-room');
+    room.classList.add(s.image?'picture-room':s.text?'reading-room':'conversation-room',prep?'prep-room':s.type==='question'?'question-room':'answer-room');
     if(s.image){
         const material=room.querySelector('.question-material');
         room.prepend(material);
-        if(lesson.panel_count>=3){
-            room.classList.add('story-strip-room');
-            material.insertAdjacentHTML('beforeend','<button class="secondary image-zoom" id="zoom-image">＋ イラスト拡大</button>');
-            material.insertAdjacentHTML('afterend','<dialog id="picture-dialog"><div class="picture-dialog-bar"><small>左右にスクロールして各コマを確認</small><button class="secondary" id="close-picture">閉じる</button></div><div class="picture-scroll"><img src="'+esc(s.image)+'" alt="問題イラスト（拡大）"></div></dialog>');
-            $('zoom-image').onclick=()=>$('picture-dialog').showModal();
-            $('close-picture').onclick=()=>$('picture-dialog').close();
-        }
+        if(lesson.panel_count>=3)room.classList.add('story-strip-room');
     }
+    bindMaterialZoom(s);
+    bindCardLayout();
     if(s.text&&(s.type==='reading'||prep)&&window.speechSynthesis){
         $('listen').textContent='本文を聞く';
         $('listen').setAttribute('aria-label','ヒントとして本文を聞く');
@@ -248,7 +313,7 @@ function setPhase(value){
     phase=value;const b=$('control');if(!b)return;
     b.disabled=value==='starting'||value==='finishing'||(value==='recording'&&micMode()==='natural');
     b.className=value==='recording'?'danger recording':'primary';
-    b.textContent={ready:'🎙 START',starting:'接続中…',recording:'■ FINISH',finishing:'認識結果を確定中…',finished:'NEXT →'}[value];
+    b.textContent={ready:'🎙 回答する',starting:'接続中…',recording:'■ FINISH',finishing:'認識結果を確定中…',finished:'NEXT →'}[value];
     if(value==='recording'&&micMode()==='natural')b.textContent='● 自動判定待ち';
     $('listen').disabled=value!=='ready';
     if($('continue-answer'))$('continue-answer').hidden=value!=='finished'||!displayText();
@@ -261,11 +326,12 @@ function showTranscript(text){
 function openFollowup(){
     const prompt=nextBranch;nextBranch=null;followupUsed=true;priorText=displayText();finalText='';interim='';
     $('prompt').textContent=prompt;$('status').textContent='追加質問 / 回答開始を押してください';
+    fitExamLayout();
     setPhase('ready');
 }
 function countdown(seconds,done){
     clearInterval(clock);let end=Date.now()+seconds*1000;
-    clock=setInterval(()=>{const left=Math.max(0,Math.ceil((end-Date.now())/1000));if($('timer'))$('timer').textContent=left+'s';if(!left){clearInterval(clock);clock=null;done()}},250);
+    clock=setInterval(()=>{const left=Math.max(0,Math.ceil((end-Date.now())/1000));if($('timer'))$('timer').textContent=formatTimer(left);if(!left){clearInterval(clock);clock=null;done()}},250);
 }
 function record(){
     if(phase!=='ready')return;
@@ -318,6 +384,7 @@ function advance(){
     if(index+1<steps.length){index++;render()}else report();
 }
 function report(){
+    cardObserver?.disconnect();cardObserver=null;
     stopAudio();
     screen='report';reportPage=0;reportTab='answer';$('app').className='result';
     paintReport();speak('Thank you. This is the end of the interview.');
@@ -394,6 +461,6 @@ function paintReport(){
 if(typeof document!=='undefined') {
     window.addEventListener('pagehide',stopAudio);
     document.addEventListener('visibilitychange',()=>{if(document.hidden)interruptMicrophone()});
-    window.addEventListener('resize',()=>{if(screen==='lobby'&&$('cards'))paintGallery();else if(screen==='exam')fitHighlights()});
+    window.addEventListener('resize',()=>{if(screen==='lobby'&&$('cards'))paintGallery();else if(screen==='exam')fitExamLayout()});
     fetch('data/oralquest_master.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(d=>{master=d;lobby()}).catch(()=>{$('app').textContent='問題データを読み込めませんでした。ページを再読み込みしてください。'});
 }
